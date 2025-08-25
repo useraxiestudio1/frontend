@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,7 @@ export default function PricingPage(): JSX.Element {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const setErrorData = useAlertStore((state) => state.setErrorData);
+  const { t } = useTranslation();
   
   const { mutate: createCheckout } = useCreateCheckout();
   const { data: subscriptionStatus } = useGetSubscriptionStatus();
@@ -30,8 +32,8 @@ export default function PricingPage(): JSX.Element {
         onError: (error) => {
           setIsLoading(false);
           setErrorData({
-            title: "Subscription Error",
-            list: [error?.response?.data?.detail || "Failed to create checkout session"],
+            title: t('pricing.subscriptionError'),
+            list: [error?.response?.data?.detail || t('pricing.failedCheckout')],
           });
         },
       }
@@ -84,19 +86,19 @@ export default function PricingPage(): JSX.Element {
               <ul className="space-y-3">
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Full access to all features</span>
+                  <span>{t('pricing.fullAccess')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Unlimited flows</span>
+                  <span>{t('pricing.unlimitedFlows')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Community support</span>
+                  <span>{t('pricing.communitySupport')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>No credit card required</span>
+                  <span>{t('pricing.noCreditCard')}</span>
                 </li>
               </ul>
               {isOnTrial && !trialExpired && (
@@ -130,7 +132,7 @@ export default function PricingPage(): JSX.Element {
                   className="w-full"
                   variant="outline"
                 >
-                  {trialExpired ? "Trial Expired" : "Current Plan"}
+                  {trialExpired ? t('pricing.trialExpired') : t('pricing.currentPlan')}
                 </Button>
               )}
             </CardFooter>
@@ -159,23 +161,23 @@ export default function PricingPage(): JSX.Element {
               <ul className="space-y-3">
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Everything in Free Trial</span>
+                  <span>{t('pricing.everythingInFree')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Unlimited usage</span>
+                  <span>{t('pricing.unlimitedUsage')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Priority support</span>
+                  <span>{t('pricing.prioritySupport')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Advanced integrations</span>
+                  <span>{t('pricing.advancedIntegrations')}</span>
                 </li>
                 <li className="flex items-center">
                   <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>Team collaboration</span>
+                  <span>{t('pricing.teamCollaboration')}</span>
                 </li>
               </ul>
               {trialExpired && (
@@ -197,7 +199,7 @@ export default function PricingPage(): JSX.Element {
                   disabled={isLoading}
                   className="w-full bg-blue-500 hover:bg-blue-600"
                 >
-                  {isLoading ? "Processing..." : "Start Subscription"}
+                  {isLoading ? t('pricing.processing') : t('pricing.startSubscription')}
                 </Button>
               )}
             </CardFooter>

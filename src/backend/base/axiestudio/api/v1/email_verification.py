@@ -184,7 +184,7 @@ async def resend_verification_email(
         }
     
     if user.email_verified:
-        raise HTTPException(status_code=400, detail="Email is already verified")
+        raise HTTPException(status_code=400, detail="E-posten är redan verifierad")
     
     # Generate new verification token
     token = email_service.generate_verification_token()
@@ -204,7 +204,7 @@ async def resend_verification_email(
         raise HTTPException(status_code=500, detail="Failed to send verification email")
     
     return {
-        "message": "Verification email sent successfully",
+        "message": "Verifieringsmail skickat framgångsrikt",
         "email": user.email
     }
 
@@ -355,7 +355,7 @@ async def check_user_status(
     user = (await session.exec(stmt)).first()
 
     if not user:
-        raise HTTPException(status_code=404, detail="User not found")
+        raise HTTPException(status_code=404, detail="Användare hittades inte")
 
     logger.info(f"📊 User status check for: {username}")
 
@@ -407,7 +407,7 @@ async def verify_code(
         logger.warning(f"❌ Code verification attempted for non-existent email: {request.email}")
         raise HTTPException(
             status_code=400,
-            detail="Invalid verification code or email address"
+            detail="Ogiltig verifieringskod eller e-postadress"
         )
 
     logger.info(f"✅ Found user for code verification: {user.username}")
@@ -418,7 +418,7 @@ async def verify_code(
         raise HTTPException(
             status_code=400,
             detail={
-                "message": "Email already verified. You can login now.",
+                "message": "E-post redan verifierad. Du kan logga in nu.",
                 "verified": True,
                 "can_login": True,
                 "action": "login_now"
@@ -579,7 +579,7 @@ async def resend_verification_code(
         raise HTTPException(
             status_code=400,
             detail={
-                "message": "Email already verified. You can login now.",
+                "message": "E-post redan verifierad. Du kan logga in nu.",
                 "verified": True,
                 "can_login": True,
                 "action": "login_now"
@@ -616,7 +616,7 @@ async def resend_verification_code(
         logger.info(f"✅ New verification code sent to {user.email}")
 
         return {
-            "message": "New verification code sent successfully!",
+            "message": "Ny verifieringskod skickad framgångsrikt!",
             "email": user.email,
             "expires_in": "10 minutes",
             "max_attempts": 5,

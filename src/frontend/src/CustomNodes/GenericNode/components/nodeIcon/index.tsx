@@ -1,5 +1,6 @@
 import emojiRegex from "emoji-regex";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { checkLucideIcons } from "@/CustomNodes/helpers/check-lucide-icons";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { useTypesStore } from "@/stores/typesStore";
@@ -15,14 +16,15 @@ export function NodeIcon({
   dataType: string;
   isGroup?: boolean;
 }) {
+  const { t } = useTranslation();
   const types = useTypesStore((state) => state.types);
   const [name, setName] = useState(types[dataType]);
 
   useEffect(() => {
-    iconExists(dataType).then((exists) => {
+    iconExists(dataType, t).then((exists) => {
       setName(exists ? dataType : types[dataType]);
     });
-  }, [dataType, types]);
+  }, [dataType, types, t]);
 
   const isEmoji = emojiRegex().test(icon ?? "");
   const iconColor = nodeColors[types[dataType]];

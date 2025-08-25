@@ -6,6 +6,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDarkStore } from "../../../stores/darkStore";
 import { IconComponentProps } from "../../../types/components";
@@ -30,6 +31,7 @@ export const ForwardedIconComponent = memo(
       // Subscribe to dark store directly in memoized component
       // This forces re-render when theme changes, bypassing memo
       const { dark: isDark } = useDarkStore();
+      const { t } = useTranslation();
 
       const [showFallback, setShowFallback] = useState(false);
       const [iconError, setIconError] = useState(false);
@@ -44,7 +46,7 @@ export const ForwardedIconComponent = memo(
         let timer: NodeJS.Timeout | null = null;
 
         if (name && typeof name === "string") {
-          getNodeIcon(name)
+          getNodeIcon(name, t)
             .then((component) => {
               if (isMounted) {
                 setTargetIcon(component);
@@ -69,7 +71,7 @@ export const ForwardedIconComponent = memo(
           isMounted = false;
           if (timer) clearTimeout(timer);
         };
-      }, [name]);
+      }, [name, t]);
 
       const style = {
         strokeWidth: strokeWidth ?? 1.5,

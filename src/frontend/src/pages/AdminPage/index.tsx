@@ -1,5 +1,6 @@
 import { cloneDeep } from "lodash";
 import { useContext, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import PaginatorComponent from "@/components/common/paginatorComponent";
 import {
   useAddUser,
@@ -44,6 +45,7 @@ import type { Users } from "../../types/api";
 import type { UserInputType } from "../../types/components";
 
 export default function AdminPage() {
+  const { t } = useTranslation();
   const [inputValue, setInputValue] = useState("");
 
   const [size, setPageSize] = useState(PAGINATION_SIZE);
@@ -210,94 +212,60 @@ export default function AdminPage() {
     );
   }
 
-  function handleNewUser(user: UserInputType) {
-    mutateAddUser(user, {
-      onSuccess: (res) => {
-        mutateUpdateUser(
-          {
-            user_id: res["id"],
-            user: {
-              is_active: user.is_active,
-              is_superuser: user.is_superuser,
-            },
-          },
-          {
-            onSuccess: () => {
-              resetFilter();
-              setSuccessData({
-                title: USER_ADD_SUCCESS_ALERT,
-              });
-            },
-            onError: (error) => {
-              setErrorData({
-                title: USER_ADD_ERROR_ALERT,
-                list: [error["response"]["data"]["detail"]],
-              });
-            },
-          },
-        );
+  function handleAddUser(user) {
+    mutateAddUser(
+      { user: user },
+      {
+        onSuccess: () => {
+          resetFilter();
+          setSuccessData({
+            title: USER_ADD_SUCCESS_ALERT,
+          });
+        },
+        onError: (error) => {
+          setErrorData({
+            title: USER_ADD_ERROR_ALERT,
+            list: [error["response"]["data"]["detail"]],
+          });
+        },
       },
-      onError: (error) => {
-        setErrorData({
-          title: USER_ADD_ERROR_ALERT,
-          list: [error["response"]["data"]["detail"]],
-        });
-      },
-    });
+    );
   }
 
   return (
     <>
-      {userData && (
-        <div className="admin-page-panel flex h-full flex-col pb-8">
-          <div className="main-page-nav-arrangement">
-            <span className="main-page-nav-title">
-              <IconComponent name="Shield" className="w-6" />
-              {ADMIN_HEADER_TITLE}
-            </span>
-          </div>
-          <span className="admin-page-description-text">
-            {ADMIN_HEADER_DESCRIPTION}
-          </span>
-          <div className="flex w-full justify-between px-4">
-            <div className="flex w-96 items-center gap-4">
+      {userData?.is_superuser ? (
+        <div className="flex h-full w-full flex-col">
+          <div className="flex w-full items-center justify-between border-b border-border bg-background p-4">
+            <div className="flex flex-col">
+              <h1 className="text-2xl font-semibold text-foreground">
+                {t('admin.title')}
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                {t('admin.description')}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
               <Input
-                placeholder="Search Username"
+                type="text"
+                placeholder={t('common.search')}
                 value={inputValue}
                 onChange={(e) => handleFilterUsers(e.target.value)}
+                className="w-64"
               />
-              {inputValue.length > 0 ? (
-                <div
-                  className="cursor-pointer"
-                  onClick={() => {
-                    setInputValue("");
-                    setFilterUserList(userList.current);
-                  }}
-                >
-                  <IconComponent name="X" className="w-6 text-foreground" />
-                </div>
-              ) : (
-                <div>
-                  <IconComponent
-                    name="Search"
-                    className="w-6 text-foreground"
-                  />
-                </div>
-              )}
-            </div>
-            <div>
               <UserManagementModal
-                title="New User"
-                titleHeader={"Add a new user"}
-                cancelText="Cancel"
-                confirmationText="Save"
+                title={t('admin.editUser')}
+                titleHeader={t('admin.newUser')}
+                cancelText={t('admin.cancel')}
+                confirmationText={t('admin.save')}
                 icon={"UserPlus2"}
+                data={{}}
+                index={0}
                 onConfirm={(index, user) => {
-                  handleNewUser(user);
+                  handleAddUser(user);
                 }}
-                asChild
               >
-                <Button variant="primary">New User</Button>
+                <Button variant="primary">{t('admin.newUser')}</Button>
               </UserManagementModal>
             </div>
           </div>
@@ -308,7 +276,7 @@ export default function AdminPage() {
           ) : userList.current.length === 0 && !isIdle ? (
             <>
               <div className="m-4 flex items-center justify-between text-sm">
-                No users registered.
+                {t('admin.noUsersRegistered')}
               </div>
             </>
           ) : (
@@ -326,13 +294,13 @@ export default function AdminPage() {
                     }
                   >
                     <TableRow>
-                      <TableHead className="h-10">Id</TableHead>
-                      <TableHead className="h-10">Username</TableHead>
-                      <TableHead className="h-10">Email</TableHead>
-                      <TableHead className="h-10">Active</TableHead>
-                      <TableHead className="h-10">Superuser</TableHead>
-                      <TableHead className="h-10">Created At</TableHead>
-                      <TableHead className="h-10">Updated At</TableHead>
+                      <TableHead className="h-10">{t('admin.id')}</TableHead>
+                      <TableHead className="h-10">{t('admin.username')}</TableHead>
+                      <TableHead className="h-10">{t('admin.email')}</TableHead>
+                      <TableHead className="h-10">{t('admin.active')}</TableHead>
+                      <TableHead className="h-10">{t('admin.superuser')}</TableHead>
+                      <TableHead className="h-10">{t('admin.createdAt')}</TableHead>
+                      <TableHead className="h-10">{t('admin.updatedAt')}</TableHead>
                       <TableHead className="h-10 w-[100px] text-right"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -362,11 +330,11 @@ export default function AdminPage() {
                           <TableCell className="relative left-1 truncate py-2 text-align-last-left">
                             <ConfirmationModal
                               size="x-small"
-                              title="Edit"
+                              title={t('admin.editUser')}
                               titleHeader={`${user.username}`}
-                              modalContentTitle="Attention!"
-                              cancelText="Cancel"
-                              confirmationText="Confirm"
+                              modalContentTitle={t('admin.attention')}
+                              cancelText={t('admin.cancel')}
+                              confirmationText={t('admin.confirm')}
                               icon={"UserCog2"}
                               data={user}
                               index={index}
@@ -380,8 +348,7 @@ export default function AdminPage() {
                             >
                               <ConfirmationModal.Content>
                                 <span>
-                                  Are you completely confident about the changes
-                                  you are making to this user?
+                                  {t('admin.confirmChanges')}
                                 </span>
                               </ConfirmationModal.Content>
                               <ConfirmationModal.Trigger>
@@ -394,11 +361,11 @@ export default function AdminPage() {
                           <TableCell className="relative left-1 truncate py-2 text-align-last-left">
                             <ConfirmationModal
                               size="x-small"
-                              title="Edit"
+                              title={t('admin.editUser')}
                               titleHeader={`${user.username}`}
-                              modalContentTitle="Attention!"
-                              cancelText="Cancel"
-                              confirmationText="Confirm"
+                              modalContentTitle={t('admin.attention')}
+                              cancelText={t('admin.cancel')}
+                              confirmationText={t('admin.confirm')}
                               icon={"UserCog2"}
                               data={user}
                               index={index}
@@ -412,8 +379,7 @@ export default function AdminPage() {
                             >
                               <ConfirmationModal.Content>
                                 <span>
-                                  Are you completely confident about the changes
-                                  you are making to this user?
+                                  {t('admin.confirmChanges')}
                                 </span>
                               </ConfirmationModal.Content>
                               <ConfirmationModal.Trigger>
@@ -440,10 +406,10 @@ export default function AdminPage() {
                           <TableCell className="flex w-[100px] py-2 text-right">
                             <div className="flex">
                               <UserManagementModal
-                                title="Edit"
+                                title={t('admin.editUser')}
                                 titleHeader={`${user.id}`}
-                                cancelText="Cancel"
-                                confirmationText="Save"
+                                cancelText={t('admin.cancel')}
+                                confirmationText={t('admin.save')}
                                 icon={"UserPlus2"}
                                 data={user}
                                 index={index}
@@ -451,7 +417,7 @@ export default function AdminPage() {
                                   handleEditUser(user.id, editUser);
                                 }}
                               >
-                                <ShadTooltip content="Edit" side="top">
+                                <ShadTooltip content={t('admin.editUser')} side="top">
                                   <IconComponent
                                     name="Pencil"
                                     className="h-4 w-4 cursor-pointer"
@@ -461,11 +427,11 @@ export default function AdminPage() {
 
                               <ConfirmationModal
                                 size="x-small"
-                                title="Delete"
-                                titleHeader="Delete User"
-                                modalContentTitle="Attention!"
-                                cancelText="Cancel"
-                                confirmationText="Delete"
+                                title={t('admin.removeUser')}
+                                titleHeader={t('admin.deleteUser')}
+                                modalContentTitle={t('admin.attention')}
+                                cancelText={t('admin.cancel')}
+                                confirmationText={t('admin.removeUser')}
                                 icon={"UserMinus2"}
                                 data={user}
                                 index={index}
@@ -475,8 +441,7 @@ export default function AdminPage() {
                               >
                                 <ConfirmationModal.Content>
                                   <span>
-                                    Are you sure you want to delete this user?
-                                    This action cannot be undone.
+                                    {t('admin.confirmDelete')}
                                   </span>
                                 </ConfirmationModal.Content>
                                 <ConfirmationModal.Trigger>
@@ -504,6 +469,17 @@ export default function AdminPage() {
               ></PaginatorComponent>
             </>
           )}
+        </div>
+      ) : (
+        <div className="flex h-full w-full items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-semibold text-foreground">
+              {t('common.error')}
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              {t('admin.accessDenied')}
+            </p>
+          </div>
         </div>
       )}
     </>

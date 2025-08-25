@@ -1,5 +1,6 @@
 import * as Form from "@radix-ui/react-form";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { CustomLink } from "@/customization/components/custom-link";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
@@ -7,6 +8,7 @@ import useAlertStore from "../../stores/alertStore";
 import { api } from "../../controllers/API/api";
 
 export default function ForgotPasswordPage(): JSX.Element {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -19,8 +21,8 @@ export default function ForgotPasswordPage(): JSX.Element {
     
     if (!email.trim()) {
       setErrorData({
-        title: "Email Required",
-        list: ["Please enter your email address"],
+        title: t('auth.emailRequiredTitle'),
+        list: [t('auth.emailRequired')],
       });
       return;
     }
@@ -34,7 +36,7 @@ export default function ForgotPasswordPage(): JSX.Element {
       
       setIsSubmitted(true);
       setSuccessData({
-        title: "If you own that email, you will receive a temporary password.",
+        title: t('auth.temporaryPasswordSent'),
       });
       
     } catch (error: any) {
@@ -58,10 +60,10 @@ export default function ForgotPasswordPage(): JSX.Element {
               </div>
               <div>
                 <h1 className="text-2xl font-light text-foreground tracking-tight">
-                  Check Your Email
+                  {t('auth.checkYourEmail')}
                 </h1>
                 <p className="text-sm text-muted-foreground mt-2">
-                  If you own that email, you will receive a temporary password
+                  {t('auth.temporaryPasswordSent')}
                 </p>
               </div>
             </div>
@@ -69,15 +71,15 @@ export default function ForgotPasswordPage(): JSX.Element {
             <div className="w-full space-y-4">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <p className="text-sm text-blue-800">
-                  📧 <strong>Check your email</strong> for your temporary password<br/>
-                  🔑 <strong>Log in</strong> with your username and the temporary password<br/>
-                  ⚙️ <strong>You'll be prompted</strong> to create a new password after login
+                  {t('auth.checkEmailInstructions')}<br/>
+                  {t('auth.loginWithTemporary')}<br/>
+                  {t('auth.promptedForNewPassword')}
                 </p>
               </div>
               
               <div className="text-center space-y-2">
                 <p className="text-sm text-muted-foreground">
-                  Didn't receive the email?{" "}
+                  {t('auth.didntReceiveEmail')}{" "}
                   <button 
                     onClick={() => {
                       setIsSubmitted(false);
@@ -85,12 +87,12 @@ export default function ForgotPasswordPage(): JSX.Element {
                     }}
                     className="text-primary hover:underline font-medium"
                   >
-                    Try again
+                    {t('auth.tryAgain')}
                   </button>
                 </p>
                 <p className="text-sm text-muted-foreground">
                   <CustomLink to="/login" className="text-primary hover:underline font-medium">
-                    Back to login
+                    {t('auth.backToLogin')}
                   </CustomLink>
                 </p>
               </div>
@@ -113,7 +115,10 @@ export default function ForgotPasswordPage(): JSX.Element {
               onError={(e) => {
                 // Fallback to text logo if image fails to load
                 e.currentTarget.style.display = 'none';
-                e.currentTarget.nextElementSibling.style.display = 'flex';
+                const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
+                if (nextElement) {
+                  nextElement.style.display = 'flex';
+                }
               }}
             />
             <div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
@@ -121,10 +126,10 @@ export default function ForgotPasswordPage(): JSX.Element {
             </div>
             <div className="text-center">
               <h1 className="text-2xl font-light text-foreground tracking-tight">
-                Forgot Password?
+                {t('auth.forgotPasswordTitle')}
               </h1>
               <p className="text-sm text-muted-foreground mt-1">
-                Enter your email and we'll send you a temporary password
+                {t('auth.forgotPasswordDescription')}
               </p>
             </div>
           </div>
@@ -132,7 +137,7 @@ export default function ForgotPasswordPage(): JSX.Element {
           <div className="w-full space-y-5">
             <Form.Field name="email">
               <Form.Label className="text-sm font-medium text-foreground data-[invalid]:text-destructive">
-                Email Address
+                {t('auth.emailAddress')}
               </Form.Label>
               <Form.Control asChild>
                 <Input
@@ -141,15 +146,15 @@ export default function ForgotPasswordPage(): JSX.Element {
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full h-11 mt-2 border-border/60 focus:border-primary/60 focus:ring-1 focus:ring-primary/20"
                   required
-                  placeholder="Enter your email address"
+                  placeholder={t('auth.enterEmailAddress')}
                   disabled={isLoading}
                 />
               </Form.Control>
               <Form.Message match="valueMissing" className="text-xs text-destructive mt-1">
-                Please enter your email address
+                {t('auth.emailRequired')}
               </Form.Message>
               <Form.Message match="typeMismatch" className="text-xs text-destructive mt-1">
-                Please enter a valid email address
+                {t('auth.enterValidEmail')}
               </Form.Message>
             </Form.Field>
 
@@ -159,15 +164,15 @@ export default function ForgotPasswordPage(): JSX.Element {
                 type="submit"
                 disabled={isLoading}
               >
-                {isLoading ? "Sending..." : "Send Temporary Password"}
+                {isLoading ? t('auth.sending') : t('auth.sendTemporaryPassword')}
               </Button>
             </Form.Submit>
 
             <div className="text-center mt-4">
               <p className="text-sm text-muted-foreground">
-                Remember your password?{" "}
+                {t('auth.rememberPassword')}{" "}
                 <CustomLink to="/login" className="text-primary hover:underline font-medium">
-                  Back to login
+                  {t('auth.backToLogin')}
                 </CustomLink>
               </p>
             </div>

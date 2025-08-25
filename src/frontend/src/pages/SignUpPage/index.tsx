@@ -1,5 +1,6 @@
 import * as Form from "@radix-ui/react-form";
 import { type FormEvent, useContext, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 // import AxieStudioLogo from "@/assets/AxieStudioLogo.svg?react";
 import InputComponent from "@/components/core/parameterRenderComponent/components/inputComponent";
 
@@ -17,7 +18,6 @@ import { AuthContext } from "../../contexts/authContext";
 import { SIGNUP_ERROR_ALERT } from "../../constants/alerts_constants";
 import {
   CONTROL_INPUT_STATE,
-  SIGN_UP_SUCCESS,
 } from "../../constants/constants";
 import useAlertStore from "../../stores/alertStore";
 import type {
@@ -33,6 +33,7 @@ interface SignupStep {
 }
 
 export default function SignUp(): JSX.Element {
+  const { t } = useTranslation();
   const [inputState, setInputState] =
     useState<signUpInputStateType>(CONTROL_INPUT_STATE);
 
@@ -82,7 +83,7 @@ export default function SignUp(): JSX.Element {
     if (!email || !email.trim()) {
       setErrorData({
         title: SIGNUP_ERROR_ALERT,
-        list: ["Email address is required"],
+        list: [t('auth.emailRequired')],
       });
       return;
     }
@@ -97,13 +98,13 @@ export default function SignUp(): JSX.Element {
       onSuccess: (user) => {
         track("User Signed Up", user);
 
-        // � PRIMARY METHOD: Direct transition to code verification
+        // 🎯 PRIMARY METHOD: Direct transition to code verification
         setCurrentStep({
           step: 'verify-code',
           email: newUser.email,
           username: newUser.username
         });
-        setSuccess('✅ Account created! Check your email for a 6-digit verification code.');
+        setSuccess(t('auth.accountCreated'));
         setCountdown(60); // 60 second cooldown for resend
       },
       onError: (error) => {
@@ -139,7 +140,7 @@ export default function SignUp(): JSX.Element {
         }
 
         setCurrentStep({ step: 'success' });
-        setSuccess('🎉 Account activated successfully!');
+        setSuccess(t('auth.accountActivated'));
 
         // Redirect to dashboard after 2 seconds
         setTimeout(() => {
@@ -148,12 +149,12 @@ export default function SignUp(): JSX.Element {
       }
     } catch (err: any) {
       const errorData = err.response?.data?.detail;
-      let errorMessage = 'Invalid verification code';
+      let errorMessage = t('verification.invalidCode');
 
       if (typeof errorData === 'object') {
         errorMessage = errorData.message || errorMessage;
         if (errorData.remaining_attempts !== undefined) {
-          errorMessage += ` (${errorData.remaining_attempts} attempts remaining)`;
+          errorMessage += ` (${errorData.remaining_attempts} ${t('verification.attemptsRemaining')})`;
         }
       } else if (typeof errorData === 'string') {
         errorMessage = errorData;
@@ -173,10 +174,10 @@ export default function SignUp(): JSX.Element {
 
     try {
       await api.post('/api/v1/email/resend-code', { email: currentStep.email });
-      setSuccess('✅ New verification code sent!');
+      setSuccess(t('verification.newCodeSent'));
       setCountdown(60);
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to resend code');
+      setError(err.response?.data?.detail || t('verification.failedToResend'));
     } finally {
       setIsLoading(false);
     }
@@ -190,9 +191,9 @@ export default function SignUp(): JSX.Element {
           <div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
             <Shield className="w-6 h-6 text-green-600" />
           </div>
-          <CardTitle className="text-2xl">Enter Verification Code</CardTitle>
+          <CardTitle className="text-2xl">{t('verification.enterVerificationCode')}</CardTitle>
           <CardDescription>
-            We sent a 6-digit code to<br />
+            {t('verification.codeSentTo')}<br />
             <strong>{currentStep.email}</strong>
           </CardDescription>
         </CardHeader>
@@ -200,7 +201,7 @@ export default function SignUp(): JSX.Element {
           <form onSubmit={handleVerifyCode} className="space-y-4">
             <div>
               <label htmlFor="code" className="block text-sm font-medium mb-2">
-                6-Digit Code
+                {t('verification.sixDigitCode')}
               </label>
               <Input
                 id="code"
@@ -214,7 +215,7 @@ export default function SignUp(): JSX.Element {
                 maxLength={6}
               />
               <p className="text-xs text-gray-500 mt-1">
-                ⏰ Code expires in 10 minutes
+                {t('verification.codeExpiresIn')}
               </p>
             </div>
 
@@ -234,10 +235,10 @@ export default function SignUp(): JSX.Element {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Verifying...
+                  {t('verification.verifying')}
                 </>
               ) : (
-                'Verify & Activate Account'
+                t('verification.verifyAndActivate')
               )}
             </Button>
 
@@ -249,7 +250,7 @@ export default function SignUp(): JSX.Element {
                 disabled={countdown > 0 || isLoading}
                 className="text-sm"
               >
-                {countdown > 0 ? `Resend in ${countdown}s` : 'Resend Code'}
+                {countdown > 0 ? `${t('verification.resendIn')} ${countdown}s` : t('verification.resendCode')}
               </Button>
 
               <br />
@@ -261,7 +262,7 @@ export default function SignUp(): JSX.Element {
                 className="text-sm"
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Sign Up
+                {t('verification.backToSignUp')}
               </Button>
             </div>
           </form>
@@ -277,16 +278,16 @@ export default function SignUp(): JSX.Element {
           <div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
             <Shield className="w-6 h-6 text-green-600" />
           </div>
-          <CardTitle className="text-2xl text-green-600">Welcome to AxieStudio!</CardTitle>
+          <CardTitle className="text-2xl text-green-600">{t('auth.welcomeToAxieStudio')}</CardTitle>
           <CardDescription>
-            Your account has been successfully activated.<br />
-            Redirecting to dashboard...
+            {t('auth.accountActivatedSuccess')}<br />
+            {t('auth.redirectingToDashboard')}
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center">
           <div className="animate-spin mx-auto w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full mb-4"></div>
           <p className="text-sm text-gray-600">
-            You can now access all features of AxieStudio!
+            {t('auth.accessAllFeatures')}
           </p>
         </CardContent>
       </Card>
@@ -325,7 +326,10 @@ export default function SignUp(): JSX.Element {
             onError={(e) => {
               // Fallback to text logo if image fails to load
               e.currentTarget.style.display = 'none';
-              e.currentTarget.nextElementSibling.style.display = 'flex';
+              const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
+              if (nextElement) {
+                nextElement.style.display = 'flex';
+              }
             }}
           />
           <div
@@ -335,12 +339,12 @@ export default function SignUp(): JSX.Element {
             AX
           </div>
           <span className="mb-6 text-2xl font-semibold text-primary">
-            Sign up for Axie Studio
+            {t('auth.signUpForAxieStudio')}
           </span>
           <div className="mb-3 w-full">
             <Form.Field name="username">
               <Form.Label className="data-[invalid]:label-invalid">
-                Username <span className="font-medium text-destructive">*</span>
+                {t('auth.username')} <span className="font-medium text-destructive">*</span>
               </Form.Label>
 
               <Form.Control asChild>
@@ -352,19 +356,19 @@ export default function SignUp(): JSX.Element {
                   value={username}
                   className="w-full"
                   required
-                  placeholder="Username"
+                  placeholder={t('auth.username')}
                 />
               </Form.Control>
 
               <Form.Message match="valueMissing" className="field-invalid">
-                Please enter your username
+                {t('auth.pleaseEnterUsername')}
               </Form.Message>
             </Form.Field>
           </div>
           <div className="mb-3 w-full">
             <Form.Field name="email" serverInvalid={!email}>
               <Form.Label className="data-[invalid]:label-invalid">
-                Email <span className="font-medium text-destructive">*</span>
+                {t('auth.email')} <span className="font-medium text-destructive">*</span>
               </Form.Label>
 
               <Form.Control asChild>
@@ -381,17 +385,17 @@ export default function SignUp(): JSX.Element {
               </Form.Control>
 
               <Form.Message match="typeMismatch" className="field-invalid">
-                Please enter a valid email address
+                {t('auth.enterValidEmail')}
               </Form.Message>
               <Form.Message match="valueMissing" className="field-invalid">
-                Email address is required
+                {t('auth.emailRequired')}
               </Form.Message>
             </Form.Field>
           </div>
           <div className="mb-3 w-full">
             <Form.Field name="password" serverInvalid={password != cnfPassword}>
               <Form.Label className="data-[invalid]:label-invalid">
-                Password <span className="font-medium text-destructive">*</span>
+                {t('auth.password')} <span className="font-medium text-destructive">*</span>
               </Form.Label>
               <InputComponent
                 onChange={(value) => {
@@ -401,17 +405,17 @@ export default function SignUp(): JSX.Element {
                 isForm
                 password={true}
                 required
-                placeholder="Password"
+                placeholder={t('auth.password')}
                 className="w-full"
               />
 
               <Form.Message className="field-invalid" match="valueMissing">
-                Please enter a password
+                {t('auth.passwordRequired')}
               </Form.Message>
 
               {password != cnfPassword && (
                 <Form.Message className="field-invalid">
-                  Passwords do not match
+                  {t('auth.passwordsDoNotMatch')}
                 </Form.Message>
               )}
 
@@ -424,7 +428,7 @@ export default function SignUp(): JSX.Element {
               serverInvalid={password != cnfPassword}
             >
               <Form.Label className="data-[invalid]:label-invalid">
-                Confirm your password{" "}
+                {t('auth.confirmPassword')}{" "}
                 <span className="font-medium text-destructive">*</span>
               </Form.Label>
 
@@ -436,12 +440,12 @@ export default function SignUp(): JSX.Element {
                 isForm
                 password={true}
                 required
-                placeholder="Confirm your password"
+                placeholder={t('auth.confirmPassword')}
                 className="w-full"
               />
 
               <Form.Message className="field-invalid" match="valueMissing">
-                Please confirm your password
+                {t('auth.confirmPasswordRequired')}
               </Form.Message>
             </Form.Field>
           </div>
@@ -455,21 +459,21 @@ export default function SignUp(): JSX.Element {
                   handleSignup();
                 }}
               >
-                Sign up
+                {t('auth.signup')}
               </Button>
             </Form.Submit>
           </div>
           <div className="w-full space-y-3">
             <CustomLink to="/login">
               <Button className="w-full" variant="outline">
-                Already have an account?&nbsp;<b>Sign in</b>
+                {t('auth.alreadyHaveAccount')}&nbsp;<b>{t('auth.signin')}</b>
               </Button>
             </CustomLink>
 
             {/* 🎯 TERTIARY METHOD: Account not activated backup */}
             <div className="text-center">
               <CustomLink to="/verify-email" className="text-sm text-muted-foreground hover:text-primary">
-                Account not activated? <span className="underline">Click here</span>
+                {t('auth.accountNotActivated')} <span className="underline">{t('auth.clickHere')}</span>
               </CustomLink>
             </div>
           </div>

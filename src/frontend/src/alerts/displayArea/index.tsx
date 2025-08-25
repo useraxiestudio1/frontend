@@ -2,8 +2,10 @@ import useAlertStore from "../../stores/alertStore";
 import ErrorAlert from "../error";
 import NoticeAlert from "../notice";
 import SuccessAlert from "../success";
+import { useTranslation } from '../../i18n';
 
 export default function AlertDisplayArea() {
+  const { t } = useTranslation();
   const removeFromTempNotificationList = useAlertStore(
     (state) => state.removeFromTempNotificationList,
   );
@@ -18,7 +20,7 @@ export default function AlertDisplayArea() {
     <div className="flex flex-col-reverse" style={{ zIndex: 999 }}>
       {tempNotificationList.map((alert) => (
         <div key={alert.id}>
-          {alert.type === "error" ? (
+          {alert.type === t("alerts.error") ? (
             <ErrorAlert
               key={alert.id}
               title={alert.title}
@@ -26,7 +28,7 @@ export default function AlertDisplayArea() {
               id={alert.id}
               removeAlert={removeAlert}
             />
-          ) : alert.type === "notice" ? (
+          ) : alert.type === t("alerts.notice") ? (
             <NoticeAlert
               key={alert.id}
               title={alert.title}
@@ -35,7 +37,7 @@ export default function AlertDisplayArea() {
               removeAlert={removeAlert}
             />
           ) : (
-            alert.type === "success" && (
+            alert.type === t("alerts.success") && (
               <SuccessAlert
                 key={alert.id}
                 title={alert.title}

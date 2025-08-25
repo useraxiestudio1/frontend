@@ -1,36 +1,36 @@
 import TableAutoCellRender from "@/components/core/parameterRenderComponent/components/tableComponent/components/tableAutoCellRender";
 
-export const getColumnDefs = () => {
+export const getColumnDefs = (t: (key: string) => string) => {
   return [
     {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       showDisabledCheckboxes: true,
-      headerName: "Name",
+      headerName: t('common.name'),
       field: "name",
       cellRenderer: TableAutoCellRender,
       flex: 2,
     },
     {
-      headerName: "Key",
+      headerName: t('common.key'),
       field: "api_key",
       cellRenderer: TableAutoCellRender,
       flex: 1,
     },
     {
-      headerName: "Created",
+      headerName: t('common.created'),
       field: "created_at",
       cellRenderer: TableAutoCellRender,
       flex: 1,
     },
     {
-      headerName: "Last Used",
+      headerName: t('common.lastUsed'),
       field: "last_used_at",
       cellRenderer: TableAutoCellRender,
       flex: 1,
     },
     {
-      headerName: "Total Uses",
+      headerName: t('common.totalUses'),
       field: "total_uses",
       cellRenderer: TableAutoCellRender,
       flex: 1,

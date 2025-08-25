@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useLoginUser } from "@/controllers/API/queries/auth";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
@@ -14,6 +15,7 @@ import type {
 } from "../../../types/components";
 
 export default function LoginAdminPage() {
+  const { t } = useTranslation();
   const [inputState, setInputState] =
     useState<loginInputStateType>(CONTROL_LOGIN_STATE);
   const { login } = useContext(AuthContext);
@@ -62,16 +64,16 @@ export default function LoginAdminPage() {
       <div className="flex w-72 flex-col items-center justify-center gap-2">
         <img
           src="/logo192.png"
-          alt="Axie Studio logo"
+          alt={t('admin.logoAlt')}
           className="h-10 w-10 scale-[1.5] rounded object-contain"
         />
-        <span className="mb-6 text-2xl font-semibold text-primary">Admin</span>
+        <span className="mb-6 text-2xl font-semibold text-primary">{t('admin.title')}</span>
         <Input
           onChange={({ target: { value } }) => {
             handleInput({ target: { name: "username", value } });
           }}
           className="bg-background"
-          placeholder="Username"
+          placeholder={t('admin.username')}
         />
         <Input
           type="password"
@@ -79,7 +81,7 @@ export default function LoginAdminPage() {
             handleInput({ target: { name: "password", value } });
           }}
           className="bg-background"
-          placeholder="Password"
+          placeholder={t('admin.password')}
         />
         <Button
           onClick={() => {
@@ -88,7 +90,7 @@ export default function LoginAdminPage() {
           variant="default"
           className="w-full"
         >
-          Login
+          {t('admin.login')}
         </Button>
       </div>
     </div>

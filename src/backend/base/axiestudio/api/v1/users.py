@@ -20,6 +20,7 @@ from axiestudio.services.database.models.user.model import User, UserCreate, Use
 from axiestudio.services.deps import get_settings_service
 from axiestudio.services.email.service import email_service
 from axiestudio.services.trial.abuse_prevention import trial_abuse_prevention
+from axiestudio.utils.i18n import t
 
 router = APIRouter(tags=["Users"], prefix="/users")
 
@@ -37,7 +38,7 @@ async def _create_regular_user(user: UserCreate, request: Request, session: DbSe
     if not check_rate_limit(f"signup_{signup_ip}", "signup"):
         raise HTTPException(
             status_code=429,
-            detail="Too many signup attempts from this location. Please wait before trying again."
+            detail=t("users.errors.too_many_signups")
         )
 
     # Check for trial abuse before creating user
@@ -52,32 +53,32 @@ async def _create_regular_user(user: UserCreate, request: Request, session: DbSe
         )
         raise HTTPException(
             status_code=429,
-            detail="Account creation temporarily restricted. Please contact support if you believe this is an error."
+            detail=t("users.errors.account_restricted")
         )
 
     # 🔐 ENTERPRISE: Email validation
     if not user.email or not user.email.strip():
-        raise HTTPException(status_code=400, detail="Email address is required")
+        raise HTTPException(status_code=400, detail=t("validation.email_required"))
 
     # Basic email format validation
     import re
     email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
     if not re.match(email_pattern, user.email.strip()):
-        raise HTTPException(status_code=400, detail="Invalid email address format")
+        raise HTTPException(status_code=400, detail=t("validation.invalid_email_format"))
 
     # 🔐 ENTERPRISE: Password strength validation
     if not user.password or len(user.password) < 8:
-        raise HTTPException(status_code=400, detail="Password must be at least 8 characters long")
+        raise HTTPException(status_code=400, detail=t("validation.password_min_length"))
 
     # Check for basic password complexity
     if not re.search(r'[A-Z]', user.password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one uppercase letter")
+        raise HTTPException(status_code=400, detail=t("validation.password_uppercase"))
 
     if not re.search(r'[a-z]', user.password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one lowercase letter")
+        raise HTTPException(status_code=400, detail=t("validation.password_lowercase"))
 
     if not re.search(r'\d', user.password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one number")
+        raise HTTPException(status_code=400, detail=t("validation.password_digit"))
 
     new_user = User.model_validate(user, from_attributes=True)
     new_user.email = user.email.strip().lower()  # Normalize email
@@ -201,9 +202,9 @@ async def add_user(
         # Check if it's email uniqueness violation
         error_msg = str(e.orig) if hasattr(e, 'orig') else str(e)
         if "email" in error_msg.lower():
-            raise HTTPException(status_code=400, detail="This email address is already registered.") from e
+            raise HTTPException(status_code=400, detail="Denna e-postadress är redan registrerad.") from e
         else:
-            raise HTTPException(status_code=400, detail="This username is unavailable.") from e
+            raise HTTPException(status_code=400, detail="Detta användarnamn är inte tillgängligt.") from e
 
     return new_user
 
@@ -247,10 +248,10 @@ async def patch_user(
     update_password = bool(user_update.password)
 
     if not user.is_superuser and user_update.is_superuser:
-        raise HTTPException(status_code=403, detail="Permission denied")
+        raise HTTPException(status_code=403, detail="Åtkomst nekad")
 
     if not user.is_superuser and user.id != user_id:
-        raise HTTPException(status_code=403, detail="Permission denied")
+        raise HTTPException(status_code=403, detail="Åtkomst nekad")
     if update_password:
         if not user.is_superuser:
             raise HTTPException(status_code=400, detail="You can't change your password here")
@@ -260,7 +261,7 @@ async def patch_user(
         if not update_password:
             user_update.password = user_db.password
         return await update_user(session, user_db.id, user_update)
-    raise HTTPException(status_code=404, detail="User not found")
+    raise HTTPException(status_code=404, detail="Användare hittades inte")
 
 
 @router.patch("/{user_id}/reset-password", response_model=UserRead)
@@ -275,7 +276,7 @@ async def reset_password(
         raise HTTPException(status_code=400, detail="You can't change another user's password")
 
     if not user:
-        raise HTTPException(status_code=404, detail="User not found")
+        raise HTTPException(status_code=404, detail="Användare hittades inte")
     if verify_password(user_update.password, user.password):
         raise HTTPException(status_code=400, detail="You can't use your current password")
     new_password = get_password_hash(user_update.password)
@@ -298,7 +299,7 @@ async def delete_user(
     stmt = select(User).where(User.id == user_id)
     user_db = (await session.exec(stmt)).first()
     if not user_db:
-        raise HTTPException(status_code=404, detail="User not found")
+        raise HTTPException(status_code=404, detail="Användare hittades inte")
 
     try:
         # First, try to delete related files to avoid foreign key constraint violations

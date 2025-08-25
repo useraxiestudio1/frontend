@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/authContext';
 import { api } from '../../controllers/API/api';
 
@@ -8,7 +9,8 @@ interface ChangePasswordPageProps {}
 const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user, login } = useAuth();
+  const { login } = useAuth();
+  const { t } = useTranslation();
   
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -30,23 +32,23 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
     const errors: string[] = [];
     
     if (password.length < 8) {
-      errors.push('Password must be at least 8 characters long');
+      errors.push(t('password.minLength'));
     }
     
     if (!/[A-Z]/.test(password)) {
-      errors.push('Password must contain at least one uppercase letter');
+      errors.push(t('password.uppercase'));
     }
     
     if (!/[a-z]/.test(password)) {
-      errors.push('Password must contain at least one lowercase letter');
+      errors.push(t('password.lowercase'));
     }
     
     if (!/\d/.test(password)) {
-      errors.push('Password must contain at least one number');
+      errors.push(t('password.number'));
     }
     
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-      errors.push('Password must contain at least one special character');
+      errors.push(t('password.specialChar'));
     }
     
     return errors;
@@ -66,13 +68,13 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
 
     // Check if passwords match
     if (newPassword !== confirmPassword) {
-      setError('New passwords do not match');
+      setError(t('password.mismatch'));
       return;
     }
 
     // If not from reset, require current password
     if (!isFromReset && !currentPassword.trim()) {
-      setError('Current password is required');
+      setError(t('password.currentRequired'));
       return;
     }
 
@@ -99,15 +101,15 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
           navigate('/dashboard');
         }, 2000);
       } else {
-        setError(response.data.message || 'Failed to change password');
+        setError(response.data.message || t('password.failedChange'));
       }
     } catch (error: any) {
       console.error('Change password error:', error);
       
       if (error.response?.status === 400) {
-        setError(error.response.data.detail || 'Invalid password requirements');
+        setError(error.response.data.detail || t('password.invalidRequirements'));
       } else if (error.response?.status === 401) {
-        setError('Current password is incorrect');
+        setError(t('password.currentIncorrect'));
       } else if (error.response?.status === 422) {
         setError('Password validation failed. Please check requirements.');
       } else {
@@ -126,24 +128,27 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
           <div className="text-center mb-8">
             <img
               src="/logo192.png"
-              alt="Axie Studio logo"
+                                  alt={t('common.logoAlt')}
               className="mx-auto h-16 w-16 rounded-xl object-contain mb-4"
               onError={(e) => {
                 // Fallback to text logo if image fails to load
                 e.currentTarget.style.display = 'none';
-                e.currentTarget.nextElementSibling.style.display = 'flex';
+                const nextSibling = e.currentTarget.nextElementSibling as HTMLElement;
+                if (nextSibling) {
+                  nextSibling.style.display = 'flex';
+                }
               }}
             />
             <div className="mx-auto h-16 w-16 bg-primary text-primary-foreground rounded-xl items-center justify-center mb-4 font-bold text-xl hidden">
               AS
             </div>
             <h2 className="text-3xl font-bold text-gray-900">
-              {isFromReset ? 'Set New Password' : 'Change Password'}
+              {isFromReset ? t('password.setNewPassword') : t('password.changePassword')}
             </h2>
             <p className="mt-2 text-sm text-gray-600">
               {isFromReset 
-                ? 'Create a strong password for your account' 
-                : 'Update your account password'
+                ? t('password.createStrong') 
+                : t('password.updateAccount')
               }
             </p>
           </div>
@@ -197,7 +202,7 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
                   required={!isFromReset}
                   disabled={isLoading}
                   className="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                  placeholder="Enter your current password"
+                  placeholder={t('password.enterCurrent')}
                 />
               </div>
             )}
@@ -216,7 +221,7 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
                 required
                 disabled={isLoading}
                 className="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                placeholder="Enter your new password"
+                                  placeholder={t('password.enterNew')}
               />
             </div>
 
@@ -234,7 +239,7 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
                 required
                 disabled={isLoading}
                 className="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                placeholder="Confirm your new password"
+                                  placeholder={t('password.confirmNew')}
               />
             </div>
 
@@ -265,7 +270,7 @@ const ChangePasswordPage: React.FC<ChangePasswordPageProps> = () => {
                     Changing Password...
                   </div>
                 ) : (
-                  'Change Password'
+                  t('password.changePassword')
                 )}
               </button>
             </div>

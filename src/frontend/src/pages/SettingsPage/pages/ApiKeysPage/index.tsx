@@ -1,5 +1,6 @@
 import type { SelectionChangedEvent } from "ag-grid-community";
 import { useContext, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEL_KEY_ERROR_ALERT,
   DEL_KEY_ERROR_ALERT_PLURAL,
@@ -21,6 +22,7 @@ export default function ApiKeysPage() {
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   const setErrorData = useAlertStore((state) => state.setErrorData);
+  const { t } = useTranslation();
   const { userData } = useContext(AuthContext);
   const [userId, setUserId] = useState("");
   const [keysList, setKeysList] = useState<IApiKeysDataArray[]>([]);
@@ -79,7 +81,7 @@ export default function ApiKeysPage() {
     }
   }
 
-  const columnDefs = getColumnDefs();
+  const columnDefs = getColumnDefs(t);
 
   return (
     <div className="flex h-full w-full flex-col justify-between gap-6">
@@ -93,7 +95,7 @@ export default function ApiKeysPage() {
         <TableComponent
           key={"apiKeys"}
           onDelete={handleDeleteApi}
-          overlayNoRowsTemplate="No data available"
+          overlayNoRowsTemplate={t('common.noDataAvailable')}
           onSelectionChanged={(event: SelectionChangedEvent) => {
             setSelectedRows(event.api.getSelectedRows().map((row) => row.id));
           }}

@@ -205,6 +205,106 @@ export const FILE_ICONS = {
   },
 };
 
+// Translation function for sidebar bundles
+export const getSidebarBundles = (t: (key: string) => string) => [
+  { display_name: t("components.bundles.aimlApi"), name: "aiml", icon: "AIML" },
+  { display_name: t("components.bundles.agentql"), name: "agentql", icon: "AgentQL" },
+  { display_name: t("components.bundles.amazon"), name: "amazon", icon: "Amazon" },
+  { display_name: t("components.bundles.anthropic"), name: "anthropic", icon: "Anthropic" },
+  { display_name: t("components.bundles.apify"), name: "apify", icon: "Apify" },
+  { display_name: t("components.bundles.arxiv"), name: "arxiv", icon: "arXiv" },
+  { display_name: t("components.bundles.assemblyai"), name: "assemblyai", icon: "AssemblyAI" },
+  { display_name: t("components.bundles.azure"), name: "azure", icon: "Azure" },
+  { display_name: t("components.bundles.baidu"), name: "baidu", icon: "BaiduQianfan" },
+  { display_name: t("components.bundles.bing"), name: "bing", icon: "Bing" },
+  { display_name: t("components.bundles.cleanlab"), name: "cleanlab", icon: "Cleanlab" },
+  { display_name: t("components.bundles.cloudflare"), name: "cloudflare", icon: "Cloudflare" },
+  { display_name: t("components.bundles.cohere"), name: "cohere", icon: "Cohere" },
+  { display_name: t("components.bundles.composio"), name: "composio", icon: "Composio" },
+  { display_name: t("components.bundles.confluence"), name: "confluence", icon: "Confluence" },
+  { display_name: t("components.bundles.crewai"), name: "crewai", icon: "CrewAI" },
+  { display_name: t("components.bundles.datastax"), name: "datastax", icon: "AstraDB" },
+  { display_name: t("components.bundles.deepseek"), name: "deepseek", icon: "DeepSeek" },
+  { display_name: t("components.bundles.docling"), name: "docling", icon: "Docling" },
+  { display_name: t("components.bundles.duckduckgo"), name: "duckduckgo", icon: "DuckDuckGo" },
+  { display_name: t("components.bundles.embeddings"), name: "embeddings", icon: "Binary" },
+  { display_name: t("components.bundles.exa"), name: "exa", icon: "Exa" },
+  { display_name: t("components.bundles.firecrawl"), name: "firecrawl", icon: "FirecrawlCrawlApi" },
+  { display_name: t("components.bundles.git"), name: "git", icon: "GitLoader" },
+  { display_name: t("components.bundles.github"), name: "github", icon: "Github" },
+  { display_name: t("components.bundles.glean"), name: "glean", icon: "Glean" },
+  { display_name: t("components.bundles.gmail"), name: "gmail", icon: "Gmail" },
+  { display_name: t("components.bundles.google"), name: "google", icon: "Google" },
+  { display_name: t("components.bundles.googlecalendar"), name: "googlecalendar", icon: "Googlecalendar" },
+  { display_name: t("components.bundles.groq"), name: "groq", icon: "Groq" },
+  { display_name: t("components.bundles.homeAssistant"), name: "homeassistant", icon: "HomeAssistant" },
+  { display_name: t("components.bundles.huggingFace"), name: "huggingface", icon: "HuggingFace" },
+  { display_name: t("components.bundles.ibm"), name: "ibm", icon: "WatsonxAI" },
+  { display_name: t("components.bundles.icosaComputing"), name: "icosacomputing", icon: "Icosa" },
+  { display_name: t("components.bundles.jigsawstack"), name: "jigsawstack", icon: "JigsawStack" },
+  { display_name: t("components.bundles.langchain"), name: "langchain_utilities", icon: "LangChain" },
+  { display_name: t("components.bundles.langwatch"), name: "langwatch", icon: "Langwatch" },
+  { display_name: t("components.bundles.lmstudio"), name: "lmstudio", icon: "LMStudio" },
+  { display_name: t("components.bundles.maritalk"), name: "maritalk", icon: "Maritalk" },
+  { display_name: t("components.bundles.mem0"), name: "mem0", icon: "Mem0" },
+  { display_name: t("components.bundles.memories"), name: "memories", icon: "Cpu" },
+  { display_name: t("components.bundles.mistralai"), name: "mistral", icon: "MistralAI" },
+  { display_name: t("components.bundles.needle"), name: "needle", icon: "Needle" },
+  { display_name: t("components.bundles.notDiamond"), name: "notdiamond", icon: "NotDiamond" },
+  { display_name: t("components.bundles.notion"), name: "Notion", icon: "Notion" },
+  { display_name: t("components.bundles.novita"), name: "novita", icon: "Novita" },
+  { display_name: t("components.bundles.nvidia"), name: "nvidia", icon: "NVIDIA" },
+  { display_name: t("components.bundles.olivya"), name: "olivya", icon: "Olivya" },
+  { display_name: t("components.bundles.ollama"), name: "ollama", icon: "Ollama" },
+  { display_name: t("components.bundles.openai"), name: "openai", icon: "OpenAI" },
+  { display_name: t("components.bundles.openrouter"), name: "openrouter", icon: "OpenRouter" },
+  { display_name: t("components.bundles.outlook"), name: "outlook", icon: "Outlook" },
+  { display_name: t("components.bundles.perplexity"), name: "perplexity", icon: "Perplexity" },
+  { display_name: t("components.bundles.redis"), name: "redis", icon: "Redis" },
+  { display_name: t("components.bundles.sambanova"), name: "sambanova", icon: "SambaNova" },
+  { display_name: t("components.bundles.scrapegraph"), name: "scrapegraph", icon: "ScrapeGraph" },
+  { display_name: t("components.bundles.searchapi"), name: "searchapi", icon: "SearchAPI" },
+  { display_name: t("components.bundles.serpapi"), name: "serpapi", icon: "SerpSearch" },
+  { display_name: t("components.bundles.serper"), name: "serper", icon: "Serper" },
+  { display_name: t("components.bundles.tavily"), name: "tavily", icon: "TavilyIcon" },
+  { display_name: t("components.bundles.twelvelabs"), name: "twelvelabs", icon: "TwelveLabs" },
+  { display_name: t("components.bundles.unstructured"), name: "unstructured", icon: "Unstructured" },
+  { display_name: t("components.bundles.vectara"), name: "vectara", icon: "Vectara" },
+  { display_name: t("components.bundles.vertexai"), name: "vertexai", icon: "VertexAI" },
+  { display_name: t("components.bundles.wikipedia"), name: "wikipedia", icon: "Wikipedia" },
+  { display_name: t("components.bundles.wolframalpha"), name: "wolframalpha", icon: "WolframAlphaAPI" },
+  { display_name: t("components.bundles.xai"), name: "xai", icon: "xAI" },
+  { display_name: t("components.bundles.yahooFinance"), name: "yahoosearch", icon: "trending-up" },
+  { display_name: t("components.bundles.youtube"), name: "youtube", icon: "YouTube" },
+  { display_name: t("components.bundles.zep"), name: "zep", icon: "ZepMemory" },
+];
+
+// Translation function for sidebar categories
+export const getSidebarCategories = (t: (key: string) => string) => [
+  { display_name: t("components.categories.saved"), name: "saved_components", icon: "GradientSave" },
+  { display_name: t("components.categories.inputOutput"), name: "input_output", icon: "Cable" },
+  { display_name: t("components.categories.agents"), name: "agents", icon: "Bot" },
+  { display_name: t("components.categories.models"), name: "models", icon: "BrainCog" },
+  { display_name: t("components.categories.data"), name: "data", icon: "Database" },
+  { display_name: t("components.categories.vectorStores"), name: "vectorstores", icon: "Layers" },
+  { display_name: t("components.categories.processing"), name: "processing", icon: "ListFilter" },
+  { display_name: t("components.categories.logic"), name: "logic", icon: "ArrowRightLeft" },
+  { display_name: t("components.categories.helpers"), name: "helpers", icon: "Wand2" },
+  { display_name: t("components.categories.inputs"), name: "inputs", icon: "Download" },
+  { display_name: t("components.categories.outputs"), name: "outputs", icon: "Upload" },
+  { display_name: t("components.categories.prompts"), name: "prompts", icon: "braces" },
+  { display_name: t("components.categories.chains"), name: "chains", icon: "Link" },
+  { display_name: t("components.categories.loaders"), name: "documentloaders", icon: "Paperclip" },
+  { display_name: t("components.categories.linkExtractors"), name: "link_extractors", icon: "Link2" },
+  { display_name: t("components.categories.outputParsers"), name: "output_parsers", icon: "Compass" },
+  { display_name: t("components.categories.prototypes"), name: "prototypes", icon: "FlaskConical" },
+  { display_name: t("components.categories.retrievers"), name: "retrievers", icon: "FileSearch" },
+  { display_name: t("components.categories.textSplitters"), name: "textsplitters", icon: "Scissors" },
+  { display_name: t("components.categories.toolkits"), name: "toolkits", icon: "Package2" },
+  { display_name: t("components.categories.tools"), name: "tools", icon: "Hammer" },
+];
+
+// Fallback for components that don't use translation yet
 export const SIDEBAR_CATEGORIES = [
   { display_name: "Saved", name: "saved_components", icon: "GradientSave" },
   { display_name: "Input / Output", name: "input_output", icon: "Cable" },
@@ -341,6 +441,90 @@ export const categoryIcons: Record<string, string> = {
   tools: "Hammer",
   custom: "Edit",
   custom_components: "GradientInfinity",
+};
+
+// Translation-aware category to icon mapping
+export const getCategoryIconMap = (t?: (key: string) => string): Record<string, string> => {
+  if (!t) {
+    // Fallback to English keys when no translation function is provided
+    return {
+      //Category Icons - English fallback
+      input_output: "Cable",
+      inputs: "Download",
+      outputs: "Upload",
+      prompts: "Braces",
+      data: "Database",
+      models: "BrainCog",
+      helpers: "Wand2",
+      vectorstores: "Layers",
+      embeddings: "Binary",
+      agents: "Bot",
+      astra_assistants: "Sparkles",
+      chains: "Link",
+      documentloaders: "Paperclip",
+      langchain_utilities: "PocketKnife",
+      link_extractors: "Link2",
+      memories: "Cpu",
+      output_parsers: "Compass",
+      prototypes: "FlaskConical",
+      retrievers: "FileSearch",
+      textsplitters: "Scissors",
+      toolkits: "Package2",
+      tools: "Hammer",
+      custom_components: "GradientInfinity",
+      ChatInput: "MessagesSquare",
+      ChatOutput: "MessagesSquare",
+    };
+  }
+
+  // Translation-aware mapping
+  return {
+    //Category Icons - Translated
+    [t("components.categories.inputOutput")]: "Cable",
+    [t("components.categories.inputs")]: "Download",
+    [t("components.categories.outputs")]: "Upload",
+    [t("components.categories.prompts")]: "Braces",
+    [t("components.categories.data")]: "Database",
+    [t("components.categories.models")]: "BrainCog",
+    [t("components.categories.helpers")]: "Wand2",
+    [t("components.categories.vectorStores")]: "Layers",
+    embeddings: "Binary", // Keep as is - not in categories
+    [t("components.categories.agents")]: "Bot",
+    astra_assistants: "Sparkles", // Keep as is - not in categories
+    [t("components.categories.chains")]: "Link",
+    [t("components.categories.loaders")]: "Paperclip",
+    langchain_utilities: "PocketKnife", // Keep as is - not in categories
+    [t("components.categories.linkExtractors")]: "Link2",
+    memories: "Cpu", // Keep as is - not in categories
+    [t("components.categories.outputParsers")]: "Compass",
+    [t("components.categories.prototypes")]: "FlaskConical",
+    [t("components.categories.retrievers")]: "FileSearch",
+    [t("components.categories.textSplitters")]: "Scissors",
+    [t("components.categories.toolkits")]: "Package2",
+    [t("components.categories.tools")]: "Hammer",
+    custom_components: "GradientInfinity", // Keep as is - not in categories
+    ChatInput: "MessagesSquare",
+    ChatOutput: "MessagesSquare",
+    // Also include English keys as fallback
+    input_output: "Cable",
+    inputs: "Download",
+    outputs: "Upload",
+    prompts: "Braces",
+    data: "Database",
+    models: "BrainCog",
+    helpers: "Wand2",
+    vectorstores: "Layers",
+    agents: "Bot",
+    chains: "Link",
+    documentloaders: "Paperclip",
+    link_extractors: "Link2",
+    output_parsers: "Compass",
+    prototypes: "FlaskConical",
+    retrievers: "FileSearch",
+    textsplitters: "Scissors",
+    toolkits: "Package2",
+    tools: "Hammer",
+  };
 };
 
 export const nodeIconToDisplayIconMap: Record<string, string> = {
@@ -500,7 +684,7 @@ export const getCachedIcon = (name: string) => {
   return iconCache.get(name);
 };
 
-export const getNodeIcon = async (name: string) => {
+export const getNodeIcon = async (name: string, t?: (key: string) => string) => {
   const cacheAndReturn = (icon: any) => {
     iconCache.set(name, icon);
     return icon;
@@ -509,7 +693,10 @@ export const getNodeIcon = async (name: string) => {
   if (iconCache.has(name)) {
     return iconCache.get(name);
   }
-  const iconName = nodeIconToDisplayIconMap[name];
+
+  // Use translation-aware mapping if translation function is provided
+  const iconMapping = t ? getCategoryIconMap(t) : nodeIconToDisplayIconMap;
+  const iconName = iconMapping[name];
 
   if (eagerLoadedIconsMap[iconName || name]) {
     return cacheAndReturn(eagerLoadedIconsMap[iconName || name]);
@@ -544,8 +731,10 @@ export const getNodeIcon = async (name: string) => {
   );
 };
 
-export const iconExists = async (name: string): Promise<boolean> => {
-  const iconName = nodeIconToDisplayIconMap[name] || name;
+export const iconExists = async (name: string, t?: (key: string) => string): Promise<boolean> => {
+  // Use translation-aware mapping if translation function is provided
+  const iconMapping = t ? getCategoryIconMap(t) : nodeIconToDisplayIconMap;
+  const iconName = iconMapping[name] || name;
   const iconMappings = await iconMappingsPromise;
 
   return !!(

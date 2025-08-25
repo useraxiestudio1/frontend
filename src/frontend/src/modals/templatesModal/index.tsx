@@ -25,10 +25,10 @@ export default function TemplatesModal({
   // Define categories and their items
   const categories: Category[] = [
     {
-      title: "Templates",
+      title: "Mallar",
       items: [
-        { title: "Get started", icon: "SquarePlay", id: "get-started" },
-        { title: "All templates", icon: "LayoutPanelTop", id: "all-templates" },
+        { title: "Kom igång", icon: "SquarePlay", id: "get-started" },
+        { title: "Alla mallar", icon: "LayoutPanelTop", id: "all-templates" },
       ],
     },
     {

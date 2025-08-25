@@ -1,0 +1,90 @@
+{
+  "api": {
+    "errors": {
+      "unauthorized": "Unauthorized access",
+      "forbidden": "Access forbidden",
+      "not_found": "Resource not found",
+      "validation_error": "Validation error",
+      "internal_error": "Internal server error",
+      "bad_request": "Bad request",
+      "conflict": "Resource conflict"
+    },
+    "success": {
+      "created": "Resource created successfully",
+      "updated": "Resource updated successfully",
+      "deleted": "Resource deleted successfully",
+      "retrieved": "Resource retrieved successfully"
+    },
+    "auth": {
+      "login_success": "Login successful",
+      "login_failed": "Login failed",
+      "logout_success": "Logout successful",
+      "invalid_credentials": "Invalid username or password",
+      "account_locked": "Account is locked",
+      "password_expired": "Password has expired",
+      "password_change_required": "Password change required",
+      "password_change_message": "Password change required. Please update your password.",
+      "auto_login_disabled": "Auto login is disabled. Please enable it in the settings",
+      "invalid_refresh_token": "Invalid refresh token"
+    }
+  },
+  "components": {
+    "errors": {
+      "component_not_found": "Component not found",
+      "invalid_input": "Invalid input",
+      "execution_failed": "Component execution failed",
+      "missing_required_field": "Missing required field",
+      "invalid_field_type": "Invalid field type"
+    },
+    "messages": {
+      "component_loaded": "Component loaded successfully",
+      "component_saved": "Component saved successfully",
+      "component_deleted": "Component deleted successfully"
+    }
+  },
+  "flows": {
+    "errors": {
+      "flow_not_found": "Flow not found",
+      "flow_execution_failed": "Flow execution failed",
+      "invalid_flow_structure": "Invalid flow structure",
+      "circular_dependency": "Circular dependency detected"
+    },
+    "messages": {
+      "flow_created": "Flow created successfully",
+      "flow_updated": "Flow updated successfully",
+      "flow_deleted": "Flow deleted successfully",
+      "flow_executed": "Flow executed successfully"
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid_email": "Invalid email format",
+    "password_too_short": "Password must be at least 8 characters",
+    "username_taken": "Username is already taken",
+    "email_taken": "Email is already registered",
+    "email_required": "Email address is required",
+    "invalid_email_format": "Invalid email address format",
+    "password_min_length": "Password must be at least 8 characters long",
+    "password_uppercase": "Password must contain at least one uppercase letter",
+    "password_lowercase": "Password must contain at least one lowercase letter",
+    "password_digit": "Password must contain at least one digit"
+  },
+  "users": {
+    "errors": {
+      "too_many_signups": "Too many signup attempts from this location. Please wait before trying again.",
+      "account_restricted": "Account creation temporarily restricted. Please contact support if you believe this is an error.",
+      "default_project_error": "Error creating default project",
+      "email_already_registered": "This email address is already registered.",
+      "username_not_available": "This username is not available.",
+      "access_denied": "Access denied",
+      "password_change_denied": "You can't change your password here",
+      "user_not_found": "User not found",
+      "cant_change_other_password": "You can't change another user's password",
+      "cant_use_current_password": "You can't use your current password",
+      "foreign_key_constraints": "Cannot delete user due to foreign key constraints"
+    },
+    "messages": {
+      "user_deleted": "User deleted"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
@@ -19,6 +20,7 @@ export default function EmailVerificationPage(): JSX.Element {
   const [searchParams] = useSearchParams();
   const navigate = useCustomNavigate();
   const { login } = useContext(AuthContext);
+  const { t } = useTranslation();
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [message, setMessage] = useState("");
   const [isResending, setIsResending] = useState(false);
@@ -223,7 +225,7 @@ export default function EmailVerificationPage(): JSX.Element {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
+              placeholder={t('verification.enterEmail')}
               required
               disabled={isLoading}
             />
@@ -248,7 +250,7 @@ export default function EmailVerificationPage(): JSX.Element {
                 Sending Code...
               </>
             ) : (
-              'Send Verification Code'
+                              t('verification.sendCode')
             )}
           </Button>
 
@@ -343,7 +345,7 @@ export default function EmailVerificationPage(): JSX.Element {
               disabled={countdown > 0 || isLoading}
               className="text-sm"
             >
-              {countdown > 0 ? `Resend in ${countdown}s` : 'Resend Code'}
+              {countdown > 0 ? `${t('verification.resendIn')} ${countdown}s` : t('verification.resendCode')}
             </Button>
 
             <br />
@@ -401,7 +403,7 @@ export default function EmailVerificationPage(): JSX.Element {
         <div className="text-center mb-8">
           <img
             src="/logo192.png"
-            alt="Axie Studio logo"
+            alt={t('common.logoAlt')}
             className="mx-auto w-16 h-16 rounded-full object-contain mb-4"
             onError={(e) => {
               // Fallback to text logo if image fails to load
@@ -488,7 +490,7 @@ export default function EmailVerificationPage(): JSX.Element {
                   className="w-full"
                   disabled={isResending}
                 >
-                  {isResending ? "Sending..." : "Resend Verification Email"}
+                  {isResending ? t('verification.sending') : t('verification.resendVerificationEmail')}
                 </Button>
                 
                 <CustomLink to="/login" className="text-center">
@@ -505,7 +507,7 @@ export default function EmailVerificationPage(): JSX.Element {
 
         {/* Help text */}
         <div className="text-center mt-6 text-sm text-gray-500">
-          <p>Need help? Contact our support team</p>
+                      <p>{t('verification.needHelp')}</p>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import './i18n';
 import "@xyflow/react/dist/style.css";
 import { Suspense, useEffect } from "react";
 import { RouterProvider } from "react-router-dom";

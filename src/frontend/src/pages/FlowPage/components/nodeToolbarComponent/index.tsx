@@ -1,6 +1,7 @@
 import { useUpdateNodeInternals } from "@xyflow/react";
 import _, { cloneDeep } from "lodash";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from 'react-i18next';
 import { countHandlesFn } from "@/CustomNodes/helpers/count-handles";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
 import useHandleOnNewValue from "@/CustomNodes/hooks/use-handle-new-value";
@@ -57,6 +58,7 @@ const NodeToolbarComponent = memo(
     hasBreakingChange,
     setOpenShowMoreOptions,
   }: nodeToolbarPropsType): JSX.Element => {
+    const { t } = useTranslation();
     const version = useDarkStore((state) => state.version);
     const [showModalAdvanced, setShowModalAdvanced] = useState(false);
     const [showconfirmShare, setShowconfirmShare] = useState(false);
@@ -433,7 +435,7 @@ const NodeToolbarComponent = memo(
             <ToolbarButton
               className={isCustomComponent ? "animate-pulse-pink" : ""}
               icon="Code"
-              label="Code"
+              label={t('flow.code')}
               onClick={() => setOpenModal(true)}
               shortcut={shortcuts.find((s) =>
                 s.name.toLowerCase().startsWith("code"),
@@ -444,7 +446,7 @@ const NodeToolbarComponent = memo(
           {nodeLength > 0 && (
             <ToolbarButton
               icon="SlidersHorizontal"
-              label="Controls"
+              label={t('flow.controls')}
               onClick={() => setShowModalAdvanced(true)}
               shortcut={shortcuts.find((s) =>
                 s.name.toLowerCase().startsWith("advanced"),
@@ -455,7 +457,7 @@ const NodeToolbarComponent = memo(
           {!hasToolMode && (
             <ToolbarButton
               icon="FreezeAll"
-              label="Freeze"
+              label={t('flow.freeze')}
               dataTestId="freeze-all-button-modal"
               onClick={() => {
                 takeSnapshot();
@@ -546,7 +548,7 @@ const NodeToolbarComponent = memo(
               onOpenChange={handleOpenChange}
             >
               <SelectTrigger className="w-62">
-                <ShadTooltip content="Show More" side="top">
+                <ShadTooltip content={t('flow.showMore')} side="top">
                   <div data-testid="more-options-modal">
                     <Button
                       className="node-toolbar-buttons h-[2rem] w-[2rem]"
@@ -577,27 +579,27 @@ const NodeToolbarComponent = memo(
                     dataTestId="save-button-modal"
                   />
                 </SelectItem>
-                <SelectItem value={"duplicate"}>
-                  <ToolbarSelectItem
-                    shortcut={
-                      shortcuts.find((obj) => obj.name === "Duplicate")
-                        ?.shortcut!
-                    }
-                    value={"Duplicate"}
-                    icon={"Copy"}
-                    dataTestId="copy-button-modal"
-                  />
-                </SelectItem>
-                <SelectItem value={"copy"}>
-                  <ToolbarSelectItem
-                    shortcut={
-                      shortcuts.find((obj) => obj.name === "Copy")?.shortcut!
-                    }
-                    value={"Copy"}
-                    icon={"Clipboard"}
-                    dataTestId="copy-button-modal"
-                  />
-                </SelectItem>
+                                    <SelectItem value={"duplicate"}>
+                      <ToolbarSelectItem
+                        shortcut={
+                          shortcuts.find((obj) => obj.name === "Duplicate")
+                            ?.shortcut!
+                        }
+                        value={t('flow.duplicate')}
+                        icon={"Copy"}
+                        dataTestId="copy-button-modal"
+                      />
+                    </SelectItem>
+                    <SelectItem value={"copy"}>
+                      <ToolbarSelectItem
+                        shortcut={
+                          shortcuts.find((obj) => obj.name === "Copy")?.shortcut!
+                        }
+                        value={t('flow.copy')}
+                        icon={"Clipboard"}
+                        dataTestId="copy-button-modal"
+                      />
+                    </SelectItem>
                 {isOutdated && (
                   <SelectItem value={"update"}>
                     <ToolbarSelectItem
@@ -608,7 +610,7 @@ const NodeToolbarComponent = memo(
                       style={
                         hasBreakingChange ? "text-accent-amber-foreground" : ""
                       }
-                      value={isUserEdited ? "Restore" : "Update"}
+                      value={isUserEdited ? t('flow.restore') : t('flow.update')}
                       icon={isUserEdited ? "RefreshCcwDot" : "CircleArrowUp"}
                       dataTestId="update-button-modal"
                     />
@@ -624,7 +626,7 @@ const NodeToolbarComponent = memo(
                         shortcuts.find((obj) => obj.name === "Component Share")
                           ?.shortcut!
                       }
-                      value={"Share"}
+                      value={t('flow.share')}
                       icon={"Share3"}
                       dataTestId="share-button-modal"
                     />
@@ -639,7 +641,7 @@ const NodeToolbarComponent = memo(
                     shortcut={
                       shortcuts.find((obj) => obj.name === "Docs")?.shortcut!
                     }
-                    value={"Docs"}
+                    value={t('flow.docs')}
                     icon={"FileText"}
                     dataTestId="docs-button-modal"
                   />
@@ -654,7 +656,7 @@ const NodeToolbarComponent = memo(
                         shortcuts.find((obj) => obj.name === "Minimize")
                           ?.shortcut!
                       }
-                      value={showNode ? "Minimize" : "Expand"}
+                      value={showNode ? t('flow.minimize') : t('flow.expand')}
                       icon={showNode ? "Minimize2" : "Maximize2"}
                     />
                   </SelectItem>
@@ -665,7 +667,7 @@ const NodeToolbarComponent = memo(
                       shortcut={
                         shortcuts.find((obj) => obj.name === "Group")?.shortcut!
                       }
-                      value={"Ungroup"}
+                      value={t('flow.ungroup')}
                       icon={"Ungroup"}
                       dataTestId="group-button-modal"
                     />
@@ -682,7 +684,7 @@ const NodeToolbarComponent = memo(
                           obj.name.toLowerCase().startsWith("freeze"),
                         )?.shortcut!
                       }
-                      value={"Freeze"}
+                      value={t('flow.freeze')}
                       icon={"FreezeAll"}
                       dataTestId="freeze-path-button"
                       style={`${frozen ? " text-ice" : ""} transition-all`}
@@ -695,27 +697,29 @@ const NodeToolbarComponent = memo(
                       shortcuts.find((obj) => obj.name === "Download")
                         ?.shortcut!
                     }
-                    value={"Download"}
+                    value={t('flow.download')}
                     icon={"Download"}
                     dataTestId="download-button-modal"
                   />
                 </SelectItem>
                 <SelectItem value={"delete"} className="focus:bg-red-400/[.20]">
-                  <div className="font-red flex text-status-red">
-                    <IconComponent
-                      name="Trash2"
-                      className="relative top-0.5 mr-2 h-4 w-4"
-                    />{" "}
-                    <span className="">Delete</span>{" "}
-                    <span
-                      className={`absolute right-2 top-2 flex items-center justify-center rounded-sm px-1 py-[0.2]`}
-                    >
-                      <IconComponent
-                        name="Delete"
-                        className="h-4 w-4 stroke-2 text-red-400"
-                      ></IconComponent>
-                    </span>
-                  </div>
+                  <ToolbarSelectItem
+                    shortcut={
+                      shortcuts.find((obj) => obj.name === "Delete")
+                        ?.shortcut!
+                    }
+                    value={t('flow.delete')}
+                    icon={"Trash2"}
+                    dataTestId="delete-button-modal"
+                  />
+                  <span className="">{t('flow.delete')}</span>{" "}
+                  <ShortcutDisplay
+                    display_name="Delete"
+                    shortcut={
+                      shortcuts.find((obj) => obj.name === "Delete")
+                        ?.shortcut!
+                    }
+                  />
                 </SelectItem>
               </SelectContentWithoutPortal>
             </Select>

@@ -9,6 +9,7 @@ export default function FetchErrorComponent({
   setRetry,
   isLoadingHealth,
 }: fetchErrorComponentType) {
+  const { t } = useTranslation();
   return (
     <>
       <BaseModal
@@ -33,7 +34,7 @@ export default function FetchErrorComponent({
 
         <BaseModal.Footer
           submit={{
-            label: "Retry",
+            label: t("actions.retry"),
             loading: isLoadingHealth,
             onClick: () => {
               setRetry();

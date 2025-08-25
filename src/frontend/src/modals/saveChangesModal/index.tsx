@@ -1,5 +1,6 @@
 import { truncate } from "lodash";
 import { useState } from "react";
+import { useTranslation } from 'react-i18next';
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import Loading from "@/components/ui/loading";
 import ConfirmationModal from "../confirmationModal";
@@ -19,6 +20,7 @@ export function SaveChangesModal({
   lastSaved: string | undefined;
   autoSave: boolean;
 }): JSX.Element {
+  const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   return (
     <ConfirmationModal
@@ -27,10 +29,10 @@ export function SaveChangesModal({
       destructiveCancel
       title={
         (autoSave ? "Flow" : truncate(flowName, { length: 32 })) +
-        " has unsaved changes"
+        " " + t('flow.hasUnsavedChanges')
       }
-      cancelText={autoSave ? undefined : "Exit anyway"}
-      confirmationText={autoSave ? undefined : "Save and Exit"}
+      cancelText={autoSave ? undefined : t('common.exitAnyway')}
+      confirmationText={autoSave ? undefined : t('flow.saveAndExit')}
       onConfirm={
         autoSave
           ? undefined
@@ -47,24 +49,24 @@ export function SaveChangesModal({
         {autoSave ? (
           <div className="mb-4 flex w-full items-center gap-3 rounded-md bg-muted px-4 py-2 text-muted-foreground">
             <Loading className="h-5 w-5" />
-            Saving your changes...
+            {t('flow.savingChanges')}
           </div>
         ) : (
           <>
             <div className="mb-4 flex w-full items-center gap-3 rounded-md bg-yellow-100 px-4 py-2 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-100">
               <ForwardedIconComponent name="Info" className="h-5 w-5" />
-              Last saved: {lastSaved ?? "Never"}
+              {t('flow.lastSaved')}: {lastSaved ?? t('flow.never')}
             </div>
-            Unsaved changes will be permanently lost.{" "}
+            {t('flow.unsavedChangesLost')}{" "}
             <a
               target="_blank"
               className="text-secondary underline"
               href="https://docs.axiestudio.org/configuration-auto-save"
               rel="noopener"
             >
-              Enable auto-saving
+              {t('flow.enableAutoSave')}
             </a>{" "}
-            to avoid losing progress.
+            {t('flow.toAvoidLosingProgress')}
           </>
         )}
       </ConfirmationModal.Content>

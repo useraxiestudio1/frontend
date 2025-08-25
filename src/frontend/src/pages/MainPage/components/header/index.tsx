@@ -1,7 +1,9 @@
 import { debounce } from "lodash";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -35,6 +37,7 @@ const HeaderComponent = ({
   isEmptyFolder,
   selectedFlows,
 }: HeaderComponentProps) => {
+  const { t } = useTranslation();
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const isMCPEnabled = ENABLE_MCP;
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -77,7 +80,7 @@ const HeaderComponent = ({
 
   const handleDownload = () => {
     downloadFlows({ ids: selectedFlows });
-    setSuccessData({ title: "Flows downloaded successfully" });
+    setSuccessData({ title: t('header.flowsDownloaded') });
   };
 
   const handleDelete = () => {
@@ -85,7 +88,7 @@ const HeaderComponent = ({
       { flow_ids: selectedFlows },
       {
         onSuccess: () => {
-          setSuccessData({ title: "Flows deleted successfully" });
+          setSuccessData({ title: t('header.flowsDeleted') });
         },
       },
     );
@@ -131,7 +134,7 @@ const HeaderComponent = ({
               >
                 <div className={flowType === type ? "-mb-px" : ""}>
                   {type === "mcp"
-                    ? "MCP Server"
+                    ? t('header.mcpServer')
                     : type.charAt(0).toUpperCase() + type.slice(1)}
                 </div>
               </Button>
@@ -145,7 +148,7 @@ const HeaderComponent = ({
                   icon="Search"
                   data-testid="search-store-input"
                   type="text"
-                  placeholder={`Search ${flowType}...`}
+                  placeholder={flowType === "flows" ? t('header.searchFlows') : t('header.searchComponents')}
                   className="mr-2 !text-mmd"
                   inputClassName="!text-mmd"
                   value={debouncedSearch}
@@ -203,11 +206,11 @@ const HeaderComponent = ({
 
                   <DeleteConfirmationModal
                     onConfirm={handleDelete}
-                    description={"flow" + (selectedFlows.length > 1 ? "s" : "")}
+                    description={selectedFlows.length > 1 ? t('deleteConfirmation.flows') : t('deleteConfirmation.flow')}
                     note={
-                      "and " +
-                      (selectedFlows.length > 1 ? "their" : "its") +
-                      " message history"
+                      t('deleteConfirmation.and') + " " +
+                      (selectedFlows.length > 1 ? t('deleteConfirmation.their') : t('deleteConfirmation.its')) +
+                      " " + t('deleteConfirmation.messageHistory')
                     }
                   >
                     <Button
@@ -218,11 +221,11 @@ const HeaderComponent = ({
                       loading={isDeleting}
                     >
                       <ForwardedIconComponent name="Trash2" />
-                      Delete
+                      {t('actions.delete')}
                     </Button>
                   </DeleteConfirmationModal>
                 </div>
-                <ShadTooltip content="New Flow" side="bottom">
+                <ShadTooltip content={t('header.newFlow')} side="bottom">
                   <Button
                     variant="default"
                     size="iconMd"
@@ -237,10 +240,11 @@ const HeaderComponent = ({
                       className="h-4 w-4"
                     />
                     <span className="hidden whitespace-nowrap font-semibold md:inline">
-                      New Flow
+                      {t('header.newFlow')}
                     </span>
                   </Button>
                 </ShadTooltip>
+                <LanguageSwitcher />
               </div>
             </div>
           )}

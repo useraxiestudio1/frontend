@@ -1,6 +1,7 @@
 import * as Form from "@radix-ui/react-form";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { InputProps } from "../../../types/components";
 import { cn } from "../../../utils/utils";
 import { Input } from "../../ui/input";
@@ -74,13 +75,14 @@ export const EditFlowSettings: React.FC<
   };
 
   const handleFocus = (event) => event.target.select();
+  const { t } = useTranslation();
 
   return (
     <>
       <Form.Field name="name">
         <div className="edit-flow-arrangement">
           <Form.Label className="text-mmd font-medium">
-            Name{setName ? "" : ":"}
+            {t('flowSettings.name')}{setName ? "" : ":"}
           </Form.Label>
           {isMaxLength && (
             <span className="edit-flow-span">Character limit reached</span>
@@ -102,7 +104,7 @@ export const EditFlowSettings: React.FC<
               type="text"
               name="name"
               value={name ?? ""}
-              placeholder="Flow name"
+              placeholder={t('flowSettings.flowName')}
               id="name"
               maxLength={maxLength}
               minLength={minLength}
@@ -118,19 +120,19 @@ export const EditFlowSettings: React.FC<
           </span>
         )}
         <Form.Message match="valueMissing" className="field-invalid">
-          Please enter a name
+          {t('flowSettings.pleaseEnterName')}
         </Form.Message>
         <Form.Message
           match={(value) => !!(value && invalidNameList.includes(value))}
           className="field-invalid"
         >
-          Flow name already exists
+          {t('flowSettings.flowNameExists')}
         </Form.Message>
       </Form.Field>
       <Form.Field name="description">
         <div className="edit-flow-arrangement mt-3">
           <Form.Label className="text-mmd font-medium">
-            Description{setDescription ? "" : ":"}
+            {t('flowSettings.description')}{setDescription ? "" : ":"}
           </Form.Label>
           {isMaxDescriptionLength && (
             <span className="edit-flow-span">Character limit reached</span>
@@ -143,7 +145,7 @@ export const EditFlowSettings: React.FC<
               id="description"
               onChange={handleDescriptionChange}
               value={description!}
-              placeholder="Flow description"
+              placeholder={t('flowSettings.flowDescription')}
               data-testid="input-flow-description"
               className="mt-2 max-h-[250px] resize-none font-normal"
               rows={5}
@@ -159,11 +161,11 @@ export const EditFlowSettings: React.FC<
               description === "" ? "font-light italic" : "",
             )}
           >
-            {description === "" ? "No description" : description}
+            {description === "" ? t('flowSettings.noDescription') : description}
           </div>
         )}
         <Form.Message match="valueMissing" className="field-invalid">
-          Please enter a description
+          {t('flowSettings.pleaseEnterDescription')}
         </Form.Message>
       </Form.Field>
     </>

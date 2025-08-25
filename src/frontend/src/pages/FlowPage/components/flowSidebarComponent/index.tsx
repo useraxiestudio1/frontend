@@ -18,7 +18,10 @@ import {
   nodeColors,
   SIDEBAR_BUNDLES,
   SIDEBAR_CATEGORIES,
+  getSidebarCategories,
+  getSidebarBundles,
 } from "@/utils/styleUtils";
+import { useTranslation } from "react-i18next";
 import useAlertStore from "../../../../stores/alertStore";
 import useFlowStore from "../../../../stores/flowStore";
 import { useTypesStore } from "../../../../stores/typesStore";
@@ -39,8 +42,7 @@ import sensitiveSort from "./helpers/sensitive-sort";
 import { traditionalSearchMetadata } from "./helpers/traditional-search-metadata";
 import { UniqueInputsComponents } from "./types";
 
-const CATEGORIES = SIDEBAR_CATEGORIES;
-const BUNDLES = SIDEBAR_BUNDLES;
+// BUNDLES will be defined inside the component to use translation
 
 interface FlowSidebarComponentProps {
   isLoading?: boolean;
@@ -49,6 +51,7 @@ interface FlowSidebarComponentProps {
 }
 
 export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
+  const { t } = useTranslation();
   const data = useTypesStore((state) => state.data);
 
   const { getFilterEdge, setFilterEdge, filterType } = useFlowStore(
@@ -62,6 +65,10 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
   const hasStore = useStoreStore((state) => state.hasStore);
   const { setOpen } = useSidebar();
   const addComponent = useAddComponent();
+
+  // Get translated categories and bundles
+  const CATEGORIES = getSidebarCategories(t);
+  const BUNDLES = getSidebarBundles(t);
 
   // State
   const [dataFilter, setFilterData] = useState(data);

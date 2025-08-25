@@ -1,14 +1,16 @@
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
+import { useTranslation } from "react-i18next";
 
 export const CustomStoreSidebar = (
   hasApiKey: boolean = false,
   hasStore: boolean = false,
 ) => {
+  const { t } = useTranslation();
   const items: Array<{ title: string; href: string; icon: JSX.Element }> = [];
 
   if (hasApiKey) {
     items.push({
-      title: "Axie Studio API Keys",
+      title: t('settings.apiKeys'),
       href: "/settings/api-keys",
       icon: (
         <ForwardedIconComponent
@@ -21,7 +23,7 @@ export const CustomStoreSidebar = (
 
   if (hasStore) {
     items.push({
-      title: "Component Showcase",
+      title: t('settings.componentShowcase'),
       href: "/settings/store",
       icon: (
         <ForwardedIconComponent

@@ -1,0 +1,90 @@
+{
+  "api": {
+    "errors": {
+      "unauthorized": "Obehörig åtkomst",
+      "forbidden": "Åtkomst förbjuden",
+      "not_found": "Resurs hittades inte",
+      "validation_error": "Valideringsfel",
+      "internal_error": "Internt serverfel",
+      "bad_request": "Felaktig begäran",
+      "conflict": "Resurskonflikt"
+    },
+    "success": {
+      "created": "Resurs skapad framgångsrikt",
+      "updated": "Resurs uppdaterad framgångsrikt",
+      "deleted": "Resurs raderad framgångsrikt",
+      "retrieved": "Resurs hämtad framgångsrikt"
+    },
+    "auth": {
+      "login_success": "Inloggning lyckades",
+      "login_failed": "Inloggning misslyckades",
+      "logout_success": "Utloggning lyckades",
+      "invalid_credentials": "Ogiltigt användarnamn eller lösenord",
+      "account_locked": "Kontot är låst",
+      "password_expired": "Lösenordet har gått ut",
+      "password_change_required": "Lösenordsändring krävs",
+      "password_change_message": "Lösenordsändring krävs. Vänligen uppdatera ditt lösenord.",
+      "auto_login_disabled": "Automatisk inloggning är inaktiverad. Vänligen aktivera det i inställningarna",
+      "invalid_refresh_token": "Ogiltig uppdateringstoken"
+    }
+  },
+  "components": {
+    "errors": {
+      "component_not_found": "Komponent hittades inte",
+      "invalid_input": "Ogiltig inmatning",
+      "execution_failed": "Komponentkörning misslyckades",
+      "missing_required_field": "Obligatoriskt fält saknas",
+      "invalid_field_type": "Ogiltig fälttyp"
+    },
+    "messages": {
+      "component_loaded": "Komponent laddad framgångsrikt",
+      "component_saved": "Komponent sparad framgångsrikt",
+      "component_deleted": "Komponent raderad framgångsrikt"
+    }
+  },
+  "flows": {
+    "errors": {
+      "flow_not_found": "Flöde hittades inte",
+      "flow_execution_failed": "Flödeskörning misslyckades",
+      "invalid_flow_structure": "Ogiltig flödesstruktur",
+      "circular_dependency": "Cirkulär beroende upptäckt"
+    },
+    "messages": {
+      "flow_created": "Flöde skapat framgångsrikt",
+      "flow_updated": "Flöde uppdaterat framgångsrikt",
+      "flow_deleted": "Flöde raderat framgångsrikt",
+      "flow_executed": "Flöde kördes framgångsrikt"
+    }
+  },
+  "validation": {
+    "required": "Detta fält är obligatoriskt",
+    "invalid_email": "Ogiltig e-postformat",
+    "password_too_short": "Lösenord måste vara minst 8 tecken",
+    "username_taken": "Användarnamn är redan taget",
+    "email_taken": "E-post är redan registrerad",
+    "email_required": "E-postadress krävs",
+    "invalid_email_format": "Ogiltig e-postadressformat",
+    "password_min_length": "Lösenordet måste vara minst 8 tecken långt",
+    "password_uppercase": "Lösenordet måste innehålla minst en stor bokstav",
+    "password_lowercase": "Lösenordet måste innehålla minst en liten bokstav",
+    "password_digit": "Lösenordet måste innehålla minst en siffra"
+  },
+  "users": {
+    "errors": {
+      "too_many_signups": "För många registreringsförsök från denna plats. Vänligen vänta innan du försöker igen.",
+      "account_restricted": "Kontoskapande tillfälligt begränsat. Vänligen kontakta support om du tror detta är ett fel.",
+      "default_project_error": "Fel vid skapande av standardprojekt",
+      "email_already_registered": "Denna e-postadress är redan registrerad.",
+      "username_not_available": "Detta användarnamn är inte tillgängligt.",
+      "access_denied": "Åtkomst nekad",
+      "password_change_denied": "Du kan inte ändra ditt lösenord här",
+      "user_not_found": "Användare hittades inte",
+      "cant_change_other_password": "Du kan inte ändra en annan användares lösenord",
+      "cant_use_current_password": "Du kan inte använda ditt nuvarande lösenord",
+      "foreign_key_constraints": "Kan inte radera användare på grund av främmande nyckelbegränsningar"
+    },
+    "messages": {
+      "user_deleted": "Användare raderad"
+    }
+  }
+}

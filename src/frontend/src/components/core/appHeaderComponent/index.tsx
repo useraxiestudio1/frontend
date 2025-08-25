@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import AlertDropdown from "@/alerts/alertDropDown";
 import DataStaxLogo from "@/assets/DataStaxLogo.svg?react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
@@ -16,6 +17,7 @@ import useAlertStore from "@/stores/alertStore";
 import FlowMenu from "./components/FlowMenu";
 
 export default function AppHeader(): JSX.Element {
+  const { t } = useTranslation();
   const notificationCenter = useAlertStore((state) => state.notificationCenter);
   const navigate = useCustomNavigate();
   const [activeState, setActiveState] = useState<"notifications" | null>(null);
@@ -69,7 +71,7 @@ export default function AppHeader(): JSX.Element {
           ) : (
             <img
               src="/logo192.png"
-              alt="Axie Studio Logo"
+              alt={t('header.logoAlt')}
               className="h-12 w-12 object-contain rounded"
             />
           )}
@@ -105,7 +107,7 @@ export default function AppHeader(): JSX.Element {
           onClose={() => setActiveState(null)}
         >
           <ShadTooltip
-            content="Notifications and errors"
+            content={t('header.notificationsTooltip')}
             side="bottom"
             styleClasses="z-10"
           >

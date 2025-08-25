@@ -3,18 +3,20 @@ import CardsWrapComponent from "@/components/core/cardsWrapComponent";
 import { Button } from "@/components/ui/button";
 import { useFolderStore } from "@/stores/foldersStore";
 import useFileDrop from "../../hooks/use-on-file-drop";
+import { useTranslation } from 'react-i18next';
 
 type EmptyPageProps = {
   setOpenModal: (open: boolean) => void;
 };
 
 export const EmptyPage = ({ setOpenModal }: EmptyPageProps) => {
+  const { t } = useTranslation();
   const folders = useFolderStore((state) => state.folders);
   const handleFileDrop = useFileDrop(undefined);
 
   return (
     <CardsWrapComponent
-      dragMessage={`Drop your flows or components here`}
+      dragMessage={t('emptyPage.dragMessage')}
       onFileDrop={handleFileDrop}
     >
       <div className="m-0 h-full w-full bg-gradient-to-br from-background via-background to-muted/20 p-0">
@@ -33,13 +35,13 @@ export const EmptyPage = ({ setOpenModal }: EmptyPageProps) => {
                   className="text-3xl font-light text-foreground tracking-tight"
                   data-testid="mainpage_title"
                 >
-                  {folders?.length > 1 ? "Empty Project" : "Welcome to Axie Studio"}
+                  {folders?.length > 1 ? t('emptyPage.emptyProjectTitle') : t('emptyPage.welcomeTitle')}
                 </h1>
                 <p
                   data-testid="empty-project-description"
                   className="text-base text-muted-foreground max-w-md"
                 >
-                  Create powerful AI workflows with our visual flow builder. Start with a template or build from scratch.
+                  {t('emptyPage.description')}
                 </p>
               </div>
             </div>
@@ -49,7 +51,7 @@ export const EmptyPage = ({ setOpenModal }: EmptyPageProps) => {
               data-testid="new_project_btn_empty_page"
               className="h-12 px-8 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all duration-200"
             >
-              Create New Flow
+              {t('emptyPage.createNewFlow')}
             </Button>
           </div>
         </div>

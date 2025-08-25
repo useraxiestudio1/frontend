@@ -138,7 +138,7 @@ const ExportModal = forwardRef(
 
         <BaseModal.Footer
           submit={{
-            label: "Export",
+            label: "Exportera",
             loading: isBuilding,
             dataTestId: "modal-export-button",
           }}

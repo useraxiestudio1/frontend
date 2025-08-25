@@ -1,8 +1,8 @@
 import ForwardedIconComponent from "../../../../../../components/common/genericIconComponent";
 import { Button } from "../../../../../../components/ui/button";
-import { API_PAGE_PARAGRAPH } from "../../../../../../constants/constants";
 import SecretKeyModal from "../../../../../../modals/secretKeyModal";
 import { getModalPropsApiKey } from "../../helpers/get-modal-props";
+import { useTranslation } from "react-i18next";
 
 type ApiKeyHeaderComponentProps = {
   selectedRows: string[];
@@ -14,6 +14,7 @@ const ApiKeyHeaderComponent = ({
   fetchApiKeys,
   userId,
 }: ApiKeyHeaderComponentProps) => {
+  const { t } = useTranslation();
   const modalProps = getModalPropsApiKey();
   return (
     <>
@@ -26,7 +27,7 @@ const ApiKeyHeaderComponent = ({
               className="ml-2 h-5 w-5 text-primary"
             />
           </h2>
-          <p className="text-sm text-muted-foreground">{API_PAGE_PARAGRAPH}</p>
+          <p className="text-sm text-muted-foreground">{t('api.pageParagraph')}</p>
         </div>
         <div className="flex flex-shrink-0 items-center gap-2">
           <SecretKeyModal

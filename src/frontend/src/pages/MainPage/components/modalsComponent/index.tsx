@@ -1,4 +1,5 @@
 // Modals.tsx
+import { useTranslation } from "react-i18next";
 import TemplatesModal from "@/modals/templatesModal";
 import DeleteConfirmationModal from "../../../../modals/deleteConfirmationModal";
 
@@ -18,7 +19,8 @@ const ModalsComponent = ({
   handleDeleteFolder = () => {},
 }: ModalsProps) => (
   <>
-    {openModal && <TemplatesModal open={openModal} setOpen={setOpenModal} />}
+    {
+  const { t } = useTranslation();openModal && <TemplatesModal open={openModal} setOpen={setOpenModal} />}
     {openDeleteFolderModal && (
       <DeleteConfirmationModal
         open={openDeleteFolderModal}
@@ -27,8 +29,8 @@ const ModalsComponent = ({
           handleDeleteFolder();
           setOpenDeleteFolderModal(false);
         }}
-        description="folder"
-        note={"and all associated flows and components"}
+        description={t('deleteConfirmation.folder')}
+        note={t('deleteConfirmation.allAssociatedFlowsAndComponents')}
       >
         <></>
       </DeleteConfirmationModal>

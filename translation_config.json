@@ -1,0 +1,92 @@
+{
+  "system": {
+    "name": "Axie Studio Translation System",
+    "version": "1.0.0",
+    "description": "Automated translation management for Axie Studio"
+  },
+  "paths": {
+    "embeddedPython": "C:\\Users\\mist24lk\\Downloads\\python-3.13.7-embed-amd64\\python.exe",
+    "nodeJs": "C:\\Users\\mist24lk\\Downloads\\node-v22.18.0-win-x64\\node.exe",
+    "frontendSrc": "src\\frontend\\src",
+    "localesDir": "src\\frontend\\src\\locales",
+    "translationFiles": {
+      "en": "src\\frontend\\src\\locales\\en\\translation.json",
+      "sv": "src\\frontend\\src\\locales\\sv\\translation.json"
+    }
+  },
+  "languages": {
+    "supported": ["en", "sv"],
+    "default": "en",
+    "fallback": "en",
+    "details": {
+      "en": {
+        "name": "English",
+        "nativeName": "English",
+        "flag": "🇺🇸",
+        "rtl": false
+      },
+      "sv": {
+        "name": "Swedish", 
+        "nativeName": "Svenska",
+        "flag": "🇸🇪",
+        "rtl": false
+      }
+    }
+  },
+  "scanning": {
+    "fileExtensions": [".tsx", ".ts", ".jsx", ".js"],
+    "excludePatterns": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/coverage/**"
+    ],
+    "hardcodedStringPatterns": [
+      "\"([A-Z][a-zA-Z\\s]{3,})\"",
+      "'([A-Z][a-zA-Z\\s]{3,})'",
+      "placeholder=\"([^\"]*)\"",
+      "title=\"([^\"]*)\"",
+      "content=\"([^\"]*)\""
+    ],
+    "skipPatterns": [
+      "^[a-z]+$",
+      "^\\d+$",
+      "^[A-Z_]+$",
+      "^#[a-fA-F0-9]+$",
+      "^\\w+\\.\\w+$",
+      "^https?://",
+      "^\\w+://",
+      "^[a-z-]+$"
+    ]
+  },
+  "validation": {
+    "checkInterpolation": true,
+    "checkEmptyValues": true,
+    "checkMissingKeys": true,
+    "interpolationPattern": "{{(\\w+)}}",
+    "requiredKeys": [
+      "common.loading",
+      "common.error", 
+      "common.success",
+      "actions.save",
+      "actions.cancel"
+    ]
+  },
+  "reporting": {
+    "outputFile": "translation_report.md",
+    "includeHardcodedStrings": true,
+    "includeMissingKeys": true,
+    "includeValidationIssues": true,
+    "includeCodeAnalysis": true,
+    "maxHardcodedStrings": 50
+  },
+  "automation": {
+    "autoGenerateKeys": true,
+    "keyNamingConvention": "camelCase",
+    "autoTranslate": false,
+    "translationService": "manual",
+    "backupTranslations": true
+  }
+}
