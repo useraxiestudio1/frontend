@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { PopoverAnchor } from "@radix-ui/react-popover";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import {
@@ -5,14 +7,12 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+  CommandList} from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
   PopoverContent,
-  PopoverContentWithoutPortal,
-} from "@/components/ui/popover";
+  PopoverContentWithoutPortal} from "@/components/ui/popover";
 import { classNames, cn } from "@/utils/utils";
 
 const CustomInputPopoverObject = ({
@@ -39,19 +39,18 @@ const CustomInputPopoverObject = ({
   optionsButton,
   handleKeyDown,
   showOptions,
-}) => {
+}) =>{
   const PopoverContentInput = editNode
-    ? PopoverContent
+    ? PopoverContent;
     : PopoverContentWithoutPortal;
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e) => {;
+  const { t } = useTranslation();
     onChange && onChange(e.target.value);
   };
 
   return (
-    <Popover modal open={showOptions} onOpenChange={setShowOptions}>
-      <PopoverAnchor>
-        <Input
+    <Popover modal open={showOptions} onOpenChange={setShowOptions}><PopoverAnchor><Input
           id={id}
           ref={refInput}
           type="text"
@@ -84,19 +83,17 @@ const CustomInputPopoverObject = ({
           onChange={handleInputChange}
           onKeyDown={(e) => {
             handleKeyDown(e);
-            if (blurOnEnter && e.key === "Enter") refInput.current?.blur();
+            if (blurOnEnter && e.key === "general.enter") refInput.current?.blur();
           }}
           data-testid={id}
         />
-      </PopoverAnchor>
-      <PopoverContentInput
+      </PopoverAnchor><PopoverContentInput
         className="noflow nowheel nopan nodelete nodrag p-0"
         style={{ minWidth: refInput?.current?.clientWidth ?? "200px" }}
         side="bottom"
         align="center"
-      >
-        <Command
-          filter={(value, search) => {
+      ><Command
+          filter={(value, search) =>{
             if (
               value.toLowerCase().includes(search.toLowerCase()) ||
               value.includes("doNotFilter-")
@@ -104,16 +101,12 @@ const CustomInputPopoverObject = ({
               return 1;
             return 0;
           }}
-        >
-          <CommandInput placeholder={optionsPlaceholder} />
-          <CommandList>
-            <CommandGroup defaultChecked={false}>
-              {options.map((option, index) => (
+        ><CommandInput placeholder={optionsPlaceholder} /><CommandList><CommandGroup defaultChecked={false}>{options.map((option, index) =>(
                 <CommandItem
                   className="group"
                   key={option.id}
                   value={option.id}
-                  onSelect={(currentValue) => {
+                  onSelect={(currentValue) =>{
                     setSelectedOption &&
                       setSelectedOption(
                         currentValue === selectedOption ? "" : currentValue,
@@ -122,47 +115,34 @@ const CustomInputPopoverObject = ({
                       setSelectedOptions(
                         selectedOptions?.includes(currentValue)
                           ? selectedOptions.filter(
-                              (item) => item !== currentValue,
+                              (item) =>item !== currentValue,
                             )
                           : [...selectedOptions, currentValue],
                       );
                     !setSelectedOptions && setShowOptions(false);
                   }}
                 >
-                  <div className="group flex w-full items-center justify-between">
-                    <div className="flex items-center">
-                      <div
+                  <div className="group flex w-full items-center justify-between"><div className="flex items-center"><div
                         className={cn(
                           "relative mr-2 h-4 w-4",
                           selectedOption === option.id ||
                             selectedOptions?.includes(option.id)
                             ? "opacity-100"
                             : "opacity-0",
-                        )}
-                      >
-                        <div className="absolute opacity-100 transition-all group-hover:opacity-0">
-                          <ForwardedIconComponent
-                            name="Check"
+                        )}><div className="absolute opacity-100 transition-all group-hover:opacity-0"><ForwardedIconComponent
+                            name="general.check"
                             className="mr-2 h-4 w-4 text-primary"
                             aria-hidden="true"
                           />
-                        </div>
-                        <div className="absolute opacity-0 transition-all group-hover:opacity-100">
-                          <ForwardedIconComponent
+                        </div><div className="absolute opacity-0 transition-all group-hover:opacity-100"><ForwardedIconComponent
                             name="X"
                             className="mr-2 h-4 w-4 text-status-red"
                             aria-hidden="true"
                           />
                         </div>
-                      </div>
-                      <span data-testid={`option-${index}`}>
+                      </div><span data-testid={`option-${index}`}>
                         {option.name}{" "}
-                      </span>
-
-                      {/* Display the name property of the option */}
-                    </div>
-                    {optionButton && optionButton(option)}
-                  </div>
+                      </span>{/* Display the name property of the option */}</div>{optionButton && optionButton(option)}</div>
                 </CommandItem>
               ))}
               {optionsButton && optionsButton}

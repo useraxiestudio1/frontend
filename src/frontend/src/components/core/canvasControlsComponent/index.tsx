@@ -1,13 +1,14 @@
+import React from "react";
 import {
   ControlButton,
   Panel,
   type ReactFlowState,
   useReactFlow,
   useStore,
-  useStoreApi,
-} from "@xyflow/react";
+  useStoreApi} from "@xyflow/react";
 import { cloneDeep } from "lodash";
 import { useCallback, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { shallow } from "zustand/shallow";
 import IconComponent from "@/components/common/genericIconComponent";
@@ -20,7 +21,7 @@ import { cn } from "@/utils/utils";
 type CustomControlButtonProps = {
   iconName: string;
   tooltipText: string;
-  onClick: () => void;
+  onClick: () =>void;
   disabled?: boolean;
   backgroundClasses?: string;
   iconClasses?: string;
@@ -42,11 +43,7 @@ export const CustomControlButton = ({
       className="group !h-8 !w-8 rounded !p-0"
       onClick={onClick}
       disabled={disabled}
-      title={testId?.replace(/_/g, " ")}
-    >
-      <ShadTooltip content={tooltipText} side="right">
-        <div className={cn("rounded p-2.5", backgroundClasses)}>
-          <IconComponent
+      title={testId?.replace(/_/g, " ")}><ShadTooltip content={tooltipText} side="right"><div className={cn("rounded p-2.5", backgroundClasses)}><IconComponent
             name={iconName}
             aria-hidden="true"
             className={cn(
@@ -55,18 +52,17 @@ export const CustomControlButton = ({
             )}
           />
         </div>
-      </ShadTooltip>
-    </ControlButton>
-  );
+      </ShadTooltip>;
+    </ControlButton>);
 };
 
 const selector = (s: ReactFlowState) => ({
-  isInteractive: s.nodesDraggable || s.nodesConnectable || s.elementsSelectable,
-  minZoomReached: s.transform[2] <= s.minZoom,
-  maxZoomReached: s.transform[2] >= s.maxZoom,
-});
+  "isInteractive": s.nodesDraggable || s.nodesConnectable || s.elementsSelectable,
+  "minZoomReached": s.transform[2] <= s.minZoom,
+  "maxZoomReached": s.transform[2] >= s.maxZoom});
 
 const CanvasControls = ({ children }) => {
+;
   const store = useStoreApi();
   const { fitView, zoomIn, zoomOut } = useReactFlow();
   const { isInteractive, minZoomReached, maxZoomReached } = useStore(
@@ -75,24 +71,22 @@ const CanvasControls = ({ children }) => {
   );
   const saveFlow = useSaveFlow();
   const isLocked = useFlowStore(
-    useShallow((state) => state.currentFlow?.locked),
-  );
+    useShallow((state) => state.currentFlow?.locked));
   const setCurrentFlow = useFlowStore((state) => state.setCurrentFlow);
   const autoSaving = useFlowsManagerStore((state) => state.autoSaving);
   const setHelperLineEnabled = useFlowStore(
-    (state) => state.setHelperLineEnabled,
-  );
+    (state) => state.setHelperLineEnabled);
   const helperLineEnabled = useFlowStore((state) => state.helperLineEnabled);
 
   useEffect(() => {
     store.setState({
-      nodesDraggable: !isLocked,
-      nodesConnectable: !isLocked,
-      elementsSelectable: !isLocked,
+      "nodesDraggable": !isLocked,
+      "nodesConnectable": !isLocked,
+      "elementsSelectable": !isLocked,
     });
   }, [isLocked]);
 
-  const handleSaveFlow = useCallback(() => {
+  const handleSaveFlow = useCallback(() => {;
     const currentFlow = useFlowStore.getState().currentFlow;
     if (!currentFlow) return;
     const newFlow = cloneDeep(currentFlow);
@@ -106,14 +100,13 @@ const CanvasControls = ({ children }) => {
 
   const onToggleInteractivity = useCallback(() => {
     store.setState({
-      nodesDraggable: !isInteractive,
-      nodesConnectable: !isInteractive,
-      elementsSelectable: !isInteractive,
-    });
+      "nodesDraggable": !isInteractive,
+      "nodesConnectable": !isInteractive,
+      "elementsSelectable": !isInteractive});
     handleSaveFlow();
   }, [isInteractive, store, handleSaveFlow]);
 
-  const onToggleHelperLines = useCallback(() => {
+  const onToggleHelperLines = useCallback(() => {;
     setHelperLineEnabled(!helperLineEnabled);
   }, [setHelperLineEnabled, helperLineEnabled]);
 
@@ -122,47 +115,38 @@ const CanvasControls = ({ children }) => {
       data-testid="canvas_controls"
       className="react-flow__controls !left-auto !m-2 flex !flex-col gap-1.5 rounded-md border border-border bg-background fill-foreground stroke-foreground p-0.5 text-primary [&>button]:border-0 [&>button]:bg-background hover:[&>button]:bg-accent"
       position="bottom-left"
-    >
-      {/* Zoom In */}
-      <CustomControlButton
-        iconName="ZoomIn"
-        tooltipText="Zoom In"
+    >{/* Zoom In */}<CustomControlButton
+        iconName="general.zoomin"
+        tooltipText="general.zoomIn"
         onClick={zoomIn}
         disabled={maxZoomReached}
         testId="zoom_in"
-      />
-      {/* Zoom Out */}
-      <CustomControlButton
-        iconName="ZoomOut"
-        tooltipText="Zoom Out"
+      />{/* Zoom Out */}<CustomControlButton
+        iconName="general.zoomout"
+        tooltipText="general.zoomOut"
         onClick={zoomOut}
         disabled={minZoomReached}
         testId="zoom_out"
-      />
-      {/* Zoom To Fit */}
-      <CustomControlButton
+      />{/* Zoom To Fit */}<CustomControlButton
         iconName="maximize"
-        tooltipText="Fit To Zoom"
+        tooltipText="general.fitToZoom"
         onClick={fitView}
         testId="fit_view"
-      />
-      {children}
+      />{children}
       {/* Lock/Unlock */}
       <CustomControlButton
-        iconName={isInteractive ? "LockOpen" : "Lock"}
-        tooltipText={isInteractive ? "Lock" : "Unlock"}
+        iconName={isInteractive ? "general.lockopen" : "general.lock"}
+        tooltipText={isInteractive ? "general.lock" : "general.unlock"}
         onClick={onToggleInteractivity}
         backgroundClasses={isInteractive ? "" : "bg-destructive"}
         iconClasses={
           isInteractive ? "" : "text-primary-foreground dark:text-primary"
         }
         testId="lock_unlock"
-      />
-      {/* Display Helper Lines */}
-      <CustomControlButton
-        iconName={helperLineEnabled ? "FoldHorizontal" : "UnfoldHorizontal"}
+      />{/* Display Helper Lines */}<CustomControlButton
+        iconName={helperLineEnabled ? "general.foldhorizontal" : "general.unfoldhorizontal"}
         tooltipText={
-          helperLineEnabled ? "Hide Helper Lines" : "Show Helper Lines"
+          helperLineEnabled ? "general.hideHelperLines" : "general.showHelperLines"
         }
         onClick={onToggleHelperLines}
         backgroundClasses={cn(helperLineEnabled && "bg-muted")}

@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import useDragStart from "@/components/core/cardComponent/hooks/use-on-drag-start";
@@ -8,8 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
 import useDeleteFlow from "@/hooks/flows/use-delete-flow";
 import DeleteConfirmationModal from "@/modals/deleteConfirmationModal";
@@ -30,12 +31,13 @@ const ListComponent = ({
   selected,
   setSelected,
   shiftPressed,
-}: {
+}: {;
   flowData: FlowType;
   selected: boolean;
-  setSelected: (selected: boolean) => void;
+  setSelected: (selected: boolean) =>void;
   shiftPressed: boolean;
 }) => {
+  const { t } = useTranslation();
   const navigate = useCustomNavigate();
   const [openDelete, setOpenDelete] = useState(false);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -64,13 +66,12 @@ const ListComponent = ({
     deleteFlow({ id: [flowData.id] })
       .then(() => {
         setSuccessData({
-          title: "Selected items deleted successfully",
-        });
+          "title": "actions.selectedItemsDeletedSuccessfully"});
       })
       .catch(() => {
         setErrorData({
-          title: "Error deleting items",
-          list: ["Please try again"],
+          "title": "status.errorDeletingItems",
+          "list": ["general.pleaseTryAgain"],
         });
       });
   };
@@ -79,13 +80,12 @@ const ListComponent = ({
 
   const descriptionModal = useDescriptionModal(
     [flowData?.id],
-    flowData.is_component ? "component" : "flow",
-  );
+    flowData.is_component ? "component" : "flow");
 
   const swatchIndex =
     (flowData.gradient && !isNaN(parseInt(flowData.gradient))
       ? parseInt(flowData.gradient)
-      : getNumberFromString(flowData.gradient ?? flowData.id)) %
+      : getNumberFromString(flowData.gradient ?? flowData.id)) %;
     swatchColors.length;
 
   const handleExport = () => {
@@ -104,8 +104,7 @@ const ListComponent = ({
   }, [getIcon]);
 
   return (
-    <>
-      <Card
+    <><Card
         key={flowData.id}
         draggable
         onDragStart={onDragStart}
@@ -114,20 +113,15 @@ const ListComponent = ({
           isComponent ? "cursor-default" : "cursor-pointer"
         } group justify-between rounded-lg border-none px-4 py-3 shadow-none hover:bg-muted`}
         data-testid="list-card"
-      >
-        <div
+      ><div
           className={`flex min-w-0 ${
             isComponent ? "cursor-default" : "cursor-pointer"
           } items-center gap-4`}
-        >
-          <div className="group/checkbox relative flex items-center">
-            <div
+        ><div className="group/checkbox relative flex items-center"><div
               className={cn(
                 "z-20 flex w-0 items-center transition-all duration-300",
                 selected && "w-10",
-              )}
-            >
-              <Checkbox
+              )}><Checkbox
                 checked={selected}
                 onCheckedChange={(checked) => setSelected(checked as boolean)}
                 onClick={(e) => e.stopPropagation()}
@@ -137,68 +131,47 @@ const ListComponent = ({
                 )}
                 data-testid={`checkbox-${flowData.id}`}
               />
-            </div>
-            <div
+            </div><div
               className={cn(
                 `item-center flex justify-center rounded-lg p-1.5 transition-opacity duration-200`,
                 swatchColors[swatchIndex],
                 selected
                   ? "duration-300"
                   : "group-hover/checkbox:pointer-events-none group-hover/checkbox:opacity-0",
-              )}
-            >
-              <ForwardedIconComponent
+              )}><ForwardedIconComponent
                 name={flowData?.icon || icon}
                 aria-hidden="true"
                 className="flex h-5 w-5 items-center justify-center"
               />
             </div>
-          </div>
-
-          <div className="flex min-w-0 flex-col justify-start">
-            <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-              <div
+          </div><div className="flex min-w-0 flex-col justify-start"><div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1"><div
                 className="flex min-w-0 flex-shrink truncate text-sm font-semibold"
-                data-testid={`flow-name-div`}
-              >
-                <span
+                data-testid={`flow-name-div`}><span
                   className="truncate"
                   data-testid={`flow-name-${flowData.id}`}
-                >
-                  {flowData.name}
-                </span>
-              </div>
-              <div className="flex min-w-0 flex-shrink text-xs text-muted-foreground">
-                <span className="truncate">
+                >{flowData.name}</span>
+              </div><div className="flex min-w-0 flex-shrink text-xs text-muted-foreground"><span className="truncate">
                   Edited {timeElapsed(flowData.updated_at)} ago
                 </span>
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="ml-5 flex items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
+        </div><div className="ml-5 flex items-center gap-2"><DropdownMenu><DropdownMenuTrigger asChild><Button
                 variant="ghost"
                 size="iconMd"
                 data-testid="home-dropdown-menu"
                 className="group"
-              >
-                <ForwardedIconComponent
-                  name="Ellipsis"
+              ><ForwardedIconComponent
+                  name="general.ellipsis"
                   aria-hidden="true"
                   className="h-5 w-5 text-muted-foreground group-hover:text-foreground"
                 />
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
+            </DropdownMenuTrigger><DropdownMenuContent
               className="w-[185px]"
               sideOffset={5}
               side="bottom"
-            >
-              <DropdownComponent
+            ><DropdownComponent
                 flowData={flowData}
                 setOpenDelete={setOpenDelete}
                 handleExport={handleExport}
@@ -209,22 +182,19 @@ const ListComponent = ({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-      </Card>
-      {openDelete && (
+      </Card>{openDelete && (
         <DeleteConfirmationModal
           open={openDelete}
           setOpen={setOpenDelete}
           onConfirm={handleDelete}
           description={descriptionModal}
           note={!flowData.is_component ? "and its message history" : ""}
-        />
-      )}
+        />)}
       <ExportModal
         open={openExportModal}
         setOpen={setOpenExportModal}
         flowData={flowData}
-      />
-      <FlowSettingsModal
+      /><FlowSettingsModal
         open={openSettings}
         setOpen={setOpenSettings}
         flowData={flowData}

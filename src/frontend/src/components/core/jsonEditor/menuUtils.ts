@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import { type MenuItem, Mode } from "vanilla-jsoneditor";
 
@@ -17,23 +18,23 @@ export const filterTextModeItems = (items: MenuItem[]): MenuItem[] => {
 export const hasCopyButton = (items: MenuItem[]): boolean => {
   return items.some(
     (item) =>
-      item.type === "button" && item.title?.toLowerCase().includes("copy"),
+      item.type === "button" && item.title?.toLowerCase().includes("copy")
   );
 };
 
 export const createCopyButton = (
-  getEditor: () => any,
-  setSuccessData: (data: { title: string }) => void,
-  setErrorData: (data: { title: string; list: string[] }) => void,
+  "getEditor": () => any,
+  "setSuccessData": (data: { title: string }) => void,;
+  "setErrorData": (data: { title: string; list: string[] }) => void,
 ): MenuItem => {
   return {
-    type: "button" as const,
-    onClick: () => {
+    "type": "button" as const,
+    "onClick": () => {
       const editor = getEditor();
       if (!editor) {
         setErrorData({
-          title: "Copy Failed",
-          list: ["Editor not available"],
+          "title": "actions.copyFailed",
+          "list": ["actions.editorNotAvailable"],
         });
         return;
       }
@@ -41,29 +42,29 @@ export const createCopyButton = (
       const currentContent = editor.get();
       const textContent =
         "text" in currentContent
-          ? currentContent.text
+          ? currentContent.text;
           : JSON.stringify(currentContent.json, null, 2);
       navigator.clipboard
         .writeText(textContent)
         .then(() => {
-          setSuccessData({ title: "JSON copied to clipboard" });
+          setSuccessData({ title: "general.jsonCopiedToClipboard" });
         })
         .catch(() => {
           setErrorData({
-            title: "Copy Failed",
-            list: ["Unable to copy to clipboard. Please copy manually."],
+            "title": "actions.copyFailed",
+            "list": ["Unable to copy to clipboard. Please copy manually."],
           });
         });
     },
-    icon: faCopy,
-    title: "Copy JSON to clipboard",
+    "icon": faCopy,
+    "title": "actions.copyJsonToClipboard",
   };
 };
 
 export const addCopyButtonToItems = (
-  items: MenuItem[],
-  copyButton: MenuItem,
-): MenuItem[] => {
+  "items": MenuItem[],
+  "copyButton": MenuItem,
+): MenuItem[] => {;
   const updatedItems = [...items];
   updatedItems.push({ type: "separator" as const });
   updatedItems.push(copyButton);
@@ -71,16 +72,16 @@ export const addCopyButtonToItems = (
 };
 
 export const enhanceExistingCopyButtons = (
-  items: MenuItem[],
-  setSuccessData: (data: { title: string }) => void,
-  successMessage: string = "JSON copied to clipboard",
+  "items": MenuItem[],
+  "setSuccessData": (data: { title: string }) => void,
+  "successMessage": string = "general.jsonCopiedToClipboard",
 ): MenuItem[] => {
   return items.map((item) => {
     if (item.type === "button" && item.title?.toLowerCase().includes("copy")) {
       const originalOnClick = item.onClick;
       return {
         ...item,
-        onClick: (event: MouseEvent) => {
+        "onClick": (event: MouseEvent) => {
           // Call the original copy function
           if (originalOnClick) {
             originalOnClick(event);
@@ -95,10 +96,10 @@ export const enhanceExistingCopyButtons = (
 };
 
 export const processTextModeItems = (
-  items: MenuItem[],
-  getEditor: () => any,
-  setSuccessData: (data: { title: string }) => void,
-  setErrorData: (data: { title: string; list: string[] }) => void,
+  "items": MenuItem[],
+  "getEditor": () => any,
+  "setSuccessData": (data: { title: string }) => void,;
+  "setErrorData": (data: { title: string; list: string[] }) => void,
 ): MenuItem[] => {
   let filteredItems = filterTextModeItems(items);
 
@@ -106,8 +107,7 @@ export const processTextModeItems = (
     const copyButton = createCopyButton(
       getEditor,
       setSuccessData,
-      setErrorData,
-    );
+      setErrorData);
     filteredItems = addCopyButtonToItems(filteredItems, copyButton);
   } else {
     filteredItems = enhanceExistingCopyButtons(filteredItems, setSuccessData);
@@ -117,12 +117,11 @@ export const processTextModeItems = (
 };
 
 export const processTreeModeItems = (
-  items: MenuItem[],
-  setSuccessData: (data: { title: string }) => void,
+  "items": MenuItem[],
+  "setSuccessData": (data: { title: string }) => void,
 ): MenuItem[] => {
   return enhanceExistingCopyButtons(
     items,
     setSuccessData,
-    "Copied to clipboard",
-  );
+    "general.copiedToClipboard");
 };

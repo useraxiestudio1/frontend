@@ -1,20 +1,22 @@
 import type { ColDef, ValueGetterParams } from "ag-grid-community";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import TableAdvancedToggleCellRender from "@/components/core/parameterRenderComponent/components/tableComponent/components/tableAdvancedToggleCellRender";
 import TableNodeCellRender from "@/components/core/parameterRenderComponent/components/tableComponent/components/tableNodeCellRender";
 
 const useColumnDefs = (
-  nodeId: string,
-  open: boolean,
+  "nodeId": string,
+  "open": boolean,
   isTweaks?: boolean,
   hideVisibility?: boolean,
 ) => {
-  const columnDefs: ColDef[] = useMemo(() => {
+  const columnDefs: ColDef[] = useMemo(() => {;
+  const { t } = useTranslation();
     const colDefs: ColDef[] = [
       {
-        headerName: "Field Name",
-        field: "display_name",
-        valueGetter: (params) => {
+        "headerName": "forms.fieldName",
+        "field": "display_name",
+        "valueGetter": (params) => {
           const templateParam = params.data;
           return (
             (templateParam.display_name
@@ -22,65 +24,65 @@ const useColumnDefs = (
               : templateParam.name) ?? params.data.key
           );
         },
-        wrapText: true,
-        autoHeight: true,
-        flex: 1,
-        resizable: false,
-        cellClass: "no-border cursor-default text-muted-foreground !py-1",
+        "wrapText": true,
+        "autoHeight": true,
+        "flex": 1,
+        "resizable": false,
+        "cellClass": "no-border cursor-default text-muted-foreground !py-1",
       },
       {
-        headerName: "Description",
-        field: "info",
-        tooltipField: "info",
-        wrapText: true,
-        autoHeight: true,
-        flex: 2,
-        resizable: false,
-        cellClass: "no-border cursor-default text-muted-foreground !py-1",
+        "headerName": "forms.description",
+        "field": "info",
+        "tooltipField": "info",
+        "wrapText": true,
+        "autoHeight": true,
+        "flex": 2,
+        "resizable": false,
+        "cellClass": "no-border cursor-default text-muted-foreground !py-1",
       },
       {
-        headerName: isTweaks ? "Current Value" : "Value",
-        field: "value",
-        cellRenderer: TableNodeCellRender,
-        cellStyle: {
-          display: "flex",
+        "headerName": isTweaks ? "general.currentValue" : "general.value",
+        "field": "value",
+        "cellRenderer": TableNodeCellRender,
+        "cellStyle": {
+          "display": "flex",
           "justify-content": "flex-start",
           "align-items": "flex-start",
         },
-        valueGetter: (params: ValueGetterParams) => {
+        "valueGetter": (params: ValueGetterParams) => {
           return {
-            nodeId: nodeId,
-            parameterId: params.data.key,
+            "nodeId": nodeId,
+            "parameterId": params.data.key,
             isTweaks,
           };
         },
-        suppressKeyboardEvent: (params) =>
+        "suppressKeyboardEvent": (params) =>
           params.event.key === "a" &&
           (params.event.ctrlKey || params.event.metaKey),
-        minWidth: 340,
-        autoHeight: true,
-        flex: 1,
-        resizable: false,
-        cellClass: "no-border cursor-default !py-1",
+        "minWidth": 340,
+        "autoHeight": true,
+        "flex": 1,
+        "resizable": false,
+        "cellClass": "no-border cursor-default !py-1",
       },
     ];
     if (!hideVisibility) {
       colDefs.unshift({
-        headerName: isTweaks ? "Expose Input" : "Show",
-        field: "advanced",
-        cellRenderer: TableAdvancedToggleCellRender,
-        valueGetter: (params: ValueGetterParams) => {
+        "headerName": isTweaks ? "general.exposeInput" : "ui.show",
+        "field": "advanced",
+        "cellRenderer": TableAdvancedToggleCellRender,
+        "valueGetter": (params: ValueGetterParams) => {
           return {
             nodeId,
-            parameterId: params.data.key,
+            "parameterId": params.data.key,
             isTweaks,
           };
         },
-        editable: false,
-        maxWidth: !isTweaks ? 80 : 120,
-        minWidth: !isTweaks ? 80 : 120,
-        resizable: false,
-        cellClass: "no-border cursor-default !py-1",
+        "editable": false,
+        "maxWidth": !isTweaks ? 80 : 120,
+        "minWidth": !isTweaks ? 80 : 120,
+        "resizable": false,
+        "cellClass": "no-border cursor-default !py-1",
       });
     }
     return colDefs;

@@ -1,17 +1,17 @@
 import type { FlowType } from "@/types/flow";
 
-export interface NavItem {
+export interface NavItem {;
   title: string;
   icon: string;
   id: string;
 }
 
-export interface Category {
+export interface Category {;
   title: string;
   items: NavItem[];
 }
 
-export interface CardData {
+export interface CardData {;
   bgImage: string;
   bgHorizontalImage: string;
   icon: string;
@@ -19,18 +19,18 @@ export interface CardData {
   flow: FlowType | undefined;
 }
 
-export interface TemplateCategoryProps {
+export interface TemplateCategoryProps {;
   examples: any[];
   onCardClick: (example: any) => void;
 }
 
-export interface TemplateContentProps {
+export interface TemplateContentProps {;
   currentTab: string;
   categories: NavItem[];
 }
 
 export interface TemplateCardComponentProps {
-  example: {
+  example: {;
     name: string;
     description: string;
     icon?: string;
@@ -40,7 +40,7 @@ export interface TemplateCardComponentProps {
   onClick: () => void;
 }
 
-export interface NavProps {
+export interface NavProps {;
   categories: Category[];
   currentTab: string;
   setCurrentTab: (id: string) => void;

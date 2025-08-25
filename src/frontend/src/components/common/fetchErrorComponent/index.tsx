@@ -1,6 +1,8 @@
+import React from "react";
 import BaseModal from "../../../modals/baseModal";
 import type { fetchErrorComponentType } from "../../../types/components";
 import IconComponent from "../genericIconComponent";
+import { useTranslation } from "react-i18next";
 
 export default function FetchErrorComponent({
   message,
@@ -11,32 +13,23 @@ export default function FetchErrorComponent({
 }: fetchErrorComponentType) {
   const { t } = useTranslation();
   return (
-    <>
-      <BaseModal
+    <><BaseModal
         size="small-h-full"
         open={openModal}
         type="modal"
-        onSubmit={() => {
+        onSubmit={() =>{
           setRetry();
         }}
-      >
-        <BaseModal.Content>
-          <div role="status" className="m-auto flex flex-col items-center">
-            <IconComponent
+      ><BaseModal.Content><div role="status" className="m-auto flex flex-col items-center"><IconComponent
               className={`h-16 w-16`}
-              name="Unplug"
-            ></IconComponent>
-            <br></br>
-            <span className="text-lg text-primary">{message}</span>
-            <span className="text-lg text-primary">{description}</span>
+              name="general.unplug"
+            ></IconComponent><br></br><span className="text-lg text-primary">{message}</span><span className="text-lg text-primary">{description}</span>
           </div>
-        </BaseModal.Content>
-
-        <BaseModal.Footer
+        </BaseModal.Content><BaseModal.Footer
           submit={{
-            label: t("actions.retry"),
-            loading: isLoadingHealth,
-            onClick: () => {
+            "label": "actions.retry",
+            "loading": isLoadingHealth,
+            "onClick": () => {
               setRetry();
             },
           }}

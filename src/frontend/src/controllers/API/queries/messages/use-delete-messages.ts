@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -11,13 +12,12 @@ interface DeleteMessagesParams {
 export const useDeleteMessages: useMutationFunctionType<
   undefined,
   DeleteMessagesParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const deleteMessage = async ({ ids }: DeleteMessagesParams): Promise<any> => {
-    const response = await api.delete(`${getURL("MESSAGES")}`, {
-      data: ids,
-    });
+    const response = await api.delete(`${getURL("general.messages")}`, {
+      "data": ids});
 
     return response.data;
   };
@@ -28,9 +28,9 @@ export const useDeleteMessages: useMutationFunctionType<
     DeleteMessagesParams
   > = mutate(["useDeleteMessages"], deleteMessage, {
     ...options,
-    onSettled: (data, error, variables, context) => {
+    "onSettled": (data, error, variables, context) => {
       queryClient.invalidateQueries({
-        queryKey: ["useGetSessionsFromFlowQuery"],
+        "queryKey": ["useGetSessionsFromFlowQuery"],
       });
       options?.onSettled?.(data, error, variables, context);
     },

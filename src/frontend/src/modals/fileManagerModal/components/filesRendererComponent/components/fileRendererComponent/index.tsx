@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Button } from "@/components/ui/button";
@@ -11,17 +13,17 @@ import { FILE_ICONS } from "@/utils/styleUtils";
 import { cn } from "@/utils/utils";
 import FilesContextMenuComponent from "../../../filesContextMenuComponent";
 
-export default function FileRendererComponent({
-  file,
+export default function FileRendererComponent({ file,
   handleFileSelect,
   selectedFiles,
   handleRemove,
   handleRename,
   index,
   isShiftPressed,
-}: {
+ }: {;
   file: FileType;
-  handleFileSelect?: (path: string) => void;
+  handleFileSelect?: (path: string) {
+  const { t } = useTranslation(); =>void;
   selectedFiles?: string[];
   handleRemove?: (path: string) => void;
   handleRename?: (id: string, name: string) => void;
@@ -33,7 +35,7 @@ export default function FileRendererComponent({
   const [openRename, setOpenRename] = useState(false);
   const [newName, setNewName] = useState(file.name);
 
-  const handleOpenRename = () => {
+  const handleOpenRename = () => {;
     handleRename && setOpenRename(true);
   };
 
@@ -51,17 +53,14 @@ export default function FileRendererComponent({
 
   return (
     <ShadTooltip
-      content={file.disabled ? "Type not supported by component" : ""}
+      content={file.disabled ? "general.typeNotSupportedByComponent" : ""}
       side="bottom"
       align="start"
-    >
-      <div
+    ><div
         className={cn(
           file.disabled ? "cursor-not-allowed" : "",
           isShiftPressed && "select-none",
-        )}
-      >
-        <div
+        )}><div
           key={index}
           className={cn(
             "flex w-full shrink-0 items-center justify-between gap-2 overflow-hidden rounded-lg py-2",
@@ -72,32 +71,25 @@ export default function FileRendererComponent({
           )}
           onClick={handleItemClick}
           data-testid={`file-item-${file.name}`}
-        >
-          <div className="flex w-full items-center gap-4 overflow-hidden">
-            {handleFileSelect && (
+        ><div className="flex w-full items-center gap-4 overflow-hidden">{handleFileSelect && (
               <div
                 className={cn(
                   "flex shrink-0",
                   file.progress !== undefined &&
                     "pointer-events-none cursor-not-allowed",
                 )}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Checkbox
+                onClick={(e) =>{e.stopPropagation()}>}<Checkbox
                   data-testid={`checkbox-${file.name}`}
                   checked={selectedFiles?.includes(file.path)}
                   onCheckedChange={handleItemClick}
                   disabled={file.disabled}
                   className="focus-visible:ring-0"
                 />
-              </div>
-            )}
-            <div className="flex w-full items-center gap-2 overflow-hidden">
-              {file.progress !== undefined && file.progress !== -1 ? (
+              </div>)}
+            <div className="flex w-full items-center gap-2 overflow-hidden">{file.progress !== undefined && file.progress !== -1 ? (
                 <div className="flex h-6 items-center justify-center text-xs font-semibold text-muted-foreground">
                   {Math.round(file.progress * 100)}%
-                </div>
-              ) : (
+                </div>) : (
                 <ForwardedIconComponent
                   name={FILE_ICONS[type]?.icon ?? "File"}
                   className={cn(
@@ -106,12 +98,10 @@ export default function FileRendererComponent({
                       ? "text-placeholder-foreground"
                       : (FILE_ICONS[type]?.color ?? undefined),
                   )}
-                />
-              )}
+                />)}
 
               {openRename ? (
-                <div className="w-full">
-                  <Input
+                <div className="w-full"><Input
                     value={newName}
                     autoFocus
                     onChange={(e) => setNewName(e.target.value)}
@@ -120,7 +110,7 @@ export default function FileRendererComponent({
                       handleRename?.(file.id, newName);
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") {
+                      if (e.key === "general.enter") {
                         setOpenRename(false);
                         handleRename?.(file.id, newName);
                       }
@@ -129,34 +119,23 @@ export default function FileRendererComponent({
                     className="h-6 py-1"
                     data-testid={`rename-input-${file.name}`}
                   />
-                </div>
-              ) : (
+                </div>) : (
                 <span
                   className={cn(
                     "flex items-center gap-2 overflow-hidden text-sm font-medium",
                     file.progress !== undefined &&
                       file.progress === -1 &&
                       "pointer-events-none text-placeholder-foreground",
-                  )}
-                >
-                  <ShadTooltip content={`${file.name}.${type}`} side="bottom">
-                    <span
+                  )}><ShadTooltip content={`${file.name}.${type}`} side="bottom"><span
                       className={cn(
                         "w-full cursor-pointer overflow-hidden truncate",
                         handleRemove && "cursor-default",
-                      )}
-                    >
-                      {file.name}.{type}
+                      )}>{file.name}.{type}
                     </span>
-                  </ShadTooltip>
-                  <span className="shrink-0 text-xs font-normal text-muted-foreground">
-                    {formatFileSize(file.size)}
-                  </span>
-                </span>
-              )}
+                  </ShadTooltip><span className="shrink-0 text-xs font-normal text-muted-foreground">{formatFileSize(file.size)}</span>
+                </span>)}
               {file.progress !== undefined && file.progress === -1 ? (
-                <span className="text-mmd text-primary">
-                  Upload failed,{" "}
+                <span className="text-mmd text-primary">Upload failed,{" "}
                   <span
                     className="cursor-pointer text-accent-pink-foreground underline"
                     onClick={(e) => {
@@ -168,51 +147,43 @@ export default function FileRendererComponent({
                   >
                     try again?
                   </span>
-                </span>
-              ) : (
+                </span>) : (
                 <></>
               )}
             </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {handleRemove ? (
+          </div><div className="flex shrink-0 items-center gap-2">{handleRemove ? (
               <Button
                 size="iconMd"
                 variant="ghost"
                 className="hover:bg-accent"
                 data-testid={`remove-file-button-${file.name}`}
-                onClick={(e) => {
+                onClick={(e) =>{
                   e.stopPropagation();
                   handleRemove?.(file.path);
                 }}
-              >
-                <ForwardedIconComponent
+              ><ForwardedIconComponent
                   name="X"
                   className="h-5 w-5 shrink-0 text-muted-foreground"
                 />
-              </Button>
-            ) : file.progress === undefined ? (
+              </Button>) : file.progress === undefined ? (
               <FilesContextMenuComponent
                 handleRename={handleOpenRename}
                 file={file}
                 simplified
-              >
-                <Button
+              ><Button
                   size="iconMd"
                   data-testid={`context-menu-button-${file.name}`}
                   variant="ghost"
                   className="hover:bg-secondary-foreground/5"
-                  onClick={(e) => {
+                  onClick={(e) =>{
                     e.stopPropagation();
                   }}
-                >
-                  <ForwardedIconComponent
-                    name="EllipsisVertical"
+                ><ForwardedIconComponent
+                    name="general.ellipsisvertical"
                     className="h-5 w-5 shrink-0"
                   />
                 </Button>
-              </FilesContextMenuComponent>
-            ) : (
+              </FilesContextMenuComponent>) : (
               <></>
             )}
           </div>

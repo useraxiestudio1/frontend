@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import useFlowStore from "@/stores/flowStore";
 import type { useQueryFunctionType } from "../../../../types/api";
@@ -16,10 +17,11 @@ interface SessionsResponse {
 export const useGetSessionsFromFlowQuery: useQueryFunctionType<
   SessionsQueryParams,
   SessionsResponse
-> = ({ id }, options) => {
+> = ({ id }, options) => {;
   const { query } = UseRequestProcessor();
 
-  const getSessionsFn = async (id?: string) => {
+  const getSessionsFn = async (id?: string) => {;
+  const { t } = useTranslation();
     const isPlaygroundPage = useFlowStore.getState().playgroundPage;
     const config = {};
     if (id) {
@@ -27,13 +29,13 @@ export const useGetSessionsFromFlowQuery: useQueryFunctionType<
     }
 
     if (!isPlaygroundPage) {
-      return await api.get<string[]>(`${getURL("MESSAGES")}/sessions`, config);
+      return await api.get<string[]>(`${getURL("general.messages")}/sessions`, config);
     } else {
       // For playground mode, get sessions from sessionStorage
       const data = JSON.parse(window.sessionStorage.getItem(id ?? "") || "[]");
       // Extract unique session IDs from stored messages
       const sessionIdsSet = new Set(
-        data.map((msg: any) => msg.session_id).filter(Boolean),
+        data.map((msg: any) => msg.session_id).filter(Boolean)
       );
       const sessionIds = Array.from(sessionIdsSet);
 
@@ -43,12 +45,12 @@ export const useGetSessionsFromFlowQuery: useQueryFunctionType<
       }
 
       return {
-        data: sessionIds,
+        "data": sessionIds,
       };
     }
   };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
     const response = await getSessionsFn(id);
     return { sessions: response.data };
   };
@@ -57,10 +59,9 @@ export const useGetSessionsFromFlowQuery: useQueryFunctionType<
     ["useGetSessionsFromFlowQuery", { id }],
     responseFn,
     {
-      placeholderData: keepPreviousData,
+      "placeholderData": keepPreviousData,
       ...options,
-    },
-  );
+    });
 
   return queryResult;
 };

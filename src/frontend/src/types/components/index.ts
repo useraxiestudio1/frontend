@@ -1,22 +1,21 @@
 import type { ReactFlowJsonObject } from "@xyflow/react";
 import type { ReactElement, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { handleOnNewValueType } from "@/CustomNodes/hooks/use-handle-new-value";
 import type { InputOutput } from "../../constants/enums";
 import type {
   APIClassType,
   APITemplateType,
   InputFieldType,
-  OutputFieldProxyType,
-} from "../api";
+  OutputFieldProxyType} from "../api";
 import type { ChatMessageType } from "../chat";
 import type { sourceHandleType, targetHandleType } from "./../flow/index";
 import type {
   AllNodeType,
   FlowStyleType,
   FlowType,
-  NodeDataType,
-} from "../flow/index";
-export type InputComponentType = {
+  NodeDataType} from "../flow/index";
+export type InputComponentType = {;
   name?: string;
   autoFocus?: boolean;
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
@@ -52,17 +51,17 @@ export type InputComponentType = {
   blockAddNewGlobalVariable?: boolean;
   hasRefreshButton?: boolean;
 };
-export type DropDownComponent = {
+export type DropDownComponent = {;
   disabled?: boolean;
   isLoading?: boolean;
   value: string;
   combobox?: boolean;
   nodeId: string;
   nodeClass: APIClassType;
-  handleNodeClass: (value: any, code?: string, type?: string) => void;
+  "handleNodeClass": (value: any, code?: string, type?: string) => void;
   options: string[];
   optionsMetaData?: any[];
-  onSelect: (value: string, dbValue?: boolean, snapshot?: boolean) => void;
+  "onSelect": (value: string, dbValue?: boolean, snapshot?: boolean) => void;
   editNode?: boolean;
   id?: string;
   children?: ReactNode;
@@ -70,7 +69,7 @@ export type DropDownComponent = {
   dialogInputs?: any;
   toggle?: boolean;
 };
-export type ParameterComponentType = {
+export type ParameterComponentType = {;
   selected?: boolean;
   data: NodeDataType;
   title: string;
@@ -93,7 +92,7 @@ export type ParameterComponentType = {
   outputProxy?: OutputFieldProxyType;
 };
 
-export type NodeOutputFieldComponentType = {
+export type NodeOutputFieldComponentType = {;
   selected: boolean;
   data: NodeDataType;
   title: string;
@@ -114,7 +113,7 @@ export type NodeOutputFieldComponentType = {
   handleSelectOutput?: (output: any) => void;
 };
 
-export type NodeInputFieldComponentType = {
+export type NodeInputFieldComponentType = {;
   id: targetHandleType;
   data: NodeDataType;
   tooltipTitle: string | undefined;
@@ -126,19 +125,19 @@ export type NodeInputFieldComponentType = {
   optionalHandle: Array<string> | undefined | null;
   lastInput?: boolean;
   info: string;
-  proxy: { field: string; id: string } | undefined;
+  "proxy": { field: string; id: string } | undefined;
   showNode: boolean;
   colorName?: string[];
   isToolMode?: boolean;
 };
 
-export type IOJSONInputComponentType = {
+export type IOJSONInputComponentType = {;
   value: any;
   onChange: (value) => void;
   left?: boolean;
   output?: boolean;
 };
-export type outputComponentType = {
+export type outputComponentType = {;
   types: string[];
   selected: string;
   nodeId: string;
@@ -152,11 +151,11 @@ export type outputComponentType = {
   outputName?: string;
 };
 
-export type DisclosureComponentType = {
+export type DisclosureComponentType = {;
   children: ReactNode;
   defaultOpen: boolean;
   isChild?: boolean;
-  button: {
+  "button": {
     title: string;
     icon: string;
     buttons?: {
@@ -169,26 +168,26 @@ export type DisclosureComponentType = {
   testId?: string;
 };
 
-export type RangeSpecType = {
+export type RangeSpecType = {;
   min: number;
   max: number;
   step: number;
 };
 
-export type IntComponentType = {
+export type IntComponentType = {;
   value: number;
   disabled?: boolean;
   rangeSpec: RangeSpecType;
-  onChange: (value: number, dbValue?: boolean, skipSnapshot?: boolean) => void;
+  "onChange": (value: number, dbValue?: boolean, skipSnapshot?: boolean) => void;
   editNode?: boolean;
   id?: string;
 };
 
-export type FloatComponentType = {
+export type FloatComponentType = {;
   value: string;
   disabled?: boolean;
-  onChange: (
-    value: string | number,
+  "onChange": (
+    "value": string | number,
     dbValue?: boolean,
     skipSnapshot?: boolean,
   ) => void;
@@ -197,7 +196,7 @@ export type FloatComponentType = {
   id?: string;
 };
 
-export type SliderComponentType = {
+export type SliderComponentType = {;
   value: string;
   disabled?: boolean;
   rangeSpec: RangeSpecType;
@@ -215,7 +214,7 @@ export type SliderComponentType = {
   sliderInput?: boolean;
 };
 
-export type FilePreviewType = {
+export type FilePreviewType = {;
   loading: boolean;
   file: File;
   error: boolean;
@@ -223,7 +222,7 @@ export type FilePreviewType = {
   path?: string;
 };
 
-export type TooltipComponentType = {
+export type TooltipComponentType = {;
   children: ReactElement;
   title: string | ReactElement;
   placement?:
@@ -241,13 +240,13 @@ export type TooltipComponentType = {
     | "top";
 };
 
-export type ProgressBarType = {
+export type ProgressBarType = {;
   children?: ReactElement;
   value?: number;
   max?: number;
 };
 
-export type AccordionComponentType = {
+export type AccordionComponentType = {;
   children?: ReactElement;
   open?: string[];
   trigger?: string | ReactElement;
@@ -259,14 +258,14 @@ export type AccordionComponentType = {
 };
 export type Side = "top" | "right" | "bottom" | "left";
 
-export type ShadTooltipProps = {
+export type ShadTooltipProps = {;
   delayDuration?: number;
   side?: Side;
   content: ReactNode;
   children: ReactNode;
   style?: string;
 };
-export type ShadToolTipType = {
+export type ShadToolTipType = {;
   open?: boolean;
   setOpen?: (open: boolean) => void;
   content?: ReactNode | null;
@@ -279,7 +278,7 @@ export type ShadToolTipType = {
   avoidCollisions?: boolean;
 };
 
-export type TextHighlightType = {
+export type TextHighlightType = {;
   value?: string;
   side?: "top" | "right" | "bottom" | "left";
   asChild?: boolean;
@@ -287,11 +286,11 @@ export type TextHighlightType = {
   delayDuration?: number;
 };
 
-export interface IVarHighlightType {
+export interface IVarHighlightType {;
   name: string;
 }
 
-export type IconComponentProps = {
+export type IconComponentProps = {;
   name: string;
   className?: string;
   iconColor?: string;
@@ -303,7 +302,7 @@ export type IconComponentProps = {
   dataTestId?: string;
 };
 
-export type InputProps = {
+export type InputProps = {;
   name: string | null;
   description: string | null;
   endpointName?: string | null;
@@ -316,7 +315,7 @@ export type InputProps = {
   invalidNameList?: string[];
 };
 
-export type TooltipProps = {
+export type TooltipProps = {;
   selector: string;
   content?: string;
   disabled?: boolean;
@@ -328,25 +327,25 @@ export type TooltipProps = {
   delayShow?: number;
 };
 
-export type LoadingComponentProps = {
+export type LoadingComponentProps = {;
   remSize: number;
 };
 
-export type ContentProps = {
+export type ContentProps = {;
   children: ReactNode;
 };
 export type HeaderProps = { children: ReactNode; description: string };
-export type TriggerProps = {
+export type TriggerProps = {;
   children: ReactNode;
   tooltipContent?: ReactNode;
   side?: "top" | "right" | "bottom" | "left";
 };
 
-export interface languageMap {
+export interface languageMap {;
   [key: string]: string | undefined;
 }
 
-export type signUpInputStateType = {
+export type signUpInputStateType = {;
   password: string;
   cnfPassword: string;
   username: string;
@@ -354,22 +353,22 @@ export type signUpInputStateType = {
 };
 
 export type inputHandlerEventType = {
-  target: {
+  target: {;
     value: string | boolean;
     name: string;
   };
 };
-export type PaginatorComponentType = {
+export type PaginatorComponentType = {;
   pageSize: number;
   pageIndex: number;
   rowsCount?: number[];
   totalRowsCount: number;
-  paginate: (pageIndex: number, pageSize: number) => void;
+  "paginate": (pageIndex: number, pageSize: number) => void;
   pages?: number;
   isComponent?: boolean;
 };
 
-export type ConfirmationModalType = {
+export type ConfirmationModalType = {;
   onCancel?: () => void;
   title: string;
   titleHeader?: string;
@@ -379,8 +378,7 @@ export type ConfirmationModalType = {
   loading?: boolean;
   cancelText?: string;
   confirmationText?: string;
-  children:
-    | [React.ReactElement<ContentProps>, React.ReactElement<TriggerProps>]
+  "children": | [React.ReactElement<ContentProps>, React.ReactElement<TriggerProps>]
     | React.ReactElement<ContentProps>;
   icon?: string;
   data?: any;
@@ -400,7 +398,7 @@ export type ConfirmationModalType = {
   onEscapeKeyDown?: (e: KeyboardEvent) => void;
 };
 
-export type UserManagementType = {
+export type UserManagementType = {;
   title: string;
   titleHeader: string;
   cancelText: string;
@@ -410,15 +408,15 @@ export type UserManagementType = {
   data?: any;
   index?: number;
   asChild?: boolean;
-  onConfirm: (index, data) => void;
+  "onConfirm": (index, data) => void;
 };
 
-export type loginInputStateType = {
+export type loginInputStateType = {;
   username: string;
   password: string;
 };
 
-export type patchUserInputStateType = {
+export type patchUserInputStateType = {;
   password: string;
   cnfPassword: string;
   profilePicture: string;
@@ -426,7 +424,7 @@ export type patchUserInputStateType = {
   gradient?: any;
 };
 
-export type UserInputType = {
+export type UserInputType = {;
   username: string;
   email: string;  // Required for trial abuse prevention
   password: string;
@@ -437,7 +435,7 @@ export type UserInputType = {
   updated_at?: string;
 };
 
-export type ApiKeyType = {
+export type ApiKeyType = {;
   children: ReactElement;
   data?: any;
   onCloseModal?: () => void;
@@ -465,46 +463,46 @@ export type ApiKeyType = {
   };
 };
 
-export type StoreApiKeyType = {
+export type StoreApiKeyType = {;
   children: ReactElement;
   disabled?: boolean;
 };
-export type groupedObjType = {
+export type groupedObjType = {;
   family: string;
   type: string;
   display_name?: string;
 };
 
-export type nodeGroupedObjType = {
+export type nodeGroupedObjType = {;
   displayName: string;
   node: string[] | string;
 };
 
 export type tweakType = Array<{
-  [key: string]: {
+  [key: string]: {;
     [char: string]: string;
   } & FlowStyleType;
 }>;
 
 export type uniqueTweakType = {
-  [key: string]: {
+  [key: string]: {;
     [char: string]: string;
   } & FlowStyleType;
 };
 
 export type apiModalTweakType = {
-  current: Array<{
-    [key: string]: {
+  "current": Array<{
+    [key: string]: {;
       [char: string]: string | number;
     };
   }>;
 };
 
 export type nodeToolbarType = {
-  data: {
+  data: {;
     id: string;
     type: string;
-    node: {
+    "node": {
       base_classes: string[];
       description: string;
       display_name: string;
@@ -518,14 +516,14 @@ export type nodeToolbarType = {
   openPopUp: (element: JSX.Element) => JSX.Element;
 };
 
-export type chatTriggerPropType = {
+export type chatTriggerPropType = {;
   open: boolean;
   isBuilt: boolean;
   canOpen: boolean;
   setOpen: (can: boolean) => void;
 };
 
-export type headerFlowsType = {
+export type headerFlowsType = {;
   data: ReactFlowJsonObject | null;
   description: string;
   id: string;
@@ -533,17 +531,17 @@ export type headerFlowsType = {
   style?: FlowStyleType;
 };
 
-export type ChatInputType = {
+export type ChatInputType = {;
   isDragging: boolean;
   files: FilePreviewType[];
-  setFiles: (
-    files: FilePreviewType[] | ((prev: FilePreviewType[]) => FilePreviewType[]),
+  "setFiles": (
+    "files": FilePreviewType[] | ((prev: FilePreviewType[]) => FilePreviewType[]),
   ) => void;
-  inputRef: {
+  "inputRef": {
     current: any;
   };
   noInput: boolean;
-  sendMessage: ({
+  "sendMessage": ({
     repeat,
     files,
   }: {
@@ -553,7 +551,7 @@ export type ChatInputType = {
   playgroundPage: boolean;
 };
 
-export type editNodeToggleType = {
+export type editNodeToggleType = {;
   advanced?: boolean;
   info?: string;
   list: boolean;
@@ -566,19 +564,19 @@ export type editNodeToggleType = {
   type: string;
 };
 
-export interface Props {
+export interface Props {;
   language: string;
   value: string;
 }
 
-export type fileCardPropsType = {
+export type fileCardPropsType = {;
   fileName: string;
   path: string;
   fileType: string;
   showFile?: boolean;
 };
 
-export type nodeToolbarPropsType = {
+export type nodeToolbarPropsType = {;
   data: NodeDataType;
   deleteNode: (idx: string) => void;
   setShowNode: (boolean: any) => void;
@@ -595,34 +593,34 @@ export type nodeToolbarPropsType = {
   setOpenShowMoreOptions?: (open: boolean) => void;
 };
 
-export type parsedDataType = {
+export type parsedDataType = {;
   id: string;
   params: string;
   progress: number;
   valid: boolean;
 };
 
-export type SanitizedHTMLWrapperType = {
+export type SanitizedHTMLWrapperType = {;
   content: string;
   suppressWarning?: boolean;
 };
 
-export type iconsType = {
+export type iconsType = {;
   [key: string]: React.ElementType;
 };
 
-export type modalHeaderType = {
+export type modalHeaderType = {;
   children: ReactNode;
   description?: string | JSX.Element | null;
   clampDescription?: number;
 };
 
-export type codeAreaModalPropsType = {
+export type codeAreaModalPropsType = {;
   setValue: (value: string) => void;
   setOpenModal?: (bool: boolean) => void;
   value: string;
   nodeClass: APIClassType | undefined;
-  setNodeClass: (Class: APIClassType, type: string) => void | undefined;
+  "setNodeClass": (Class: APIClassType, type: string) => void | undefined;
   children: ReactNode;
   dynamic?: boolean;
   readonly?: boolean;
@@ -631,19 +629,19 @@ export type codeAreaModalPropsType = {
   componentId?: string;
 };
 
-export type chatMessagePropsType = {
+export type chatMessagePropsType = {;
   chat: ChatMessageType;
   lastMessage: boolean;
-  updateChat: (
-    chat: ChatMessageType,
-    message: string,
+  "updateChat": (
+    "chat": ChatMessageType,
+    "message": string,
     stream_url?: string,
   ) => void;
   closeChat?: () => void;
   playgroundPage?: boolean;
 };
 
-export type genericModalPropsType = {
+export type genericModalPropsType = {;
   field_name?: string;
   setValue: (value: string) => void;
   value: string;
@@ -660,7 +658,7 @@ export type genericModalPropsType = {
   changeVisibility?: () => void;
 };
 
-export type PromptModalType = {
+export type PromptModalType = {;
   field_name?: string;
   setValue: (value: string) => void;
   value: string;
@@ -672,7 +670,7 @@ export type PromptModalType = {
   readonly?: boolean;
 };
 
-export type textModalPropsType = {
+export type textModalPropsType = {;
   setValue: (value: string) => void;
   value: string;
   disabled?: boolean;
@@ -685,11 +683,11 @@ export type textModalPropsType = {
   onCloseModal?: () => void;
 };
 
-export interface ToolsModalProps {
+export interface ToolsModalProps {;
   open: boolean;
   setOpen: (open: boolean) => void;
   description: string;
-  rows: {
+  "rows": {
     name: string;
     tags: string[];
     description: string;
@@ -699,7 +697,7 @@ export interface ToolsModalProps {
   title: string;
   icon: string;
 }
-export type queryModalPropsType = {
+export type queryModalPropsType = {;
   setValue: (value: string) => void;
   value: string;
   title: string;
@@ -711,12 +709,12 @@ export type queryModalPropsType = {
   setOpen?: (open: boolean) => void;
 };
 
-export type newFlowModalPropsType = {
+export type newFlowModalPropsType = {;
   open: boolean;
   setOpen: (open: boolean) => void;
 };
 
-export type IOModalPropsType = {
+export type IOModalPropsType = {;
   children: JSX.Element;
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -727,7 +725,7 @@ export type IOModalPropsType = {
   playgroundPage?: boolean;
 };
 
-export type buttonBoxPropsType = {
+export type buttonBoxPropsType = {;
   onClick: () => void;
   title: string;
   description: string;
@@ -738,23 +736,23 @@ export type buttonBoxPropsType = {
   size: "small" | "medium" | "big";
 };
 
-export type FlowSettingsPropsType = {
+export type FlowSettingsPropsType = {;
   open: boolean;
   setOpen: (open: boolean) => void;
   flowData?: FlowType;
 };
 
-export type groupDataType = {
+export type groupDataType = {;
   [char: string]: string;
 };
 
-export type cardComponentPropsType = {
+export type cardComponentPropsType = {;
   data: FlowType;
   onDelete?: () => void;
   button?: JSX.Element;
 };
 
-export type tabsArrayType = {
+export type tabsArrayType = {;
   code: string;
   image: string;
   language: string;
@@ -764,7 +762,7 @@ export type tabsArrayType = {
   hasTweaks?: boolean;
 };
 
-export type codeTabsPropsType = {
+export type codeTabsPropsType = {;
   open?: boolean;
   tabs: tabsArrayType[];
   activeTab: string;
@@ -776,18 +774,18 @@ export type codeTabsPropsType = {
 };
 
 export type crashComponentPropsType = {
-  error: {
+  error: {;
     message: string;
     stack: string;
   };
   resetErrorBoundary: (args) => void;
 };
 
-export type Log = {
+export type Log = {;
   message: string;
 };
 
-export type validationStatusType = {
+export type validationStatusType = {;
   id: string;
   data: object | any;
   outputs: Log[];
@@ -796,7 +794,7 @@ export type validationStatusType = {
   duration?: string;
 };
 
-export type ApiKey = {
+export type ApiKey = {;
   id: string;
   api_key: string;
   name: string;
@@ -804,7 +802,7 @@ export type ApiKey = {
   last_used_at: string;
   total_uses: number;
 };
-export type fetchErrorComponentType = {
+export type fetchErrorComponentType = {;
   message: string;
   description: string;
   openModal?: boolean;
@@ -812,16 +810,16 @@ export type fetchErrorComponentType = {
   isLoadingHealth: boolean;
 };
 
-export type dropdownButtonPropsType = {
+export type dropdownButtonPropsType = {;
   firstButtonName: string;
   onFirstBtnClick: () => void;
-  options: Array<{ name: string; onBtnClick: () => void }>;
+  "options": Array<{ name: string; onBtnClick: () => void }>;
   plusButton?: boolean;
   dropdownOptions?: boolean;
   isFetchingFolders?: boolean;
 };
 
-export type IOFieldViewProps = {
+export type IOFieldViewProps = {;
   type: InputOutput;
   fieldType: string;
   fieldId: string;
@@ -830,9 +828,9 @@ export type IOFieldViewProps = {
 
 export type UndrawCardComponentProps = { flow: FlowType };
 
-export type chatViewProps = {
+export type chatViewProps = {;
   sidebarOpen: boolean;
-  sendMessage: ({
+  "sendMessage": ({
     repeat,
     files,
   }: {
@@ -845,12 +843,12 @@ export type chatViewProps = {
   playgroundPage?: boolean;
 };
 
-export type IOFileInputProps = {
+export type IOFileInputProps = {;
   field: InputFieldType;
-  updateValue: (e: any, type: string) => void;
+  "updateValue": (e: any, type: string) => void;
 };
 
-export type toolbarSelectItemProps = {
+export type toolbarSelectItemProps = {;
   value: string;
   icon: string;
   style?: string;
@@ -859,12 +857,12 @@ export type toolbarSelectItemProps = {
   shortcut: string;
 };
 
-export type clearChatPropsType = {
+export type clearChatPropsType = {;
   setChatHistory: (chatHistory: ChatMessageType) => void;
   method: string;
 };
 
-export type handleSelectPropsType = {
+export type handleSelectPropsType = {;
   event: string;
   setChatHistory: (chatHistory: ChatMessageType) => void;
 };

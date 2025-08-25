@@ -1,3 +1,4 @@
+import React from "react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import CardsWrapComponent from "@/components/core/cardsWrapComponent";
 import { Button } from "@/components/ui/button";
@@ -6,88 +7,55 @@ import useFileDrop from "../../hooks/use-on-file-drop";
 import { useTranslation } from 'react-i18next';
 
 type EmptyPageProps = {
-  setOpenModal: (open: boolean) => void;
+  setOpenModal: (open: boolean) =>void;
 };
 
 export const EmptyPage = ({ setOpenModal }: EmptyPageProps) => {
-  const { t } = useTranslation();
-  const folders = useFolderStore((state) => state.folders);
+;
+  const folders = useFolderStore((state) =>state.folders);
   const handleFileDrop = useFileDrop(undefined);
 
   return (
     <CardsWrapComponent
-      dragMessage={t('emptyPage.dragMessage')}
-      onFileDrop={handleFileDrop}
-    >
-      <div className="m-0 h-full w-full bg-gradient-to-br from-background via-background to-muted/20 p-0">
-        <div className="text-container">
-          <div className="relative z-20 flex w-full flex-col items-center justify-center gap-8">
-            <div className="flex flex-col items-center gap-6">
-              <div className="rounded-2xl bg-card/60 backdrop-blur-sm border border-border/30 p-4 shadow-lg">
-                <img
+      dragMessage={'emptyPage.dragMessage'}
+      onFileDrop={handleFileDrop}><div className="m-0 h-full w-full bg-gradient-to-br from-background via-background to-muted/20 p-0"><div className="text-container"><div className="relative z-20 flex w-full flex-col items-center justify-center gap-8"><div className="flex flex-col items-center gap-6"><div className="rounded-2xl bg-card/60 backdrop-blur-sm border border-border/30 p-4 shadow-lg"><img
                   src="/logo192.png"
-                  alt="Axie Studio Logo"
+                  alt="general.axieStudioLogo"
                   className="h-8 w-8 object-contain rounded"
                 />
-              </div>
-              <div className="text-center space-y-3">
-                <h1
+              </div><div className="text-center space-y-3"><h1
                   className="text-3xl font-light text-foreground tracking-tight"
                   data-testid="mainpage_title"
-                >
-                  {folders?.length > 1 ? t('emptyPage.emptyProjectTitle') : t('emptyPage.welcomeTitle')}
-                </h1>
-                <p
+                >{folders?.length > 1 ? 'emptyPage.emptyProjectTitle' : 'emptyPage.welcomeTitle'}</h1><p
                   data-testid="empty-project-description"
                   className="text-base text-muted-foreground max-w-md"
-                >
-                  {t('emptyPage.description')}
-                </p>
+                >{'emptyPage.description'}</p>
               </div>
-            </div>
-            <Button
+            </div><Button
               onClick={() => setOpenModal(true)}
               id="new-project-btn"
               data-testid="new_project_btn_empty_page"
               className="h-12 px-8 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all duration-200"
-            >
-              {t('emptyPage.createNewFlow')}
-            </Button>
+            >{'emptyPage.createNewFlow'}</Button>
           </div>
-        </div>
-        <div className="gradient-bg">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-            <defs>
-              <filter id="lf-balls">
-                <feGaussianBlur
+        </div><div className="gradient-bg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><filter id="lf-balls"><feGaussianBlur
                   in="turbulence"
                   stdDeviation="10"
                   result="blur"
-                />
-                <feColorMatrix
+                /><feColorMatrix
                   in="blur"
                   type="matrix"
                   values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
                   result="color-matrix"
-                />
-                <feBlend in="SourceGraphic" in2="color-matrix" mode="normal" />
-              </filter>
-              <filter id="lf-noise">
-                <feTurbulence
+                /><feBlend in="general.sourcegraphic" in2="color-matrix" mode="normal" />
+              </filter><filter id="lf-noise"><feTurbulence
                   type="fractalNoise"
                   baseFrequency="0.65"
                   stitchTiles="stitch"
                 />
               </filter>
             </defs>
-          </svg>
-          <div className="gradients-container">
-            <div className="g1" />
-            <div className="g2" />
-            <div className="g3" />
-            <div className="g4" />
-            <div className="g5" />
-            <div className="g6" />
+          </svg><div className="gradients-container"><div className="g1" /><div className="g2" /><div className="g3" /><div className="g4" /><div className="g5" /><div className="g6" />
           </div>
         </div>
       </div>

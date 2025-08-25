@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import IconComponent from "../../components/common/genericIconComponent";
 import { Button } from "../../components/ui/button";
 import { Textarea } from "../../components/ui/textarea";
 import {
   EDIT_TEXT_PLACEHOLDER,
-  TEXT_DIALOG_TITLE,
-} from "../../constants/constants";
+  TEXT_DIALOG_TITLE} from "../../constants/constants";
 import type { textModalPropsType } from "../../types/components";
 import { handleKeyDown } from "../../utils/reactflowUtils";
 import { classNames } from "../../utils/utils";
 import BaseModal from "../baseModal";
 
-export default function ComponentTextModal({
-  value,
+export default function ComponentTextModal({ value,
   setValue,
   children,
   disabled,
@@ -20,7 +20,7 @@ export default function ComponentTextModal({
   password,
   changeVisibility,
   onCloseModal,
-}: textModalPropsType): JSX.Element {
+ }: textModalPropsType) {
   const [modalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState(value);
 
@@ -37,45 +37,29 @@ export default function ComponentTextModal({
 
   return (
     <BaseModal
-      onChangeOpenModal={(open) => {}}
+      onChangeOpenModal={(open) =>{}}
       open={modalOpen}
       setOpen={setModalOpen}
       size="x-large"
-    >
-      <BaseModal.Trigger disable={disabled} asChild>
-        {children}
-      </BaseModal.Trigger>
-      <BaseModal.Header>
-        <div className="flex w-full items-start gap-3">
-          <div className="flex">
-            <IconComponent
-              name={"FileText"}
+    ><BaseModal.Trigger disable={disabled} asChild>{children}</BaseModal.Trigger><BaseModal.Header><div className="flex w-full items-start gap-3"><div className="flex"><IconComponent
+              name={"general.filetext"}
               className="h-6 w-6 pr-1 text-primary"
               aria-hidden="true"
-            />
-            <span className="pl-2" data-testid="modal-title">
-              {TEXT_DIALOG_TITLE}
-            </span>
-          </div>
-          {password !== undefined && (
-            <div>
-              <button
-                onClick={() => {
+            /><span className="pl-2" data-testid="modal-title">{TEXT_DIALOG_TITLE}</span>
+          </div>{password !== undefined && (
+            <div><button
+                onClick={() =>{
                   if (changeVisibility) changeVisibility();
                 }}
-              >
-                <IconComponent
-                  name={password ? "Eye" : "EyeOff"}
+              ><IconComponent
+                  name={password ? "Eye" : "general.eyeoff"}
                   className="h-6 w-6 cursor-pointer text-primary"
                 />
               </button>
             </div>
           )}
         </div>
-      </BaseModal.Header>
-      <BaseModal.Content overflowHidden>
-        <div className={classNames("flex h-full w-full rounded-lg border")}>
-          <Textarea
+      </BaseModal.Header><BaseModal.Content overflowHidden><div className={classNames("flex h-full w-full rounded-lg border")}><Textarea
             password={password}
             ref={textRef}
             className="form-input h-full w-full resize-none overflow-auto rounded-lg focus-visible:ring-1"
@@ -92,10 +76,7 @@ export default function ComponentTextModal({
             data-testid={"text-area-modal"}
           />
         </div>
-      </BaseModal.Content>
-      <BaseModal.Footer>
-        <div className="flex w-full shrink-0 items-end justify-end">
-          <Button
+      </BaseModal.Content><BaseModal.Footer><div className="flex w-full shrink-0 items-end justify-end"><Button
             data-testid="genericModalBtnSave"
             id="genericModalBtnSave"
             disabled={readonly}

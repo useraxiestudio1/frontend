@@ -11,13 +11,12 @@ interface IDeleteFile {
 export const useDeleteFileV2: useMutationFunctionType<IDeleteFile, void> = (
   params,
   options?,
-) => {
+) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const deleteFileFn = async (): Promise<any> => {
     const response = await api.delete<any>(
-      `${getURL("FILE_MANAGEMENT", { id: params.id }, true)}`,
-    );
+      `${getURL("FILE_MANAGEMENT", { id: params.id }, true)}`);
 
     return response.data;
   };
@@ -26,9 +25,9 @@ export const useDeleteFileV2: useMutationFunctionType<IDeleteFile, void> = (
     ["useDeleteFileV2"],
     deleteFileFn,
     {
-      onSettled: (data, error, variables, context) => {
+      "onSettled": (data, error, variables, context) => {
         queryClient.invalidateQueries({
-          queryKey: ["useGetFilesV2"],
+          "queryKey": ["useGetFilesV2"],
         });
         options?.onSettled?.(data, error, variables, context);
       },

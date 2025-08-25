@@ -1,31 +1,29 @@
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useGetHealthQuery } from "@/controllers/API/queries/health";
 import useFlowStore from "@/stores/flowStore";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { useUtilityStore } from "@/stores/utilityStore";
 
 export function useHealthCheck() {
-  const healthCheckMaxRetries = useFlowsManagerStore(
-    (state) => state.healthCheckMaxRetries,
-  );
+  const healthCheckMaxRetries = useFlowsManagerStore(;
+    (state) => state.healthCheckMaxRetries);
 
   const healthCheckTimeout = useUtilityStore(
-    (state) => state.healthCheckTimeout,
-  );
+    (state) => state.healthCheckTimeout);
 
   const isMutating = useIsMutating();
   const isFetching = useIsFetching({
-    predicate: (query) => query.queryKey[0] !== "useGetHealthQuery",
-  });
+    "predicate": (query) => query.queryKey[0] !== "useGetHealthQuery"});
   const isBuilding = useFlowStore((state) => state.isBuilding);
 
   const disabled = isMutating || isFetching || isBuilding;
 
   const {
-    isFetching: fetchingHealth,
-    isError: isErrorHealth,
+    "isFetching": fetchingHealth,
+    "isError": isErrorHealth,
     error,
     refetch,
   } = useGetHealthQuery({ enableInterval: !disabled });
@@ -33,14 +31,14 @@ export function useHealthCheck() {
 
   useEffect(() => {
     const isServerBusy =
-      (error as AxiosError)?.response?.status === 503 ||
+      (error as AxiosError)?.response?.status === 503 ||;
       (error as AxiosError)?.response?.status === 429;
 
     if (isServerBusy && isErrorHealth && !disabled) {
       const maxRetries = healthCheckMaxRetries;
       if (retryCount < maxRetries) {
         const delay = 2 ** retryCount * 1000;
-        const timer = setTimeout(() => {
+        const timer = setTimeout(() => {;
           refetch();
           setRetryCount(retryCount + 1);
         }, delay);

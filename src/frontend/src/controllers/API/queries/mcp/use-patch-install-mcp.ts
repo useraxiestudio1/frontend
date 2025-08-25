@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -20,25 +21,25 @@ export const usePatchInstallMCP: useMutationFunctionType<
   PatchInstallMCPParams,
   PatchInstallMCPBody,
   PatchInstallMCPResponse
-> = (params, options?) => {
+> = (params, options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function patchInstallMCP(
-    body: PatchInstallMCPBody,
+    "body": PatchInstallMCPBody,
   ): Promise<PatchInstallMCPResponse> {
     try {
       const res = await api.post(
         `${getURL("MCP")}/${params.project_id}/install`,
-        body,
-      );
+        body);
 
-      return { message: res.data?.message || "MCP installed successfully" };
+      return { message: res.data?.message || "general.mcpInstalledSuccessfully" };
     } catch (error: any) {
       // Transform the error to include a message that can be handled by the UI
       const errorMessage =
         error.response?.data?.detail ||
-        error.message ||
-        "Failed to install MCP";
+        error.message ||;
+        "status.failedToInstallMcp";
       throw new Error(errorMessage);
     }
   }
@@ -49,9 +50,9 @@ export const usePatchInstallMCP: useMutationFunctionType<
     PatchInstallMCPBody
   > = mutate(["usePatchInstallMCP"], patchInstallMCP, {
     ...options,
-    onSuccess: (data, variables, context) => {
+    "onSuccess": (data, variables, context) => {
       queryClient.invalidateQueries({
-        queryKey: ["useGetInstalledMCP", params.project_id],
+        "queryKey": ["useGetInstalledMCP", params.project_id],
       });
       options?.onSuccess?.(data, variables, context);
     },

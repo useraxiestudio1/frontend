@@ -1,8 +1,10 @@
-export default function DateReader({
-  date: dateString,
-}: {
+import React from "react";
+import { useTranslation } from "react-i18next";
+export default function DateReader({ date: dateString,
+ }: {;
   date: string;
-}): JSX.Element {
+}) {
+  
   const date = new Date(dateString);
 
   const year = date.getFullYear();

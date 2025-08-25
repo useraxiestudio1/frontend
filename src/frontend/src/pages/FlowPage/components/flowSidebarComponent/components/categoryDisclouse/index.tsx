@@ -1,10 +1,11 @@
+import React from "react";
 import { memo, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import {
   Disclosure,
   DisclosureContent,
-  DisclosureTrigger,
-} from "@/components/ui/disclosure";
+  DisclosureTrigger} from "@/components/ui/disclosure";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import type { APIClassType } from "@/types/api";
 import SidebarItemsList from "../sidebarItemsList";
@@ -17,21 +18,22 @@ export const CategoryDisclosure = memo(function CategoryDisclosure({
   nodeColors,
   onDragStart,
   sensitiveSort,
-}: {
+}: {;
   item: any;
   openCategories: string[];
   setOpenCategories;
   dataFilter: any;
   nodeColors: any;
-  onDragStart: (
-    event: React.DragEvent<any>,
-    data: { type: string; node?: APIClassType },
+  "onDragStart": (
+    "event": React.DragEvent<any>,
+    "data": { type: string; node?: APIClassType },
   ) => void;
-  sensitiveSort: (a: any, b: any) => number;
+  "sensitiveSort": (a: any, b: any) => number;
 }) {
   const handleKeyDownInput = useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === "Enter" || e.key === " ") {
+    (e: React.KeyboardEvent<HTMLDivElement>) => {;
+  const { t } = useTranslation();
+      if (e.key === "general.enter" || e.key === " ") {
         e.preventDefault();
         setOpenCategories((prev) =>
           prev.includes(item.name)
@@ -46,39 +48,26 @@ export const CategoryDisclosure = memo(function CategoryDisclosure({
   const isOpen = openCategories.includes(item.name);
   const handleOpenChange = useCallback(
     (isOpen: boolean) => {
-      setOpenCategories((prev) =>
-        isOpen ? [...prev, item.name] : prev.filter((cat) => cat !== item.name),
-      );
+      setOpenCategories((prev) =>isOpen ? [...prev, item.name] : prev.filter((cat) => cat !== item.name));
     },
     [item.name, setOpenCategories],
   );
   return (
-    <Disclosure open={isOpen} onOpenChange={handleOpenChange}>
-      <SidebarMenuItem>
-        <DisclosureTrigger className="group/collapsible">
-          <SidebarMenuButton asChild>
-            <div
+    <Disclosure open={isOpen} onOpenChange={handleOpenChange}><SidebarMenuItem><DisclosureTrigger className="group/collapsible"><SidebarMenuButton asChild><div
               data-testid={`disclosure-${item.display_name.toLocaleLowerCase()}`}
               tabIndex={0}
               onKeyDown={handleKeyDownInput}
               className="user-select-none flex cursor-pointer items-center gap-2"
-            >
-              <ForwardedIconComponent
+            ><ForwardedIconComponent
                 name={item.icon}
                 className="h-4 w-4 group-aria-expanded/collapsible:text-accent-pink-foreground"
-              />
-              <span className="flex-1 group-aria-expanded/collapsible:font-semibold">
-                {item.display_name}
-              </span>
-              <ForwardedIconComponent
-                name="ChevronRight"
+              /><span className="flex-1 group-aria-expanded/collapsible:font-semibold">{item.display_name}</span><ForwardedIconComponent
+                name="general.chevronright"
                 className="-mr-1 h-4 w-4 text-muted-foreground transition-all group-aria-expanded/collapsible:rotate-90"
               />
             </div>
           </SidebarMenuButton>
-        </DisclosureTrigger>
-        <DisclosureContent>
-          <SidebarItemsList
+        </DisclosureTrigger><DisclosureContent><SidebarItemsList
             item={item}
             dataFilter={dataFilter}
             nodeColors={nodeColors}
@@ -91,4 +80,4 @@ export const CategoryDisclosure = memo(function CategoryDisclosure({
   );
 });
 
-CategoryDisclosure.displayName = "CategoryDisclosure";
+CategoryDisclosure.displayName = "general.categorydisclosure";

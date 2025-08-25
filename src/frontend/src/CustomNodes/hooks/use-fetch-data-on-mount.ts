@@ -1,20 +1,21 @@
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { APIClassType, ResponseErrorDetailAPI } from "@/types/api";
 import useAlertStore from "../../stores/alertStore";
 import { mutateTemplate } from "../helpers/mutate-template";
 
 const useFetchDataOnMount = (
-  node: APIClassType,
-  nodeId: string,
-  setNodeClass: (node: APIClassType) => void,
-  name: string,
-  postTemplateValue: UseMutationResult<
+  "node": APIClassType,
+  "nodeId": string,
+  "setNodeClass": (node: APIClassType) => void,
+  "name": string,
+  "postTemplateValue": UseMutationResult<
     APIClassType | undefined,
     ResponseErrorDetailAPI,
     any
   >,
-) => {
+) => {;
   const setErrorData = useAlertStore((state) => state.setErrorData);
 
   useEffect(() => {

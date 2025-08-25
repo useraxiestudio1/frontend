@@ -3,13 +3,12 @@ import type {
   APIClassType,
   APITemplateType,
   InputFieldType,
-  TableOptionsTypeAPI,
-} from "@/types/api";
+  TableOptionsTypeAPI} from "@/types/api";
 import type { RangeSpecType } from "@/types/components";
 import type { ColumnField } from "@/types/utils/functions";
 
 // Base type for RefreshParameterComponent children
-export type BaseInputProps<valueType = any> = {
+export type BaseInputProps<valueType = any> = {;
   id: string;
   value: valueType;
   editNode: boolean;
@@ -37,10 +36,10 @@ export type BaseInputProps<valueType = any> = {
 export type InputProps<
   valueType = any,
   T = {},
-  _U extends object = object,
+  _U extends object = object,;
 > = BaseInputProps<valueType> & T & { placeholder?: string };
 
-export type TableComponentType = {
+export type TableComponentType = {;
   description: string;
   tableTitle: string;
   columns?: ColumnField[];
@@ -50,7 +49,7 @@ export type TableComponentType = {
   table_icon?: string;
 };
 
-export type ToolsComponentType = {
+export type ToolsComponentType = {;
   description: string;
   title: string;
   icon?: string;
@@ -59,55 +58,55 @@ export type ToolsComponentType = {
   template?: APITemplateType;
 };
 
-export type FloatComponentType = {
+export type FloatComponentType = {;
   rangeSpec: RangeSpecType;
 };
 
-export type IntComponentType = {
+export type IntComponentType = {;
   rangeSpec: RangeSpecType;
 };
-export type ToggleComponentType = {
+export type ToggleComponentType = {;
   size?: "small" | "medium" | "large";
   showToogle?: boolean;
 };
 
-export type FileComponentType = {
+export type FileComponentType = {;
   fileTypes: Array<string>;
   file_path?: string | string[];
   isList?: boolean;
   tempFile?: boolean;
 };
 
-export type PromptAreaComponentType = {
+export type PromptAreaComponentType = {;
   field_name?: string;
 };
 
-export type LinkComponentType = {
+export type LinkComponentType = {;
   icon?: string;
   text?: string;
 };
 
-export type KeyPairListComponentType = {
+export type KeyPairListComponentType = {;
   value: any;
   isList?: boolean;
 };
 
-export type StrRenderComponentType = {
+export type StrRenderComponentType = {;
   templateData: Partial<InputFieldType>;
   name: string;
   display_name: string;
   nodeId: string;
   nodeClass: APIClassType;
-  handleNodeClass: (value: any, code?: string, type?: string) => void;
+  "handleNodeClass": (value: any, code?: string, type?: string) => void;
 };
 
-export type InputListComponentType = {
+export type InputListComponentType = {;
   componentName?: string;
   id?: string;
   listAddLabel?: string;
 };
 
-export type DropDownComponentType = {
+export type DropDownComponentType = {;
   combobox?: boolean;
   options: string[];
   name: string;
@@ -115,38 +114,38 @@ export type DropDownComponentType = {
   optionsMetaData?: any[];
   nodeId: string;
   nodeClass: APIClassType;
-  handleNodeClass: (value: any, code?: string, type?: string) => void;
+  "handleNodeClass": (value: any, code?: string, type?: string) => void;
   toggle?: boolean;
   toggleValue?: boolean;
   toggleDisable?: boolean;
 };
 
-export type TextAreaComponentType = {
+export type TextAreaComponentType = {;
   password?: boolean;
   updateVisibility?: () => void;
 };
 
-export type QueryComponentType = {
+export type QueryComponentType = {;
   display_name: string;
   info: string;
   separator?: string;
 };
 
-export type InputGlobalComponentType = {
+export type InputGlobalComponentType = {;
   load_from_db: boolean | undefined;
   password: boolean | undefined;
   display_name: string;
 };
-export type MultiselectComponentType = {
+export type MultiselectComponentType = {;
   options: string[];
   combobox?: boolean;
 };
 
-export type TabComponentType = {
+export type TabComponentType = {;
   options: string[];
 };
 
-export type NodeInfoType = {
+export type NodeInfoType = {;
   flowId: string;
   nodeType: string;
   flowName: string;

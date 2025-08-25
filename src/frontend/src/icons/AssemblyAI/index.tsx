@@ -1,10 +1,9 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import AssemblyAISVG from "./AssemblyAI";
 
 export const AssemblyAIIcon = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {;
   return <AssemblyAISVG ref={ref} {...props} />;
 });

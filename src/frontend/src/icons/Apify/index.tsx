@@ -1,17 +1,16 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import SvgApifyLogo from "./Apify";
 import ApifyWhiteImage from "./apify_white.png";
 
 export const ApifyIcon = forwardRef<SVGSVGElement, React.PropsWithChildren<{}>>(
-  (props, ref) => {
+  (props, ref) => {;
     return <SvgApifyLogo ref={ref} {...props} />;
   },
 );
 
 export const ApifyWhiteIcon = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {;
   return <img src={ApifyWhiteImage} alt="Apify White Logo" {...props} />;
 });

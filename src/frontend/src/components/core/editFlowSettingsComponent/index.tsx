@@ -67,7 +67,7 @@ export const EditFlowSettings: React.FC<
   const handleDescriptionKeyDown = (
     event: React.KeyboardEvent<HTMLTextAreaElement>,
   ) => {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === t("forms.enter") && !event.shiftKey) {
       event.preventDefault();
       if (submitForm) submitForm();
     }

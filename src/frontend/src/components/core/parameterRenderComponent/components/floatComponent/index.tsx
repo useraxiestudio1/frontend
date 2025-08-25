@@ -1,24 +1,24 @@
+import React from "react";
 import {
   NumberDecrementStepper,
   NumberIncrementStepper,
   NumberInput,
   NumberInputField,
-  NumberInputStepper,
-} from "@chakra-ui/number-input";
+  NumberInputStepper} from "@chakra-ui/number-input";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 import { handleKeyDown } from "../../../../../utils/reactflowUtils";
 import type { FloatComponentType, InputProps } from "../../types";
 
-export default function FloatComponent({
-  value,
+export default function FloatComponent({ value,
   handleOnNewValue,
   rangeSpec,
   disabled,
   editNode = false,
   id = "",
-}: InputProps<number, FloatComponentType>): JSX.Element {
+ }: InputProps<number, FloatComponentType>) {
   const step = rangeSpec?.step ?? 0.1;
   const min = rangeSpec?.min;
   const max = rangeSpec?.max;
@@ -45,24 +45,24 @@ export default function FloatComponent({
     ref.current?.setSelectionRange(cursor, cursor);
   }, [ref, cursor, localValue]);
 
-  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {;
     setCursor(e.target.selectionStart);
     setLocalValue(e.target.value);
   };
 
-  const handleBlur = () => {
+  const handleBlur = () => {;
     handleOnNewValue({ value: Number(localValue) });
   };
 
-  const handleNumberChange = (newValue) => {
+  const handleNumberChange = (newValue) => {;
     setLocalValue(newValue);
   };
 
-  const handleInputChange = (event) => {
+  const handleInputChange = (event) => {;
     const inputValue = Number(event.target.value);
     if (inputValue < min) {
       event.target.value = min.toString();
-    } else if (inputValue > max) {
+    } else if (inputValue >max) {
       event.target.value = max.toString();
     }
   };
@@ -70,8 +70,7 @@ export default function FloatComponent({
   const getInputClassName = () => {
     return cn(
       editNode ? "input-edit-node" : "",
-      "nopan nodelete nodrag noflow primary-input",
-    );
+      "nopan nodelete nodrag noflow primary-input");
   };
 
   const iconClassName =
@@ -84,33 +83,25 @@ export default function FloatComponent({
   const inputRef = useRef(null);
 
   return (
-    <div className="w-full">
-      <NumberInput
+    <div className="w-full"><NumberInput
         id={id}
         step={step}
         min={min}
         max={max}
         onChange={handleNumberChange}
         value={localValue ?? ""}
-        onBlur={handleBlur}
-      >
-        <NumberInputField
+        onBlur={handleBlur}><NumberInputField
           className={getInputClassName()}
           onChange={handleChangeInput}
-          onKeyDown={(event) => handleKeyDown(event, localValue, "")}
+          onKeyDown={(event) =>handleKeyDown(event, localValue, "")}
           onInput={handleInputChange}
           disabled={disabled}
-          placeholder={editNode ? "Float number" : "Type a float number"}
+          placeholder={editNode ? "general.floatNumber" : "general.typeAFloatNumber"}
           data-testid={id}
           ref={inputRef}
           onBlur={handleBlur}
-        />
-        <NumberInputStepper className={stepperClassName}>
-          <NumberIncrementStepper className={incrementStepperClassName}>
-            <PlusIcon className={iconClassName} />
-          </NumberIncrementStepper>
-          <NumberDecrementStepper className={decrementStepperClassName}>
-            <MinusIcon className={iconClassName} />
+        /><NumberInputStepper className={stepperClassName}><NumberIncrementStepper className={incrementStepperClassName}><PlusIcon className={iconClassName} />
+          </NumberIncrementStepper><NumberDecrementStepper className={decrementStepperClassName}><MinusIcon className={iconClassName} />
           </NumberDecrementStepper>
         </NumberInputStepper>
       </NumberInput>

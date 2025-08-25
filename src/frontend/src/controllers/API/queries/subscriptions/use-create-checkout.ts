@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -15,13 +16,14 @@ interface CheckoutResponse {
 export const useCreateCheckout: useMutationFunctionType<
   undefined,
   CreateCheckoutRequest
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
 
   const createCheckoutFn = async (
-    request: CreateCheckoutRequest
-  ): Promise<CheckoutResponse> => {
-    const res = await api.post(`${getURL("SUBSCRIPTIONS")}/create-checkout`, request);
+    "request": CreateCheckoutRequest
+  ): Promise<CheckoutResponse> => {;
+    const res = await api.post(`${getURL("general.subscriptions")}/create-checkout`, request);
     return res.data;
   };
 

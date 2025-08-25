@@ -1,5 +1,7 @@
+import React from "react";
 import { type Connection, Handle, Position } from "@xyflow/react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { useDarkStore } from "@/stores/darkStore";
 import useFlowStore from "@/stores/flowStore";
@@ -7,20 +9,18 @@ import { nodeColorsName } from "@/utils/styleUtils";
 import ShadTooltip from "../../../../components/common/shadTooltipComponent";
 import {
   isValidConnection,
-  scapedJSONStringfy,
-} from "../../../../utils/reactflowUtils";
+  scapedJSONStringfy} from "../../../../utils/reactflowUtils";
 import { cn, groupByFamily } from "../../../../utils/utils";
 import HandleTooltipComponent from "../HandleTooltipComponent";
 
 const BASE_HANDLE_STYLES = {
-  width: "32px",
-  height: "32px",
-  top: "50%",
-  position: "absolute" as const,
-  zIndex: 30,
-  background: "transparent",
-  border: "none",
-} as const;
+  "width": "32px",
+  "height": "32px",
+  "top": "50%",
+  "position": "absolute" as const,
+  "zIndex": 30,
+  "background": "transparent",
+  "border": "none"} as const;
 
 const HandleContent = memo(function HandleContent({
   isNullHandle,
@@ -33,7 +33,7 @@ const HandleContent = memo(function HandleContent({
   showNode,
   left,
   nodeId,
-}: {
+}: {;
   isNullHandle: boolean;
   handleColor: string;
   accentForegroundColorName: string;
@@ -46,9 +46,9 @@ const HandleContent = memo(function HandleContent({
   nodeId: string;
 }) {
   // Restore animation effect
-  useEffect(() => {
+  useEffect(() =>{
     if ((isHovered || openHandle) && !isNullHandle) {
-      const styleSheet = document.createElement("style");
+      const styleSheet = document.createElemen"style";
       styleSheet.id = `pulse-${nodeId}`;
       styleSheet.textContent = `
         @keyframes pulseNeon-${nodeId} {
@@ -86,7 +86,7 @@ const HandleContent = memo(function HandleContent({
       `;
       document.head.appendChild(styleSheet);
 
-      return () => {
+      "return" () => {
         const existingStyle = document.getElementById(`pulse-${nodeId}`);
         if (existingStyle) {
           existingStyle.remove();
@@ -96,7 +96,7 @@ const HandleContent = memo(function HandleContent({
   }, [isHovered, openHandle, isNullHandle, nodeId, handleColor]);
 
   const getNeonShadow = useCallback(
-    (color: string, isActive: boolean) => {
+    (color: string, isActive: boolean) => {;
       if (isNullHandle) return "none";
       if (!isActive) return `0 0 0 3px ${color}`;
       return [
@@ -115,11 +115,11 @@ const HandleContent = memo(function HandleContent({
 
   const contentStyle = useMemo(
     () => ({
-      background: isNullHandle ? "hsl(var(--border))" : handleColor,
-      width: "10px",
-      height: "10px",
-      transition: "all 0.2s",
-      boxShadow: getNeonShadow(
+      "background": isNullHandle ? "hsl(var(--border))" : handleColor,
+      "width": "10px",
+      "height": "10px",
+      "transition": "all 0.2s",
+      "boxShadow": getNeonShadow(
         accentForegroundColorName,
         isHovered || openHandle,
       ),
@@ -127,7 +127,7 @@ const HandleContent = memo(function HandleContent({
         (isHovered || openHandle) && !isNullHandle
           ? `pulseNeon-${nodeId} 1.1s ease-in-out infinite`
           : "none",
-      border: isNullHandle ? "2px solid hsl(var(--muted))" : "none",
+      "border": isNullHandle ? "2px solid hsl(var(--muted))" : "none",
     }),
     [
       isNullHandle,
@@ -136,8 +136,7 @@ const HandleContent = memo(function HandleContent({
       accentForegroundColorName,
       isHovered,
       openHandle,
-    ],
-  );
+    ]);
 
   return (
     <div
@@ -146,8 +145,7 @@ const HandleContent = memo(function HandleContent({
       }`}
       className="noflow nowheel nopan noselect pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-crosshair rounded-full"
       style={contentStyle}
-    />
-  );
+    />);
 });
 
 const HandleRenderComponent = memo(function HandleRenderComponent({
@@ -163,7 +161,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
   testIdComplement,
   nodeId,
   colorName,
-}: {
+}: {;
   left: boolean;
   tooltipTitle?: string;
   proxy?: any;
@@ -181,8 +179,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
   const [openTooltip, setOpenTooltip] = useState(false);
 
   const isLocked = useFlowStore(
-    useShallow((state) => state.currentFlow?.locked),
-  );
+    useShallow((state) => state.currentFlow?.locked));
 
   const edges = useFlowStore((state) => state.edges);
 
@@ -195,11 +192,11 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
   } = useFlowStore(
     useCallback(
       (state) => ({
-        setHandleDragging: state.setHandleDragging,
-        setFilterType: state.setFilterType,
-        handleDragging: state.handleDragging,
-        filterType: state.filterType,
-        onConnect: state.onConnect,
+        "setHandleDragging": state.setHandleDragging,
+        "setFilterType": state.setFilterType,
+        "handleDragging": state.handleDragging,
+        "filterType": state.filterType,
+        "onConnect": state.onConnect,
       }),
       [],
     ),
@@ -209,19 +206,18 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
 
   const myId = useMemo(
     () => scapedJSONStringfy(proxy ? { ...id, proxy } : id),
-    [id, proxy],
-  );
+    [id, proxy]);
 
-  const getConnection = (semiConnection: {
+  const getConnection = (semiConnection: {;
     source?: string;
     sourceHandle?: string;
     target?: string;
     targetHandle?: string;
   }) => ({
-    source: semiConnection.source ?? nodeId,
-    sourceHandle: semiConnection.sourceHandle ?? myId,
-    target: semiConnection.target ?? nodeId,
-    targetHandle: semiConnection.targetHandle ?? myId,
+    "source": semiConnection.source ?? nodeId,
+    "sourceHandle": semiConnection.sourceHandle ?? myId,
+    "target": semiConnection.target ?? nodeId,
+    "targetHandle": semiConnection.targetHandle ?? myId,
   });
 
   const {
@@ -243,7 +239,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
     const ownDraggingHandle =
       handleDragging &&
       (left ? handleDragging?.target : handleDragging?.source) &&
-      (left ? handleDragging.targetHandle : handleDragging.sourceHandle) ===
+      (left ? handleDragging.targetHandle : handleDragging.sourceHandle) ===;
         myId;
 
     const ownFilterHandle =
@@ -255,22 +251,21 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
       handleDragging &&
       (left ? handleDragging.source : handleDragging.target) &&
       !ownDraggingHandle
-        ? isValidConnection(getConnection(handleDragging))
+        ? isValidConnection(getConnection(handleDragging));
         : false;
 
     const filterOpenHandle =
       filterType &&
       (left ? filterType.source : filterType.target) &&
       !ownFilterHandle
-        ? isValidConnection(getConnection(filterType))
+        ? isValidConnection(getConnection(filterType));
         : false;
 
     const openHandle = filterOpenHandle || draggingOpenHandle;
     const filterPresent = handleDragging || filterType;
 
     const connectedEdge = edges.find(
-      (edge) => edge.target === nodeId && edge.targetHandle === myId,
-    );
+      (edge) => edge.target === nodeId && edge.targetHandle === myId);
     const outputType = connectedEdge?.data?.sourceHandle?.output_types?.[0];
     const connectedColor = outputType ? nodeColorsName[outputType] : "gray";
 
@@ -286,7 +281,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
     const handleColorName = connectedEdge
       ? connectedColor
       : uniqueColorCount > 1
-        ? "secondary-foreground"
+        ? "secondary-foreground";
         : "datatype-" + firstUniqueColor;
 
     const handleColor = isNullHandle
@@ -296,36 +291,35 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
       : connectedEdge
         ? "hsl(var(--datatype-" + connectedColor + "))"
         : uniqueColorCount > 1
-          ? "hsl(var(--secondary-foreground))"
+          ? "hsl(var(--secondary-foreground))";
           : "hsl(var(--datatype-" + firstUniqueColor + "))";
 
     const accentForegroundColorName = connectedEdge
       ? "hsl(var(--datatype-" + connectedColor + "-foreground))"
       : uniqueColorCount > 1
-        ? "hsl(var(--input))"
+        ? "hsl(var(--input))";
         : "hsl(var(--datatype-" + firstUniqueColor + "-foreground))";
 
     const currentFilter = left
       ? {
-          targetHandle: myId,
-          target: nodeId,
-          source: undefined,
-          sourceHandle: undefined,
-          type: tooltipTitle,
-          color: handleColorName,
+          "targetHandle": myId,
+          "target": nodeId,
+          "source": undefined,
+          "sourceHandle": undefined,
+          "type": tooltipTitle,
+          "color": handleColorName,
         }
       : {
-          sourceHandle: myId,
-          source: nodeId,
-          target: undefined,
-          targetHandle: undefined,
-          type: tooltipTitle,
-          color: handleColorName,
-        };
+          "sourceHandle": myId,
+          "source": nodeId,
+          "target": undefined,
+          "targetHandle": undefined,
+          "type": tooltipTitle,
+          "color": handleColorName};
 
     return {
-      sameNode: sameDraggingNode || sameFilterNode,
-      ownHandle: ownDraggingHandle || ownFilterHandle,
+      "sameNode": sameDraggingNode || sameFilterNode,
+      "ownHandle": ownDraggingHandle || ownFilterHandle,
       accentForegroundColorName,
       openHandle,
       filterOpenHandle,
@@ -351,7 +345,8 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
     (event: React.MouseEvent) => {
       if (event.button === 0) {
         setHandleDragging(currentFilter);
-        const handleMouseUp = () => {
+        const handleMouseUp = () => {;
+  const { t } = useTranslation();
           setHandleDragging(undefined);
           document.removeEventListener("mouseup", handleMouseUp);
         };
@@ -361,7 +356,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
     [currentFilter, setHandleDragging],
   );
 
-  const handleClick = useCallback(() => {
+  const handleClick = useCallback(() => {;
     const nodes = useFlowStore.getState().nodes;
     setFilterEdge(groupByFamily(myData, tooltipTitle!, left, nodes!));
     setFilterType(currentFilter);
@@ -382,17 +377,15 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
     onConnect,
   ]);
 
-  const handleMouseEnter = useCallback(() => setIsHovered(true), []);
+  const handleMouseEnter = useCallback(() =>setIsHovered(true), []);
   const handleMouseLeave = useCallback(() => setIsHovered(false), []);
   const handleMouseUp = useCallback(() => setOpenTooltip(false), []);
   const handleContextMenu = useCallback(
     (e: React.MouseEvent) => e.preventDefault(),
-    [],
-  );
+    []);
 
   return (
-    <div>
-      <ShadTooltip
+    <div><ShadTooltip
         open={openTooltip && !isLocked}
         setOpen={setOpenTooltip}
         styleClasses={cn("tooltip-fixed-width custom-scroll nowheel bottom-2")}
@@ -405,16 +398,12 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
             isCompatible={openHandle}
             isSameNode={sameNode && !ownHandle}
             left={left}
-          />
-        }
-        side={left ? "left" : "right"}
-      >
-        <Handle
+          />}
+        side={left ? "left" : "right"}><Handle
           type={left ? "target" : "source"}
           position={left ? Position.Left : Position.Right}
           id={myId}
-          isValidConnection={(connection) =>
-            isLocked ? false : isValidConnection(connection as Connection)
+          isValidConnection={(connection) =>isLocked ? false : isValidConnection(connection as Connection)
           }
           className={cn(
             `group/handle z-50 transition-all`,
@@ -422,7 +411,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
           )}
           style={{
             ...BASE_HANDLE_STYLES,
-            pointerEvents: isLocked ? "none" : "auto",
+            "pointerEvents": isLocked ? "none" : "auto",
           }}
           onClick={handleClick}
           onMouseUp={handleMouseUp}
@@ -433,8 +422,7 @@ const HandleRenderComponent = memo(function HandleRenderComponent({
           data-testid={`handle-${testIdComplement}-${title.toLowerCase()}-${
             !showNode ? (left ? "target" : "source") : left ? "left" : "right"
           }`}
-        >
-          <HandleContent
+        ><HandleContent
             isNullHandle={isNullHandle ?? false}
             handleColor={handleColor}
             accentForegroundColorName={accentForegroundColorName}

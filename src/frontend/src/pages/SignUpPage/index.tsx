@@ -1,3 +1,4 @@
+import React from "react";
 import * as Form from "@radix-ui/react-form";
 import { type FormEvent, useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,14 +18,12 @@ import { api } from "../../controllers/API/api";
 import { AuthContext } from "../../contexts/authContext";
 import { SIGNUP_ERROR_ALERT } from "../../constants/alerts_constants";
 import {
-  CONTROL_INPUT_STATE,
-} from "../../constants/constants";
+  CONTROL_INPUT_STATE} from "../../constants/constants";
 import useAlertStore from "../../stores/alertStore";
 import type {
   inputHandlerEventType,
   signUpInputStateType,
-  UserInputType,
-} from "../../types/components";
+  UserInputType} from "../../types/components";
 
 interface SignupStep {
   step: 'signup' | 'verify-code' | 'success';
@@ -32,8 +31,9 @@ interface SignupStep {
   username?: string;
 }
 
-export default function SignUp(): JSX.Element {
+export default function SignUp(): JSX.Element {;
   const { t } = useTranslation();
+
   const [inputState, setInputState] =
     useState<signUpInputStateType>(CONTROL_INPUT_STATE);
 
@@ -56,7 +56,7 @@ export default function SignUp(): JSX.Element {
   const { mutate: mutateAddUser } = useAddUser();
 
   function handleInput({
-    target: { name, value },
+    "target": { name, value },
   }: inputHandlerEventType): void {
     setInputState((prev) => ({ ...prev, [name]: value }));
   }
@@ -82,55 +82,55 @@ export default function SignUp(): JSX.Element {
     // Validate email is provided
     if (!email || !email.trim()) {
       setErrorData({
-        title: SIGNUP_ERROR_ALERT,
-        list: [t('auth.emailRequired')],
+        "title": SIGNUP_ERROR_ALERT,
+        "list": [t('auth.emailRequired')],
       });
       return;
     }
 
     const newUser: UserInputType = {
-      username: username.trim(),
-      email: email.trim(),
-      password: password.trim(),
+      "username": username.trim(),
+      "email": email.trim(),
+      "password": password.trim(),
     };
 
     mutateAddUser(newUser, {
-      onSuccess: (user) => {
-        track("User Signed Up", user);
+      "onSuccess": (user) => {
+        track(t("auth.userSignedUp"), user);
 
         // 🎯 PRIMARY METHOD: Direct transition to code verification
         setCurrentStep({
-          step: 'verify-code',
-          email: newUser.email,
-          username: newUser.username
+          "step": 'verify-code',
+          "email": newUser.email,
+          "username": newUser.username
         });
         setSuccess(t('auth.accountCreated'));
         setCountdown(60); // 60 second cooldown for resend
       },
-      onError: (error) => {
+      "onError": (error) => {
         const {
-          response: {
-            data: { detail },
+          "response": {
+            "data": { detail },
           },
         } = error;
         setErrorData({
-          title: SIGNUP_ERROR_ALERT,
-          list: [detail],
+          "title": SIGNUP_ERROR_ALERT,
+          "list": [detail],
         });
       },
     });
   }
 
   // 🎯 NEW: Code verification functions
-  const handleVerifyCode = async (e: React.FormEvent) => {
+  const handleVerifyCode = async (e: React.FormEvent) => {;
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
     try {
       const response = await api.post('/api/v1/email/verify-code', {
-        email: currentStep.email,
-        code: verificationCode
+        "email": currentStep.email,
+        code: verificationCode;
       });
 
       if (response.data) {
@@ -166,7 +166,7 @@ export default function SignUp(): JSX.Element {
     }
   };
 
-  const handleResendCode = async () => {
+  const handleResendCode = async () => {;
     if (countdown > 0) return;
 
     setIsLoading(true);
@@ -184,66 +184,36 @@ export default function SignUp(): JSX.Element {
   };
 
   // 🎯 Render functions for different steps
-  const renderCodeStep = () => (
-    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-br from-background to-muted/30">
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-            <Shield className="w-6 h-6 text-green-600" />
-          </div>
-          <CardTitle className="text-2xl">{t('verification.enterVerificationCode')}</CardTitle>
-          <CardDescription>
-            {t('verification.codeSentTo')}<br />
-            <strong>{currentStep.email}</strong>
+  const renderCodeStep = () =>(
+    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-br from-background to-muted/30"><Card className="w-full max-w-md mx-auto"><CardHeader className="text-center"><div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center"><Shield className="w-6 h-6 text-green-600" />
+          </div><CardTitle className="text-2xl">{t('verification.enterVerificationCode')}</CardTitle><CardDescription>{t('verification.codeSentTo')}<br /><strong>{currentStep.email}</strong>
           </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleVerifyCode} className="space-y-4">
-            <div>
-              <label htmlFor="code" className="block text-sm font-medium mb-2">
-                {t('verification.sixDigitCode')}
-              </label>
-              <Input
+        </CardHeader><CardContent><form onSubmit={handleVerifyCode} className="space-y-4"><div><label htmlFor="code" className="block text-sm font-medium mb-2">{t('verification.sixDigitCode')}</label><Input
                 id="code"
                 type="text"
                 value={verificationCode}
-                onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="123456"
+                onChange={(e) =>setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                placeholder={t("placeholders.123456")}
                 required
                 disabled={isLoading}
                 className="text-center text-2xl tracking-widest"
                 maxLength={6}
-              />
-              <p className="text-xs text-gray-500 mt-1">
-                {t('verification.codeExpiresIn')}
-              </p>
-            </div>
-
-            {error && (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+              /><p className="text-xs text-gray-500 mt-1">{t('verification.codeExpiresIn')}</p>
+            </div>{error && (
+              <Alert variant="destructive"><AlertDescription>{error}</AlertDescription>
+              </Alert>)}
 
             {success && (
-              <Alert>
-                <AlertDescription>{success}</AlertDescription>
-              </Alert>
-            )}
+              <Alert><AlertDescription>{success}</AlertDescription>
+              </Alert>)}
 
-            <Button type="submit" className="w-full" disabled={isLoading || verificationCode.length !== 6}>
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {t('verification.verifying')}
-                </>
+            <Button type="submit" className="w-full" disabled={isLoading || verificationCode.length !== 6}>{isLoading ? (
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  {t('verification.verifying')}</>
               ) : (
                 t('verification.verifyAndActivate')
               )}
-            </Button>
-
-            <div className="text-center space-y-2">
-              <Button
+            </Button><div className="text-center space-y-2"><Button
                 type="button"
                 variant="ghost"
                 onClick={handleResendCode}
@@ -251,48 +221,25 @@ export default function SignUp(): JSX.Element {
                 className="text-sm"
               >
                 {countdown > 0 ? `${t('verification.resendIn')} ${countdown}s` : t('verification.resendCode')}
-              </Button>
-
-              <br />
-
-              <Button
+              </Button><br /><Button
                 type="button"
                 variant="ghost"
-                onClick={() => setCurrentStep({ step: 'signup' })}
+                onClick={() =>setCurrentStep({ step: 'signup' })}
                 className="text-sm"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                {t('verification.backToSignUp')}
-              </Button>
+              ><ArrowLeft className="mr-2 h-4 w-4" />{t('verification.backToSignUp')}</Button>
             </div>
           </form>
         </CardContent>
-      </Card>
-    </div>
-  );
+      </Card>;
+    </div>);
 
   const renderSuccessStep = () => (
-    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-br from-background to-muted/30">
-      <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-            <Shield className="w-6 h-6 text-green-600" />
-          </div>
-          <CardTitle className="text-2xl text-green-600">{t('auth.welcomeToAxieStudio')}</CardTitle>
-          <CardDescription>
-            {t('auth.accountActivatedSuccess')}<br />
-            {t('auth.redirectingToDashboard')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-center">
-          <div className="animate-spin mx-auto w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full mb-4"></div>
-          <p className="text-sm text-gray-600">
-            {t('auth.accessAllFeatures')}
-          </p>
+    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-br from-background to-muted/30"><Card className="w-full max-w-md mx-auto"><CardHeader className="text-center"><div className="mx-auto mb-4 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center"><Shield className="w-6 h-6 text-green-600" />
+          </div><CardTitle className="text-2xl text-green-600">{t('auth.welcomeToAxieStudio')}</CardTitle><CardDescription>{t('auth.accountActivatedSuccess')}<br />{t('auth.redirectingToDashboard')}</CardDescription>
+        </CardHeader><CardContent className="text-center"><div className="animate-spin mx-auto w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full mb-4"></div><p className="text-sm text-gray-600">{t('auth.accessAllFeatures')}</p>
         </CardContent>
-      </Card>
-    </div>
-  );
+      </Card>;
+    </div>);
 
   // 🎯 Render based on current step
   if (currentStep.step === 'verify-code') {
@@ -316,14 +263,11 @@ export default function SignUp(): JSX.Element {
         event.preventDefault();
       }}
       className="h-screen w-full"
-    >
-      <div className="flex h-full w-full flex-col items-center justify-center bg-muted">
-        <div className="flex w-72 flex-col items-center justify-center gap-2">
-          <img
+    ><div className="flex h-full w-full flex-col items-center justify-center bg-muted"><div className="flex w-72 flex-col items-center justify-center gap-2"><img
             src="/logo192.png"
-            alt="Axie Studio logo"
+            alt=t("ui.axieStudioLogo")
             className="mb-4 h-10 w-10 scale-[1.5] rounded"
-            onError={(e) => {
+            onError={(e) =>{
               // Fallback to text logo if image fails to load
               e.currentTarget.style.display = 'none';
               const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
@@ -331,24 +275,13 @@ export default function SignUp(): JSX.Element {
                 nextElement.style.display = 'flex';
               }
             }}
-          />
-          <div
+          /><div
             className="mb-4 h-10 w-10 scale-[1.5] bg-primary text-primary-foreground rounded flex items-center justify-center font-bold text-lg"
             style={{ display: 'none' }}
           >
             AX
-          </div>
-          <span className="mb-6 text-2xl font-semibold text-primary">
-            {t('auth.signUpForAxieStudio')}
-          </span>
-          <div className="mb-3 w-full">
-            <Form.Field name="username">
-              <Form.Label className="data-[invalid]:label-invalid">
-                {t('auth.username')} <span className="font-medium text-destructive">*</span>
-              </Form.Label>
-
-              <Form.Control asChild>
-                <Input
+          </div><span className="mb-6 text-2xl font-semibold text-primary">{t('auth.signUpForAxieStudio')}</span><div className="mb-3 w-full"><Form.Field name="username"><Form.Label className="data-[invalid]:label-invalid">{t('auth.username')}<span className="font-medium text-destructive">{*}</span>
+              </Form.Label><Form.Control asChild><Input
                   type="username"
                   onChange={({ target: { value } }) => {
                     handleInput({ target: { name: "username", value } });
@@ -358,21 +291,10 @@ export default function SignUp(): JSX.Element {
                   required
                   placeholder={t('auth.username')}
                 />
-              </Form.Control>
-
-              <Form.Message match="valueMissing" className="field-invalid">
-                {t('auth.pleaseEnterUsername')}
-              </Form.Message>
+              </Form.Control><Form.Message match="valueMissing" className="field-invalid">{t('auth.pleaseEnterUsername')}</Form.Message>
             </Form.Field>
-          </div>
-          <div className="mb-3 w-full">
-            <Form.Field name="email" serverInvalid={!email}>
-              <Form.Label className="data-[invalid]:label-invalid">
-                {t('auth.email')} <span className="font-medium text-destructive">*</span>
-              </Form.Label>
-
-              <Form.Control asChild>
-                <Input
+          </div><div className="mb-3 w-full"><Form.Field name="email" serverInvalid={!email}><Form.Label className="data-[invalid]:label-invalid">{t('auth.email')}<span className="font-medium text-destructive">{*}</span>
+              </Form.Label><Form.Control asChild><Input
                   type="email"
                   required
                   onChange={({ target: { value } }) => {
@@ -380,25 +302,13 @@ export default function SignUp(): JSX.Element {
                   }}
                   value={email}
                   className="w-full"
-                  placeholder="your@email.com"
+                  placeholder={t('auth.emailPlaceholder')}
                 />
-              </Form.Control>
-
-              <Form.Message match="typeMismatch" className="field-invalid">
-                {t('auth.enterValidEmail')}
-              </Form.Message>
-              <Form.Message match="valueMissing" className="field-invalid">
-                {t('auth.emailRequired')}
-              </Form.Message>
+              </Form.Control><Form.Message match="typeMismatch" className="field-invalid">{t('auth.enterValidEmail')}</Form.Message><Form.Message match="valueMissing" className="field-invalid">{t('auth.emailRequired')}</Form.Message>
             </Form.Field>
-          </div>
-          <div className="mb-3 w-full">
-            <Form.Field name="password" serverInvalid={password != cnfPassword}>
-              <Form.Label className="data-[invalid]:label-invalid">
-                {t('auth.password')} <span className="font-medium text-destructive">*</span>
-              </Form.Label>
-              <InputComponent
-                onChange={(value) => {
+          </div><div className="mb-3 w-full"><Form.Field name="password" serverInvalid={password != cnfPassword}><Form.Label className="data-[invalid]:label-invalid">{t('auth.password')}<span className="font-medium text-destructive">{*}</span>
+              </Form.Label><InputComponent
+                onChange={(value) =>{
                   handleInput({ target: { name: "password", value } });
                 }}
                 value={password}
@@ -407,33 +317,19 @@ export default function SignUp(): JSX.Element {
                 required
                 placeholder={t('auth.password')}
                 className="w-full"
-              />
-
-              <Form.Message className="field-invalid" match="valueMissing">
-                {t('auth.passwordRequired')}
-              </Form.Message>
-
-              {password != cnfPassword && (
+              /><Form.Message className="field-invalid" match="valueMissing">{t('auth.passwordRequired')}</Form.Message>{password != cnfPassword && (
                 <Form.Message className="field-invalid">
-                  {t('auth.passwordsDoNotMatch')}
-                </Form.Message>
+                  {t('auth.passwordsDoNotMatch')}</Form.Message>
               )}
 
 
             </Form.Field>
-          </div>
-          <div className="w-full">
-            <Form.Field
+          </div><div className="w-full"><Form.Field
               name="confirmpassword"
-              serverInvalid={password != cnfPassword}
-            >
-              <Form.Label className="data-[invalid]:label-invalid">
-                {t('auth.confirmPassword')}{" "}
-                <span className="font-medium text-destructive">*</span>
-              </Form.Label>
-
-              <InputComponent
-                onChange={(value) => {
+              serverInvalid={password != cnfPassword}><Form.Label className="data-[invalid]:label-invalid">{t('auth.confirmPassword')}{" "}
+                <span className="font-medium text-destructive">{*}</span>
+              </Form.Label><InputComponent
+                onChange={(value) =>{
                   handleInput({ target: { name: "cnfPassword", value } });
                 }}
                 value={cnfPassword}
@@ -442,38 +338,20 @@ export default function SignUp(): JSX.Element {
                 required
                 placeholder={t('auth.confirmPassword')}
                 className="w-full"
-              />
-
-              <Form.Message className="field-invalid" match="valueMissing">
-                {t('auth.confirmPasswordRequired')}
-              </Form.Message>
+              /><Form.Message className="field-invalid" match="valueMissing">{t('auth.confirmPasswordRequired')}</Form.Message>
             </Form.Field>
-          </div>
-          <div className="w-full">
-            <Form.Submit asChild>
-              <Button
+          </div><div className="w-full"><Form.Submit asChild><Button
                 disabled={isDisabled}
                 type="submit"
                 className="mr-3 mt-6 w-full"
                 onClick={() => {
                   handleSignup();
                 }}
-              >
-                {t('auth.signup')}
-              </Button>
+              >{t('auth.signup')}</Button>
             </Form.Submit>
-          </div>
-          <div className="w-full space-y-3">
-            <CustomLink to="/login">
-              <Button className="w-full" variant="outline">
-                {t('auth.alreadyHaveAccount')}&nbsp;<b>{t('auth.signin')}</b>
+          </div><div className="w-full space-y-3"><CustomLink to="/login"><Button className="w-full" variant="outline">{t('auth.alreadyHaveAccount')}&nbsp;<b>{t('auth.signin')}</b>
               </Button>
-            </CustomLink>
-
-            {/* 🎯 TERTIARY METHOD: Account not activated backup */}
-            <div className="text-center">
-              <CustomLink to="/verify-email" className="text-sm text-muted-foreground hover:text-primary">
-                {t('auth.accountNotActivated')} <span className="underline">{t('auth.clickHere')}</span>
+            </CustomLink>{/* 🎯 TERTIARY METHOD: Account not activated backup */}<div className="text-center"><CustomLink to="/verify-email" className="text-sm text-muted-foreground hover:text-primary">{t('auth.accountNotActivated')}<span className="underline">{t('auth.clickHere')}</span>
               </CustomLink>
             </div>
           </div>

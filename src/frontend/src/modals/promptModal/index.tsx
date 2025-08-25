@@ -1,5 +1,6 @@
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { usePostValidatePrompt } from "@/controllers/API/queries/nodes/use-post-validate-prompt";
 import IconComponent from "../../components/common/genericIconComponent";
 import SanitizedHTMLWrapper from "../../components/common/sanitizedHTMLWrapper";
@@ -11,14 +12,12 @@ import {
   BUG_ALERT,
   PROMPT_ERROR_ALERT,
   PROMPT_SUCCESS_ALERT,
-  TEMP_NOTICE_ALERT,
-} from "../../constants/alerts_constants";
+  TEMP_NOTICE_ALERT} from "../../constants/alerts_constants";
 import {
   EDIT_TEXT_PLACEHOLDER,
   INVALID_CHARACTERS,
   MAX_WORDS_HIGHLIGHT,
-  regexHighlight,
-} from "../../constants/constants";
+  regexHighlight} from "../../constants/constants";
 import useAlertStore from "../../stores/alertStore";
 import type { PromptModalType } from "../../types/components";
 import { handleKeyDown } from "../../utils/reactflowUtils";
@@ -26,8 +25,7 @@ import { classNames } from "../../utils/utils";
 import BaseModal from "../baseModal";
 import varHighlightHTML from "./utils/var-highlight-html";
 
-export default function PromptModal({
-  field_name = "",
+export default function PromptModal({ field_name = "",
   value,
   setValue,
   nodeClass,
@@ -36,7 +34,7 @@ export default function PromptModal({
   disabled,
   id = "",
   readonly = false,
-}: PromptModalType): JSX.Element {
+ }: PromptModalType) {
   const [modalOpen, setModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState(value);
   const [isEdit, setIsEdit] = useState(true);
@@ -88,13 +86,12 @@ export default function PromptModal({
     }
 
     const filteredWordsHighlight = new Set(
-      matches.filter((word) => !invalid_chars.includes(word)),
-    );
+      matches.filter((word) => !invalid_chars.includes(word)));
 
     setWordsHighlight(filteredWordsHighlight);
   }
 
-  const coloredContent = (typeof inputValue === "string" ? inputValue : "")
+  const coloredContent = (typeof inputValue === "string" ? inputValue : "");
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(regexHighlight, (match, openRun, varName, closeRun) => {
@@ -142,7 +139,7 @@ export default function PromptModal({
     postValidatePrompt(
       { name: field_name, template: inputValue, frontend_node: nodeClass! },
       {
-        onSuccess: (apiReturn) => {
+        "onSuccess": (apiReturn) => {
           if (field_name === "") {
             field_name = Array.isArray(
               apiReturn?.frontend_node?.custom_fields?.[""],
@@ -163,25 +160,25 @@ export default function PromptModal({
             }
             if (!inputVariables || inputVariables.length === 0) {
               setNoticeData({
-                title: TEMP_NOTICE_ALERT,
+                "title": TEMP_NOTICE_ALERT,
               });
             } else {
               setSuccessData({
-                title: PROMPT_SUCCESS_ALERT,
+                "title": PROMPT_SUCCESS_ALERT,
               });
             }
           } else {
             setIsEdit(true);
             setErrorData({
-              title: BUG_ALERT,
+              "title": BUG_ALERT,
             });
           }
         },
-        onError: (error) => {
+        "onError": (error) => {
           setIsEdit(true);
           return setErrorData({
-            title: PROMPT_ERROR_ALERT,
-            list: [error.response.data.detail ?? ""],
+            "title": PROMPT_ERROR_ALERT,
+            "list": [error.response.data.detail ?? ""],
           });
         },
       },
@@ -222,38 +219,27 @@ export default function PromptModal({
 
   return (
     <BaseModal
-      onChangeOpenModal={(open) => {}}
+      onChangeOpenModal={(open) =>{}}
       open={modalOpen}
       setOpen={setModalOpen}
       size="x-large"
-    >
-      <BaseModal.Trigger disable={disabled} asChild>
-        {children}
-      </BaseModal.Trigger>
-      <BaseModal.Header>
-        <div className="flex w-full items-start gap-3">
-          <div className="flex">
-            <IconComponent
-              name="TerminalSquare"
+    ><BaseModal.Trigger disable={disabled} asChild>{children}</BaseModal.Trigger><BaseModal.Header><div className="flex w-full items-start gap-3"><div className="flex"><IconComponent
+              name="general.terminalsquare"
               className="h-6 w-6 pr-1 text-primary"
               aria-hidden="true"
-            />
-            <span className="pl-2" data-testid="modal-title">
+            /><span className="pl-2" data-testid="modal-title">
               Edit Prompt
             </span>
           </div>
         </div>
-      </BaseModal.Header>
-      <BaseModal.Content overflowHidden>
-        <div className={classNames("flex h-full w-full rounded-lg border")}>
-          {isEdit && !readonly ? (
+      </BaseModal.Header><BaseModal.Content overflowHidden><div className={classNames("flex h-full w-full rounded-lg border")}>{isEdit && !readonly ? (
             <Textarea
               id={"modal-" + id}
               data-testid={"modal-" + id}
               ref={textareaRef}
               className="form-input h-full w-full resize-none rounded-lg border-0 custom-scroll focus-visible:ring-1"
               value={inputValue}
-              onBlur={() => {
+              onBlur={() =>{
                 setScrollPosition(textareaRef.current?.scrollTop || 0);
                 setIsEdit(false);
               }}
@@ -266,8 +252,7 @@ export default function PromptModal({
               onKeyDown={(e) => {
                 handleKeyDown(e, inputValue, "");
               }}
-            />
-          ) : (
+            />) : (
             <SanitizedHTMLWrapper
               ref={previewRef}
               className={getClassByNumberLength() + " m-0"}
@@ -277,39 +262,24 @@ export default function PromptModal({
             />
           )}
         </div>
-      </BaseModal.Content>
-      <BaseModal.Footer>
-        <div className="flex w-full shrink-0 items-end justify-between">
-          <div className="mb-auto flex-1">
-            <div className="mr-2">
-              <div
+      </BaseModal.Content><BaseModal.Footer><div className="flex w-full shrink-0 items-end justify-between"><div className="mb-auto flex-1"><div className="mr-2"><div
                 ref={divRef}
                 className="max-h-20 overflow-y-auto custom-scroll"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <IconComponent
+              ><div className="flex flex-wrap items-center gap-2"><IconComponent
                     name="Braces"
                     className="flex h-4 w-4 text-primary"
-                  />
-                  <span className="text-md font-semibold text-primary">
+                  /><span className="text-md font-semibold text-primary">
                     Prompt Variables:
-                  </span>
-
-                  {Array.from(wordsHighlight).map((word, index) => (
+                  </span>{Array.from(wordsHighlight).map((word, index) =>(
                     <ShadTooltip
                       key={index}
                       content={word.replace(/[{}]/g, "")}
-                      asChild={false}
-                    >
-                      <Badge
+                      asChild={false}><Badge
                         key={index}
                         variant="gray"
                         size="md"
                         className="max-w-[40vw] cursor-default truncate p-1 text-sm"
-                      >
-                        <div className="relative bottom-[1px]">
-                          <span id={"badge" + index.toString()}>
-                            {word.replace(/[{}]/g, "").length > 59
+                      ><div className="relative bottom-[1px]"><span id={"badge" + index.toString()}>{word.replace(/[{}]/g, "").length > 59
                               ? word.replace(/[{}]/g, "").slice(0, 56) + "..."
                               : word.replace(/[{}]/g, "")}
                           </span>
@@ -318,14 +288,12 @@ export default function PromptModal({
                     </ShadTooltip>
                   ))}
                 </div>
-              </div>
-              <span className="mt-2 text-xs text-muted-foreground">
+              </div><span className="mt-2 text-xs text-muted-foreground">
                 Prompt variables can be created with any chosen name inside
                 curly brackets, e.g. {"{variable_name}"}
               </span>
             </div>
-          </div>
-          <Button
+          </div><Button
             data-testid="genericModalBtnSave"
             id="genericModalBtnSave"
             disabled={readonly}

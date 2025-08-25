@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -10,14 +11,14 @@ interface IPostLikeComponent {
 export const usePostLikeComponent: useMutationFunctionType<
   undefined,
   IPostLikeComponent
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
   const postLikeComponent = async (
-    payload: IPostLikeComponent,
-  ): Promise<any> => {
+    "payload": IPostLikeComponent,
+  ): Promise<any> => {;
     const { componentId } = payload;
-    return await api.post<any>(`${getURL("STORE")}/users/likes/${componentId}`);
+    return await api.post<any>(`${getURL("general.store")}/users/likes/${componentId}`);
   };
 
   const mutation = mutate(["usePostLikeComponent"], postLikeComponent, options);

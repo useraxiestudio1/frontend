@@ -1,4 +1,4 @@
-export type StoreStoreType = {
+export type StoreStoreType = {;
   hasStore: boolean;
   validApiKey: boolean;
   hasApiKey: boolean;

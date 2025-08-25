@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -14,16 +15,15 @@ interface PatchGlobalVariablesParams {
 export const usePatchGlobalVariables: useMutationFunctionType<
   undefined,
   PatchGlobalVariablesParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function patchGlobalVariables(
-    GlobalVariable: PatchGlobalVariablesParams,
+    "GlobalVariable": PatchGlobalVariablesParams,
   ): Promise<any> {
     const res = await api.patch(
-      `${getURL("VARIABLES")}/${GlobalVariable.id}`,
-      GlobalVariable,
-    );
+      `${getURL("variables.variables")}/${GlobalVariable.id}`,
+      GlobalVariable);
     return res.data;
   }
 
@@ -32,7 +32,7 @@ export const usePatchGlobalVariables: useMutationFunctionType<
     any,
     PatchGlobalVariablesParams
   > = mutate(["usePatchGlobalVariables"], patchGlobalVariables, {
-    onSettled: () => {
+    "onSettled": () => {
       queryClient.refetchQueries({ queryKey: ["useGetGlobalVariables"] });
     },
     ...options,

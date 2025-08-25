@@ -1,4 +1,6 @@
+import React from "react";
 import { MarkdownField } from "@/modals/IOModal/components/chatView/chatMessage/components/edit-message";
+import { useTranslation } from "react-i18next";
 
 type CustomMarkdownFieldProps = {
   isAudioMessage: boolean;
@@ -13,16 +15,15 @@ export const CustomMarkdownField = ({
   isEmpty,
   chatMessage,
   editedFlag,
-}: CustomMarkdownFieldProps) => {
+}: CustomMarkdownFieldProps) =>{
   return (
-    <>
-      <MarkdownField
+    <><MarkdownField
         isAudioMessage={isAudioMessage}
         chat={chat}
         isEmpty={isEmpty}
         chatMessage={chatMessage}
         editedFlag={editedFlag}
       />
-    </>
+    </>;
   );
 };

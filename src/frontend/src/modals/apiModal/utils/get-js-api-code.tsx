@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { customGetHostProtocol } from "@/customization/utils/custom-get-host-protocol";
 import {
   getAllChatInputNodeIds,
@@ -6,8 +8,7 @@ import {
   getFileNodeId,
   getNonFileTypeTweaks,
   hasChatInputFiles,
-  hasFileTweaks,
-} from "./detect-file-tweaks";
+  hasFileTweaks} from "./detect-file-tweaks";
 
 /** Generates Node.js code for API calls, with multi-step file uploads (v1 for ChatInput, v2 for File/VideoFile) using http module, then flow execution. Handles auth. */
 export function getNewJsApiCode({
@@ -15,7 +16,7 @@ export function getNewJsApiCode({
   endpointName,
   processedPayload,
   shouldDisplayApiKey,
-}: {
+}: {;
   flowId: string;
   endpointName: string;
   processedPayload: any;
@@ -40,7 +41,7 @@ export function getNewJsApiCode({
 
     const payloadString = JSON.stringify(processedPayload, null, 4);
 
-    const authSection = shouldDisplayApiKey
+    const authSection = shouldDisplayApiKey;
       ? `const crypto = require('crypto');
 const apiKey = 'YOUR_API_KEY_HERE';
 `
@@ -50,20 +51,20 @@ const apiKey = 'YOUR_API_KEY_HERE';
       ? `    headers: {
         'Content-Type': 'application/json',
         "x-api-key": apiKey
-    },`
+    },`;
       : "";
 
     return `${authSection}const payload = ${payloadString};
 payload.session_id = crypto.randomUUID();
 
 const options = {
-    method: 'POST',
+    "method": 'POST',
 ${headersSection}
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload);
 };
 
 fetch('${apiUrl}', options)
-    .then(response => response.json())
+    .then(response =>response.json())
     .then(response => console.warn(response))
     .catch(err => console.error(err));`;
   }
@@ -77,12 +78,12 @@ fetch('${apiUrl}', options)
     return getNewJsApiCode({
       flowId,
       endpointName,
-      processedPayload: { ...processedPayload, tweaks: nonFileTweaks },
+      "processedPayload": { ...processedPayload, tweaks: nonFileTweaks },
       shouldDisplayApiKey,
     });
   }
 
-  const authSection = shouldDisplayApiKey
+  const authSection = shouldDisplayApiKey;
     ? `const apiKey = 'YOUR_API_KEY_HERE';
 const authHeaders = { 'x-api-key': apiKey };`
     : "";
@@ -105,11 +106,11 @@ const authHeaders = { 'x-api-key': apiKey };`
         } } = createFormData('your_image_${index + 1}.jpg');
 
         const chatUploadOptions${index + 1} = {
-            hostname: '${hostname}',
-            port: ${port},
-            path: \`/api/v1/files/upload/\${FLOW_ID}\`,
-            method: 'POST',
-            headers: {
+            "hostname": '${hostname}',
+            "port": ${port},
+            "path": \`/api/v1/files/upload/\${FLOW_ID}\`,
+            "method": 'POST',
+            "headers": {
                 'Content-Type': \`multipart/form-data; boundary=\${chatBoundary${
                   index + 1
                 }}\`,
@@ -151,11 +152,11 @@ const authHeaders = { 'x-api-key': apiKey };`
         } } = createFormData('your_file_${index + 1}.pdf');
 
         const fileUploadOptions${index + 1} = {
-            hostname: '${hostname}',
-            port: ${port},
-            path: '/api/v2/files',
-            method: 'POST',
-            headers: {
+            "hostname": '${hostname}',
+            "port": ${port},
+            "path": '/api/v2/files',
+            "method": 'POST',
+            "headers": {
                 'Content-Type': \`multipart/form-data; boundary=\${fileBoundary${
                   index + 1
                 }}\`,
@@ -227,7 +228,7 @@ function createFormData(filePath) {
     const payload = Buffer.concat([
         Buffer.from(data, 'utf8'),
         fileData,
-        Buffer.from(\`\\r\\n--\${boundary}--\\r\\n\`, 'utf8')
+        Buffer.from(\`\\r\\n--\${boundary}--\\r\\n\`, 'utf8');
     ]);
 
     return { payload, boundary };
@@ -236,11 +237,12 @@ function createFormData(filePath) {
 // Helper function to make HTTP requests
 function makeRequest(options, data) {
     return new Promise((resolve, reject) => {
-        const req = httpModule.request(options, (res) => {
+        const req = httpModule.request(options, (res) => {;
+  const { t } = useTranslation();
             let responseData = '';
             res.on('data', (chunk) => { responseData += chunk; });
-            res.on('end', () => {
-                if (res.statusCode >= 200 && res.statusCode < 300) {
+            res.on('end', () =>{
+                if (res.statusCode >{= 200 && res.statusCode }< 300) {
                     try {
                         resolve(JSON.parse(responseData));
                     } catch (e) {
@@ -274,24 +276,24 @@ ${uploadSteps.join("\n\n")}
             "output_type": "${processedPayload.output_type || "chat"}",
             "input_type": "${processedPayload.input_type || "chat"}",
             "input_value": "${
-              processedPayload.input_value || "Your message here"
+              processedPayload.input_value || "general.yourMessageHere"
             }",
             "session_id": crypto.randomUUID(),
             "tweaks": {
 ${allTweaks}
-            }
+            };
         });
 
         const executeOptions = {
-            hostname: '${hostname}',
-            port: ${port},
-            path: \`/api/v1/run/${endpointName || flowId}\`,
-            method: 'POST',
-            headers: {
+            "hostname": '${hostname}',
+            "port": ${port},
+            "path": \`/api/v1/run/${endpointName || flowId}\`,
+            "method": 'POST',
+            "headers": {
                 'Content-Type': 'application/json',
                 'Content-Length': Buffer.byteLength(executePayload),
                 ...authHeaders
-            }
+            };
         };
 
         const result = await makeRequest(executeOptions, executePayload);

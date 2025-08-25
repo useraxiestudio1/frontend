@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useUtilityStore } from "@/stores/utilityStore";
 import { type ChatMessageType, ChatType } from "@/types/chat";
 
@@ -7,18 +9,18 @@ interface ChatScrollAnchorProps {
   canScroll: boolean;
 }
 
-export function ChatScrollAnchor({
+export function ChatScrollAnchor({ ;
+
   trackVisibility,
   canScroll,
-}: ChatScrollAnchorProps) {
+ }: ChatScrollAnchorProps) {
+  
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const playgroundScrollBehaves = useUtilityStore(
-    (state) => state.playgroundScrollBehaves,
-  );
+    (state) => state.playgroundScrollBehaves);
   const setPlaygroundScrollBehaves = useUtilityStore(
-    (state) => state.setPlaygroundScrollBehaves,
-  );
+    (state) => state.setPlaygroundScrollBehaves);
 
   useEffect(() => {
     if (canScroll) {
@@ -26,24 +28,24 @@ export function ChatScrollAnchor({
 
       if (trackVisibility.category === "error") {
         scrollRef.current.scrollIntoView({
-          behavior: playgroundScrollBehaves,
+          "behavior": playgroundScrollBehaves,
         });
         setTimeout(() => {
           if (!scrollRef.current) return;
           scrollRef.current.scrollIntoView({
-            behavior: "smooth",
+            "behavior": "smooth",
           });
         }, 400);
       } else {
         scrollRef.current.scrollIntoView({
-          behavior: playgroundScrollBehaves,
+          "behavior": playgroundScrollBehaves,
         });
         if (playgroundScrollBehaves === "smooth") {
           setPlaygroundScrollBehaves("instant");
           setTimeout(() => {
             if (!scrollRef.current) return;
             scrollRef.current.scrollIntoView({
-              behavior: "instant",
+              "behavior": "instant",
             });
           }, 200);
         }

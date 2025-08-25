@@ -1,8 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { Cookies } from "react-cookie";
 import {
   IS_AUTO_LOGIN,
-  AXIESTUDIO_AUTO_LOGIN_OPTION,
-} from "@/constants/constants";
+  AXIESTUDIO_AUTO_LOGIN_OPTION} from "@/constants/constants";
 import useAuthStore from "@/stores/authStore";
 import useFlowStore from "@/stores/flowStore";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
@@ -15,7 +15,8 @@ import { UseRequestProcessor } from "../../services/request-processor";
 
 export const useLogout: useMutationFunctionType<undefined, void> = (
   options?,
-) => {
+) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
   const cookies = new Cookies();
   const logout = useAuthStore((state) => state.logout);
@@ -24,18 +25,18 @@ export const useLogout: useMutationFunctionType<undefined, void> = (
   async function logoutUser(): Promise<any> {
     const autoLogin =
       useAuthStore.getState().autoLogin ||
-      getAuthCookie(cookies, AXIESTUDIO_AUTO_LOGIN_OPTION) === "auto" ||
+      getAuthCookie(cookies, AXIESTUDIO_AUTO_LOGIN_OPTION) === "auto" ||;
       isAutoLoginEnv;
 
     if (autoLogin) {
       return {};
     }
-    const res = await api.post(`${getURL("LOGOUT")}`);
+    const res = await api.post(`${getURL("general.logout")}`);
     return res.data;
   }
 
   const mutation = mutate(["useLogout"], logoutUser, {
-    onSuccess: () => {
+    onSuccess: () => {;
       logout();
 
       useFlowStore.getState().resetFlowState();
@@ -46,7 +47,7 @@ export const useLogout: useMutationFunctionType<undefined, void> = (
       queryClient.invalidateQueries({ queryKey: ["useGetFolders"] });
       queryClient.invalidateQueries({ queryKey: ["useGetFolder"] });
     },
-    onError: (error) => {
+    "onError": (error) => {
       console.error(error);
     },
     ...options,

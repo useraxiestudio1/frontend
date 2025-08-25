@@ -1,6 +1,7 @@
 import { DialogClose } from "@radix-ui/react-dialog";
 import * as Form from "@radix-ui/react-form";
 import React, { type ReactNode, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/button";
 import {
   Dialog,
@@ -9,12 +10,10 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from "../../components/ui/dialog";
+  DialogTrigger} from "../../components/ui/dialog";
 import {
   Dialog as Modal,
-  DialogContent as ModalContent,
-} from "../../components/ui/dialog-with-no-close";
+  DialogContent as ModalContent} from "../../components/ui/dialog-with-no-close";
 import type { modalHeaderType } from "../../types/components";
 import { cn } from "../../utils/utils";
 import { switchCaseModalSize } from "./helpers/switch-case-size";
@@ -33,7 +32,7 @@ type TriggerProps = {
   className?: string;
 };
 
-const Content: React.FC<ContentProps> = ({
+const Content: React.FC<ContentProps>= ({
   children,
   overflowHidden,
   className,
@@ -44,13 +43,9 @@ const Content: React.FC<ContentProps> = ({
         `flex flex-1 flex-col rounded-md transition-all duration-300`,
         overflowHidden ? "overflow-hidden" : "overflow-auto",
         className,
-      )}
-    >
-      {children}
-    </div>
-  );
+      )}>{children}</div>);
 };
-const Trigger: React.FC<TriggerProps> = ({
+const Trigger: React.FC<TriggerProps>= ({
   children,
   asChild,
   disable,
@@ -61,36 +56,26 @@ const Trigger: React.FC<TriggerProps> = ({
       className={asChild ? "" : cn("w-full", className)}
       hidden={children ? false : true}
       disabled={disable}
-      asChild={asChild}
-    >
-      {children}
-    </DialogTrigger>
-  );
+      asChild={asChild}>{children}</DialogTrigger>);
 };
 
 const Header: React.FC<{
   children: ReactNode;
   description?: string | JSX.Element | null;
   clampDescription?: number;
-}> = ({
+}>= ({
   children,
   description,
   clampDescription,
-}: modalHeaderType): JSX.Element => {
+}: modalHeaderType): JSX.Element =>{
   return (
-    <DialogHeader>
-      <DialogTitle className="line-clamp-1 flex items-center pb-0.5 text-base">
-        {children}
-      </DialogTitle>
-      {description && (
+    <DialogHeader><DialogTitle className="line-clamp-1 flex items-center pb-0.5 text-base">
+        {children}</DialogTitle>{description && (
         <DialogDescription
           className={`line-clamp-${clampDescription ?? 2} text-sm`}
-        >
-          {description}
-        </DialogDescription>
+        >{description}</DialogDescription>
       )}
-    </DialogHeader>
-  );
+    </DialogHeader>);
 };
 
 const Footer: React.FC<{
@@ -101,7 +86,7 @@ const Footer: React.FC<{
     loading?: boolean;
     disabled?: boolean;
     dataTestId?: string;
-    onClick?: () => void;
+    onClick?: () =>void;
   };
   close?: boolean;
   centered?: boolean;
@@ -114,45 +99,28 @@ const Footer: React.FC<{
           ? "flex flex-shrink-0 justify-center"
           : "flex flex-shrink-0 flex-row-reverse",
         className,
-      )}
-    >
-      {submit ? (
-        <div className="flex w-full items-center justify-between">
-          {children ?? <div />}
-          <div className="flex items-center gap-3">
-            <DialogClose asChild>
-              <Button
+      )}>{submit ? (
+        <div className="flex w-full items-center justify-between">{children ?? <div />}<div className="flex items-center gap-3"><DialogClose asChild><Button
                 variant="outline"
                 type="button"
                 data-testid="btn-cancel-modal"
-              >
-                Cancel
-              </Button>
-            </DialogClose>
-            <Button
+              >{"actions.cancel"}</Button>
+            </DialogClose><Button
               data-testid={submit.dataTestId}
               type={submit.onClick ? "button" : "submit"}
               onClick={submit.onClick}
               loading={submit.loading}
-              disabled={submit.disabled}
-            >
-              {submit.icon && submit.icon}
+              disabled={submit.disabled}>{submit.icon && submit.icon}
               {submit.label}
             </Button>
           </div>
-        </div>
-      ) : (
-        <>{children && children}</>
-      )}
+        </div>) : (
+        <>{children && children}</>)}
       {close && (
-        <DialogClose asChild>
-          <Button data-testid="btn-close-modal" type="button">
-            Close
-          </Button>
+        <DialogClose asChild><Button data-testid="btn-close-modal" type="button">{"actions.close"}</Button>
         </DialogClose>
       )}
-    </div>
-  );
+    </div>);
 };
 interface BaseModalProps {
   children:
@@ -198,8 +166,7 @@ interface BaseModalProps {
   closeButtonClassName?: string;
   dialogContentWithouFixed?: boolean;
 }
-function BaseModal({
-  className,
+function BaseModal({ className,
   open,
   setOpen,
   children,
@@ -210,19 +177,16 @@ function BaseModal({
   onEscapeKeyDown,
   closeButtonClassName,
   dialogContentWithouFixed = false,
-}: BaseModalProps) {
+ }: BaseModalProps) {
+  
   const headerChild = React.Children.toArray(children).find(
-    (child) => (child as React.ReactElement).type === Header,
-  );
+    (child) => (child as React.ReactElement).type === Header);
   const triggerChild = React.Children.toArray(children).find(
-    (child) => (child as React.ReactElement).type === Trigger,
-  );
+    (child) => (child as React.ReactElement).type === Trigger);
   const ContentChild = React.Children.toArray(children).find(
-    (child) => (child as React.ReactElement).type === Content,
-  );
+    (child) => (child as React.ReactElement).type === Content);
   const ContentFooter = React.Children.toArray(children).find(
-    (child) => (child as React.ReactElement).type === Footer,
-  );
+    (child) => (child as React.ReactElement).type === Footer);
 
   const { minWidth, height } = switchCaseModalSize(size);
 
@@ -236,74 +200,53 @@ function BaseModal({
     <>
       {headerChild && headerChild}
       {ContentChild}
-      {ContentFooter && ContentFooter}
-    </>
-  );
+      {ContentFooter && ContentFooter};
+    </>);
 
   const contentClasses = cn(
     minWidth,
     height,
     "flex flex-col flex-1 overflow-hidden max-h-[98dvh]",
-    className,
-  );
+    className);
 
   const formClasses = "flex flex-col flex-1 gap-6 overflow-hidden";
 
   //UPDATE COLORS AND STYLE CLASSSES
   return (
-    <>
-      {type === "modal" ? (
-        <Modal open={open} onOpenChange={setOpen}>
-          {triggerChild}
-          <ModalContent className={contentClasses}>{modalContent}</ModalContent>
-        </Modal>
-      ) : type === "full-screen" ? (
-        <div className="min-h-full w-full flex-1 overflow-hidden">
-          {modalContent}
-        </div>
-      ) : (
-        <Dialog open={open} onOpenChange={setOpen}>
-          {triggerChild}
+    <>{type === "modal" ? (
+        <Modal open={open} onOpenChange={setOpen}>{triggerChild}<ModalContent className={contentClasses}>{modalContent}</ModalContent>
+        </Modal>) : type === "full-screen" ? (
+        <div className="min-h-full w-full flex-1 overflow-hidden">{modalContent}</div>) : (
+        <Dialog open={open} onOpenChange={setOpen}>{triggerChild}
           {dialogContentWithouFixed ? (
             <DialogContentWithouFixed
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) =>e.stopPropagation()}
               onOpenAutoFocus={(event) => event.preventDefault()}
               onEscapeKeyDown={onEscapeKeyDown}
               className={contentClasses}
-              closeButtonClassName={closeButtonClassName}
-            >
-              {onSubmit ? (
+              closeButtonClassName={closeButtonClassName}>{onSubmit ? (
                 <Form.Root
                   onSubmit={(event) => {
                     event.preventDefault();
                     onSubmit();
                   }}
-                  className={formClasses}
-                >
-                  {modalContent}
-                </Form.Root>
+                  className={formClasses}>{modalContent}</Form.Root>
               ) : (
                 modalContent
               )}
-            </DialogContentWithouFixed>
-          ) : (
+            </DialogContentWithouFixed>) : (
             <DialogContent
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) =>e.stopPropagation()}
               onOpenAutoFocus={(event) => event.preventDefault()}
               onEscapeKeyDown={onEscapeKeyDown}
               className={contentClasses}
-              closeButtonClassName={closeButtonClassName}
-            >
-              {onSubmit ? (
+              closeButtonClassName={closeButtonClassName}>{onSubmit ? (
                 <Form.Root
                   onSubmit={(event) => {
                     event.preventDefault();
                     onSubmit();
                   }}
-                  className={formClasses}
-                >
-                  {modalContent}
-                </Form.Root>
+                  className={formClasses}>{modalContent}</Form.Root>
               ) : (
                 modalContent
               )}

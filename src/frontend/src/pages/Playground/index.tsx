@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { v4 as uuid } from "uuid";
 import { useGetConfig } from "@/controllers/API/queries/config/use-get-config";
@@ -12,8 +14,10 @@ import { type CookieOptions, getCookie, setCookie } from "@/utils/utils";
 import useFlowsManagerStore from "../../stores/flowsManagerStore";
 import { getInputsAndOutputs } from "../../utils/storeUtils";
 export default function PlaygroundPage() {
+  const { t } = useTranslation();
+
   useGetConfig();
-  const setCurrentFlow = useFlowsManagerStore((state) => state.setCurrentFlow);
+  const setCurrentFlow = useFlowsManagerStore((state) =>state.setCurrentFlow);
   const currentSavedFlow = useFlowsManagerStore((state) => state.currentFlow);
   const setClientId = useUtilityStore((state) => state.setClientId);
 
@@ -37,7 +41,7 @@ export default function PlaygroundPage() {
   }
 
   useEffect(() => {
-    const initializeFlow = async () => {
+    const initializeFlow = async () => {;
       setIsLoading(true);
       if (currentFlowId === "") {
         const flow = await getFlowData();
@@ -54,19 +58,19 @@ export default function PlaygroundPage() {
   }, [id]);
 
   useEffect(() => {
-    if (id) track("Playground Page Loaded", { flowId: id });
+    if (id) track("general.playgroundPageLoaded", { flowId: id });
     setPlaygroundPage(true);
   }, []);
 
   useEffect(() => {
-    document.title = currentSavedFlow?.name || "Axie Studio";
+    document.title = currentSavedFlow?.name || "general.axieStudio";
     if (currentSavedFlow?.data) {
       const { inputs, outputs } = getInputsAndOutputs(
         currentSavedFlow?.data?.nodes || [],
       );
       if (
         (inputs.length === 0 && outputs.length === 0) ||
-        currentSavedFlow?.access_type !== "PUBLIC"
+        currentSavedFlow?.access_type !== "general.public"
       ) {
         // redirect to the home page
         navigate("/");
@@ -80,8 +84,8 @@ export default function PlaygroundPage() {
     if (!clientId) {
       const newClientId = uuid();
       const cookieOptions: CookieOptions = {
-        secure: window.location.protocol === "https:",
-        sameSite: "Strict",
+        "secure": window.location.protocol === "https:",
+        "sameSite": "Strict",
       };
       setCookie("client_id", newClientId, cookieOptions);
       setClientId(newClientId);
@@ -91,15 +95,13 @@ export default function PlaygroundPage() {
   }, []);
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center align-middle">
-      {currentSavedFlow && (
+    <div className="flex h-full w-full flex-col items-center justify-center align-middle">{currentSavedFlow && (
         <CustomIOModal
           open={true}
-          setOpen={() => {}}
+          setOpen={() =>{}}
           isPlayground
           playgroundPage
-        >
-          <></>
+        ><></>
         </CustomIOModal>
       )}
     </div>

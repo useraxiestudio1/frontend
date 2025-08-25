@@ -1,21 +1,22 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import {
   useDeleteGlobalVariables,
-  useGetGlobalVariables,
-} from "@/controllers/API/queries/variables";
+  useGetGlobalVariables} from "@/controllers/API/queries/variables";
 import DeleteConfirmationModal from "@/modals/deleteConfirmationModal";
 import useAlertStore from "@/stores/alertStore";
 import { cn } from "@/utils/utils";
 
 interface GeneralDeleteConfirmationModalProps {
   option: string;
-  onConfirmDelete: () => void;
+  onConfirmDelete: () =>void;
 }
 
 const GeneralDeleteConfirmationModal = ({
   option,
   onConfirmDelete,
-}: GeneralDeleteConfirmationModalProps) => {
+}: GeneralDeleteConfirmationModalProps) => {;
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const { mutate: mutateDeleteGlobalVariable } = useDeleteGlobalVariables();
   const { data: globalVariables } = useGetGlobalVariables();
@@ -27,43 +28,40 @@ const GeneralDeleteConfirmationModal = ({
       mutateDeleteGlobalVariable(
         { id },
         {
-          onSuccess: () => {
+          "onSuccess": () => {
             onConfirmDelete();
           },
-          onError: () => {
+          "onError": () => {
             setErrorData({
-              title: "Error deleting variable",
-              list: [cn("ID not found for variable: ", key)],
+              "title": "status.errorDeletingVariable",
+              "list": [cn("ID not found for variable: ", key)],
             });
           },
         },
       );
     } else {
       setErrorData({
-        title: "Error deleting variable",
-        list: [cn("ID not found for variable: ", key)],
+        "title": "status.errorDeletingVariable",
+        "list": [cn("ID not found for variable: ", key)],
       });
     }
   }
 
   return (
-    <>
-      <DeleteConfirmationModal
-        onConfirm={(e) => {
+    <><DeleteConfirmationModal
+        onConfirm={(e) =>{
           e.stopPropagation();
           e.preventDefault();
           handleDelete(option);
         }}
         description={'variable "' + option + '"'}
         asChild
-      >
-        <button
-          onClick={(e) => {
+      ><button
+          onClick={(e) =>{
             e.stopPropagation();
           }}
           className="pr-1"
-        >
-          <ForwardedIconComponent
+        ><ForwardedIconComponent
             name="Trash2"
             className={cn(
               "h-4 w-4 text-primary opacity-0 hover:text-status-red group-hover:opacity-100",

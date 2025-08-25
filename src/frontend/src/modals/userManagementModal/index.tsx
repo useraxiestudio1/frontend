@@ -1,6 +1,9 @@
+import React from "react";
+import { useContext } from "react";
+import { useState, useEffect } from "react";
 import * as Form from "@radix-ui/react-form";
 import { Eye, EyeOff } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import IconComponent from "@/components/common/genericIconComponent";
 import { Button } from "../../components/ui/button";
 import { Checkbox } from "../../components/ui/checkbox";
@@ -9,12 +12,10 @@ import { AuthContext } from "../../contexts/authContext";
 import type {
   inputHandlerEventType,
   UserInputType,
-  UserManagementType,
-} from "../../types/components";
+  UserManagementType} from "../../types/components";
 import BaseModal from "../baseModal";
 
-export default function UserManagementModal({
-  title,
+export default function UserManagementModal({ title,
   titleHeader,
   cancelText,
   confirmationText,
@@ -24,7 +25,7 @@ export default function UserManagementModal({
   index,
   onConfirm,
   asChild,
-}: UserManagementType) {
+ }: UserManagementType) {
   const [pwdVisible, setPwdVisible] = useState(false);
   const [confirmPwdVisible, setConfirmPwdVisible] = useState(false);
   const [open, setOpen] = useState(false);
@@ -38,7 +39,7 @@ export default function UserManagementModal({
   const { userData } = useContext(AuthContext);
 
   function handleInput({
-    target: { name, value },
+    "target": { name, value },
   }: inputHandlerEventType): void {
     setInputState((prev) => ({ ...prev, [name]: value }));
   }
@@ -71,19 +72,13 @@ export default function UserManagementModal({
   }
 
   return (
-    <BaseModal size="medium-h-full" open={open} setOpen={setOpen}>
-      <BaseModal.Trigger asChild={asChild}>{children}</BaseModal.Trigger>
-      <BaseModal.Header description={titleHeader}>
-        <span className="pr-2">{title}</span>
-        <IconComponent
+    <BaseModal size="medium-h-full" open={open} setOpen={setOpen}><BaseModal.Trigger asChild={asChild}>{children}</BaseModal.Trigger><BaseModal.Header description={titleHeader}><span className="pr-2">{title}</span><IconComponent
           name={icon}
           className="h-6 w-6 pl-1 text-foreground"
           aria-hidden="true"
         />
-      </BaseModal.Header>
-      <BaseModal.Content>
-        <Form.Root
-          onSubmit={(event) => {
+      </BaseModal.Header><BaseModal.Content><Form.Root
+          onSubmit={(event) =>{
             if (password !== confirmPassword) {
               event.preventDefault();
               return;
@@ -93,23 +88,16 @@ export default function UserManagementModal({
             setOpen(false);
             event.preventDefault();
           }}
-        >
-          <div className="grid gap-5">
-            <Form.Field name="username">
-              <div
+        ><div className="grid gap-5"><Form.Field name="username"><div
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "space-between",
+                  "display": "flex",
+                  "alignItems": "baseline",
+                  "justifyContent": "space-between",
                 }}
-              >
-                <Form.Label className="data-[invalid]:label-invalid">
-                  Username{" "}
-                  <span className="font-medium text-destructive">*</span>
+              ><Form.Label className="data-[invalid]:label-invalid">Username{" "}
+                  <span className="font-medium text-destructive">{*}</span>
                 </Form.Label>
-              </div>
-              <Form.Control asChild>
-                <input
+              </div><Form.Control asChild><input
                   onChange={({ target: { value } }) => {
                     handleInput({ target: { name: "username", value } });
                     setUserName(value);
@@ -117,29 +105,21 @@ export default function UserManagementModal({
                   value={username}
                   className="primary-input"
                   required
-                  placeholder="Username"
+                  placeholder="forms.username"
                 />
-              </Form.Control>
-              <Form.Message match="valueMissing" className="field-invalid">
+              </Form.Control><Form.Message match="valueMissing" className="field-invalid">
                 Please enter your username
               </Form.Message>
-            </Form.Field>
-
-            <Form.Field name="email">
-              <div
+            </Form.Field><Form.Field name="email"><div
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "space-between",
+                  "display": "flex",
+                  "alignItems": "baseline",
+                  "justifyContent": "space-between",
                 }}
-              >
-                <Form.Label className="data-[invalid]:label-invalid">
-                  Email{" "}
-                  <span className="font-medium text-destructive">*</span>
+              ><Form.Label className="data-[invalid]:label-invalid">Email{" "}
+                  <span className="font-medium text-destructive">{*}</span>
                 </Form.Label>
-              </div>
-              <Form.Control asChild>
-                <input
+              </div><Form.Control asChild><input
                   onChange={({ target: { value } }) => {
                     handleInput({ target: { name: "email", value } });
                     setEmail(value);
@@ -148,38 +128,27 @@ export default function UserManagementModal({
                   className="primary-input"
                   required
                   type="email"
-                  placeholder="user@example.com"
+                  placeholder={"placeholders.user@example.com"}
                 />
-              </Form.Control>
-              <Form.Message match="valueMissing" className="field-invalid">
+              </Form.Control><Form.Message match="valueMissing" className="field-invalid">
+                Please enter a valid email address
+              </Form.Message><Form.Message match="typeMismatch" className="field-invalid">
                 Please enter a valid email address
               </Form.Message>
-              <Form.Message match="typeMismatch" className="field-invalid">
-                Please enter a valid email address
-              </Form.Message>
-            </Form.Field>
-
-            <div className="flex flex-row">
-              <div className="mr-3 basis-1/2">
-                <Form.Field
+            </Form.Field><div className="flex flex-row"><div className="mr-3 basis-1/2"><Form.Field
                   name="password"
-                  serverInvalid={password != confirmPassword}
-                >
-                  <div
+                  serverInvalid={password != confirmPassword}><div
                     style={{
-                      display: "flex",
-                      alignItems: "baseline",
-                      justifyContent: "space-between",
+                      "display": "flex",
+                      "alignItems": "baseline",
+                      "justifyContent": "space-between",
                     }}
-                  >
-                    <Form.Label className="data-[invalid]:label-invalid flex">
-                      Password{" "}
+                  ><Form.Label className="data-[invalid]:label-invalid flex">Password{" "}
                       <span className="ml-1 mr-1 font-medium text-destructive">
                         *
-                      </span>
-                      {pwdVisible && (
+                      </span>{pwdVisible && (
                         <Eye
-                          onClick={() => setPwdVisible(!pwdVisible)}
+                          onClick={() =>setPwdVisible(!pwdVisible)}
                           className="h-5 cursor-pointer"
                           strokeWidth={1.5}
                         />
@@ -192,9 +161,7 @@ export default function UserManagementModal({
                         />
                       )}
                     </Form.Label>
-                  </div>
-                  <Form.Control asChild>
-                    <input
+                  </div><Form.Control asChild><input
                       onChange={({ target: { value } }) => {
                         handleInput({ target: { name: "password", value } });
                         setPassword(value);
@@ -204,41 +171,27 @@ export default function UserManagementModal({
                       required={data ? false : true}
                       type={pwdVisible ? "text" : "password"}
                     />
-                  </Form.Control>
-
-                  <Form.Message className="field-invalid" match="valueMissing">
+                  </Form.Control><Form.Message className="field-invalid" match="valueMissing">
                     Please enter a password
-                  </Form.Message>
-
-                  {password != confirmPassword && (
+                  </Form.Message>{password != confirmPassword && (
                     <Form.Message className="field-invalid">
                       Passwords do not match
                     </Form.Message>
-                  )}
-                </Form.Field>
-              </div>
-
-              <div className="basis-1/2">
-                <Form.Field
+                  )}</Form.Field>
+              </div><div className="basis-1/2"><Form.Field
                   name="confirmpassword"
-                  serverInvalid={password != confirmPassword}
-                >
-                  <div
+                  serverInvalid={password != confirmPassword}><div
                     style={{
-                      display: "flex",
-                      alignItems: "baseline",
-                      justifyContent: "space-between",
+                      "display": "flex",
+                      "alignItems": "baseline",
+                      "justifyContent": "space-between",
                     }}
-                  >
-                    <Form.Label className="data-[invalid]:label-invalid flex">
-                      Confirm password{" "}
+                  ><Form.Label className="data-[invalid]:label-invalid flex">Confirm password{" "}
                       <span className="ml-1 mr-1 font-medium text-destructive">
                         *
-                      </span>
-                      {confirmPwdVisible && (
+                      </span>{confirmPwdVisible && (
                         <Eye
-                          onClick={() =>
-                            setConfirmPwdVisible(!confirmPwdVisible)
+                          onClick={() =>setConfirmPwdVisible(!confirmPwdVisible)
                           }
                           className="h-5 cursor-pointer"
                           strokeWidth={1.5}
@@ -254,9 +207,7 @@ export default function UserManagementModal({
                         />
                       )}
                     </Form.Label>
-                  </div>
-                  <Form.Control asChild>
-                    <input
+                  </div><Form.Control asChild><input
                       onChange={(input) => {
                         setConfirmPassword(input.target.value);
                       }}
@@ -265,21 +216,14 @@ export default function UserManagementModal({
                       required={data ? false : true}
                       type={confirmPwdVisible ? "text" : "password"}
                     />
-                  </Form.Control>
-                  <Form.Message className="field-invalid" match="valueMissing">
+                  </Form.Control><Form.Message className="field-invalid" match="valueMissing">
                     Please confirm your password
                   </Form.Message>
                 </Form.Field>
               </div>
-            </div>
-            <div className="flex gap-8">
-              <Form.Field name="is_active">
-                <div>
-                  <Form.Label className="data-[invalid]:label-invalid mr-3">
+            </div><div className="flex gap-8"><Form.Field name="is_active"><div><Form.Label className="data-[invalid]:label-invalid mr-3">
                     Active
-                  </Form.Label>
-                  <Form.Control asChild>
-                    <Checkbox
+                  </Form.Label><Form.Control asChild><Checkbox
                       value={isActive}
                       checked={isActive}
                       id="is_active"
@@ -291,22 +235,17 @@ export default function UserManagementModal({
                     />
                   </Form.Control>
                 </div>
-              </Form.Field>
-              {userData?.is_superuser && (
-                <Form.Field name="is_superuser">
-                  <div>
-                    <Form.Label className="data-[invalid]:label-invalid mr-3">
+              </Form.Field>{userData?.is_superuser && (
+                <Form.Field name="is_superuser"><div><Form.Label className="data-[invalid]:label-invalid mr-3">
                       Superuser
-                    </Form.Label>
-                    <Form.Control asChild>
-                      <Checkbox
+                    </Form.Label><Form.Control asChild><Checkbox
                         checked={isSuperUser}
                         value={isSuperUser}
                         id="is_superuser"
                         className="relative top-0.5"
                         onCheckedChange={(value) => {
                           handleInput({
-                            target: { name: "is_superuser", value },
+                            "target": { name: "is_superuser", value },
                           });
                           setIsSuperUser(value);
                         }}
@@ -316,21 +255,13 @@ export default function UserManagementModal({
                 </Form.Field>
               )}
             </div>
-          </div>
-
-          <div className="float-right">
-            <Button
+          </div><div className="float-right"><Button
               variant="outline"
               onClick={() => {
                 setOpen(false);
               }}
               className="mr-3"
-            >
-              {cancelText}
-            </Button>
-
-            <Form.Submit asChild>
-              <Button className="mt-8">{confirmationText}</Button>
+            >{cancelText}</Button><Form.Submit asChild><Button className="mt-8">{confirmationText}</Button>
             </Form.Submit>
           </div>
         </Form.Root>

@@ -2,7 +2,7 @@ interface QueryParams {
   [key: string]: any;
 }
 
-const buildQueryStringUrl = (baseUrl: string, params: QueryParams): string => {
+const buildQueryStringUrl = (baseUrl: string, params: QueryParams): string => {;
   const queryParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {

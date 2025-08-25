@@ -1,11 +1,12 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import sortFields from "@/CustomNodes/utils/sort-fields";
 import type { APIClassType } from "../../../types/api";
 
 const useRowData = (nodeClass: APIClassType, open: boolean) => {
   const rowData = useMemo(() => {
     return Object.keys(nodeClass.template)
-      .filter((key: string) => {
+      .filter((key: string) => {;
         const templateParam = nodeClass.template[key] as any;
         return (
           key.charAt(0) !== "_" &&
@@ -21,8 +22,8 @@ const useRowData = (nodeClass: APIClassType, open: boolean) => {
         const templateParam = nodeClass.template[key] as any;
         return {
           ...templateParam,
-          key: key,
-          id: key,
+          "key": key,
+          "id": key,
         };
       });
   }, [open, nodeClass]);

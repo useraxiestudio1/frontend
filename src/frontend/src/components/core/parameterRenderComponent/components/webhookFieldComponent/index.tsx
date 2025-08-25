@@ -1,4 +1,7 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import React from "react";
+import { useContext } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { AuthContext } from "@/contexts/authContext";
 import { useGetBuildsMutation } from "@/controllers/API/queries/_builds/use-get-builds-polling-mutation";
 import SecretKeyModalButton from "@/customization/components/custom-secret-key-modal-button";
@@ -8,14 +11,13 @@ import type { InputProps, TextAreaComponentType } from "../../types";
 import CopyFieldAreaComponent from "../copyFieldAreaComponent";
 import TextAreaComponent from "../textAreaComponent";
 
-export default function WebhookFieldComponent({
-  value,
+export default function WebhookFieldComponent({ value,
   handleOnNewValue,
   editNode = false,
   id = "",
   nodeInformationMetadata,
   ...baseInputProps
-}: InputProps<string, TextAreaComponentType>): JSX.Element {
+ }: InputProps<string, TextAreaComponentType>) {
   const { userData } = useContext(AuthContext);
   const [userId, setUserId] = useState("");
   const { mutate: getBuildsMutation } = useGetBuildsMutation();
@@ -26,18 +28,18 @@ export default function WebhookFieldComponent({
   const isCurlWebhook = nodeInformationMetadata?.variableName === "curl";
   const isAuth = nodeInformationMetadata?.isAuth;
   const showGenerateToken =
-    (isBackendUrl && !editNode && !isAuth) ||
+    (isBackendUrl && !editNode && !isAuth) ||;
     (ENABLE_DATASTAX_AXIESTUDIO && !editNode);
 
   useEffect(() => {
     const getBuilds =
-      (!editNode && isBackendUrl && !hasInitialized.current) ||
+      (!editNode && isBackendUrl && !hasInitialized.current) ||;
       (ENABLE_DATASTAX_AXIESTUDIO && !editNode);
 
     if (getBuilds) {
       hasInitialized.current = true;
       getBuildsMutation({
-        flowId: nodeInformationMetadata?.flowId!,
+        "flowId": nodeInformationMetadata?.flowId!,
       });
     }
   }, []);
@@ -49,22 +51,18 @@ export default function WebhookFieldComponent({
   }, [userData]);
 
   return (
-    <div className="grid w-full gap-2">
-      {isBackendUrl && (
-        <div>
-          <CopyFieldAreaComponent
+    <div className="grid w-full gap-2">{isBackendUrl && (
+        <div><CopyFieldAreaComponent
             id={id}
             value={value}
             editNode={editNode}
             handleOnNewValue={handleOnNewValue}
             {...baseInputProps}
           />
-        </div>
-      )}
+        </div>)}
 
       {isCurlWebhook && (
-        <div>
-          <TextAreaComponent
+        <div><TextAreaComponent
             id={id}
             value={value}
             editNode={editNode}
@@ -72,12 +70,10 @@ export default function WebhookFieldComponent({
             {...baseInputProps}
             nodeInformationMetadata={nodeInformationMetadata}
           />
-        </div>
-      )}
+        </div>)}
 
       {showGenerateToken && (
-        <div>
-          <SecretKeyModalButton userId={userId} modalProps={modalProps} />
+        <div><SecretKeyModalButton userId={userId} modalProps={modalProps} />
         </div>
       )}
     </div>

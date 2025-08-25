@@ -11,10 +11,10 @@ interface IDeleteApiKey {
 export const useDeleteApiKey: useMutationFunctionType<
   undefined,
   IDeleteApiKey
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const deleteApiKeyFn = async (payload: IDeleteApiKey): Promise<any> => {
+  const deleteApiKeyFn = async (payload: IDeleteApiKey): Promise<any> => {;
     const res = await api.delete(`${getURL("API_KEY")}/${payload.keyId}`);
     return res.data;
   };

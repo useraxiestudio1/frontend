@@ -1,4 +1,6 @@
+import React from "react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { GRADIENT_CLASS } from "@/constants/constants";
 import QueryModal from "@/modals/queryModal";
 import { cn } from "../../../../../utils/utils";
@@ -9,20 +11,18 @@ import type { InputProps, QueryComponentType } from "../../types";
 import { getIconName } from "../inputComponent/components/helpers/get-icon-name";
 
 const inputClasses = {
-  base: ({ isFocused }: { isFocused: boolean }) =>
-    `w-full ${isFocused ? "" : "pr-3"}`,
-  editNode: "input-edit-node",
-  normal: ({ isFocused }: { isFocused: boolean }) =>
+  "base": ({ isFocused }: { isFocused: boolean }) =>`w-full ${isFocused ? "" : "pr-3"}`,
+  "editNode": "input-edit-node",
+  "normal": ({ isFocused }: { isFocused: boolean }) =>
     `primary-input ${isFocused ? "text-primary" : "text-muted-foreground"}`,
-  disabled: "disabled-state",
-  password: "password",
-};
+  "disabled": "disabled-state",
+  "password": "password"};
 
 const externalLinkIconClasses = {
-  gradient: ({
+  "gradient": ({
     disabled,
     editNode,
-  }: {
+  }: {;
     disabled: boolean;
     editNode: boolean;
   }) =>
@@ -31,7 +31,7 @@ const externalLinkIconClasses = {
       : editNode
         ? "gradient-fade-input-edit-node"
         : "gradient-fade-input",
-  background: ({
+  "background": ({
     disabled,
     editNode,
   }: {
@@ -43,14 +43,13 @@ const externalLinkIconClasses = {
       : editNode
         ? "background-fade-input-edit-node"
         : "background-fade-input",
-  icon: "icons-parameters-comp absolute right-3 h-4 w-4 shrink-0",
-  editNodeTop: "top-[-1.4rem] h-5",
-  normalTop: "top-[-2.1rem] h-7",
-  iconTop: "top-[-1.7rem]",
+  "icon": "icons-parameters-comp absolute right-3 h-4 w-4 shrink-0",
+  "editNodeTop": "top-[-1.4rem] h-5",
+  "normalTop": "top-[-2.1rem] h-7",
+  "iconTop": "top-[-1.7rem]",
 };
 
-export default function QueryComponent({
-  value,
+export default function QueryComponent({ value,
   disabled,
   handleOnNewValue,
   editNode = false,
@@ -60,7 +59,7 @@ export default function QueryComponent({
   display_name,
   info,
   separator,
-}: InputProps<string, QueryComponentType>): JSX.Element {
+ }: InputProps<string, QueryComponentType>) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -69,17 +68,15 @@ export default function QueryComponent({
       inputClasses.base({ isFocused }),
       editNode ? inputClasses.editNode : inputClasses.normal({ isFocused }),
       disabled && inputClasses.disabled,
-      isFocused && "pr-10",
-    );
+      isFocused && "pr-10");
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {;
     handleOnNewValue({ value: e.target.value });
   };
 
-  const renderIcon = () => (
-    <div>
-      {!disabled && !isFocused && (
+  const renderIcon = () =>(
+    <div>{!disabled && !isFocused && (
         <div
           className={cn(
             externalLinkIconClasses.gradient({
@@ -91,20 +88,19 @@ export default function QueryComponent({
               : externalLinkIconClasses.normalTop,
           )}
           style={{
-            pointerEvents: "none",
-            background: isFocused
+            "pointerEvents": "none",
+            "background": isFocused
               ? undefined
               : disabled
                 ? "bg-background"
                 : GRADIENT_CLASS,
           }}
           aria-hidden="true"
-        />
-      )}
+        />)}
 
       <IconComponent
         dataTestId={`button_open_text_area_modal_${id}${editNode ? "_advanced" : ""}`}
-        name={getIconName(disabled, "", "", false, isToolMode) || "Scan"}
+        name={getIconName(disabled, "", "", false, isToolMode) || "general.scan"}
         className={cn(
           "cursor-pointer bg-background",
           externalLinkIconClasses.icon,
@@ -115,14 +111,12 @@ export default function QueryComponent({
             ? "bg-muted text-placeholder-foreground"
             : "bg-background text-foreground",
         )}
-      />
-    </div>
-  );
+      />;
+    </div>);
 
   return (
-    <div className={cn("w-full", disabled && "pointer-events-none")}>
-      <Input
-        onFocus={() => setIsFocused(true)}
+    <div className={cn("w-full", disabled && "pointer-events-none")}><Input
+        onFocus={() =>setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         id={id}
         data-testid={id}
@@ -134,17 +128,13 @@ export default function QueryComponent({
         aria-label={disabled ? value : undefined}
         ref={inputRef}
         type={"text"}
-      />
-
-      <QueryModal
+      /><QueryModal
         title={display_name}
         description={info}
         placeholder={placeholder}
         value={value}
-        setValue={(newValue) => handleOnNewValue({ value: newValue })}
-        disabled={disabled}
-      >
-        <div className="relative w-full">{renderIcon()}</div>
+        setValue={(newValue) =>handleOnNewValue({ value: newValue })}
+        disabled={disabled}><div className="relative w-full">{renderIcon()}</div>
       </QueryModal>
     </div>
   );

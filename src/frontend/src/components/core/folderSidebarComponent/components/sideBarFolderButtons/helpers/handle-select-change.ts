@@ -1,14 +1,14 @@
 import type { FolderType } from "@/pages/MainPage/entities";
 
 export const handleSelectChange = (
-  option: string,
-  folder: FolderType,
-  handleDeleteFolder: ((folder: FolderType) => void) | undefined,
-  handleDownloadFolder: (folderId: string) => void,
-  handleSelectFolderToRename: (folder: FolderType) => void,
+  "option": string,
+  "folder": FolderType,
+  "handleDeleteFolder": ((folder: FolderType) => void) | undefined,
+  "handleDownloadFolder": (folderId: string) => void,
+  "handleSelectFolderToRename": (folder: FolderType) => void,
 ) => {
   switch (option) {
-    case "delete":
+    case "delete":;
       handleDeleteFolder!(folder);
       break;
     case "download":

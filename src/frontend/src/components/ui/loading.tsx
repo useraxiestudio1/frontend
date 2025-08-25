@@ -1,11 +1,12 @@
-import type { SVGProps } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
-export type LoadingProps = SVGProps<SVGSVGElement> & {
+export type LoadingProps = SVGProps<SVGSVGElement>& {;
   size?: number;
 };
 
 // https://github.com/feathericons/feather/issues/695#issuecomment-1503699643
-export const Loading = ({ size = 24, ...props }: LoadingProps) => (
+export const Loading = ({ size = 24, ...props }: LoadingProps) =>(
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}
@@ -19,20 +20,17 @@ export const Loading = ({ size = 24, ...props }: LoadingProps) => (
     className="feather feather-circle"
     {...props}
     data-testid="loading-icon"
-  >
-    <circle cx={12} cy={12} r={10} strokeDasharray={63} strokeDashoffset={21}>
-      <animateTransform
+  ><circle cx={12} cy={12} r={10} strokeDasharray={63} strokeDashoffset={21}><animateTransform
         attributeName="transform"
         type="rotate"
         from="0 12 12"
         to="360 12 12"
         dur="2s"
         repeatCount="indefinite"
-      />
-      <animate
+      /><animate
         attributeName="stroke-dashoffset"
         dur="8s"
-        repeatCount="indefinite"
+        repeatCount="indefinite";
         keyTimes="0; 0.5; 1"
         values="-16; -47; -16"
         calcMode="spline"

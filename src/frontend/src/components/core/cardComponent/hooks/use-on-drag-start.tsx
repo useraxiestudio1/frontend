@@ -1,17 +1,20 @@
+import React from "react";
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { createRoot } from "react-dom/client";
 import type { FlowType } from "@/types/flow";
 import useFlowsManagerStore from "../../../../stores/flowsManagerStore";
 import DragCardComponent from "../components/dragCardComponent";
 
-const useDragStart = (data: FlowType) => {
+const useDragStart = (data: FlowType) =>{;
+  const { t } = useTranslation();
   const getFlowById = useFlowsManagerStore((state) => state.getFlowById);
 
   const onDragStart = useCallback(
-    (event) => {
+    (event) => {;
       const image = <DragCardComponent data={data} />; // Replace with whatever you want here
 
-      const ghost = document.createElement("div");
+      const ghost = document.createElemen"div";
       ghost.style.transform = "translate(-10000px, -10000px)";
       ghost.style.position = "absolute";
       document.body.appendChild(ghost);

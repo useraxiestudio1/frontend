@@ -1,9 +1,10 @@
+import React from "react";
 import * as Form from "@radix-ui/react-form";
 import type { UseQueryResult } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import {
   type ProfilePicturesQueryResponse,
-  useGetProfilePicturesQuery,
-} from "@/controllers/API/queries/files";
+  useGetProfilePicturesQuery} from "@/controllers/API/queries/files";
 import { Button } from "../../../../../../components/ui/button";
 import {
   Card,
@@ -11,14 +12,13 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
-} from "../../../../../../components/ui/card";
+  CardTitle} from "../../../../../../components/ui/card";
 import { gradients } from "../../../../../../utils/styleUtils";
 import ProfilePictureChooserComponent from "./components/profilePictureChooserComponent";
 
 type ProfilePictureFormComponentProps = {
   profilePicture: string;
-  handleInput: (event: any) => void;
+  handleInput: (event: any) =>void;
   handlePatchProfilePicture: (gradient: string) => void;
   handleGetProfilePictures: UseQueryResult<ProfilePicturesQueryResponse>;
   userData: any;
@@ -29,26 +29,19 @@ const ProfilePictureFormComponent = ({
   handlePatchProfilePicture,
   handleGetProfilePictures,
   userData,
-}: ProfilePictureFormComponentProps) => {
+}: ProfilePictureFormComponentProps) => {;
   const { isLoading, data, isFetching } = useGetProfilePicturesQuery();
 
   return (
     <Form.Root
-      onSubmit={(event) => {
+      onSubmit={(event) =>{
         handlePatchProfilePicture(profilePicture);
         event.preventDefault();
       }}
-    >
-      <Card x-chunk="dashboard-04-chunk-1">
-        <CardHeader>
-          <CardTitle>Profile Picture</CardTitle>
-          <CardDescription>
+    ><Card x-chunk="dashboard-04-chunk-1"><CardHeader><CardTitle>{"ui.profilePicture"}</CardTitle><CardDescription>
             Choose the image that appears as your profile picture.
           </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="py-2">
-            <ProfilePictureChooserComponent
+        </CardHeader><CardContent><div className="py-2"><ProfilePictureChooserComponent
               profilePictures={data}
               loading={isLoading || isFetching}
               value={
@@ -64,10 +57,7 @@ const ProfilePictureFormComponent = ({
               }}
             />
           </div>
-        </CardContent>
-        <CardFooter className="border-t px-6 py-4">
-          <Form.Submit asChild>
-            <Button type="submit">Save</Button>
+        </CardContent><CardFooter className="border-t px-6 py-4"><Form.Submit asChild><Button type="submit">{"actions.save"}</Button>
           </Form.Submit>
         </CardFooter>
       </Card>

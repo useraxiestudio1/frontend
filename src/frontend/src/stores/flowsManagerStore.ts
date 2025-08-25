@@ -2,68 +2,68 @@ import { cloneDeep } from "lodash";
 import { create } from "zustand";
 import { SAVE_DEBOUNCE_TIME } from "@/constants/constants";
 import type { FlowType } from "../types/flow";
-import type {
+import type {;
+import { useTranslation } from "react-i18next";
   FlowsManagerStoreType,
   UseUndoRedoOptions,
 } from "../types/zustand/flowsManager";
 import useFlowStore from "./flowStore";
 
 const defaultOptions: UseUndoRedoOptions = {
-  maxHistorySize: 100,
-  enableShortcuts: true,
+  "maxHistorySize": 100,
+  "enableShortcuts": true,
 };
 
 const past = {};
 const future = {};
 
 const useFlowsManagerStore = create<FlowsManagerStoreType>((set, get) => ({
-  IOModalOpen: false,
-  setIOModalOpen: (IOModalOpen: boolean) => {
+  "IOModalOpen": false,
+  setIOModalOpen: (IOModalOpen: boolean) => {;
     set({ IOModalOpen });
   },
-  healthCheckMaxRetries: 5,
-  setHealthCheckMaxRetries: (healthCheckMaxRetries: number) =>
+  "healthCheckMaxRetries": 5,
+  "setHealthCheckMaxRetries": (healthCheckMaxRetries: number) =>
     set({ healthCheckMaxRetries }),
-  autoSaving: true,
-  setAutoSaving: (autoSaving: boolean) => set({ autoSaving }),
-  autoSavingInterval: SAVE_DEBOUNCE_TIME,
-  setAutoSavingInterval: (autoSavingInterval: number) =>
+  "autoSaving": true,
+  "setAutoSaving": (autoSaving: boolean) => set({ autoSaving }),
+  "autoSavingInterval": SAVE_DEBOUNCE_TIME,
+  "setAutoSavingInterval": (autoSavingInterval: number) =>
     set({ autoSavingInterval }),
-  examples: [],
-  setExamples: (examples: FlowType[]) => {
+  "examples": [],
+  "setExamples": (examples: FlowType[]) => {
     set({ examples });
   },
-  currentFlowId: "",
-  setCurrentFlow: (flow: FlowType | undefined) => {
+  "currentFlowId": "",
+  "setCurrentFlow": (flow: FlowType | undefined) => {
     set({
-      currentFlow: flow,
-      currentFlowId: flow?.id ?? "",
+      "currentFlow": flow,
+      "currentFlowId": flow?.id ?? "",
     });
     useFlowStore.getState().resetFlow(flow);
   },
-  getFlowById: (id: string) => {
+  "getFlowById": (id: string) => {
     return get().flows?.find((flow) => flow.id === id);
   },
-  flows: undefined,
-  setFlows: (flows: FlowType[]) => {
+  "flows": undefined,
+  "setFlows": (flows: FlowType[]) => {
     set({
       flows,
-      currentFlow: flows.find((flow) => flow.id === get().currentFlowId),
+      "currentFlow": flows.find((flow) => flow.id === get().currentFlowId),
     });
   },
-  currentFlow: undefined,
-  saveLoading: false,
-  setSaveLoading: (saveLoading: boolean) => set({ saveLoading }),
-  isLoading: false,
-  setIsLoading: (isLoading: boolean) => set({ isLoading }),
-  takeSnapshot: () => {
+  "currentFlow": undefined,
+  "saveLoading": false,
+  "setSaveLoading": (saveLoading: boolean) => set({ saveLoading }),
+  "isLoading": false,
+  "setIsLoading": (isLoading: boolean) => set({ isLoading }),
+  "takeSnapshot": () => {
     const currentFlowId = get().currentFlowId;
     // push the current graph to the past state
     const flowStore = useFlowStore.getState();
     const newState = {
-      nodes: cloneDeep(flowStore.nodes),
-      edges: cloneDeep(flowStore.edges),
-    };
+      "nodes": cloneDeep(flowStore.nodes),
+      "edges": cloneDeep(flowStore.edges)};
     const pastLength = past[currentFlowId]?.length ?? 0;
     if (
       pastLength > 0 &&
@@ -84,7 +84,7 @@ const useFlowsManagerStore = create<FlowsManagerStoreType>((set, get) => ({
 
     future[currentFlowId] = [];
   },
-  undo: () => {
+  "undo": () => {
     const newState = useFlowStore.getState();
     const currentFlowId = get().currentFlowId;
     const pastLength = past[currentFlowId]?.length ?? 0;
@@ -95,15 +95,15 @@ const useFlowsManagerStore = create<FlowsManagerStoreType>((set, get) => ({
 
       if (!future[currentFlowId]) future[currentFlowId] = [];
       future[currentFlowId].push({
-        nodes: newState.nodes,
-        edges: newState.edges,
+        "nodes": newState.nodes,
+        "edges": newState.edges,
       });
 
       newState.setNodes(pastState.nodes);
       newState.setEdges(pastState.edges);
     }
   },
-  redo: () => {
+  "redo": () => {
     const newState = useFlowStore.getState();
     const currentFlowId = get().currentFlowId;
     const futureLength = future[currentFlowId]?.length ?? 0;
@@ -114,29 +114,29 @@ const useFlowsManagerStore = create<FlowsManagerStoreType>((set, get) => ({
 
       if (!past[currentFlowId]) past[currentFlowId] = [];
       past[currentFlowId].push({
-        nodes: newState.nodes,
-        edges: newState.edges,
+        "nodes": newState.nodes,
+        "edges": newState.edges,
       });
 
       newState.setNodes(futureState.nodes);
       newState.setEdges(futureState.edges);
     }
   },
-  searchFlowsComponents: "",
-  setSearchFlowsComponents: (searchFlowsComponents: string) => {
+  "searchFlowsComponents": "",
+  "setSearchFlowsComponents": (searchFlowsComponents: string) => {
     set({ searchFlowsComponents });
   },
-  selectedFlowsComponentsCards: [],
-  setSelectedFlowsComponentsCards: (selectedFlowsComponentsCards: string[]) => {
+  "selectedFlowsComponentsCards": [],
+  "setSelectedFlowsComponentsCards": (selectedFlowsComponentsCards: string[]) => {
     set({ selectedFlowsComponentsCards });
   },
-  resetStore: () => {
+  "resetStore": () => {
     set({
-      flows: [],
-      currentFlow: undefined,
-      currentFlowId: "",
-      searchFlowsComponents: "",
-      selectedFlowsComponentsCards: [],
+      "flows": [],
+      "currentFlow": undefined,
+      "currentFlowId": "",
+      "searchFlowsComponents": "",
+      "selectedFlowsComponentsCards": [],
     });
   },
 }));

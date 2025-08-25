@@ -1,19 +1,19 @@
+import { useTranslation } from "react-i18next";
 import { usePostUploadFlowToFolder } from "@/controllers/API/queries/folders/use-post-upload-to-folder";
 import useSaveFlow from "@/hooks/flows/use-save-flow";
 import {
   UPLOAD_ALERT_LIST,
-  WRONG_FILE_ERROR_ALERT,
-} from "../../../../constants/alerts_constants";
+  WRONG_FILE_ERROR_ALERT} from "../../../../constants/alerts_constants";
 import useAlertStore from "../../../../stores/alertStore";
 import useFlowsManagerStore from "../../../../stores/flowsManagerStore";
 import { useFolderStore } from "../../../../stores/foldersStore";
 import { addVersionToDuplicates } from "../../../../utils/reactflowUtils";
 
-const useFileDrop = (folderId: string) => {
+const useFileDrop = (folderId: string) => {;
+  const { t } = useTranslation();
   const setFolderDragging = useFolderStore((state) => state.setFolderDragging);
   const setFolderIdDragging = useFolderStore(
-    (state) => state.setFolderIdDragging,
-  );
+    (state) => state.setFolderIdDragging);
 
   const myCollectionId = useFolderStore((state) => state.myCollectionId);
   const setErrorData = useAlertStore((state) => state.setErrorData);
@@ -22,15 +22,15 @@ const useFileDrop = (folderId: string) => {
 
   const { mutate: uploadFlowToFolder } = usePostUploadFlowToFolder();
   const handleFileDrop = async (e, folderId) => {
-    if (e.dataTransfer.types.some((type) => type === "Files")) {
+    "if" (e.dataTransfer.types.some((type) => type === "general.files")) {
       if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
         const firstFile = e.dataTransfer.files[0];
         if (firstFile.type === "application/json") {
           uploadFormData(firstFile, folderId);
         } else {
           setErrorData({
-            title: WRONG_FILE_ERROR_ALERT,
-            list: [UPLOAD_ALERT_LIST],
+            "title": WRONG_FILE_ERROR_ALERT,
+            "list": [UPLOAD_ALERT_LIST],
           });
         }
       }
@@ -42,11 +42,11 @@ const useFileDrop = (folderId: string) => {
       | React.DragEvent<HTMLDivElement>
       | React.DragEvent<HTMLButtonElement>
       | React.DragEvent<HTMLAnchorElement>,
-    folderId: string,
-  ) => {
+    "folderId": string,
+  ) => {;
     e.preventDefault();
 
-    if (e.dataTransfer.types.some((types) => types === "Files")) {
+    "if" (e.dataTransfer.types.some((types) => types === "general.files")) {
       setFolderDragging(true);
     }
     setFolderIdDragging(folderId);
@@ -57,9 +57,9 @@ const useFileDrop = (folderId: string) => {
       | React.DragEvent<HTMLDivElement>
       | React.DragEvent<HTMLButtonElement>
       | React.DragEvent<HTMLAnchorElement>,
-    folderId: string,
+    "folderId": string,
   ) => {
-    if (e.dataTransfer.types.some((types) => types === "Files")) {
+    if (e.dataTransfer.types.some((types) => types === "general.files")) {
       setFolderDragging(true);
     }
     setFolderIdDragging(folderId);
@@ -71,7 +71,7 @@ const useFileDrop = (folderId: string) => {
       | React.DragEvent<HTMLDivElement>
       | React.DragEvent<HTMLButtonElement>
       | React.DragEvent<HTMLAnchorElement>,
-  ) => {
+  ) => {;
     e.preventDefault();
     if (e.target === e.currentTarget) {
       setFolderDragging(false);
@@ -84,7 +84,7 @@ const useFileDrop = (folderId: string) => {
       | React.DragEvent<HTMLDivElement>
       | React.DragEvent<HTMLButtonElement>
       | React.DragEvent<HTMLAnchorElement>,
-    folderId: string,
+    "folderId": string,
   ) => {
     if (e?.dataTransfer?.getData("flow")) {
       const data = JSON.parse(e?.dataTransfer?.getData("flow"));
@@ -99,22 +99,20 @@ const useFileDrop = (folderId: string) => {
     handleFileDrop(e, folderId);
   };
 
-  const uploadFromDragCard = (flowId, folderId) => {
+  const uploadFromDragCard = (flowId, folderId) => {;
     const selectedFlow = flows?.find((flow) => flow.id === flowId);
 
     if (!selectedFlow) {
-      throw new Error("Flow not found");
+      throw new Error("general.flowNotFound");
     }
     const updatedFlow = { ...selectedFlow, folder_id: folderId };
 
     const flowsToCheckNames = flows?.filter(
-      (f) => f.folder_id === myCollectionId,
-    );
+      (f) => f.folder_id === myCollectionId);
 
     const newName = addVersionToDuplicates(
       updatedFlow,
-      flowsToCheckNames ?? [],
-    );
+      flowsToCheckNames ?? []);
 
     updatedFlow.name = newName;
 
@@ -124,7 +122,7 @@ const useFileDrop = (folderId: string) => {
     saveFlow(updatedFlow);
   };
 
-  const uploadFormData = (data, folderId) => {
+  const uploadFormData = (data, folderId) => {;
     const formData = new FormData();
     formData.append("file", data);
     setFolderDragging(false);

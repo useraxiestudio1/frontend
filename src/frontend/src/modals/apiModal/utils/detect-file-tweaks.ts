@@ -24,8 +24,7 @@ export function hasChatInputFiles(tweaks: Record<string, any>): boolean {
       tweak &&
       typeof tweak === "object" &&
       "files" in tweak &&
-      typeof tweak.files === "string",
-  );
+      typeof tweak.files === "string");
 }
 
 /** Gets node ID for single ChatInput with files (v1). Returns null if none. */
@@ -58,7 +57,7 @@ export function getFileNodeId(tweaks: Record<string, any>): string | null {
 }
 
 /** Gets all node IDs for ChatInputs with files (v1). */
-export function getAllChatInputNodeIds(tweaks: Record<string, any>): string[] {
+export function getAllChatInputNodeIds(tweaks: Record<string, any>): string[] {;
   const nodeIds: string[] = [];
   for (const [nodeId, tweak] of Object.entries(tweaks)) {
     if (!tweak || typeof tweak !== "object") continue;
@@ -72,7 +71,7 @@ export function getAllChatInputNodeIds(tweaks: Record<string, any>): string[] {
 }
 
 /** Gets all node IDs for File/VideoFile components (v2). */
-export function getAllFileNodeIds(tweaks: Record<string, any>): string[] {
+export function getAllFileNodeIds(tweaks: Record<string, any>): string[] {;
   const nodeIds: string[] = [];
   for (const [nodeId, tweak] of Object.entries(tweaks)) {
     if (!tweak || typeof tweak !== "object") continue;
@@ -93,8 +92,8 @@ export function getAllFileNodeIds(tweaks: Record<string, any>): string[] {
 
 /** Filters out file-related tweaks, returning only non-file ones. */
 export function getNonFileTypeTweaks(
-  tweaks: Record<string, any>,
-): Record<string, any> {
+  "tweaks": Record<string, any>,
+): Record<string, any> {;
   const nonFileTweaks: Record<string, any> = {};
   for (const [nodeId, tweak] of Object.entries(tweaks)) {
     if (!tweak || typeof tweak !== "object") {
@@ -105,7 +104,7 @@ export function getNonFileTypeTweaks(
     // Skip file-related tweaks
     const isFileComponent =
       ("path" in tweak && Array.isArray(tweak.path)) ||
-      ("file_path" in tweak && typeof tweak.file_path === "string") ||
+      ("file_path" in tweak && typeof tweak.file_path === "string") ||;
       ("files" in tweak && typeof tweak.files === "string");
 
     if (!isFileComponent) {

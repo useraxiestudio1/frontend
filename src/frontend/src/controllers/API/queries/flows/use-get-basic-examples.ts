@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import type { useQueryFunctionType } from "@/types/api";
 import type { FlowType } from "@/types/flow";
@@ -8,15 +9,16 @@ import { UseRequestProcessor } from "../../services/request-processor";
 export const useGetBasicExamplesQuery: useQueryFunctionType<
   undefined,
   FlowType[]
-> = (options) => {
+> = (options) => {;
   const { query } = UseRequestProcessor();
   const setExamples = useFlowsManagerStore((state) => state.setExamples);
 
-  const getBasicExamplesFn = async () => {
-    return await api.get<FlowType[]>(`${getURL("FLOWS")}/basic_examples/`);
+  const getBasicExamplesFn = async () => {;
+  const { t } = useTranslation();
+    return await api.get<FlowType[]>(`${getURL("general.flows")}/basic_examples/`);
   };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
     const { data } = await getBasicExamplesFn();
     if (data) {
       setExamples(data);
@@ -26,8 +28,7 @@ export const useGetBasicExamplesQuery: useQueryFunctionType<
 
   const queryResult = query(["useGetBasicExamplesQuery"], responseFn, {
     ...options,
-    retry: 3,
-  });
+    "retry": 3});
 
   return queryResult;
 };

@@ -1,4 +1,6 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { usePostLikeComponent } from "@/controllers/API/queries/store";
 import { getComponent } from "../../../controllers/API";
 import useAlertStore from "../../../stores/alertStore";
@@ -6,8 +8,7 @@ import { useStoreStore } from "../../../stores/storeStore";
 import type { FlowType } from "../../../types/flow";
 import type { storeComponent } from "../../../types/store";
 import cloneFLowWithParent, {
-  getInputsAndOutputs,
-} from "../../../utils/storeUtils";
+  getInputsAndOutputs} from "../../../utils/storeUtils";
 import { cn } from "../../../utils/utils";
 import { Button } from "../../ui/button";
 import {
@@ -15,24 +16,23 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
-} from "../../ui/card";
+  CardTitle} from "../../ui/card";
 import IconComponent from "../genericIconComponent";
 import ShadTooltip from "../shadTooltipComponent";
 import useDataEffect from "./hooks/use-data-effect";
 import useInstallComponent from "./hooks/use-handle-install";
 import { convertTestName } from "./utils/convert-test-name";
 
-export default function StoreCardComponent({
-  data,
+export default function StoreCardComponent({ data,
   authorized = true,
   disabled = false,
-}: {
+ }: {;
   data: storeComponent;
   authorized?: boolean;
   disabled?: boolean;
 }) {
-  const setSuccessData = useAlertStore((state) => state.setSuccessData);
+  
+  const setSuccessData = useAlertStore((state) =>state.setSuccessData);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const setValidApiKey = useStoreStore((state) => state.updateValidApiKey);
   const [loading, setLoading] = useState(false);
@@ -42,7 +42,7 @@ export default function StoreCardComponent({
     data?.downloads_count ?? 0,
   );
 
-  const name = data.is_component ? "Component" : "Flow";
+  const name = data.is_component ? "general.component" : "general.flow";
 
   async function _getFlowData() {
     const res = await getComponent(data.id);
@@ -81,11 +81,11 @@ export default function StoreCardComponent({
       mutate(
         { componentId: data.id },
         {
-          onSuccess: (res) => {
+          "onSuccess": (res) => {
             setLikesCount(res.data.likes_count);
             setLikedByUser(res.data.liked_by_user);
           },
-          onError: (error) => {
+          "onError": (error) => {
             setLikesCount(tempNum);
             setLikedByUser(temp);
             if (error.response.status === 403) {
@@ -93,8 +93,8 @@ export default function StoreCardComponent({
             }
             console.error(error);
             setErrorData({
-              title: `Error liking ${name}.`,
-              list: [error.response.data.detail],
+              "title": `Error liking ${name}.`,
+              "list": [error.response.data.detail],
             });
           },
         },
@@ -103,8 +103,7 @@ export default function StoreCardComponent({
   };
 
   return (
-    <>
-      <Card
+    <><Card
         data-testid={`card-${convertTestName(data.name)}`}
         //TODO check color schema
         className={cn(
@@ -112,69 +111,33 @@ export default function StoreCardComponent({
           !data.is_component &&
             "hover:bg-muted/50 hover:shadow-md hover:dark:bg-[#5f5f5f0e]",
           disabled ? "pointer-events-none opacity-50" : "",
-        )}
-      >
-        <div>
-          <CardHeader>
-            <div>
-              <CardTitle className="flex w-full items-start justify-between gap-3 text-xl">
-                <IconComponent
+        )}><div><CardHeader><div><CardTitle className="flex w-full items-start justify-between gap-3 text-xl"><IconComponent
                   className={cn(
                     "visible flex-shrink-0",
                     data.is_component
                       ? "mx-0.5 h-6 w-6 text-component-icon"
                       : "h-7 w-7 flex-shrink-0 text-flow-icon",
                   )}
-                  name={data.is_component ? "ToyBrick" : "Group"}
-                />
-
-                <ShadTooltip content={data.name}>
-                  <div className="w-full truncate pr-3">{data.name}</div>
-                </ShadTooltip>
-                <div className="flex items-center gap-3">
-                  {data.private && (
-                    <ShadTooltip content="Private">
-                      <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <IconComponent name="Lock" className="h-4 w-4" />
+                  name={data.is_component ? "general.toybrick" : "Group"}
+                /><ShadTooltip content={data.name}><div className="w-full truncate pr-3">{data.name}</div>
+                </ShadTooltip><div className="flex items-center gap-3">{data.private && (
+                    <ShadTooltip content="general.private"><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><IconComponent name="general.lock" className="h-4 w-4" />
                       </span>
-                    </ShadTooltip>
-                  )}
+                    </ShadTooltip>)}
                   {!data.is_component && (
-                    <ShadTooltip content="Components">
-                      <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <IconComponent name="ToyBrick" className="h-4 w-4" />
-                        <span data-testid={`total-${data.name}`}>
-                          {data?.metadata?.total ?? 0}
-                        </span>
+                    <ShadTooltip content="general.components"><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><IconComponent name="general.toybrick" className="h-4 w-4" /><span data-testid={`total-${data.name}`}>{data?.metadata?.total ?? 0}</span>
                       </span>
-                    </ShadTooltip>
-                  )}
-                  <ShadTooltip content="Likes">
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <IconComponent name="Heart" className={cn("h-4 w-4")} />
-                      <span data-testid={`likes-${data.name}`}>
-                        {likesCount ?? 0}
-                      </span>
+                    </ShadTooltip>)}
+                  <ShadTooltip content="general.likes"><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><IconComponent name="general.heart" className={cn("h-4 w-4")} /><span data-testid={`likes-${data.name}`}>{likesCount ?? 0}</span>
                     </span>
-                  </ShadTooltip>
-                  <ShadTooltip content="Downloads">
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <IconComponent name="DownloadCloud" className="h-4 w-4" />
-                      <span data-testid={`downloads-${data.name}`}>
-                        {downloadsCount ?? 0}
-                      </span>
+                  </ShadTooltip><ShadTooltip content="actions.downloads"><span className="flex items-center gap-1.5 text-xs text-muted-foreground"><IconComponent name="actions.downloadcloud" className="h-4 w-4" /><span data-testid={`downloads-${data.name}`}>{downloadsCount ?? 0}</span>
                     </span>
                   </ShadTooltip>
                 </div>
               </CardTitle>
-            </div>
-            <div className="flex gap-2">
-              {data.user_created && data.user_created.username && (
-                <span className="text-sm text-primary">
-                  by <b>{data.user_created.username}</b>
-                  {data.last_tested_version && (
-                    <>
-                      {" "}
+            </div><div className="flex gap-2">{data.user_created && data.user_created.username && (
+                <span className="text-sm text-primary">{by}<b>{data.user_created.username}</b>{data.last_tested_version && (
+                    <>{" "}
                       |{" "}
                       <span className="text-xs">
                         {" "}
@@ -182,25 +145,13 @@ export default function StoreCardComponent({
                       </span>
                     </>
                   )}
-                </span>
-              )}
+                </span>)}
               <div className="flex w-full flex-1 flex-wrap gap-2"></div>
-            </div>
-
-            <CardDescription className="pb-2 pt-2">
-              <div className="truncate-doubleline">{data.description}</div>
+            </div><CardDescription className="pb-2 pt-2"><div className="truncate-doubleline">{data.description}</div>
             </CardDescription>
           </CardHeader>
-        </div>
-
-        <CardFooter>
-          <div className="z-50 flex w-full items-center justify-between gap-2">
-            <div className="flex w-full flex-wrap items-end justify-end gap-2">
-              <div className="flex gap-0.5">
-                <ShadTooltip
-                  content={authorized ? "Like" : "Please review your API key."}
-                >
-                  <Button
+        </div><CardFooter><div className="z-50 flex w-full items-center justify-between gap-2"><div className="flex w-full flex-wrap items-end justify-end gap-2"><div className="flex gap-0.5"><ShadTooltip
+                  content={authorized ? "general.like" : "Please review your API key."}><Button
                     disabled={isPending}
                     variant="ghost"
                     size="icon"
@@ -208,16 +159,15 @@ export default function StoreCardComponent({
                       "whitespace-nowrap" +
                       (!authorized ? " cursor-not-allowed" : "")
                     }
-                    onClick={() => {
+                    onClick={() =>{
                       if (!authorized) {
                         return;
                       }
                       handleLikeWMutate();
                     }}
                     data-testid={`like-${data.name}`}
-                  >
-                    <IconComponent
-                      name="Heart"
+                  ><IconComponent
+                      name="general.heart"
                       className={cn(
                         "h-5 w-5",
                         likedByUser
@@ -227,15 +177,12 @@ export default function StoreCardComponent({
                       )}
                     />
                   </Button>
-                </ShadTooltip>
-                <ShadTooltip
+                </ShadTooltip><ShadTooltip
                   content={
                     authorized
-                      ? "Install Locally"
+                      ? "general.installLocally"
                       : "Please review your API key."
-                  }
-                >
-                  <Button
+                  }><Button
                     disabled={loading}
                     variant="ghost"
                     size="icon"
@@ -244,16 +191,15 @@ export default function StoreCardComponent({
                       (!authorized ? " cursor-not-allowed" : "") +
                       (!loading ? " p-0.5" : "")
                     }
-                    onClick={() => {
+                    onClick={() =>{
                       if (loading || !authorized) {
                         return;
                       }
                       handleInstall();
                     }}
                     data-testid={`install-${data.name}`}
-                  >
-                    <IconComponent
-                      name={loading ? "Loader2" : "Plus"}
+                  ><IconComponent
+                      name={loading ? "Loader2" : "general.plus"}
                       className={cn(
                         loading ? "h-5 w-5 animate-spin" : "h-5 w-5",
                         !authorized ? "text-ring" : "",

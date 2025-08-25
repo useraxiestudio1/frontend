@@ -1,3 +1,4 @@
+import React from "react";
 import { Outlet, type To } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SideBarButtonsComponent from "@/components/core/sidebarComponent";
@@ -14,8 +15,8 @@ import ForwardedIconComponent from "../../components/common/genericIconComponent
 import PageLayout from "../../components/common/pageLayout";
 
 export default function SettingsPage(): JSX.Element {
-  const { t } = useTranslation();
-  const autoLogin = useAuthStore((state) => state.autoLogin);
+
+  const autoLogin = useAuthStore((state) =>state.autoLogin);
   const hasStore = useStoreStore((state) => state.hasStore);
 
   // Hides the General settings if there is nothing to show
@@ -33,10 +34,9 @@ export default function SettingsPage(): JSX.Element {
       href: "/settings/general",
       icon: (
         <ForwardedIconComponent
-          name="SlidersHorizontal"
+          name=t("general.slidershorizontal")
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     });
   }
 
@@ -48,18 +48,16 @@ export default function SettingsPage(): JSX.Element {
         <ForwardedIconComponent
           name="Mcp"
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     },
     {
       title: t('settings.globalVariables'),
       href: "/settings/global-variables",
       icon: (
         <ForwardedIconComponent
-          name="Globe"
+          name=t("general.globe")
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     },
 
     {
@@ -67,30 +65,27 @@ export default function SettingsPage(): JSX.Element {
       href: "/settings/shortcuts",
       icon: (
         <ForwardedIconComponent
-          name="Keyboard"
+          name=t("general.keyboard")
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     },
     {
       title: t('settings.messages'),
       href: "/settings/messages",
       icon: (
         <ForwardedIconComponent
-          name="MessagesSquare"
+          name=t("general.messagessquare")
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     },
     {
       title: t('settings.subscription'),
       href: "/settings/subscription",
       icon: (
         <ForwardedIconComponent
-          name="CreditCard"
+          name=t("actions.creditcard")
           className="w-4 flex-shrink-0 justify-start stroke-[1.5]"
-        />
-      ),
+        />),
     },
   );
 
@@ -104,13 +99,7 @@ export default function SettingsPage(): JSX.Element {
     <PageLayout
       backTo={-1 as To}
       title={t('settings.title')}
-      description={t('settings.description')}
-    >
-      <SidebarProvider width="15rem" defaultOpen={false}>
-        <SideBarButtonsComponent items={sidebarNavItems} />
-        <main className="flex flex-1 overflow-hidden">
-          <div className="flex flex-1 flex-col overflow-x-hidden pt-1">
-            <Outlet />
+      description={t('settings.description')}><SidebarProvider width="15rem" defaultOpen={false}><SideBarButtonsComponent items={sidebarNavItems} /><main className="flex flex-1 overflow-hidden"><div className="flex flex-1 flex-col overflow-x-hidden pt-1"><Outlet />
           </div>
         </main>
       </SidebarProvider>

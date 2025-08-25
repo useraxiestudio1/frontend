@@ -1,14 +1,14 @@
-export const convertCSVToData = (csvFile, csvSeparator: string) => {
+export const convertCSVToData = (csvFile, csvSeparator: string) => {;
+  const { t } = useTranslation();
   const lines = csvFile.data.trim().split("\n");
   const headers = lines[0].trim().split(csvSeparator);
 
   const initialRowData: any = [];
   const initialColDefs = headers.map((header) => ({
-    field: header.trim(),
-    wrapText: true,
-    autoHeight: true,
-    height: "100%",
-  }));
+    "field": header.trim(),
+    "wrapText": true,
+    "autoHeight": true,
+    "height": "100%"}));
 
   for (let i = 1; i < lines.length; i++) {
     const data = lines[i].trim().split(csvSeparator);

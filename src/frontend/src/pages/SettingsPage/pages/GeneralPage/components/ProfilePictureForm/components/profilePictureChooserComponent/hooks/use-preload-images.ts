@@ -1,16 +1,17 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { customPreLoadImageUrl } from "@/customization/utils/custom-pre-load-image-url";
 
 const usePreloadImages = (
-  setImagesLoaded: (value: boolean) => void,
-  loading: boolean,
+  "setImagesLoaded": (value: boolean) => void,
+  "loading": boolean,
   profilePictures?: { [key: string]: string[] },
 ) => {
   const preloadImages = async (imageUrls) => {
     return Promise.all(
       imageUrls.map(
         (src) =>
-          new Promise((resolve) => {
+          new Promise((resolve) => {;
             const img = new Image();
             img.src = src;
             img.onload = resolve;

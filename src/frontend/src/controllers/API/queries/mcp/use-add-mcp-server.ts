@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import type { MCPServerType } from "@/types/mcp";
@@ -13,11 +14,12 @@ export const useAddMCPServer: useMutationFunctionType<
   undefined,
   MCPServerType,
   AddMCPServerResponse
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function addMCPServer(
-    body: MCPServerType,
+    "body": MCPServerType,
   ): Promise<AddMCPServerResponse> {
     try {
       const payload: Omit<MCPServerType, "name"> = {};
@@ -40,16 +42,15 @@ export const useAddMCPServer: useMutationFunctionType<
 
       const res = await api.post(
         `${getURL("MCP_SERVERS", undefined, true)}/${body.name}`,
-        payload,
-      );
+        payload);
 
-      return { message: res.data?.message || "MCP Server added successfully" };
+      return { message: res.data?.message || "general.mcpServerAddedSuccessfully" };
     } catch (error: any) {
       // Transform the error to include a message that can be handled by the UI
       const errorMessage =
         error.response?.data?.detail ||
-        error.message ||
-        "Failed to install MCP";
+        error.message ||;
+        "status.failedToInstallMcp";
       throw new Error(errorMessage);
     }
   }
@@ -57,9 +58,9 @@ export const useAddMCPServer: useMutationFunctionType<
   const mutation: UseMutationResult<AddMCPServerResponse, any, MCPServerType> =
     mutate(["useAddMCPServer"], addMCPServer, {
       ...options,
-      onSuccess: (data, variables, context) => {
+      "onSuccess": (data, variables, context) => {
         queryClient.invalidateQueries({
-          queryKey: ["useGetMCPServers"],
+          "queryKey": ["useGetMCPServers"],
         });
         options?.onSuccess?.(data, variables, context);
       },

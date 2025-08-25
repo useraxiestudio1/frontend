@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -11,13 +12,13 @@ interface DeleteGlobalVariablesParams {
 export const useDeleteGlobalVariables: useMutationFunctionType<
   undefined,
   DeleteGlobalVariablesParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const deleteGlobalVariables = async ({
     id,
-  }: DeleteGlobalVariablesParams): Promise<any> => {
-    const res = await api.delete(`${getURL("VARIABLES")}/${id}`);
+  }: DeleteGlobalVariablesParams): Promise<any> => {;
+    const res = await api.delete(`${getURL("variables.variables")}/${id}`);
     return res.data;
   };
 
@@ -26,7 +27,7 @@ export const useDeleteGlobalVariables: useMutationFunctionType<
     any,
     DeleteGlobalVariablesParams
   > = mutate(["useDeleteGlobalVariables"], deleteGlobalVariables, {
-    onSettled: () => {
+    "onSettled": () => {
       queryClient.refetchQueries({ queryKey: ["useGetGlobalVariables"] });
     },
     ...options,

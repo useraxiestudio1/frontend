@@ -14,20 +14,18 @@ export const useGetMCPServer: useMutationFunctionType<
   undefined,
   IGetMCPServer,
   getMCPServerResponse
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
   const responseFn = async (params: IGetMCPServer) => {
     const { data } = await api.get<Omit<getMCPServerResponse, "name">>(
-      `${getURL("MCP_SERVERS", undefined, true)}/${params.name}`,
-    );
+      `${getURL("MCP_SERVERS", undefined, true)}/${params.name}`);
 
     return { ...data, name: params.name };
   };
 
   const queryResult = mutate(["useGetMCPServer"], responseFn, {
-    ...options,
-  });
+    ...options});
 
   return queryResult;
 };

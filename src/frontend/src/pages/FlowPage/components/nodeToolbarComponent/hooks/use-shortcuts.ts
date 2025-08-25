@@ -2,8 +2,8 @@ import { useHotkeys } from "react-hotkeys-hook";
 import { useShortcutsStore } from "@/stores/shortcuts";
 import isWrappedWithClass from "../../PageComponent/utils/is-wrapped-with-class";
 
-export default function useShortcuts({
-  showOverrideModal,
+import { useTranslation } from "react-i18next";
+export default function useShortcuts({ showOverrideModal,
   showModalAdvanced,
   openModal,
   showconfirmShare,
@@ -18,12 +18,13 @@ export default function useShortcuts({
   minimizeFunction,
   activateToolMode,
   hasToolMode,
-}: {
+ }: {;
   showOverrideModal?: boolean;
   showModalAdvanced?: boolean;
   openModal?: boolean;
   showconfirmShare?: boolean;
-  FreezeAllVertices?: () => void;
+  FreezeAllVertices?: () {
+  const { t } = useTranslation(); => void;
   downloadFunction?: () => void;
   displayDocs?: () => void;
   saveComponent?: () => void;
@@ -122,13 +123,13 @@ export default function useShortcuts({
   useHotkeys(componentShare, handleShareWShortcut, { preventDefault: true });
   useHotkeys(code, handleCodeWShortcut, { preventDefault: true });
   useHotkeys(advancedSettings, handleAdvancedWShortcut, {
-    preventDefault: true,
+    "preventDefault": true,
   });
   useHotkeys(save, handleSaveWShortcut, { preventDefault: true });
   useHotkeys(docs, handleDocsWShortcut, { preventDefault: true });
   useHotkeys(download, handleDownloadWShortcut, { preventDefault: true });
   useHotkeys(freezeAll, handleFreezeAll);
   useHotkeys(toolMode, (e) => handleToolModeWShortcut(e, hasToolMode), {
-    preventDefault: true,
+    "preventDefault": true,
   });
 }

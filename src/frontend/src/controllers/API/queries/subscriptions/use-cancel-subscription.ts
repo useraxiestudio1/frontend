@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -11,11 +12,11 @@ interface CancelResponse {
 export const useCancelSubscription: useMutationFunctionType<
   undefined,
   undefined
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
-  const cancelSubscriptionFn = async (): Promise<CancelResponse> => {
-    const res = await api.delete(`${getURL("SUBSCRIPTIONS")}/cancel`);
+  const cancelSubscriptionFn = async (): Promise<CancelResponse> => {;
+    const res = await api.delete(`${getURL("general.subscriptions")}/cancel`);
     return res.data;
   };
 

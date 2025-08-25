@@ -1,4 +1,4 @@
-export type FileType = {
+export type FileType = {;
   id: string;
   user_id: string;
   provider: string;

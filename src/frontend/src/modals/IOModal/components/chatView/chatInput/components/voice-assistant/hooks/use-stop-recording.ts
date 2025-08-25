@@ -1,9 +1,9 @@
 export const useStopRecording = (
   microphoneRef,
-  processorRef: React.MutableRefObject<AudioWorkletNode | null>,
-  analyserRef: React.MutableRefObject<AnalyserNode | null>,
-  wsRef: React.MutableRefObject<WebSocket | null>,
-  setIsRecording: (isRecording: boolean) => void,
+  "processorRef": React.MutableRefObject<AudioWorkletNode | null>,
+  "analyserRef": React.MutableRefObject<AnalyserNode | null>,
+  "wsRef": React.MutableRefObject<WebSocket | null>,
+  "setIsRecording": (isRecording: boolean) => void,
 ) => {
   if (microphoneRef.current) {
     microphoneRef.current.disconnect();

@@ -1,7 +1,8 @@
-export const sortFlows = (flows, type) => {
+export const sortFlows = (flows, type) => {;
+  const { t } = useTranslation();
   const isComponent = type === "component";
 
-  const sortByDateFn = (a, b) => {
+  const sortByDateFn = (a, b) => {;
     const dateA = a?.updated_at || a?.date_created;
     const dateB = b?.updated_at || b?.date_created;
 
@@ -10,7 +11,7 @@ export const sortFlows = (flows, type) => {
 
   const filteredFlows =
     type === "all"
-      ? flows
+      ? flows;
       : flows?.filter((f) => (f?.is_component ?? false) === isComponent);
 
   return filteredFlows?.sort(sortByDateFn) ?? [];

@@ -1,8 +1,8 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import {
   DATASTAX_DOCS_URL,
-  DOCS_URL,
-} from "@/constants/constants";
+  DOCS_URL} from "@/constants/constants";
 import { useLogout } from "@/controllers/API/queries/auth";
 import { CustomProfileIcon } from "@/customization/components/custom-profile-icon";
 import { ENABLE_DATASTAX_AXIESTUDIO } from "@/customization/feature-flags";
@@ -15,11 +15,10 @@ import {
   HeaderMenuItemButton,
   HeaderMenuItemLink,
   HeaderMenuItems,
-  HeaderMenuToggle,
-} from "../HeaderMenu";
+  HeaderMenuToggle} from "../HeaderMenu";
 import ThemeButtons from "../ThemeButtons";
 
-export const AccountMenu = () => {
+export const AccountMenu = () =>{;
   const { t } = useTranslation();
   const version = useDarkStore((state) => state.version);
   const latestVersion = useDarkStore((state) => state.latestVersion);
@@ -27,15 +26,15 @@ export const AccountMenu = () => {
   const { mutate: mutationLogout } = useLogout();
 
   const { isAdmin, autoLogin } = useAuthStore((state) => ({
-    isAdmin: state.isAdmin,
-    autoLogin: state.autoLogin,
+    "isAdmin": state.isAdmin,
+    "autoLogin": state.autoLogin,
   }));
 
-  const handleLogout = () => {
+  const handleLogout = () => {;
     mutationLogout();
   };
 
-  const isLatestVersion = (() => {
+  const isLatestVersion = (() => {;
     if (!version || !latestVersion) return false;
 
     const currentBaseVersion = stripReleaseStageFromVersion(version);
@@ -45,100 +44,54 @@ export const AccountMenu = () => {
   })();
 
   return (
-    <HeaderMenu>
-      <HeaderMenuToggle>
-        <div
+    <HeaderMenu><HeaderMenuToggle><div
           className="h-6 w-6 rounded-lg focus-visible:outline-0"
           data-testid="user-profile-settings"
-        >
-          <CustomProfileIcon />
+        ><CustomProfileIcon />
         </div>
-      </HeaderMenuToggle>
-      <HeaderMenuItems position="right" classNameSize="w-[272px]">
-        <div className="divide-y divide-foreground/10">
-          <div>
-            <div className="h-[44px] items-center px-4 pt-3">
-              <div className="flex items-center justify-between">
-                <span
+      </HeaderMenuToggle><HeaderMenuItems position="right" classNameSize="w-[272px]"><div className="divide-y divide-foreground/10"><div><div className="h-[44px] items-center px-4 pt-3"><div className="flex items-center justify-between"><span
                   data-testid="menu_version_button"
                   id="menu_version_button"
                   className="text-sm font-medium text-foreground"
-                >
-                  {t('common.version')}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">
-                    {version}
-                  </span>
-                  {isLatestVersion && (
-                    <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
-                  )}
+                >{'common.version'}</span><div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">{version}</span>{isLatestVersion && (
+                    <div className="h-2 w-2 rounded-full bg-emerald-500"></div>)}
                   {!isLatestVersion && (
                     <div className="h-2 w-2 rounded-full bg-amber-500"></div>
                   )}
                 </div>
               </div>
             </div>
-          </div>
-
-          <div>
-            <HeaderMenuItemButton
-              onClick={() => {
+          </div><div><HeaderMenuItemButton
+              onClick={() =>{
                 navigate("/settings");
               }}
-            >
-              <span
+            ><span
                 data-testid="menu_settings_button"
                 id="menu_settings_button"
-              >
-                {t('settings.title')}
-              </span>
-            </HeaderMenuItemButton>
-
-            {isAdmin && !autoLogin && (
-              <div>
-                <HeaderMenuItemButton
-                  onClick={() => {
+              >{'settings.title'}</span>
+            </HeaderMenuItemButton>{isAdmin && !autoLogin && (
+              <div><HeaderMenuItemButton
+                  onClick={() =>{
                     navigate("/admin");
                   }}
-                >
-                  <span
+                ><span
                     data-testid="menu_admin_page_button"
                     id="menu_admin_page_button"
-                  >
-                    {t('admin.title')}
-                  </span>
+                  >{'admin.title'}</span>
                 </HeaderMenuItemButton>
-              </div>
-            )}
+              </div>)}
             <HeaderMenuItemLink
               newPage
-              href={ENABLE_DATASTAX_AXIESTUDIO ? DATASTAX_DOCS_URL : DOCS_URL}
-            >
-              <span data-testid="menu_docs_button" id="menu_docs_button">
-                {t('common.docs')}
-              </span>
+              href={ENABLE_DATASTAX_AXIESTUDIO ? DATASTAX_DOCS_URL : DOCS_URL}><span data-testid="menu_docs_button" id="menu_docs_button">{'common.docs'}</span>
             </HeaderMenuItemLink>
-          </div>
-
-          <div>
+          </div><div>
             
             
             
-          </div>
-
-          <div className="flex items-center justify-between px-4 py-[6.5px] text-sm">
-            <span className="">{t('common.theme')}</span>
-            <div className="relative top-[1px] float-right">
-              <ThemeButtons />
+          </div><div className="flex items-center justify-between px-4 py-[6.5px] text-sm"><span className="">{'common.theme'}</span><div className="relative top-[1px] float-right"><ThemeButtons />
             </div>
-          </div>
-
-          {!autoLogin && (
-            <div>
-              <HeaderMenuItemButton onClick={handleLogout} icon="log-out">
-                {t('common.logout')}
-              </HeaderMenuItemButton>
+          </div>{!autoLogin && (
+            <div><HeaderMenuItemButton onClick={handleLogout} icon="log-out">{'common.logout'}</HeaderMenuItemButton>
             </div>
           )}
         </div>

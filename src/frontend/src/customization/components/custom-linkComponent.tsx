@@ -1,10 +1,12 @@
+import React from "react";
 import LinkComponent from "@/components/core/parameterRenderComponent/components/linkComponent";
+import { useTranslation } from "react-i18next";
 import type {
   InputProps,
-  LinkComponentType,
-} from "@/components/core/parameterRenderComponent/types";
+  LinkComponentType} from "@/components/core/parameterRenderComponent/types";
 
-export function CustomLinkComponent({
+export function CustomLinkComponent({ ;
+
   value,
   disabled = false,
   id = "",
@@ -12,7 +14,8 @@ export function CustomLinkComponent({
   icon,
   editNode,
   handleOnNewValue,
-}: InputProps<string, LinkComponentType>) {
+ }: InputProps<string, LinkComponentType>) {
+  
   return (
     <LinkComponent
       value={value}

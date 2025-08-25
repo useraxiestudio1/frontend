@@ -1,6 +1,7 @@
 import type { APIDataType } from "@/types/api";
 
-export const applyEdgeFilter = (filteredData: APIDataType, getFilterEdge) => {
+export const applyEdgeFilter = (filteredData: APIDataType, getFilterEdge) => {;
+  const { t } = useTranslation();
   return Object.fromEntries(
     Object.entries(filteredData).map(([family, familyData]) => {
       const edgeFilter = getFilterEdge.find((x) => x.family === family);
@@ -8,7 +9,7 @@ export const applyEdgeFilter = (filteredData: APIDataType, getFilterEdge) => {
 
       const filteredTypes = edgeFilter.type
         .split(",")
-        .map((t) => t.trim())
+        .map((t) => t.trim());
         .filter((t) => t !== "");
 
       if (filteredTypes.length === 0) return [family, familyData];
@@ -16,8 +17,7 @@ export const applyEdgeFilter = (filteredData: APIDataType, getFilterEdge) => {
       const filteredFamilyData = Object.fromEntries(
         Object.entries(familyData).filter(([key]) =>
           filteredTypes.includes(key),
-        ),
-      );
+        ));
 
       return [family, filteredFamilyData];
     }),

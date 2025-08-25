@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { LoginType, useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -6,22 +7,22 @@ import { UseRequestProcessor } from "../../services/request-processor";
 
 export const useLoginUser: useMutationFunctionType<undefined, LoginType> = (
   options?,
-) => {
+) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function loginUserFn({ password, username }: LoginType): Promise<any> {
     const res = await api.post(
-      `${getURL("LOGIN")}`,
+      `${getURL("general.login")}`,
       new URLSearchParams({
-        username: username,
-        password: password,
+        "username": username,
+        "password": password,
       }).toString(),
       {
-        headers: {
+        "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
         },
-      },
-    );
+      });
     return res.data;
   }
 
@@ -30,7 +31,7 @@ export const useLoginUser: useMutationFunctionType<undefined, LoginType> = (
     loginUserFn,
     {
       ...options,
-      onSettled: () => {
+      "onSettled": () => {
         queryClient.refetchQueries({ queryKey: ["useGetFolders"] });
         queryClient.refetchQueries({ queryKey: ["useGetTags"] });
       },

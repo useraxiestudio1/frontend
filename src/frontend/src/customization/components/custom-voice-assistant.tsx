@@ -1,12 +1,15 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   VoiceAssistant,
-  type VoiceAssistantProps,
-} from "@/modals/IOModal/components/chatView/chatInput/components/voice-assistant/voice-assistant";
+  type VoiceAssistantProps} from "@/modals/IOModal/components/chatView/chatInput/components/voice-assistant/voice-assistant";
 
-export function CustomVoiceAssistant({
+export function CustomVoiceAssistant({ ;
+
   flowId,
   setShowAudioInput,
-}: VoiceAssistantProps) {
+ }: VoiceAssistantProps) {
+  
   return (
     <VoiceAssistant flowId={flowId} setShowAudioInput={setShowAudioInput} />
   );

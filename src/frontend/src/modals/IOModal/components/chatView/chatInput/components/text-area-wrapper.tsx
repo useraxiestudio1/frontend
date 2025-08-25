@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useUtilityStore } from "@/stores/utilityStore";
 import { Textarea } from "../../../../../../components/ui/textarea";
 import { classNames } from "../../../../../../utils/utils";
@@ -14,13 +16,13 @@ const TextAreaWrapper = ({
   inputRef,
   files,
   isDragging,
-}) => {
+}) =>{
   const getPlaceholderText = (
-    isDragging: boolean,
-    noInput: boolean,
+    "isDragging": boolean,
+    "noInput": boolean,
   ): string => {
     if (isDragging) {
-      return "Drop here";
+      return "general.dropHere";
     } else if (noInput) {
       return CHAT_INPUT_PLACEHOLDER;
     } else {
@@ -54,10 +56,10 @@ const TextAreaWrapper = ({
       ref={inputRef}
       disabled={isBuilding || noInput}
       style={{
-        resize: "none",
-        bottom: `${inputRef?.current?.scrollHeight}px`,
-        maxHeight: "150px",
-        overflow: `${
+        "resize": "none",
+        "bottom": `${inputRef?.current?.scrollHeight}px`,
+        "maxHeight": "150px",
+        "overflow": `${
           inputRef.current && inputRef.current.scrollHeight > 150
             ? "auto"
             : "hidden"

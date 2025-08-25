@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import BaseModal from "@/modals/baseModal";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import type { CardData } from "@/types/templates/types";
@@ -11,40 +13,38 @@ import multiAgentHorizontal from "../../../../assets/temp-pat-m-3.png";
 import TemplateGetStartedCardComponent from "../TemplateGetStartedCardComponent";
 
 export default function GetStartedComponent() {
-  const examples = useFlowsManagerStore((state) => state.examples);
+  const examples = useFlowsManagerStore((state) =>state.examples);
 
   // Define the card data
   const cardData: CardData[] = [
     {
-      bgImage: memoryChatbot,
-      bgHorizontalImage: memoryChatbotHorizontal,
-      icon: "MessagesSquare",
-      category: "prompting",
-      flow: examples.find((example) => example.name === "Basic Prompting"),
+  const { t } = useTranslation();
+      "bgImage": memoryChatbot,
+      "bgHorizontalImage": memoryChatbotHorizontal,
+      "icon": "MessagesSquare",
+      "category": "prompting",
+      "flow": examples.find((example) => example.name === "general.basicPrompting"),
     },
     {
-      bgImage: vectorRag,
-      bgHorizontalImage: vectorRagHorizontal,
-      icon: "Database",
-      category: "RAG",
-      flow: examples.find((example) => example.name === "Vector Store RAG"),
+      "bgImage": vectorRag,
+      "bgHorizontalImage": vectorRagHorizontal,
+      "icon": "Database",
+      "category": "RAG",
+      "flow": examples.find((example) => example.name === "general.vectorStoreRag"),
     },
     {
-      bgImage: multiAgent,
-      bgHorizontalImage: multiAgentHorizontal,
-      icon: "Bot",
-      category: "Agents",
-      flow: examples.find((example) => example.name === "Simple Agent"),
+      "bgImage": multiAgent,
+      "bgHorizontalImage": multiAgentHorizontal,
+      "icon": "Bot",
+      "category": "general.agents",
+      "flow": examples.find((example) =>example.name === "general.simpleAgent"),
     },
   ];
 
   return (
-    <div className="flex flex-1 flex-col gap-4 md:gap-8">
-      <BaseModal.Header description="Start with templates showcasing Axie Studio's Prompting, RAG, and Agent use cases.">
+    <div className="flex flex-1 flex-col gap-4 md:gap-8"><BaseModal.Header description="Start with templates showcasing Axie Studio's Prompting, RAG, and Agent use cases.">
         Get started
-      </BaseModal.Header>
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">
-        {cardData.map((card, index) => (
+      </BaseModal.Header><div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">{cardData.map((card, index) =>(
           <TemplateGetStartedCardComponent key={index} {...card} />
         ))}
       </div>

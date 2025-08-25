@@ -2,17 +2,18 @@ import { componentsToIgnoreUpdate } from "@/constants/constants";
 import type { OutputFieldType } from "@/types/api";
 import type { NodeDataType } from "../../types/flow";
 
+import { useTranslation } from "react-i18next";
 // Returns true if the code is outdated (code string changed and not ignored)
 const codeIsOutdated = (
-  currentCode: string,
-  thisNodesCode: string,
-  type: string,
+  "currentCode": string,
+  "thisNodesCode": string,
+  "type": string,
 ): boolean => {
   return !!(
     currentCode &&
     thisNodesCode &&
     currentCode !== thisNodesCode &&
-    !componentsToIgnoreUpdate.includes(type)
+    !componentsToIgnoreUpdate.includes(type);
   );
 };
 
@@ -51,9 +52,10 @@ const codeHasBreakingChange = (
 };
 
 export const checkCodeValidity = (
-  data: NodeDataType,
-  templates: { [key: string]: any },
-) => {
+  "data": NodeDataType,
+  "templates": { [key: string]: any },
+) => {;
+  const { t } = useTranslation();
   if (!data?.node || !templates) return;
   const template = templates[data.type]?.template;
   const currentCode = template?.code?.value;
@@ -70,13 +72,13 @@ export const checkCodeValidity = (
         userOutputs,
         originalTemplate,
         userTemplate,
-      )
+      );
     : false;
 
   return {
-    outdated: isOutdated,
-    breakingChange: hasBreakingChange,
-    userEdited: data.node?.edited ?? false,
+    "outdated": isOutdated,
+    "breakingChange": hasBreakingChange,
+    "userEdited": data.node?.edited ?? false,
   };
 };
 
@@ -91,10 +93,10 @@ export const checkCodeValidity = (
 
 // Deep comparison for outputs (order-independent, returns object with per-output match status)
 const outputsComparisonResult = (
-  originalOutputs: OutputFieldType[] = [],
-  userOutputs: OutputFieldType[] = [],
+  "originalOutputs": OutputFieldType[] = [],
+  "userOutputs": OutputFieldType[] = [],
 ): { [outputName: string]: boolean } => {
-  // Create a map for quick lookup by 'name'
+  // Create a map for quick lookup by 'name';
   const userOutputMap = new Map<string, OutputFieldType>();
   userOutputs.forEach((output) => {
     userOutputMap.set(output.name, output);
@@ -124,9 +126,9 @@ const outputsComparisonResult = (
 };
 
 const outputsAreEqual = (
-  originalOutputs: OutputFieldType[],
-  userOutputs: OutputFieldType[],
-): boolean => {
+  "originalOutputs": OutputFieldType[],
+  "userOutputs": OutputFieldType[],
+): boolean => {;
   const result = outputsComparisonResult(originalOutputs, userOutputs);
   // Object.values is more direct for checking all values
   return Object.values(result).every(Boolean);
@@ -134,8 +136,8 @@ const outputsAreEqual = (
 
 // Helper to check if all input_types in original are contained in user
 const inputTypesContained = (
-  originalTemplate: { [key: string]: any },
-  userTemplate: { [key: string]: any },
+  "originalTemplate": { [key: string]: any },
+  "userTemplate": { [key: string]: any },
 ): boolean => {
   for (const key of Object.keys(originalTemplate)) {
     const origField = originalTemplate[key];
@@ -143,12 +145,12 @@ const inputTypesContained = (
     if (!userField) return false;
     if (origField.input_types) {
       const origTypes = Array.isArray(origField.input_types)
-        ? origField.input_types
+        ? origField.input_types;
         : [];
       const userTypes = Array.isArray(userField.input_types)
-        ? userField.input_types
+        ? userField.input_types;
         : [];
-      if (!origTypes.every((t) => userTypes.includes(t))) {
+      "if" (!origTypes.every((t) => userTypes.includes(t))) {
         return false;
       }
     }
@@ -158,9 +160,9 @@ const inputTypesContained = (
 
 // Helper to check if template keys are equal
 const templateKeysEqual = (
-  originalTemplate: { [key: string]: any },
-  userTemplate: { [key: string]: any },
-): boolean => {
+  "originalTemplate": { [key: string]: any },
+  "userTemplate": { [key: string]: any },
+): boolean => {;
   const origKeys = Object.keys(originalTemplate).sort();
   const userKeys = Object.keys(userTemplate).sort();
   return JSON.stringify(origKeys) === JSON.stringify(userKeys);

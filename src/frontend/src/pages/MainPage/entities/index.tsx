@@ -1,6 +1,6 @@
 import type { FlowType } from "../../../types/flow";
 
-export type FolderType = {
+export type FolderType = {;
   name: string;
   description: string;
   id?: string | null;
@@ -10,14 +10,14 @@ export type FolderType = {
 };
 
 export type PaginatedFolderType = {
-  folder: {
+  folder: {;
     name: string;
     description: string;
     id?: string | null;
     parent_id: string;
     components: string[];
   };
-  flows: {
+  "flows": {
     items: FlowType[];
     total: number;
     page: number;
@@ -26,7 +26,7 @@ export type PaginatedFolderType = {
   };
 };
 
-export type AddFolderType = {
+export type AddFolderType = {;
   name: string;
   description: string;
   id?: string | null;
@@ -35,7 +35,7 @@ export type AddFolderType = {
   components?: string[];
 };
 
-export type StarterProjectsType = {
+export type StarterProjectsType = {;
   name?: string;
   description?: string;
   flows?: FlowType[];

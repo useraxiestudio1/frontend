@@ -1,4 +1,4 @@
-import { memo } from "react";
+import React from "react";
 import { useTranslation } from 'react-i18next';
 import CodeAreaModal from "@/modals/codeAreaModal";
 import ConfirmationModal from "@/modals/confirmationModal";
@@ -16,7 +16,7 @@ interface ToolbarModalsProps {
   hasCode: boolean;
 
   // Setters for modal states
-  setShowModalAdvanced: (value: boolean) => void;
+  setShowModalAdvanced: (value: boolean) =>void;
   setShowconfirmShare: (value: boolean) => void;
   setShowOverrideModal: (value: boolean) => void;
   setOpenModal: (value: boolean) => void;
@@ -25,10 +25,10 @@ interface ToolbarModalsProps {
   data: any;
   flowComponent: FlowType;
   handleOnNewValue: (value: string | string[]) => void;
-  handleNodeClass: (apiClassType: APIClassType, type: string) => void;
+  "handleNodeClass": (apiClassType: APIClassType, type: string) => void;
   setToolMode: (value: boolean) => void;
-  setSuccessData: (data: { title: string }) => void;
-  addFlow: (params: { flow: FlowType; override: boolean }) => void;
+  "setSuccessData": (data: { title: string }) => void;
+  "addFlow": (params: { flow: FlowType; override: boolean }) => void;
   name?: string;
 }
 
@@ -51,40 +51,36 @@ const ToolbarModals = memo(
     setSuccessData,
     addFlow,
     name = "code",
-  }: ToolbarModalsProps) => {
+  }: ToolbarModalsProps) => {;
     const { t } = useTranslation();
     // Handlers for confirmation modal
     const handleConfirm = () => {
       addFlow({
-        flow: flowComponent,
-        override: true,
-      });
-      setSuccessData({ title: `${data.id} ${t('flow.successfullyOverridden')}` });
+        "flow": flowComponent,
+        "override": true});
+      setSuccessData({ title: `${data.id} ${'flow.successfullyOverridden'}` });
       setShowOverrideModal(false);
     };
 
-    const handleClose = () => {
+    const handleClose = () => {;
       setShowOverrideModal(false);
     };
 
     const handleCancel = () => {
       addFlow({
-        flow: flowComponent,
-        override: true,
-      });
-      setSuccessData({ title: t('flow.newComponentSaved') });
+        "flow": flowComponent,
+        "override": true});
+      setSuccessData({ title: 'flow.newComponentSaved' });
       setShowOverrideModal(false);
     };
 
     return (
-      <>
-        {showModalAdvanced && (
+      <>{showModalAdvanced && (
           <EditNodeModal
             data={data}
             open={showModalAdvanced}
             setOpen={setShowModalAdvanced}
-          />
-        )}
+          />)}
 
         {showconfirmShare && (
           <ShareModal
@@ -92,48 +88,40 @@ const ToolbarModals = memo(
             setOpen={setShowconfirmShare}
             is_component={true}
             component={flowComponent}
-          />
-        )}
+          />)}
 
         {showOverrideModal && (
           <ConfirmationModal
             open={showOverrideModal}
-            title={t('flow.replace')}
+            title={'flow.replace'}
             onConfirm={handleConfirm}
             onClose={handleClose}
             onCancel={handleCancel}
-            cancelText="Create New"
-            confirmationText="Replace"
+            cancelText="general.createNew"
+            confirmationText="general.replace"
             size="x-small"
-            icon="SaveAll"
-            index={6}
-          >
-            <ConfirmationModal.Content>
-              <span>
+            icon="actions.saveall"
+            index={6}><ConfirmationModal.Content><span>
                 It seems {data.node?.display_name} already exists. Do you want
                 to replace it with the current or create a new one?
               </span>
             </ConfirmationModal.Content>
-          </ConfirmationModal>
-        )}
+          </ConfirmationModal>)}
 
         {hasCode && (
-          <div className="hidden">
-            {openModal && (
+          <div className="hidden">{openModal && (
               <CodeAreaModal
                 setValue={handleOnNewValue}
                 open={openModal}
                 setOpen={setOpenModal}
                 dynamic={true}
-                setNodeClass={(apiClassType, type) => {
+                setNodeClass={(apiClassType, type) =>{
                   handleNodeClass(apiClassType, type);
                   setToolMode(false);
                 }}
                 nodeClass={data.node}
                 value={data.node?.template[name]?.value ?? ""}
-                componentId={data.id}
-              >
-                <></>
+                componentId={data.id}><></>
               </CodeAreaModal>
             )}
           </div>
@@ -143,6 +131,6 @@ const ToolbarModals = memo(
   },
 );
 
-ToolbarModals.displayName = "ToolbarModals";
+ToolbarModals.displayName = "general.toolbarmodals";
 
 export default ToolbarModals;

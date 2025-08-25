@@ -1,47 +1,47 @@
+import React from "react";
+import { useMemo } from "react";
 import { useIsFetching } from "@tanstack/react-query";
 import type { NewValueParams, SelectionChangedEvent } from "ag-grid-community";
 import cloneDeep from "lodash/cloneDeep";
-import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Loading from "@/components/ui/loading";
 import {
   useDeleteMessages,
-  useUpdateMessage,
-} from "@/controllers/API/queries/messages";
+  useUpdateMessage} from "@/controllers/API/queries/messages";
 import TableComponent from "../../../components/core/parameterRenderComponent/components/tableComponent";
 import useAlertStore from "../../../stores/alertStore";
 import { useMessagesStore } from "../../../stores/messagesStore";
 import { extractColumnsFromRows, messagesSorter } from "../../../utils/utils";
 
-export default function SessionView({
-  session,
+export default function SessionView({ session,
   id,
-}: {
+ }: {;
   session?: string;
   id?: string;
 }) {
-  const messages = useMessagesStore((state) => state.messages);
+  
+  const messages = useMessagesStore((state) =>state.messages);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   const updateMessage = useMessagesStore((state) => state.updateMessage);
   const deleteMessagesStore = useMessagesStore((state) => state.removeMessages);
   const columns = extractColumnsFromRows(messages, "intersection");
   const isFetching = useIsFetching({
-    queryKey: ["useGetMessagesQuery"],
-    exact: false,
-  });
+    "queryKey": ["useGetMessagesQuery"],
+    "exact": false});
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
   const { mutate: deleteMessages } = useDeleteMessages({
-    onSuccess: () => {
+    "onSuccess": () => {
       deleteMessagesStore(selectedRows);
       setSelectedRows([]);
       setSuccessData({
-        title: "Messages deleted successfully.",
+        "title": "Messages deleted successfully.",
       });
     },
-    onError: () => {
+    "onError": () => {
       setErrorData({
-        title: "Error deleting messages.",
+        "title": "Error deleting messages.",
       });
     },
   });
@@ -54,21 +54,20 @@ export default function SessionView({
     const row = cloneDeep(event.data);
     const data = {
       ...row,
-      [field]: newValue,
-    };
+      [field]: newValue};
     updateMessageMutation(
       { message: data },
       {
-        onSuccess: () => {
+        "onSuccess": () => {
           updateMessage(data);
           // Set success message
           setSuccessData({
-            title: "Messages updated successfully.",
+            "title": "Messages updated successfully.",
           });
         },
-        onError: () => {
+        "onError": () => {
           setErrorData({
-            title: "Error updating messages.",
+            "title": "Error updating messages.",
           });
           event.data[field] = event.oldValue;
           event.api.refreshCells();
@@ -79,7 +78,7 @@ export default function SessionView({
 
   const filteredMessages = useMemo(() => {
     let filteredMessages = session
-      ? messages.filter((message) => message.session_id === session)
+      ? messages.filter((message) => message.session_id === session);
       : messages;
     filteredMessages = id
       ? filteredMessages.filter((message) => message.flow_id === id)
@@ -91,11 +90,9 @@ export default function SessionView({
     deleteMessages({ ids: selectedRows });
   }
 
-  return isFetching > 0 ? (
-    <div className="flex h-full w-full items-center justify-center align-middle">
-      <Loading></Loading>
-    </div>
-  ) : (
+  return isFetching >0 ? (
+    <div className="flex h-full w-full items-center justify-center align-middle"><Loading></Loading>
+    </div>) : (
     <TableComponent
       key={"sessionView"}
       onDelete={handleRemoveMessages}
@@ -103,7 +100,7 @@ export default function SessionView({
       editable={[
         { field: "text", onUpdate: handleUpdateMessage, editableCell: false },
       ]}
-      overlayNoRowsTemplate="No data available"
+      overlayNoRowsTemplate="general.noDataAvailable"
       onSelectionChanged={(event: SelectionChangedEvent) => {
         setSelectedRows(event.api.getSelectedRows().map((row) => row.id));
       }}

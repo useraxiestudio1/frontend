@@ -1,5 +1,7 @@
-import { cloneDeep } from "lodash";
+import React from "react";
 import { useState } from "react";
+import { cloneDeep } from "lodash";
+import { useTranslation } from "react-i18next";
 import useHandleNewValue from "@/CustomNodes/hooks/use-handle-new-value";
 import CustomIOFileInput from "@/customization/components/custom-file-input";
 import type { AllNodeType } from "@/types/flow";
@@ -13,34 +15,32 @@ import { PDFViewConstant } from "../../../../constants/constants";
 import {
   InputOutput,
   IOInputTypes,
-  IOOutputTypes,
-} from "../../../../constants/enums";
+  IOOutputTypes} from "../../../../constants/enums";
 import TextOutputView from "../../../../shared/components/textOutputView";
 import useFlowStore from "../../../../stores/flowStore";
 import type { IOFieldViewProps } from "../../../../types/components";
 import {
   convertValuesToNumbers,
-  hasDuplicateKeys,
-} from "../../../../utils/reactflowUtils";
+  hasDuplicateKeys} from "../../../../utils/reactflowUtils";
 import CsvSelect from "./components/csv-selected";
 import IOFileInput from "./components/file-input";
 import IoJsonInput from "./components/json-input";
 import IOKeyPairInput from "./components/key-pair-input";
 
-export default function IOFieldView({
-  type,
+export default function IOFieldView({ type,
   fieldType,
   fieldId,
   left,
-}: IOFieldViewProps): JSX.Element | undefined {
-  const nodes = useFlowStore((state) => state.nodes);
+ }: IOFieldViewProps) {
+  const { t } = useTranslation();: JSX.Element | undefined {
+  const nodes = useFlowStore((state) =>state.nodes);
   const setNode = useFlowStore((state) => state.setNode);
   const flowPool = useFlowStore((state) => state.flowPool);
   const node: AllNodeType | undefined = nodes.find(
     (node) => node.id === fieldId,
   );
   const flowPoolNode = (flowPool[node!.id] ?? [])[
-    (flowPool[node!.id]?.length ?? 1) - 1
+    (flowPool[node!.id]?.length ?? 1) - 1;
   ];
   const handleChangeSelect = (e) => {
     if (node) {
@@ -55,19 +55,19 @@ export default function IOFieldView({
   const [errorDuplicateKey, setErrorDuplicateKey] = useState(false);
 
   const textOutputValue =
-    (flowPool[node!.id] ?? [])[(flowPool[node!.id]?.length ?? 1) - 1]?.data
+    (flowPool[node!.id] ?? [])[(flowPool[node!.id]?.length ?? 1) - 1]?.data;
       .results.text ?? "";
 
   const { handleOnNewValue } = node?.data.node
     ? useHandleNewValue({
-        node: node.data.node,
-        nodeId: node.id,
-        name: "input_value",
+        "node": node.data.node,
+        "nodeId": node.id,
+        "name": "input_value",
       })
     : { handleOnNewValue: (value: any, options?: any) => {} };
 
   function handleOutputType() {
-    if (!node) return <>"No node found!"</>;
+    if (!node) return <>{"No node found!"}</>;
     switch (type) {
       case InputOutput.INPUT:
         switch (fieldType) {
@@ -79,7 +79,7 @@ export default function IOFieldView({
                 }`}
                 placeholder={"Enter text..."}
                 value={node.data.node!.template["input_value"].value}
-                onChange={(e) => {
+                onChange={(e) =>{
                   e.target.value;
                   if (node) {
                     const newNode = cloneDeep(node);
@@ -88,27 +88,25 @@ export default function IOFieldView({
                     setNode(node.id, newNode);
                   }
                 }}
-              />
-            );
+              />);
           case IOInputTypes.FILE_LOADER:
             return (
               <CustomIOFileInput
                 field={node.data.node!.template["file_path"]["value"]}
-                updateValue={(e) => {
+                updateValue={(e) =>{
                   if (node) {
                     const newNode = cloneDeep(node);
                     newNode.data.node!.template["file_path"].value = e;
                     setNode(node.id, newNode);
                   }
                 }}
-              />
-            );
+              />);
 
           case IOInputTypes.KEYPAIR:
             return (
               <IOKeyPairInput
                 value={node.data.node!.template["input_value"]?.value}
-                onChange={(e) => {
+                onChange={(e) =>{
                   if (node) {
                     const newNode = cloneDeep(node);
                     newNode.data.node!.template["input_value"].value = e;
@@ -120,14 +118,13 @@ export default function IOFieldView({
                 duplicateKey={errorDuplicateKey}
                 isList={node.data.node!.template["input_value"]?.list ?? false}
                 isInputField
-              />
-            );
+              />);
 
           case IOInputTypes.JSON:
             return (
               <IoJsonInput
                 value={node.data.node!.template["input_value"]?.value}
-                onChange={(e) => {
+                onChange={(e) =>{
                   if (node) {
                     const newNode = cloneDeep(node);
                     newNode.data.node!.template["input_value"].value = e;
@@ -135,21 +132,18 @@ export default function IOFieldView({
                   }
                 }}
                 left={left}
-              />
-            );
+              />);
 
           case IOInputTypes.STRING_LIST:
             return (
-              <>
-                <InputListComponent
+              <><InputListComponent
                   id={`playground_${node.id}_input_list`}
                   editNode={false}
                   value={node.data.node!.template["input_value"]?.value}
                   handleOnNewValue={handleOnNewValue}
                   disabled={false}
                 />
-              </>
-            );
+              </>);
 
           default:
             return (
@@ -159,7 +153,7 @@ export default function IOFieldView({
                 }`}
                 placeholder={"Enter text..."}
                 value={node.data.node!.template["input_value"]}
-                onChange={(e) => {
+                onChange={(e) =>{
                   e.target.value;
                   if (node) {
                     const newNode = cloneDeep(node);
@@ -177,41 +171,33 @@ export default function IOFieldView({
             return <TextOutputView left={left} value={textOutputValue} />;
           case IOOutputTypes.PDF:
             return left ? (
-              <div>{PDFViewConstant}</div>
-            ) : (
-              <PdfViewer pdf={flowPoolNode?.params ?? ""} />
-            );
+              <div>{PDFViewConstant}</div>) : (
+              <PdfViewer pdf={flowPoolNode?.params ?? ""} />);
           case IOOutputTypes.CSV:
             return left ? (
-              <>
-                <CsvSelect
+              <><CsvSelect
                   node={node}
                   handleChangeSelect={handleChangeSelect}
                 />
-              </>
-            ) : (
-              <>
-                <CsvOutputComponent csvNode={node} flowPool={flowPoolNode} />
-              </>
-            );
+              </>) : (
+              <><CsvOutputComponent csvNode={node} flowPool={flowPoolNode} />
+              </>);
           case IOOutputTypes.IMAGE:
             return left ? (
-              <div>Expand the view to see the image</div>
-            ) : (
+              <div>{Expand the view to see the image}</div>) : (
               <ImageViewer
                 image={
                   (flowPool[node.id] ?? [])[
                     (flowPool[node.id]?.length ?? 1) - 1
                   ]?.params ?? ""
                 }
-              />
-            );
+              />);
 
           case IOOutputTypes.JSON:
             return (
               <IoJsonInput
                 value={node.data.node!.template["input_value"]?.value}
-                onChange={(e) => {
+                onChange={(e) =>{
                   if (node) {
                     const newNode = cloneDeep(node);
                     newNode.data.node!.template["input_value"].value = e;
@@ -220,14 +206,13 @@ export default function IOFieldView({
                 }}
                 left={left}
                 output
-              />
-            );
+              />);
 
           case IOOutputTypes.KEY_PAIR:
             return (
               <IOKeyPairInput
                 value={node.data.node!.template["input_value"]?.value}
-                onChange={(e) => {
+                onChange={(e) =>{
                   if (node) {
                     const newNode = cloneDeep(node);
                     newNode.data.node!.template["input_value"].value = e;
@@ -238,25 +223,21 @@ export default function IOFieldView({
                 }}
                 duplicateKey={errorDuplicateKey}
                 isList={node.data.node!.template["input_value"]?.list ?? false}
-              />
-            );
+              />);
 
           case IOOutputTypes.STRING_LIST:
             return (
-              <>
-                <InputListComponent
+              <><InputListComponent
                   id={`playground_${node.id}_output_list`}
                   editNode={false}
                   value={node.data.node!.template["input_value"]?.value}
                   handleOnNewValue={handleOnNewValue}
                   disabled={true}
                 />
-              </>
-            );
+              </>);
           case IOOutputTypes.DATA:
             return (
-              <div className={left ? "h-56" : "h-full"}>
-                <DataOutputComponent
+              <div className={left ? "h-56" : "h-full"}><DataOutputComponent
                   pagination={!left}
                   rows={
                     Array.isArray(flowPoolNode?.data?.artifacts)
@@ -267,8 +248,7 @@ export default function IOFieldView({
                   }
                   columnMode="union"
                 />
-              </div>
-            );
+              </div>);
 
           default:
             return (
@@ -276,7 +256,7 @@ export default function IOFieldView({
                 className={`w-full custom-scroll ${
                   left ? "min-h-32" : "h-full"
                 }`}
-                placeholder={"Empty"}
+                placeholder={"general.empty"}
                 // update to real value on flowPool
                 value={
                   (flowPool[node.id] ?? [])[

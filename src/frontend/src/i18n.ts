@@ -7,11 +7,11 @@ import enTranslations from './locales/en/translation.json';
 import svTranslations from './locales/sv/translation.json';
 
 const resources = {
-  en: {
-    translation: enTranslations
+  "en": {
+    "translation": enTranslations
   },
-  sv: {
-    translation: svTranslations
+  "sv": {
+    "translation": svTranslations
   }
 };
 
@@ -20,20 +20,20 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en',
-    debug: process.env.NODE_ENV === 'development',
+    "fallbackLng": 'en',
+    "debug": process.env.NODE_ENV === 'development',
     
-    interpolation: {
-      escapeValue: false, // React already escapes values
+    "interpolation": {
+      "escapeValue": false, // React already escapes values
     },
     
-    detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
-      caches: ['localStorage'],
+    "detection": {
+      "order": ['localStorage', 'navigator', 'htmlTag'],
+      "caches": ['localStorage'],
     },
     
-    react: {
-      useSuspense: false,
+    "react": {
+      "useSuspense": false,
     },
   });
 

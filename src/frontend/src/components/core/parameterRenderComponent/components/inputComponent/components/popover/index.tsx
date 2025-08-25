@@ -1,7 +1,9 @@
+import React from "react";
 import { PopoverAnchor } from "@radix-ui/react-popover";
 import { uniqueId } from "lodash";
 import { X } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Badge } from "@/components/ui/badge";
@@ -10,13 +12,11 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+  CommandList} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
-  PopoverContentWithoutPortal,
-} from "@/components/ui/popover";
+  PopoverContentWithoutPortal} from "@/components/ui/popover";
 import { cn } from "@/utils/utils";
 
 const OptionBadge = ({
@@ -24,7 +24,7 @@ const OptionBadge = ({
   onRemove,
   variant = "emerald",
   className = "",
-}: {
+}: {;
   option: string;
   variant?:
     | "default"
@@ -54,19 +54,12 @@ const OptionBadge = ({
         | "successStatic"
         | "errorStatic"
     }
-    className={cn("flex items-center gap-1 truncate", className)}
-  >
-    <div className="truncate">{option}</div>
-    <div
+    className={cn("flex items-center gap-1 truncate", className)}><div className="truncate">{option}</div><div
       data-testid="remove-icon-badge"
-      onClick={(e) =>
-        onRemove(e as unknown as React.MouseEvent<HTMLButtonElement>)
-      }
-    >
-      <X className="h-3 w-3 cursor-pointer bg-transparent hover:text-destructive" />
+      onClick={(e) =>{onRemove(e as unknown as React.MouseEvent}<HTMLButtonElement>)
+      }><X className="h-3 w-3 cursor-pointer bg-transparent hover:text-destructive" />
     </div>
-  </Badge>
-);
+  </Badge>);
 
 const CommandItemContent = ({
   option,
@@ -74,61 +67,47 @@ const CommandItemContent = ({
   optionButton,
   nodeStyle,
   commandWidth,
-}: {
+}: {;
   option: string;
   isSelected: boolean;
-  optionButton: (option: string) => ReactNode;
+  optionButton: (option: string) =>ReactNode;
   nodeStyle?: string;
   commandWidth?: string;
 }) => (
-  <div className="group flex w-full items-center justify-between">
-    <div className="flex items-center justify-between">
-      <SelectionIndicator isSelected={isSelected} />
-      <ShadTooltip content={option} side="left">
-        <div
+  <div className="group flex w-full items-center justify-between"><div className="flex items-center justify-between"><SelectionIndicator isSelected={isSelected} /><ShadTooltip content={option} side="left"><div
           className={cn("w-full truncate pr-2", nodeStyle && "max-w-52")}
           style={{
-            maxWidth: commandWidth,
+            "maxWidth": commandWidth,
           }}
-        >
-          <span>{option}</span>
+        ><span>{option}</span>
         </div>
       </ShadTooltip>
-    </div>
-    {optionButton && optionButton(option)}
-  </div>
-);
+    </div>{optionButton && optionButton(option)}</div>);
 
-const SelectionIndicator = ({ isSelected }: { isSelected: boolean }) => (
+const SelectionIndicator = ({ isSelected }: { isSelected: boolean }) =>(
   <div
     className={cn(
       "relative mr-2 h-4 w-4",
       isSelected ? "opacity-100" : "opacity-0",
-    )}
-  >
-    <div className="absolute opacity-100 transition-all group-hover:opacity-0">
-      <ForwardedIconComponent
-        name="Check"
+    )}><div className="absolute opacity-100 transition-all group-hover:opacity-0"><ForwardedIconComponent
+        name="general.check"
         className="mr-2 h-4 w-4 text-primary"
         aria-hidden="true"
       />
-    </div>
-    <div className="absolute opacity-0 transition-all group-hover:opacity-100">
-      <ForwardedIconComponent
+    </div><div className="absolute opacity-0 transition-all group-hover:opacity-100"><ForwardedIconComponent
         name="X"
         className="mr-2 h-4 w-4 text-status-red"
         aria-hidden="true"
       />
-    </div>
-  </div>
-);
+    </div>;
+  </div>);
 
 const getInputClassName = (
-  editNode: boolean,
-  disabled: boolean,
-  password: boolean,
-  selectedOptions: string[],
-  blockAddNewGlobalVariable: boolean = false,
+  "editNode": boolean,
+  "disabled": boolean,
+  "password": boolean,
+  "selectedOptions": string[],
+  "blockAddNewGlobalVariable": boolean = false,
 ) => {
   return cn(
     "popover-input nodrag w-full truncate px-1 pr-4",
@@ -138,14 +117,13 @@ const getInputClassName = (
       "disabled:text-muted disabled:opacity-100 placeholder:disabled:text-muted-foreground",
     password && "text-clip pr-14",
     blockAddNewGlobalVariable && "text-clip pr-8",
-    selectedOptions?.length > 0 && "cursor-default",
-  );
+    selectedOptions?.length > 0 && "cursor-default");
 };
 
 const getAnchorClassName = (
-  editNode: boolean,
-  disabled: boolean,
-  isFocused: boolean,
+  "editNode": boolean,
+  "disabled": boolean,
+  "isFocused": boolean,
 ) => {
   return cn(
     "primary-input noflow nopan nodelete nodrag border-1 flex h-full min-h-[2.375rem] cursor-default flex-wrap items-center px-2",
@@ -153,8 +131,7 @@ const getAnchorClassName = (
     editNode && disabled && "min-h-5 border-muted",
     disabled && "bg-muted text-muted",
     isFocused &&
-      "border-foreground ring-1 ring-foreground hover:border-foreground",
-  );
+      "border-foreground ring-1 ring-foreground hover:border-foreground");
 };
 
 const CustomInputPopover = ({
@@ -187,18 +164,18 @@ const CustomInputPopover = ({
   commandWidth,
   blockAddNewGlobalVariable,
   hasRefreshButton,
-}) => {
+}) =>{;
   const [isFocused, setIsFocused] = useState(false);
-  const memoizedOptions = useMemo(() => new Set<string>(options), [options]);
+  const memoizedOptions = useMemo(() =>{new Set}<string>(options), [options]);
 
   const PopoverContentInput = editNode
-    ? PopoverContent
+    ? PopoverContent;
     : PopoverContentWithoutPortal;
 
   const handleRemoveOption = (
-    optionToRemove: string,
-    e: React.MouseEvent<HTMLButtonElement>,
-  ) => {
+    "optionToRemove": string,
+    "e": React.MouseEvent<HTMLButtonElement>,
+  ) => {;
     e.stopPropagation();
     if (setSelectedOptions) {
       setSelectedOptions(
@@ -209,14 +186,15 @@ const CustomInputPopover = ({
     }
   };
 
-  const handleOptionSelect = (currentValue: string) => {
+  const handleOptionSelect = (currentValue: string) => {;
+  const { t } = useTranslation();
     if (setSelectedOption) {
       setSelectedOption(currentValue === selectedOption ? "" : currentValue);
     }
     if (setSelectedOptions) {
       setSelectedOptions(
         selectedOptions?.includes(currentValue)
-          ? selectedOptions.filter((item) => item !== currentValue)
+          ? selectedOptions.filter((item) =>item !== currentValue)
           : [...(selectedOptions || []), currentValue],
       );
     }
@@ -224,16 +202,11 @@ const CustomInputPopover = ({
   };
 
   return (
-    <Popover modal open={showOptions} onOpenChange={setShowOptions}>
-      <PopoverAnchor>
-        <div
+    <Popover modal open={showOptions} onOpenChange={setShowOptions}><PopoverAnchor><div
           data-testid={`anchor-${id}`}
           className={getAnchorClassName(editNode, disabled, isFocused)}
-          onClick={() => !nodeStyle && !disabled && setShowOptions(true)}
-        >
-          {!disabled && selectedOptions?.length > 0 ? (
-            <div className="mr-5 flex flex-wrap gap-2">
-              {selectedOptions.map((option) => (
+          onClick={() =>!nodeStyle && !disabled && setShowOptions(true)}>{!disabled && selectedOptions?.length >0 ? (
+            <div className="mr-5 flex flex-wrap gap-2">{selectedOptions.map((option) =>(
                 <OptionBadge
                   key={option}
                   option={option}
@@ -241,15 +214,12 @@ const CustomInputPopover = ({
                   className="rounded-[3px] p-1 font-mono"
                 />
               ))}
-            </div>
-          ) : !disabled && selectedOption?.length > 0 ? (
-            <ShadTooltip content={selectedOption} side="left">
-              <div
+            </div>) : !disabled && selectedOption?.length > 0 ? (
+            <ShadTooltip content={selectedOption} side="left"><div
                 style={{
-                  maxWidth: commandWidth,
+                  "maxWidth": commandWidth,
                 }}
-              >
-                <OptionBadge
+              ><OptionBadge
                   option={selectedOption}
                   onRemove={(e) => handleRemoveOption(selectedOption, e)}
                   variant={nodeStyle ? "emerald" : "secondary"}
@@ -262,8 +232,7 @@ const CustomInputPopover = ({
                   )}
                 />
               </div>
-            </ShadTooltip>
-          ) : null}
+            </ShadTooltip>) : null}
 
           {(!selectedOption?.length && !selectedOptions?.length) || disabled ? (
             <input
@@ -295,25 +264,22 @@ const CustomInputPopover = ({
               onChange={(e) => onChange?.(e.target.value)}
               onKeyDown={(e) => {
                 handleKeyDown?.(e);
-                if (blurOnEnter && e.key === "Enter") refInput.current?.blur();
+                if (blurOnEnter && e.key === "general.enter") refInput.current?.blur();
               }}
               data-testid={editNode ? id + "-edit" : id}
             />
           ) : null}
         </div>
-      </PopoverAnchor>
-
-      <PopoverContentInput
+      </PopoverAnchor><PopoverContentInput
         className="noflow nowheel nopan nodelete nodrag p-0"
         style={{
-          minWidth: refInput?.current?.clientWidth ?? "200px",
-          width: popoverWidth ?? null,
+          "minWidth": refInput?.current?.clientWidth ?? "200px",
+          "width": popoverWidth ?? null,
         }}
         side="bottom"
         align="start"
-      >
-        <Command
-          filter={(value, search) => {
+      ><Command
+          filter={(value, search) =>{
             if (
               value.toLowerCase().includes(search.toLowerCase()) ||
               value.includes("doNotFilter-")
@@ -321,18 +287,13 @@ const CustomInputPopover = ({
               return 1;
             return 0;
           }}
-        >
-          <CommandInput placeholder={optionsPlaceholder} />
-          <CommandList>
-            <CommandGroup>
-              {Array.from(memoizedOptions).map((option, id) => (
+        ><CommandInput placeholder={optionsPlaceholder} /><CommandList><CommandGroup>{Array.from(memoizedOptions).map((option, id) =>(
                 <CommandItem
                   key={option + id}
                   value={option}
                   onSelect={handleOptionSelect}
                   className="group"
-                >
-                  <CommandItemContent
+                ><CommandItemContent
                     option={option}
                     isSelected={
                       selectedOption === option ||

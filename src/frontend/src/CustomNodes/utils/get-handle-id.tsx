@@ -1,12 +1,14 @@
 import type { sourceHandleType, targetHandleType } from "@/types/flow";
 import { scapedJSONStringfy } from "@/utils/reactflowUtils";
 
-export function getRightHandleId({
+export function getRightHandleId({ ;
+
   output_types,
   id,
   dataType,
   name,
-}: sourceHandleType): string {
+ }: sourceHandleType) {
+  const { t } = useTranslation();: string {
   return scapedJSONStringfy({
     dataType,
     id,
@@ -25,6 +27,5 @@ export function getLeftHandleId({
     inputTypes,
     id,
     type,
-    fieldName,
-  });
+    fieldName});
 }

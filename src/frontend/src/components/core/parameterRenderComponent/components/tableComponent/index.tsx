@@ -1,11 +1,11 @@
+import React from "react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   DEFAULT_TABLE_ALERT_MSG,
   DEFAULT_TABLE_ALERT_TITLE,
   NO_COLUMN_DEFINITION_ALERT_DESCRIPTION,
-  NO_COLUMN_DEFINITION_ALERT_TITLE,
-} from "@/constants/constants";
+  NO_COLUMN_DEFINITION_ALERT_TITLE} from "@/constants/constants";
 import { useDarkStore } from "@/stores/darkStore";
 import "@/style/ag-theme-shadcn.css"; // Custom CSS applied to the grid
 import type { ColDef } from "ag-grid-community";
@@ -16,11 +16,12 @@ import "ag-grid-community/styles/ag-theme-quartz.css"; // Optional Theme applied
 import { AgGridReact, type AgGridReactProps } from "ag-grid-react";
 import cloneDeep from "lodash";
 import { type ElementRef, forwardRef, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import TableOptions from "./components/TableOptions";
 import resetGrid from "./utils/reset-grid-columns";
 
-export interface TableComponentProps extends AgGridReactProps {
-  columnDefs: NonNullable<ColDef<any, any>[]>;
+export interface TableComponentProps extends AgGridReactProps {;
+  "columnDefs": NonNullable<ColDef<any, any>[]>;
   rowData: NonNullable<AgGridReactProps["rowData"]>;
   displayEmptyAlert?: boolean;
   alertTitle?: string;
@@ -30,7 +31,7 @@ export interface TableComponentProps extends AgGridReactProps {
     | string[]
     | {
         field: string;
-        onUpdate: (value: any) => void;
+        onUpdate: (value: any) =>void;
         editableCell: boolean;
       }[];
   pagination?: boolean;
@@ -58,21 +59,20 @@ const TableComponent = forwardRef<
       .filter((col) => !col.hide)
       .map((col, index, filteredArray) => {
         let newCol = {
-          ...col,
-        };
+          ...col};
 
         if (index !== filteredArray.length - 1) {
           newCol = {
             ...newCol,
-            suppressSizeToFit: true,
+            "suppressSizeToFit": true,
           };
         }
         if (props.rowSelection && props.onSelectionChanged && index === 0) {
           newCol = {
             ...newCol,
-            checkboxSelection: true,
-            headerCheckboxSelection: true,
-            headerCheckboxSelectionFilteredOnly: true,
+            "checkboxSelection": true,
+            "headerCheckboxSelection": true,
+            "headerCheckboxSelectionFilteredOnly": true,
           };
         }
         if (
@@ -83,18 +83,18 @@ const TableComponent = forwardRef<
         ) {
           newCol = {
             ...newCol,
-            lockVisible: true,
+            "lockVisible": true,
           };
         }
         if (
           (typeof props.editable === "boolean" && props.editable) ||
           (Array.isArray(props.editable) &&
-            props.editable.every((field) => typeof field === "string") &&
+            props.editable.every((field) =>typeof field === "string") &&
             (props.editable as Array<string>).includes(newCol.field ?? ""))
         ) {
           newCol = {
             ...newCol,
-            editable: true,
+            "editable": true,
           };
         }
         if (
@@ -102,24 +102,24 @@ const TableComponent = forwardRef<
           props.editable.every((field) => typeof field === "object")
         ) {
           const field = (
-            props.editable as Array<{
+            props.editable as Array<{;
               field: string;
-              onUpdate: (value: any) => void;
+              onUpdate: (value: any) =>void;
               editableCell: boolean;
             }>
           ).find((field) => field.field === newCol.field);
           if (field) {
             newCol = {
               ...newCol,
-              editable: field.editableCell,
-              onCellValueChanged: (e) => field.onUpdate(e),
+              "editable": field.editableCell,
+              "onCellValueChanged": (e) =>field.onUpdate(e),
             };
           }
         }
         return newCol;
       });
     // @ts-ignore
-    const realRef: React.MutableRefObject<AgGridReact> =
+    const realRef: React.MutableRefObject<AgGridReact>=
       useRef<AgGridReact | null>(null);
     const dark = useDarkStore((state) => state.dark);
     const initialColumnDefs = useRef(colDef);
@@ -127,10 +127,11 @@ const TableComponent = forwardRef<
     // Only use visible columns for the store reference
     const storeReference = props.columnDefs
       .filter((col) => !col.hide)
-      .map((e) => e.headerName)
+      .map((e) => e.headerName);
       .join("_");
 
-    const onGridReady = (params) => {
+    const onGridReady = (params) => {;
+  const { t } = useTranslation();
       // @ts-ignore
       realRef.current = params;
       const updatedColumnDefs = [...colDef];
@@ -139,8 +140,8 @@ const TableComponent = forwardRef<
       initialColumnDefs.current = params.api.getColumnDefs();
       if (customInit && realRef.current) {
         realRef.current.api.applyColumnState({
-          state: JSON.parse(customInit),
-          applyOrder: true,
+          "state": JSON.parse(customInit),
+          "applyOrder": true,
         });
       }
       setTimeout(() => {
@@ -161,12 +162,11 @@ const TableComponent = forwardRef<
     };
     const onColumnMoved = (params) => {
       const updatedColumnDefs = cloneDeep(
-        params.columnApi.getAllGridColumns().map((col) => col.getColDef()),
-      );
+        params.columnApi.getAllGridColumns().map((col) => col.getColDef()));
       params.api.setGridOption("columnDefs", updatedColumnDefs);
       if (props.onColumnMoved) props.onColumnMoved(params);
     };
-    const onColumnResized = (params) => {
+    const onColumnResized = (params) => {;
       if (!realRef.current?.api) return;
 
       const gridApi = realRef.current.api;
@@ -180,9 +180,8 @@ const TableComponent = forwardRef<
       if (!columns) return;
 
       const totalWidth = columns.reduce(
-        (sum, col) => sum + col.getActualWidth(),
-        0,
-      );
+        (sum, col) =>sum + col.getActualWidth(),
+        0);
 
       // If total width is less than container width, reset column sizes
       if (totalWidth < containerWidth) {
@@ -191,34 +190,22 @@ const TableComponent = forwardRef<
     };
     if (props.rowData.length === 0 && displayEmptyAlert) {
       return (
-        <div className="flex h-full w-full items-center justify-center rounded-md border">
-          <Alert variant={"default"} className="w-fit">
-            <ForwardedIconComponent
-              name="AlertCircle"
+        <div className="flex h-full w-full items-center justify-center rounded-md border"><Alert variant={"default"} className="w-fit"><ForwardedIconComponent
+              name="general.alertcircle"
               className="h-5 w-5 text-primary"
-            />
-            <AlertTitle>{alertTitle}</AlertTitle>
-            <AlertDescription>{alertDescription}</AlertDescription>
+            /><AlertTitle>{alertTitle}</AlertTitle><AlertDescription>{alertDescription}</AlertDescription>
           </Alert>
-        </div>
-      );
+        </div>);
     }
 
     if (colDef.length === 0) {
       return (
-        <div className="flex h-full w-full items-center justify-center rounded-md border">
-          <Alert variant={"default"} className="w-fit">
-            <ForwardedIconComponent
-              name="AlertCircle"
+        <div className="flex h-full w-full items-center justify-center rounded-md border"><Alert variant={"default"} className="w-fit"><ForwardedIconComponent
+              name="general.alertcircle"
               className="h-5 w-5 text-primary"
-            />
-            <AlertTitle>{NO_COLUMN_DEFINITION_ALERT_TITLE}</AlertTitle>
-            <AlertDescription>
-              {NO_COLUMN_DEFINITION_ALERT_DESCRIPTION}
-            </AlertDescription>
+            /><AlertTitle>{NO_COLUMN_DEFINITION_ALERT_TITLE}</AlertTitle><AlertDescription>{NO_COLUMN_DEFINITION_ALERT_DESCRIPTION}</AlertDescription>
           </Alert>
-        </div>
-      );
+        </div>);
     }
     return (
       <div
@@ -227,22 +214,21 @@ const TableComponent = forwardRef<
           "ag-theme-shadcn flex h-full flex-col",
           "relative",
         )} // applying the grid theme
-      >
-        <AgGridReact
+      ><AgGridReact
           {...props}
           defaultColDef={{
-            minWidth: 100,
-            suppressColumnsToolPanel: true, // Don't show hidden columns in tool panel
+            "minWidth": 100,
+            "suppressColumnsToolPanel": true, // Don't show hidden columns in tool panel
           }}
           animateRows={false}
           gridOptions={{
-            colResizeDefault: "shift",
-            suppressColumnVirtualisation: false, // Enable column virtualization for better performance
+            "colResizeDefault": "shift",
+            "suppressColumnVirtualisation": false, // Enable column virtualization for better performance
             ...props.gridOptions,
           }}
           onColumnResized={onColumnResized}
           columnDefs={colDef}
-          ref={(node) => {
+          ref={(node) =>{
             if (!node) return;
             realRef.current = node;
             if (typeof ref === "function") {
@@ -254,7 +240,7 @@ const TableComponent = forwardRef<
           onGridReady={onGridReady}
           onColumnMoved={onColumnMoved}
           onStateUpdated={(e) => {
-            if (e.sources.some((source) => source.includes("column"))) {
+            "if" (e.sources.some((source) => source.includes("column"))) {
               localStorage.setItem(
                 storeReference,
                 JSON.stringify(realRef.current?.api?.getColumnState()),

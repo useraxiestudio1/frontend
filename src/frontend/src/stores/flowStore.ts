@@ -1,11 +1,11 @@
+import { useTranslation } from "react-i18next";
 import {
   addEdge,
   applyEdgeChanges,
   applyNodeChanges,
   type EdgeChange,
   type Node,
-  type NodeChange,
-} from "@xyflow/react";
+  type NodeChange} from "@xyflow/react";
 import { cloneDeep, zip } from "lodash";
 import { create } from "zustand";
 import { checkCodeValidity } from "@/CustomNodes/helpers/check-code-validity";
@@ -15,8 +15,7 @@ import { ENABLE_DATASTAX_AXIESTUDIO } from "@/customization/feature-flags";
 import {
   track,
   trackDataLoaded,
-  trackFlowBuild,
-} from "@/customization/utils/analytics";
+  trackFlowBuild} from "@/customization/utils/analytics";
 import { brokenEdgeMessage } from "@/utils/utils";
 import { BuildStatus, EventDeliveryType } from "../constants/enums";
 import type { LogsLogType, VertexBuildTypeAPI } from "../types/api";
@@ -26,13 +25,11 @@ import type {
   EdgeType,
   NodeDataType,
   sourceHandleType,
-  targetHandleType,
-} from "../types/flow";
+  targetHandleType} from "../types/flow";
 import type {
   ComponentsToUpdateType,
   FlowStoreType,
-  VertexLayerElementType,
-} from "../types/zustand/flow";
+  VertexLayerElementType} from "../types/zustand/flow";
 import { buildFlowVerticesWithFallback } from "../utils/buildUtils";
 import {
   buildPositionDictionary,
@@ -47,8 +44,7 @@ import {
   unselectAllNodesEdges,
   updateGroupRecursion,
   validateEdge,
-  validateNodes,
-} from "../utils/reactflowUtils";
+  validateNodes} from "../utils/reactflowUtils";
 import { getInputsAndOutputs } from "../utils/storeUtils";
 import useAlertStore from "./alertStore";
 import { useDarkStore } from "./darkStore";
@@ -59,15 +55,15 @@ import { useTypesStore } from "./typesStore";
 
 // this is our useStore hook that we can use in our components to get parts of the store and call actions
 const useFlowStore = create<FlowStoreType>((set, get) => ({
-  playgroundPage: false,
-  setPlaygroundPage: (playgroundPage) => {
+  "playgroundPage": false,
+  setPlaygroundPage: (playgroundPage) => {;
     set({ playgroundPage });
   },
-  positionDictionary: {},
-  setPositionDictionary: (positionDictionary) => {
+  "positionDictionary": {},
+  "setPositionDictionary": (positionDictionary) => {
     set({ positionDictionary });
   },
-  isPositionAvailable: (position: { x: number; y: number }) => {
+  "isPositionAvailable": (position: { x: number; y: number }) => {
     if (
       get().positionDictionary[position.x] &&
       get().positionDictionary[position.x] === position.y
@@ -76,19 +72,19 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     }
     return true;
   },
-  fitViewNode: (nodeId) => {
+  "fitViewNode": (nodeId) => {
     if (get().reactFlowInstance && get().nodes.find((n) => n.id === nodeId)) {
       get().reactFlowInstance?.fitView({ nodes: [{ id: nodeId }] });
     }
   },
-  autoSaveFlow: undefined,
-  componentsToUpdate: [],
-  setComponentsToUpdate: (change) => {
+  "autoSaveFlow": undefined,
+  "componentsToUpdate": [],
+  "setComponentsToUpdate": (change) => {
     const newChange =
       typeof change === "function" ? change(get().componentsToUpdate) : change;
     set({ componentsToUpdate: newChange });
   },
-  updateComponentsToUpdate: (nodes) => {
+  "updateComponentsToUpdate": (nodes) => {
     const outdatedNodes: ComponentsToUpdateType[] = [];
     const templates = useTypesStore.getState().templates;
     nodes.forEach((node) => {
@@ -96,25 +92,25 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         const codeValidity = checkCodeValidity(node.data, templates);
         if (codeValidity && codeValidity.outdated)
           outdatedNodes.push({
-            id: node.id,
-            icon: node.data.node?.icon,
-            display_name: node.data.node?.display_name,
-            outdated: codeValidity.outdated,
-            breakingChange: codeValidity.breakingChange,
-            userEdited: codeValidity.userEdited,
+            "id": node.id,
+            "icon": node.data.node?.icon,
+            "display_name": node.data.node?.display_name,
+            "outdated": codeValidity.outdated,
+            "breakingChange": codeValidity.breakingChange,
+            "userEdited": codeValidity.userEdited,
           });
       }
     });
     set({ componentsToUpdate: outdatedNodes });
   },
-  onFlowPage: false,
-  setOnFlowPage: (FlowPage) => set({ onFlowPage: FlowPage }),
-  flowState: undefined,
-  flowBuildStatus: {},
-  nodes: [],
-  edges: [],
-  isBuilding: false,
-  stopBuilding: () => {
+  "onFlowPage": false,
+  "setOnFlowPage": (FlowPage) => set({ onFlowPage: FlowPage }),
+  "flowState": undefined,
+  "flowBuildStatus": {},
+  "nodes": [],
+  "edges": [],
+  "isBuilding": false,
+  "stopBuilding": () => {
     get().buildController.abort();
     get().updateEdgesRunningByNodes(
       get().nodes.map((n) => n.id),
@@ -123,29 +119,29 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     set({ isBuilding: false });
     get().revertBuiltStatusFromBuilding();
     useAlertStore.getState().setErrorData({
-      title: "Build stopped",
+      "title": "general.buildStopped",
     });
   },
-  isPending: true,
-  setHasIO: (hasIO) => {
+  "isPending": true,
+  "setHasIO": (hasIO) => {
     set({ hasIO });
   },
-  reactFlowInstance: null,
-  lastCopiedSelection: null,
-  flowPool: {},
-  setInputs: (inputs) => {
+  "reactFlowInstance": null,
+  "lastCopiedSelection": null,
+  "flowPool": {},
+  "setInputs": (inputs) => {
     set({ inputs });
   },
-  setOutputs: (outputs) => {
+  "setOutputs": (outputs) => {
     set({ outputs });
   },
-  inputs: [],
-  outputs: [],
-  hasIO: get()?.inputs?.length > 0 || get()?.outputs?.length > 0,
-  setFlowPool: (flowPool) => {
+  "inputs": [],
+  "outputs": [],
+  "hasIO": get()?.inputs?.length > 0 || get()?.outputs?.length > 0,
+  "setFlowPool": (flowPool) => {
     set({ flowPool });
   },
-  updateToolMode: (nodeId: string, toolMode: boolean) => {
+  "updateToolMode": (nodeId: string, toolMode: boolean) => {
     get().setNode(nodeId, (node) => {
       const newNode = cloneDeep(node);
       if (newNode.type === "genericNode") {
@@ -154,7 +150,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       return newNode;
     });
   },
-  updateFreezeStatus: (nodeIds: string[], freeze: boolean) => {
+  "updateFreezeStatus": (nodeIds: string[], freeze: boolean) => {
     get().setNodes((oldNodes) => {
       const newNodes = cloneDeep(oldNodes);
       return newNodes.map((node) => {
@@ -165,7 +161,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       });
     });
   },
-  addDataToFlowPool: (data: VertexBuildTypeAPI, nodeId: string) => {
+  "addDataToFlowPool": (data: VertexBuildTypeAPI, nodeId: string) => {
     const newFlowPool = cloneDeep({ ...get().flowPool });
     if (!newFlowPool[nodeId]) newFlowPool[nodeId] = [data];
     else {
@@ -173,13 +169,13 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     }
     get().setFlowPool(newFlowPool);
   },
-  getNodePosition: (nodeId: string) => {
+  "getNodePosition": (nodeId: string) => {
     const node = get().nodes.find((node) => node.id === nodeId);
     return node?.position || { x: 0, y: 0 };
   },
-  updateFlowPool: (
-    nodeId: string,
-    data: VertexBuildTypeAPI | ChatOutputType | ChatInputType,
+  "updateFlowPool": (
+    "nodeId": string,
+    "data": VertexBuildTypeAPI | ChatOutputType | ChatInputType,
     buildId?: string,
   ) => {
     const newFlowPool = cloneDeep({ ...get().flowPool });
@@ -203,27 +199,27 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     }
     get().setFlowPool(newFlowPool);
   },
-  CleanFlowPool: () => {
+  "CleanFlowPool": () => {
     get().setFlowPool({});
   },
-  setPending: (isPending) => {
+  "setPending": (isPending) => {
     set({ isPending });
   },
-  resetFlow: (flow) => {
+  "resetFlow": (flow) => {
     const nodes = flow?.data?.nodes ?? [];
     const edges = flow?.data?.edges ?? [];
     const brokenEdges = detectBrokenEdgesEdges(nodes, edges);
     if (brokenEdges.length > 0) {
       useAlertStore.getState().setErrorData({
-        title: BROKEN_EDGES_WARNING,
-        list: brokenEdges.map((edge) => brokenEdgeMessage(edge)),
+        "title": BROKEN_EDGES_WARNING,
+        "list": brokenEdges.map((edge) => brokenEdgeMessage(edge)),
       });
     }
     const newEdges = cleanEdges(nodes, edges);
     const { inputs, outputs } = getInputsAndOutputs(nodes);
     get().updateComponentsToUpdate(nodes);
     set({
-      dismissedNodes: JSON.parse(
+      "dismissedNodes": JSON.parse(
         localStorage.getItem(`dismiss_${flow?.id}`) ?? "[]",
       ) as string[],
     });
@@ -233,90 +229,91 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     }
     set({
       nodes,
-      edges: newEdges,
-      flowState: undefined,
-      buildInfo: null,
+      "edges": newEdges,
+      "flowState": undefined,
+      "buildInfo": null,
       inputs,
       outputs,
-      hasIO: inputs.length > 0 || outputs.length > 0,
-      flowPool: {},
-      currentFlow: flow,
-      positionDictionary: {},
+      "hasIO": inputs.length > 0 || outputs.length > 0,
+      "flowPool": {},
+      "currentFlow": flow,
+      "positionDictionary": {},
     });
   },
-  setIsBuilding: (isBuilding) => {
+  "setIsBuilding": (isBuilding) => {
     set({ isBuilding });
   },
-  setFlowState: (flowState) => {
+  "setFlowState": (flowState) => {
     const newFlowState =
       typeof flowState === "function" ? flowState(get().flowState) : flowState;
 
     if (newFlowState !== get().flowState) {
-      set(() => ({
-        flowState: newFlowState,
+      "set"(() => ({
+        "flowState": newFlowState,
       }));
     }
   },
-  setReactFlowInstance: (newState) => {
+  "setReactFlowInstance": (newState) => {
     set({ reactFlowInstance: newState });
   },
-  onNodesChange: (changes: NodeChange<AllNodeType>[]) => {
+  "onNodesChange": (changes: NodeChange<AllNodeType>[]) => {
     set({
-      nodes: applyNodeChanges(changes, get().nodes),
+      "nodes": applyNodeChanges(changes, get().nodes),
     });
   },
-  onEdgesChange: (changes: EdgeChange<EdgeType>[]) => {
+  "onEdgesChange": (changes: EdgeChange<EdgeType>[]) => {
     set({
-      edges: applyEdgeChanges(changes, get().edges),
+      "edges": applyEdgeChanges(changes, get().edges),
     });
   },
-  setNodes: (change) => {
+  "setNodes": (change) => {
     const newChange =
       typeof change === "function" ? change(get().nodes) : change;
     const newEdges = cleanEdges(newChange, get().edges);
     const { inputs, outputs } = getInputsAndOutputs(newChange);
     get().updateComponentsToUpdate(newChange);
     set({
-      edges: newEdges,
-      nodes: newChange,
-      flowState: undefined,
+      "edges": newEdges,
+      "nodes": newChange,
+      "flowState": undefined,
       inputs,
       outputs,
-      hasIO: inputs.length > 0 || outputs.length > 0,
+      "hasIO": inputs.length > 0 || outputs.length > 0,
     });
     get().updateCurrentFlow({ nodes: newChange, edges: newEdges });
     if (get().autoSaveFlow) {
       get().autoSaveFlow!();
     }
   },
-  setEdges: (change) => {
+  "setEdges": (change) => {
     const newChange =
       typeof change === "function" ? change(get().edges) : change;
     set({
-      edges: newChange,
-      flowState: undefined,
+      "edges": newChange,
+      "flowState": undefined,
     });
     get().updateCurrentFlow({ edges: newChange });
     if (get().autoSaveFlow) {
       get().autoSaveFlow!();
     }
   },
-  setNode: (
-    id: string,
-    change: AllNodeType | ((oldState: AllNodeType) => AllNodeType),
-    isUserChange: boolean = true,
+  "setNode": (
+    "id": string,
+    "change": AllNodeType | ((oldState: AllNodeType) => AllNodeType),
+    "isUserChange": boolean = true,
     callback?: () => void,
   ) => {
     if (!get().nodes.find((node) => node.id === id)) {
-      throw new Error("Node not found");
+      throw new Error("actions.nodeNotFound");
     }
 
     const newChange =
       typeof change === "function"
-        ? change(get().nodes.find((node) => node.id === id)!)
+        ? change(get().nodes.find((node) => node.id === id)!);
         : change;
 
-    const newNodes = get().nodes.map((node) => {
+    const newNodes = get().nodes.map((node) => {;
+  const { t } = useTranslation();
       if (node.id === id) {
         if (isUserChange) {
           if ((node.data as NodeDataType).node?.frozen) {
@@ -330,15 +327,15 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
 
     const newEdges = cleanEdges(newNodes, get().edges);
 
-    set((state) => {
+    "set"((state) => {
       if (callback) {
         // Defer the callback execution to ensure it runs after state updates are fully applied.
         queueMicrotask(callback);
       }
       return {
         ...state,
-        nodes: newNodes,
-        edges: newEdges,
+        "nodes": newNodes,
+        "edges": newEdges,
       };
     });
     get().updateCurrentFlow({ nodes: newNodes, edges: newEdges });
@@ -346,10 +343,10 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       get().autoSaveFlow!();
     }
   },
-  getNode: (id: string) => {
+  "getNode": (id: string) => {
     return get().nodes.find((node) => node.id === id);
   },
-  deleteNode: (nodeId) => {
+  "deleteNode": (nodeId) => {
     const { filteredNodes, deletedNode } = get().nodes.reduce<{
       filteredNodes: AllNodeType[];
       deletedNode: AllNodeType | null;
@@ -357,7 +354,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       (acc, node) => {
         const isMatch =
           typeof nodeId === "string"
-            ? node.id === nodeId
+            ? node.id === nodeId;
             : nodeId.includes(node.id);
 
         if (isMatch) {
@@ -377,7 +374,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       track("Component Deleted", { componentType: deletedNode.data.type });
     }
   },
-  deleteEdge: (edgeId) => {
+  "deleteEdge": (edgeId) => {
     get().setEdges(
       get().edges.filter((edge) =>
         typeof edgeId === "string"
@@ -387,7 +384,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     );
     track("Component Connection Deleted", { edgeId });
   },
-  paste: (selection, position) => {
+  "paste": (selection, position) => {
     // Collect IDs of nodes in the selection
     const selectedNodeIds = new Set(selection.nodes.map((node) => node.id));
     // Find existing edges in the flow that connect nodes within the selection
@@ -395,7 +392,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       return (
         selectedNodeIds.has(edge.source) &&
         selectedNodeIds.has(edge.target) &&
-        !selection.edges.some((selEdge) => selEdge.id === edge.id)
+        !selection.edges.some((selEdge) => selEdge.id === edge.id);
       );
     });
     // Add these edges to the selection's edges
@@ -404,14 +401,14 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     }
 
     if (
-      selection.nodes.some((node) => node.data.type === "ChatInput") &&
+      selection.nodes.some((node) => node.data.type === "forms.chatinput") &&
       checkChatInput(get().nodes)
     ) {
       useAlertStore.getState().setNoticeData({
-        title: "You can only have one Chat Input component in a flow.",
+        "title": "You can only have one Chat Input component in a flow.",
       });
       selection.nodes = selection.nodes.filter(
-        (node) => node.data.type !== "ChatInput",
+        (node) => node.data.type !== "forms.chatinput",
       );
       selection.edges = selection.edges.filter(
         (edge) =>
@@ -437,9 +434,8 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     const insidePosition = position.paneX
       ? { x: position.paneX + position.x, y: position.paneY! + position.y }
       : get().reactFlowInstance!.screenToFlowPosition({
-          x: position.x,
-          y: position.y,
-        });
+          "x": position.x,
+          "y": position.y});
 
     let internalPostionDictionary = get().positionDictionary;
     if (Object.keys(internalPostionDictionary).length === 0) {
@@ -459,17 +455,16 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
 
       // Create a new node object with the correct type
       const newNode = {
-        id: newId,
-        type: node.type as "genericNode" | "noteNode",
-        position: {
-          x: insidePosition.x + node.position!.x - minimumX,
-          y: insidePosition.y + node.position!.y - minimumY,
+        "id": newId,
+        "type": node.type as "genericNode" | "noteNode",
+        "position": {
+          "x": insidePosition.x + node.position!.x - minimumX,
+          "y": insidePosition.y + node.position!.y - minimumY,
         },
-        data: {
+        "data": {
           ...cloneDeep(node.data),
-          id: newId,
-        },
-      } as AllNodeType;
+          "id": newId,
+        }} as AllNodeType;
 
       updateGroupRecursion(
         newNode,
@@ -493,8 +488,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       );
       const sourceHandle = scapedJSONStringfy({
         ...sourceHandleObject,
-        id: source,
-      });
+        "id": source});
       sourceHandleObject.id = source;
 
       const targetHandleObject: targetHandleType = scapeJSONParse(
@@ -502,13 +496,12 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       );
       const targetHandle = scapedJSONStringfy({
         ...targetHandleObject,
-        id: target,
-      });
+        "id": target});
       targetHandleObject.id = target;
 
       edge.data = {
-        sourceHandle: sourceHandleObject,
-        targetHandle: targetHandleObject,
+        "sourceHandle": sourceHandleObject,
+        "targetHandle": targetHandleObject,
       };
 
       const id = getHandleId(source, sourceHandle, target, targetHandle);
@@ -519,15 +512,15 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
           sourceHandle,
           targetHandle,
           id,
-          data: cloneDeep(edge.data),
-          selected: false,
+          "data": cloneDeep(edge.data),
+          "selected": false,
         },
         newEdges.map((edge) => ({ ...edge, selected: false })),
       );
     });
     get().setEdges(newEdges);
   },
-  setLastCopiedSelection: (newSelection, isCrop = false) => {
+  "setLastCopiedSelection": (newSelection, isCrop = false) => {
     if (isCrop) {
       const nodesIdsSelected = newSelection!.nodes.map((node) => node.id);
       const edgesIdsSelected = newSelection!.edges.map((edge) => edge.id);
@@ -541,10 +534,10 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       });
 
       const newNodes = get().nodes.filter(
-        (node) => !nodesIdsSelected.includes(node.id),
+        (node) => !nodesIdsSelected.includes(node.id)
       );
       const newEdges = get().edges.filter(
-        (edge) => !edgesIdsSelected.includes(edge.id),
+        (edge) => !edgesIdsSelected.includes(edge.id)
       );
 
       set({ nodes: newNodes, edges: newEdges });
@@ -552,22 +545,22 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
 
     set({ lastCopiedSelection: newSelection });
   },
-  cleanFlow: () => {
+  "cleanFlow": () => {
     set({
-      nodes: [],
-      edges: [],
-      flowState: undefined,
-      getFilterEdge: [],
+      "nodes": [],
+      "edges": [],
+      "flowState": undefined,
+      "getFilterEdge": [],
     });
   },
-  setFilterEdge: (newState) => {
+  "setFilterEdge": (newState) => {
     if (newState.length === 0) {
       set({ filterType: undefined });
     }
     set({ getFilterEdge: newState });
   },
-  getFilterEdge: [],
-  onConnect: (connection) => {
+  "getFilterEdge": [],
+  "onConnect": (connection) => {
     const _dark = useDarkStore.getState().dark;
     // const commonMarkerProps = {
     //   type: MarkerType.ArrowClosed,
@@ -598,9 +591,9 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       newEdges = addEdge(
         {
           ...connection,
-          data: {
-            targetHandle: scapeJSONParse(connection.targetHandle!),
-            sourceHandle: scapeJSONParse(connection.sourceHandle!),
+          "data": {
+            "targetHandle": scapeJSONParse(connection.targetHandle!),
+            "sourceHandle": scapeJSONParse(connection.sourceHandle!),
           },
         },
         oldEdges,
@@ -609,23 +602,23 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       return newEdges;
     });
   },
-  unselectAll: () => {
+  "unselectAll": () => {
     const newNodes = cloneDeep(get().nodes);
     newNodes.forEach((node) => {
       node.selected = false;
       const newEdges = cleanEdges(newNodes, get().edges);
       set({
-        nodes: newNodes,
-        edges: newEdges,
+        "nodes": newNodes,
+        "edges": newEdges,
       });
     });
   },
-  pastBuildFlowParams: null,
-  buildInfo: null,
-  setBuildInfo: (buildInfo: { error?: string[]; success?: boolean } | null) => {
+  "pastBuildFlowParams": null,
+  "buildInfo": null,
+  "setBuildInfo": (buildInfo: { error?: string[]; success?: boolean } | null) => {
     set({ buildInfo });
   },
-  buildFlow: async ({
+  "buildFlow": async ({
     startNodeId,
     stopNodeId,
     input_value,
@@ -645,7 +638,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     eventDelivery?: EventDeliveryType;
   }) => {
     set({
-      pastBuildFlowParams: {
+      "pastBuildFlowParams": {
         startNodeId,
         stopNodeId,
         input_value,
@@ -655,7 +648,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         stream,
         eventDelivery,
       },
-      buildInfo: null,
+      "buildInfo": null,
     });
     const playgroundPage = get().playgroundPage;
     get().setIsBuilding(true);
@@ -674,8 +667,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         startNodeId,
         get().nodes,
         edges,
-        "downstream",
-      );
+        "downstream");
       nodesToValidate = downstream.nodes;
       edgesToValidate = downstream.edges;
     } else if (stopNodeId) {
@@ -683,8 +675,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         stopNodeId,
         get().nodes,
         edges,
-        "upstream",
-      );
+        "upstream");
       nodesToValidate = upstream.nodes;
       edgesToValidate = upstream.edges;
     }
@@ -700,21 +691,21 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     errors = errors.concat(errorsObjs.flatMap((obj) => obj.errors));
     if (errors.length > 0) {
       setErrorData({
-        title: MISSED_ERROR_ALERT,
-        list: errors,
+        "title": MISSED_ERROR_ALERT,
+        "list": errors,
       });
       const ids = errorsObjs.flatMap((obj) => obj.id);
       get().updateBuildStatus(ids, BuildStatus.ERROR); // Set only the build status as error without adding info to the flow pool
 
       get().setIsBuilding(false);
-      throw new Error("Invalid components");
+      throw new Error("general.invalidComponents");
     }
 
     function validateSubgraph() {}
     function handleBuildUpdate(
-      vertexBuildData: VertexBuildTypeAPI,
-      status: BuildStatus,
-      runId: string,
+      "vertexBuildData": VertexBuildTypeAPI,
+      "status": BuildStatus,
+      "runId": string,
     ) {
       if (vertexBuildData && vertexBuildData.inactivated_vertices) {
         get().removeFromVerticesBuild(vertexBuildData.inactivated_vertices);
@@ -738,10 +729,10 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
 
         // next_vertices_ids should be next_vertices_ids without the inactivated vertices
         const next_vertices_ids = vertexBuildData.next_vertices_ids.filter(
-          (id) => !vertexBuildData.inactivated_vertices?.includes(id),
+          (id) => !vertexBuildData.inactivated_vertices?.includes(id)
         );
         const top_level_vertices = vertexBuildData.top_level_vertices.filter(
-          (vertex) => !vertexBuildData.inactivated_vertices?.includes(vertex),
+          (vertex) => !vertexBuildData.inactivated_vertices?.includes(vertex)
         );
         let nextVertices: VertexLayerElementType[] = zip(
           next_vertices_ids,
@@ -753,7 +744,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         // each layer is a list of vertexlayerelementtypes
         const lastLayer =
           get().verticesBuild!.verticesLayers[
-            get().verticesBuild!.verticesLayers.length - 1
+            get().verticesBuild!.verticesLayers.length - 1;
           ];
 
         nextVertices = nextVertices.filter(
@@ -766,39 +757,39 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         );
         const newLayers = [
           ...get().verticesBuild!.verticesLayers,
-          nextVertices,
+          nextVertices,;
         ];
         const newIds = [
           ...get().verticesBuild!.verticesIds,
-          ...next_vertices_ids,
+          ...next_vertices_ids,;
         ];
         if (
           ENABLE_DATASTAX_AXIESTUDIO &&
-          vertexBuildData?.id?.includes("AstraDB")
+          vertexBuildData?.id?.includes("general.astradb")
         ) {
           const search_results: LogsLogType[] = Object.values(
             vertexBuildData?.data?.logs?.search_results,
           );
           search_results.forEach((log) => {
             if (
-              log.message.includes("Adding") &&
+              log.message.includes("general.adding") &&
               log.message.includes("documents") &&
-              log.message.includes("Vector Store")
+              log.message.includes("general.vectorStore")
             ) {
               trackDataLoaded(
                 get().currentFlow?.id,
                 get().currentFlow?.name,
-                "AstraDB Vector Store",
+                "general.astradbVectorStore",
                 vertexBuildData?.id,
               );
             }
           });
         }
         get().updateVerticesBuild({
-          verticesIds: newIds,
-          verticesLayers: newLayers,
-          runId: runId,
-          verticesToRun: get().verticesBuild!.verticesToRun,
+          "verticesIds": newIds,
+          "verticesLayers": newLayers,
+          "runId": runId,
+          "verticesToRun": get().verticesBuild!.verticesToRun,
         });
 
         get().updateBuildStatus(top_level_vertices, BuildStatus.TO_BUILD);
@@ -816,11 +807,11 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
       session,
       input_value,
       files,
-      flowId: currentFlow!.id,
+      "flowId": currentFlow!.id,
       startNodeId,
       stopNodeId,
-      onGetOrderSuccess: () => {},
-      onBuildComplete: (allNodesValid) => {
+      "onGetOrderSuccess": () => {},
+      "onBuildComplete": (allNodesValid) => {
         const _nodeId = startNodeId || stopNodeId;
         if (!silent) {
           if (allNodesValid) {
@@ -832,21 +823,20 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
           false,
         );
         get().setIsBuilding(false);
-        trackFlowBuild(get().currentFlow?.name ?? "Unknown", false, {
-          flowId: get().currentFlow?.id,
+        trackFlowBuild(get().currentFlow?.name ?? "actions.unknown", false, {
+          "flowId": get().currentFlow?.id,
         });
       },
-      onBuildUpdate: handleBuildUpdate,
-      onBuildError: (title: string, list: string[], elementList) => {
+      "onBuildUpdate": handleBuildUpdate,
+      "onBuildError": (title: string, list: string[], elementList) => {
         const idList =
           (elementList
-            ?.map((element) => element.id)
+            ?.map((element) => element.id);
             .filter(Boolean) as string[]) ?? get().nodes.map((n) => n.id);
         useFlowStore.getState().updateBuildStatus(idList, BuildStatus.ERROR);
         if (get().componentsToUpdate.length > 0)
           setErrorData({
-            title:
-              "There are outdated components in the flow. The error could be related to them.",
+            "title": "There are outdated components in the flow. The error could be related to them.",
           });
         get().updateEdgesRunningByNodes(
           get().nodes.map((n) => n.id),
@@ -854,21 +844,21 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         );
         get().setBuildInfo({ error: list, success: false });
         useAlertStore.getState().addNotificationToHistory({
-          title: title,
-          type: "error",
-          list: list,
+          "title": title,
+          "type": "error",
+          "list": list,
         });
         get().setIsBuilding(false);
         get().buildController.abort();
-        trackFlowBuild(get().currentFlow?.name ?? "Unknown", true, {
-          flowId: get().currentFlow?.id,
-          error: list,
+        trackFlowBuild(get().currentFlow?.name ?? "actions.unknown", true, {
+          "flowId": get().currentFlow?.id,
+          "error": list,
         });
       },
-      onBuildStart: (elementList) => {
+      "onBuildStart": (elementList) => {
         const idList = elementList
           // reference is the id of the vertex or the id of the parent in a group node
-          .map((element) => element.reference)
+          .map((element) => element.reference);
           .filter(Boolean) as string[];
         get().updateBuildStatus(idList, BuildStatus.BUILDING);
 
@@ -884,24 +874,24 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         });
         set({ edges: newEdges });
       },
-      onValidateNodes: validateSubgraph,
-      nodes: get().nodes || undefined,
-      edges: get().edges || undefined,
-      logBuilds: get().onFlowPage,
+      "onValidateNodes": validateSubgraph,
+      "nodes": get().nodes || undefined,
+      "edges": get().edges || undefined,
+      "logBuilds": get().onFlowPage,
       playgroundPage,
       eventDelivery,
     });
     get().setIsBuilding(false);
     get().revertBuiltStatusFromBuilding();
   },
-  getFlow: () => {
+  "getFlow": () => {
     return {
-      nodes: get().nodes,
-      edges: get().edges,
-      viewport: get().reactFlowInstance?.getViewport()!,
+      "nodes": get().nodes,
+      "edges": get().edges,
+      "viewport": get().reactFlowInstance?.getViewport()!,
     };
   },
-  updateEdgesRunningByNodes: (ids: string[], running: boolean) => {
+  "updateEdgesRunningByNodes": (ids: string[], running: boolean) => {
     const edges = get().edges;
     const newEdges = edges.map((edge) => {
       if (
@@ -918,10 +908,10 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     });
     set({ edges: newEdges });
   },
-  clearEdgesRunningByNodes: async (): Promise<void> => {
+  "clearEdgesRunningByNodes": async (): Promise<void> => {
     return new Promise<void>((resolve) => {
       const edges = get().edges;
-      const newEdges = edges.map((edge) => {
+      const newEdges = edges.map((edge) => {;
         edge.animated = false;
         edge.className = "";
         return edge;
@@ -931,8 +921,8 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     });
   },
 
-  updateVerticesBuild: (
-    vertices: {
+  "updateVerticesBuild": (
+    "vertices": {
       verticesIds: string[];
       verticesLayers: VertexLayerElementType[][];
       runId?: string;
@@ -941,33 +931,33 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
   ) => {
     set({ verticesBuild: vertices });
   },
-  verticesBuild: null,
-  addToVerticesBuild: (vertices: string[]) => {
+  "verticesBuild": null,
+  "addToVerticesBuild": (vertices: string[]) => {
     const verticesBuild = get().verticesBuild;
     if (!verticesBuild) return;
     set({
-      verticesBuild: {
+      "verticesBuild": {
         ...verticesBuild,
-        verticesIds: [...verticesBuild.verticesIds, ...vertices],
+        "verticesIds": [...verticesBuild.verticesIds, ...vertices],
       },
     });
   },
-  removeFromVerticesBuild: (vertices: string[]) => {
+  "removeFromVerticesBuild": (vertices: string[]) => {
     const verticesBuild = get().verticesBuild;
     if (!verticesBuild) return;
     set({
-      verticesBuild: {
+      "verticesBuild": {
         ...verticesBuild,
         // remove the vertices from the list of vertices ids
         // that are going to be built
-        verticesIds: get().verticesBuild!.verticesIds.filter(
+        "verticesIds": get().verticesBuild!.verticesIds.filter(
           // keep the vertices that are not in the list of vertices to remove
           (vertex) => !vertices.includes(vertex),
         ),
       },
     });
   },
-  updateBuildStatus: (nodeIdList: string[], status: BuildStatus) => {
+  "updateBuildStatus": (nodeIdList: string[], status: BuildStatus) => {
     const newFlowBuildStatus = { ...get().flowBuildStatus };
     nodeIdList.forEach((id) => {
       newFlowBuildStatus[id] = {
@@ -980,7 +970,7 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     });
     set({ flowBuildStatus: newFlowBuildStatus });
   },
-  revertBuiltStatusFromBuilding: () => {
+  "revertBuiltStatusFromBuilding": () => {
     const newFlowBuildStatus = { ...get().flowBuildStatus };
     Object.keys(newFlowBuildStatus).forEach((id) => {
       if (newFlowBuildStatus[id].status === BuildStatus.BUILDING) {
@@ -989,78 +979,77 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     });
     set({ flowBuildStatus: newFlowBuildStatus });
   },
-  currentFlow: undefined,
-  setCurrentFlow: (flow) => {
+  "currentFlow": undefined,
+  "setCurrentFlow": (flow) => {
     set({ currentFlow: flow });
   },
-  updateCurrentFlow: ({ nodes, edges }) => {
+  "updateCurrentFlow": ({ nodes, edges }) => {
     set({
-      currentFlow: {
+      "currentFlow": {
         ...get().currentFlow!,
-        data: {
-          nodes: nodes ?? get().currentFlow?.data?.nodes ?? [],
-          edges: edges ?? get().currentFlow?.data?.edges ?? [],
-          viewport: get().currentFlow?.data?.viewport ?? {
-            x: 0,
-            y: 0,
-            zoom: 1,
+        "data": {
+          "nodes": nodes ?? get().currentFlow?.data?.nodes ?? [],
+          "edges": edges ?? get().currentFlow?.data?.edges ?? [],
+          "viewport": get().currentFlow?.data?.viewport ?? {
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
           },
         },
       },
     });
   },
-  buildController: new AbortController(),
-  setBuildController: (controller) => {
+  "buildController": new AbortController(),
+  "setBuildController": (controller) => {
     set({ buildController: controller });
   },
-  handleDragging: undefined,
-  setHandleDragging: (handleDragging) => {
+  "handleDragging": undefined,
+  "setHandleDragging": (handleDragging) => {
     set({ handleDragging });
   },
 
-  filterType: undefined,
-  setFilterType: (filterType) => {
+  "filterType": undefined,
+  "setFilterType": (filterType) => {
     set({ filterType });
   },
-  currentBuildingNodeId: undefined,
-  setCurrentBuildingNodeId: (nodeIds) => {
+  "currentBuildingNodeId": undefined,
+  "setCurrentBuildingNodeId": (nodeIds) => {
     set({ currentBuildingNodeId: nodeIds });
   },
-  resetFlowState: () => {
+  "resetFlowState": () => {
     set({
-      nodes: [],
-      edges: [],
-      flowState: undefined,
-      hasIO: false,
-      inputs: [],
-      outputs: [],
-      flowPool: {},
-      currentFlow: undefined,
-      reactFlowInstance: null,
-      lastCopiedSelection: null,
-      verticesBuild: null,
-      flowBuildStatus: {},
-      buildInfo: null,
-      isBuilding: false,
-      isPending: true,
-      positionDictionary: {},
-      componentsToUpdate: [],
+      "nodes": [],
+      "edges": [],
+      "flowState": undefined,
+      "hasIO": false,
+      "inputs": [],
+      "outputs": [],
+      "flowPool": {},
+      "currentFlow": undefined,
+      "reactFlowInstance": null,
+      "lastCopiedSelection": null,
+      "verticesBuild": null,
+      "flowBuildStatus": {},
+      "buildInfo": null,
+      "isBuilding": false,
+      "isPending": true,
+      "positionDictionary": {},
+      "componentsToUpdate": [],
     });
   },
-  dismissedNodes: [],
-  addDismissedNodes: (dismissedNodes: string[]) => {
+  "dismissedNodes": [],
+  "addDismissedNodes": (dismissedNodes: string[]) => {
     const newDismissedNodes = Array.from(
-      new Set([...get().dismissedNodes, ...dismissedNodes]),
-    );
+      new Set([...get().dismissedNodes, ...dismissedNodes]));
     localStorage.setItem(
       `dismiss_${get().currentFlow?.id}`,
       JSON.stringify(newDismissedNodes),
     );
     set({ dismissedNodes: newDismissedNodes });
   },
-  removeDismissedNodes: (dismissedNodes: string[]) => {
+  "removeDismissedNodes": (dismissedNodes: string[]) => {
     const newDismissedNodes = get().dismissedNodes.filter(
-      (node) => !dismissedNodes.includes(node),
+      (node) => !dismissedNodes.includes(node)
     );
     localStorage.setItem(
       `dismiss_${get().currentFlow?.id}`,
@@ -1068,14 +1057,14 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
     );
     set({ dismissedNodes: newDismissedNodes });
   },
-  helperLineEnabled: false,
-  setHelperLineEnabled: (helperLineEnabled: boolean) => {
+  "helperLineEnabled": false,
+  "setHelperLineEnabled": (helperLineEnabled: boolean) => {
     set({ helperLineEnabled });
   },
-  setNewChatOnPlayground: (newChat: boolean) => {
+  "setNewChatOnPlayground": (newChat: boolean) => {
     set({ newChatOnPlayground: newChat });
   },
-  newChatOnPlayground: false,
+  "newChatOnPlayground": false,
 }));
 
 export default useFlowStore;

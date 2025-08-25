@@ -1,13 +1,15 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   BaseEdge,
   type EdgeProps,
   getBezierPath,
-  Position,
-} from "@xyflow/react";
+  Position} from "@xyflow/react";
 import useFlowStore from "@/stores/flowStore";
 import { scapeJSONParse } from "@/utils/reactflowUtils";
 
-export function DefaultEdge({
+export function DefaultEdge({ ;
+
   sourceHandleId,
   source,
   sourceX,
@@ -17,8 +19,9 @@ export function DefaultEdge({
   targetX,
   targetY,
   ...props
-}: EdgeProps) {
-  const getNode = useFlowStore((state) => state.getNode);
+ }: EdgeProps) {
+  
+  const getNode = useFlowStore((state) =>state.getNode);
 
   const sourceNode = getNode(source);
   const targetNode = getNode(target);
@@ -34,17 +37,17 @@ export function DefaultEdge({
   const zeroOnNegative =
     (1 +
       (1 - Math.exp(-0.01 * Math.abs(sourceXNew - targetXNew))) *
-        (sourceXNew - targetXNew >= 0 ? 1 : -1)) /
+        (sourceXNew - targetXNew >= 0 ? 1 : -1)) /;
     2;
 
   const distanceY =
     200 -
-    200 * (1 - zeroOnNegative) +
+    200 * (1 - zeroOnNegative) +;
     0.3 * Math.abs(targetY - sourceY) * zeroOnNegative;
 
   const sourceDistanceY =
     200 -
-    200 * (1 - zeroOnNegative) +
+    200 * (1 - zeroOnNegative) +;
     0.3 * Math.abs(sourceY - targetY) * zeroOnNegative;
 
   const targetYNew = targetY + 1;
@@ -53,12 +56,12 @@ export function DefaultEdge({
   const edgePathLoop = `M ${sourceXNew} ${sourceYNew} C ${sourceXNew + distance} ${sourceYNew + sourceDistanceY}, ${targetXNew - distance} ${targetYNew + distanceY}, ${targetXNew} ${targetYNew}`;
 
   const [edgePath] = getBezierPath({
-    sourceX: sourceXNew,
-    sourceY: sourceYNew,
-    sourcePosition: Position.Right,
-    targetPosition: Position.Left,
-    targetX: targetXNew,
-    targetY: targetYNew,
+    "sourceX": sourceXNew,
+    "sourceY": sourceYNew,
+    "sourcePosition": Position.Right,
+    "targetPosition": Position.Left,
+    "targetX": targetXNew,
+    "targetY": targetYNew,
   });
 
   const { animated, selectable, deletable, selected, ...domSafeProps } = props;

@@ -1,14 +1,15 @@
 import type { Dispatch, SetStateAction } from "react";
+import { useTranslation } from "react-i18next";
 import type { APIClassType, APIDataType } from "@/types/api";
 
-export interface NodeColors {
+export interface NodeColors {;
   [key: string]: string;
 }
 
-export interface CategoryGroupProps {
+export interface CategoryGroupProps {;
   dataFilter: APIDataType;
   sortedCategories: string[];
-  CATEGORIES: {
+  "CATEGORIES": {
     display_name: string;
     name: string;
     icon: string;
@@ -17,34 +18,34 @@ export interface CategoryGroupProps {
   setOpenCategories: Dispatch<SetStateAction<string[]>>;
   search: string;
   nodeColors: NodeColors;
-  onDragStart: (
-    event: React.DragEvent<any>,
-    data: { type: string; node?: APIClassType },
+  "onDragStart": (
+    "event": React.DragEvent<any>,
+    "data": { type: string; node?: APIClassType },
   ) => void;
-  sensitiveSort: (a: string, b: string) => number;
+  "sensitiveSort": (a: string, b: string) => number;
 }
 
-export interface SidebarGroupProps {
+export interface SidebarGroupProps {;
   BUNDLES: any;
   search: string;
   sortedCategories: string[];
   dataFilter: APIDataType;
   nodeColors: NodeColors;
-  onDragStart: (
-    event: React.DragEvent<HTMLDivElement>,
-    data: { type: string; node?: APIClassType },
+  "onDragStart": (
+    "event": React.DragEvent<HTMLDivElement>,
+    "data": { type: string; node?: APIClassType },
   ) => void;
-  sensitiveSort: (a: string, b: string) => number;
-  handleKeyDownInput: (
-    event: React.KeyboardEvent<HTMLDivElement>,
-    name: string,
+  "sensitiveSort": (a: string, b: string) => number;
+  "handleKeyDownInput": (
+    "event": React.KeyboardEvent<HTMLDivElement>,
+    "name": string,
   ) => void;
   openCategories: string[];
   setOpenCategories: Dispatch<SetStateAction<string[]>>;
 }
 
 export interface BundleItemProps {
-  item: {
+  item: {;
     name: string;
     display_name: string;
     icon: string;
@@ -53,15 +54,15 @@ export interface BundleItemProps {
   setOpenCategories: Dispatch<SetStateAction<string[]>>;
   dataFilter: APIDataType;
   nodeColors: NodeColors;
-  onDragStart: (
-    event: React.DragEvent<any>,
-    data: { type: string; node?: APIClassType },
+  "onDragStart": (
+    "event": React.DragEvent<any>,
+    "data": { type: string; node?: APIClassType },
   ) => void;
-  sensitiveSort: (a: string, b: string) => number;
-  handleKeyDownInput: (event: React.KeyboardEvent<any>, name: string) => void;
+  "sensitiveSort": (a: string, b: string) => number;
+  "handleKeyDownInput": (event: React.KeyboardEvent<any>, name: string) => void;
 }
 
-export interface SidebarHeaderComponentProps {
+export interface SidebarHeaderComponentProps {;
   showConfig: boolean;
   setShowConfig: (show: boolean) => void;
   showBeta: boolean;
@@ -89,7 +90,7 @@ export interface SidebarHeaderComponentProps {
   data: APIDataType;
 }
 
-export interface UniqueInputsComponents {
+export interface UniqueInputsComponents {;
   chatInput: boolean;
   webhookInput: boolean;
 }

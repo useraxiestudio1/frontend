@@ -1,4 +1,7 @@
-export default function sensitiveSort(a: string, b: string): number {
+import { useTranslation } from "react-i18next";
+export default function sensitiveSort(a: string, b: string): number {;
+  const { t } = useTranslation();
+
   // Extract the name and number from each string using regular expressions
   const regex = /(.+) \((\w+)\)/;
   const matchA = a.match(regex);

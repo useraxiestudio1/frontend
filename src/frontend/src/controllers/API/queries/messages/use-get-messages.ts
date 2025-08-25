@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import type { ColDef, ColGroupDef } from "ag-grid-community";
 import useFlowStore from "@/stores/flowStore";
@@ -5,8 +6,7 @@ import { useMessagesStore } from "@/stores/messagesStore";
 import type { useQueryFunctionType } from "../../../../types/api";
 import {
   extractColumnsFromRows,
-  prepareSessionIdForAPI,
-} from "../../../../utils/utils";
+  prepareSessionIdForAPI} from "../../../../utils/utils";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -26,10 +26,11 @@ interface MessagesResponse {
 export const useGetMessagesQuery: useQueryFunctionType<
   MessagesQueryParams,
   MessagesResponse
-> = ({ id, mode, excludedFields, params }, options) => {
+> = ({ id, mode, excludedFields, params }, options) => {;
   const { query } = UseRequestProcessor();
 
-  const getMessagesFn = async (id?: string, params = {}) => {
+  const getMessagesFn = async (id?: string, params = {}) => {;
+  const { t } = useTranslation();
     const isPlaygroundPage = useFlowStore.getState().playgroundPage;
     const config = {};
     if (id) {
@@ -46,15 +47,15 @@ export const useGetMessagesQuery: useQueryFunctionType<
       config["params"] = { ...config["params"], ...processedParams };
     }
     if (!isPlaygroundPage) {
-      return await api.get<any>(`${getURL("MESSAGES")}`, config);
+      return await api.get<any>(`${getURL("general.messages")}`, config);
     } else {
       return {
-        data: JSON.parse(window.sessionStorage.getItem(id ?? "") || "[]"),
+        "data": JSON.parse(window.sessionStorage.getItem(id ?? "") || "[]"),
       };
     }
   };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
     const data = await getMessagesFn(id, params);
     const columns = extractColumnsFromRows(data.data, mode, excludedFields);
     useMessagesStore.getState().setMessages(data.data);
@@ -62,9 +63,8 @@ export const useGetMessagesQuery: useQueryFunctionType<
   };
 
   const queryResult = query(["useGetMessagesQuery", { id }], responseFn, {
-    placeholderData: keepPreviousData,
-    ...options,
-  });
+    "placeholderData": keepPreviousData,
+    ...options});
 
   return queryResult;
 };

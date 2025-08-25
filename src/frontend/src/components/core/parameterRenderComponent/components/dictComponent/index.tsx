@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import DictAreaModal from "../../../../../modals/dictAreaModal";
@@ -7,14 +9,14 @@ import ForwardedIconComponent from "../../../../common/genericIconComponent";
 import { Button } from "../../../../ui/button";
 import type { InputProps } from "../../types";
 
-export default function DictComponent({
-  value,
+export default function DictComponent({ value,
   handleOnNewValue,
   disabled,
   editNode = false,
   id = "",
   name = "",
-}: InputProps<object | object[] | string, { name: string }>): JSX.Element {
+ }: InputProps<object | object[] | string, { name: string }>) {
+  
   useEffect(() => {
     if (disabled || value === null) {
       handleOnNewValue({ value: {} }, { skipSnapshot: true });
@@ -27,18 +29,13 @@ export default function DictComponent({
       className={classNames(
         "flex w-full flex-col gap-3",
         disabled ? "pointer-events-none" : "",
-      )}
-    >
-      {
-        <div className="flex w-full gap-3" data-testid={id}>
-          <DictAreaModal
+      )}>{
+        <div className="flex w-full gap-3" data-testid={id}><DictAreaModal
             value={(value || "").toString() === "{}" ? {} : value}
-            onChange={(obj) => {
+            onChange={(obj) =>{
               handleOnNewValue({ value: obj });
             }}
-            disabled={disabled}
-          >
-            <Button
+            disabled={disabled}><Button
               variant="primary"
               size="sm"
               className={cn(
@@ -46,14 +43,11 @@ export default function DictComponent({
                 editNode ? "h-fit px-3 py-0.5" : "",
               )}
               data-testid={editNode ? `edit_${id}` : `${id}`}
-            >
-              <ForwardedIconComponent
+            ><ForwardedIconComponent
                 strokeWidth={ICON_STROKE_WIDTH}
-                name="Code"
+                name="general.code"
                 className="h-4 w-4"
-              />
-              {placeholderName}
-            </Button>
+              />{placeholderName}</Button>
           </DictAreaModal>
         </div>
       }

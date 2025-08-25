@@ -1,5 +1,7 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import Fuse from "fuse.js";
-import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "../../../../../utils/utils";
 import { default as ForwardedIconComponent } from "../../../../common/genericIconComponent";
 import ShadTooltip from "../../../../common/shadTooltipComponent";
@@ -9,32 +11,29 @@ import {
   CommandEmpty,
   CommandGroup,
   CommandItem,
-  CommandList,
-} from "../../../../ui/command";
+  CommandList} from "../../../../ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverContentWithoutPortal,
-  PopoverTrigger,
-} from "../../../../ui/popover";
+  PopoverTrigger} from "../../../../ui/popover";
 import type { InputProps, MultiselectComponentType } from "../../types";
 
-export default function MultiselectComponent({
-  disabled,
+export default function MultiselectComponent({ disabled,
   value,
-  options: defaultOptions,
+  "options": defaultOptions,
   handleOnNewValue,
   combobox,
   editNode = false,
   id = "",
-}: InputProps<string[], MultiselectComponentType>): JSX.Element {
+ }: InputProps<string[], MultiselectComponentType>) {
   const [open, setOpen] = useState(false);
   const treatedValue = typeof value === "string" ? [value] : value;
 
   const refButton = useRef<HTMLButtonElement>(null);
 
   const PopoverContentDropdown = editNode
-    ? PopoverContent
+    ? PopoverContent;
     : PopoverContentWithoutPortal;
 
   const [customValues, setCustomValues] = useState<string[]>([]);
@@ -47,7 +46,7 @@ export default function MultiselectComponent({
   const fuseOptions = new Fuse(options, { keys: ["name", "value"] });
   const fuseValues = new Fuse(treatedValue, { keys: ["name", "value"] });
 
-  const searchRoleByTerm = async (v: string) => {
+  const searchRoleByTerm = async (v: string) => {;
     const fuse = onlySelected ? fuseValues : fuseOptions;
     const searchValues = fuse.search(v);
     let filtered: string[] = searchValues.map((search) => search.item);
@@ -96,16 +95,14 @@ export default function MultiselectComponent({
   const handleOptionSelect = (currentValue) => {
     if (treatedValue.includes(currentValue)) {
       handleOnNewValue({
-        value: treatedValue.filter((v) => v !== currentValue),
-      });
+        "value": treatedValue.filter((v) => v !== currentValue)});
     } else {
       handleOnNewValue({ value: [...treatedValue, currentValue] });
     }
   };
 
-  const renderDropdownTrigger = () => (
-    <PopoverTrigger asChild>
-      <Button
+  const renderDropdownTrigger = () =>(
+    <PopoverTrigger asChild><Button
         disabled={disabled}
         variant="primary"
         size="xs"
@@ -118,67 +115,47 @@ export default function MultiselectComponent({
             ? "dropdown-component-outline input-edit-node"
             : "dropdown-component-false-outline py-2",
           "w-full justify-between font-normal",
-        )}
-      >
-        <span className="truncate" data-testid={`value-dropdown-${id}`}>
-          {treatedValue.length > 0 &&
+        )}><span className="truncate" data-testid={`value-dropdown-${id}`}>{treatedValue.length > 0 &&
           options.find((option) => treatedValue.includes(option))
             ? treatedValue.join(", ")
-            : "Choose an option..."}
-        </span>
-        <ForwardedIconComponent
+            : "Choose an option..."}</span><ForwardedIconComponent
           name="ChevronsUpDown"
           className="ml-2 h-4 w-4 shrink-0 opacity-50"
         />
-      </Button>
-    </PopoverTrigger>
-  );
+      </Button>;
+    </PopoverTrigger>);
 
   const renderSearchInput = () => (
-    <div className="flex items-center border-b px-3">
-      <ForwardedIconComponent
+    <div className="flex items-center border-b px-3"><ForwardedIconComponent
         name="search"
         className="mr-2 h-4 w-4 shrink-0 opacity-50"
-      />
-      <input
-        onChange={(event) => {
+      /><input
+        onChange={(event) =>{;
           setSearchValue(event.target.value);
         }}
-        placeholder="Search options..."
+        placeholder={"placeholders.Search options..."}
         className="flex h-9 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
-      />
-      <Button
+      /><Button
         unstyled
         className="ml-2"
-        onClick={() => setOnlySelected((old) => !old)}
-      >
-        <ForwardedIconComponent
+        onClick={() =>{setOnlySelected((old) => !old)}>}<ForwardedIconComponent
           className="h-4 w-4"
-          name={onlySelected ? "CheckCheck" : "Check"}
+          name={onlySelected ? "general.checkcheck" : "general.check"}
         />
       </Button>
-    </div>
-  );
+    </div>);
 
   const renderOptionsList = () => (
-    <CommandList className="overflow-y-scroll">
-      <CommandEmpty>No values found.</CommandEmpty>
-      <CommandGroup>
-        {filteredOptions.map((option, index) => (
-          <ShadTooltip key={index} delayDuration={700} content={option}>
-            <div>
-              <CommandItem
+    <CommandList className="overflow-y-scroll"><CommandEmpty>{No values found.}</CommandEmpty><CommandGroup>{filteredOptions.map((option, index) =>(
+          <ShadTooltip key={index} delayDuration={700} content={option}><div><CommandItem
                 value={option}
                 onSelect={handleOptionSelect}
                 className="items-center overflow-hidden truncate"
                 data-testid={`${option}-${id ?? ""}-option`}
-              >
-                {(customValues.includes(option) || searchValue === option) && (
-                  <span className="text-muted-foreground">Text:&nbsp;</span>
-                )}
-                <span className="truncate">{option}</span>
-                <ForwardedIconComponent
-                  name="Check"
+              >{(customValues.includes(option) || searchValue === option) && (;
+                  <span className="text-muted-foreground">{Text:&nbsp;}</span>)}
+                <span className="truncate">{option}</span><ForwardedIconComponent
+                  name="general.check"
                   className={cn(
                     "ml-auto h-4 w-4 shrink-0 text-primary",
                     treatedValue.includes(option) ? "opacity-100" : "opacity-0",
@@ -189,30 +166,24 @@ export default function MultiselectComponent({
           </ShadTooltip>
         ))}
       </CommandGroup>
-    </CommandList>
-  );
+    </CommandList>);
 
   if (Object.keys(options).length === 0 && !combobox) {
     return (
-      <div>
-        <span className="text-sm italic">
+      <div><span className="text-sm italic">
           No parameters are available for display.
         </span>
-      </div>
-    );
+      </div>);
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      {renderDropdownTrigger()}
-      <PopoverContentDropdown
-        onOpenAutoFocus={(event) => event.preventDefault()}
+    <Popover open={open} onOpenChange={setOpen}>{renderDropdownTrigger()}<PopoverContentDropdown
+        onOpenAutoFocus={(event) =>event.preventDefault()}
         side="bottom"
         avoidCollisions={false}
         className="noflow nowheel nopan nodelete nodrag p-0"
         style={{ minWidth: refButton?.current?.clientWidth ?? "200px" }}
-      >
-        <Command>
+      ><Command>
           {renderSearchInput()}
           {renderOptionsList()}
         </Command>

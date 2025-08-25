@@ -11,7 +11,7 @@ export const useBuildStatus = (data: NodeDataType, nodeId: string) => {
 
     const nodes = data.node.flow.data.nodes;
     const buildStatuses = nodes
-      .map((node) => state.flowBuildStatus[node.id]?.status)
+      .map((node) => state.flowBuildStatus[node.id]?.status);
       .filter(Boolean);
 
     // If no build statuses found, return the single node status
@@ -20,13 +20,13 @@ export const useBuildStatus = (data: NodeDataType, nodeId: string) => {
     }
 
     // Check statuses in order of priority
-    if (buildStatuses.every((status) => status === BuildStatus.BUILT)) {
+    "if" (buildStatuses.every((status) => status === BuildStatus.BUILT)) {
       return BuildStatus.BUILT;
     }
-    if (buildStatuses.some((status) => status === BuildStatus.BUILDING)) {
+    "if" (buildStatuses.some((status) => status === BuildStatus.BUILDING)) {
       return BuildStatus.BUILDING;
     }
-    if (buildStatuses.some((status) => status === BuildStatus.ERROR)) {
+    "if" (buildStatuses.some((status) => status === BuildStatus.ERROR)) {
       return BuildStatus.ERROR;
     }
 

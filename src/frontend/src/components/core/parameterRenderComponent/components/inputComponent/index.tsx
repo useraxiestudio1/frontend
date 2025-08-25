@@ -1,5 +1,7 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import * as Form from "@radix-ui/react-form";
-import { useEffect, useRef, useState, useId } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import { Input } from "@/components/ui/input";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
@@ -10,8 +12,7 @@ import { getIconName } from "./components/helpers/get-icon-name";
 import CustomInputPopover from "./components/popover";
 import CustomInputPopoverObject from "./components/popoverObject";
 
-export default function InputComponent({
-  autoFocus = false,
+export default function InputComponent({ autoFocus = false,
   onBlur,
   value = "",
   onChange,
@@ -43,7 +44,7 @@ export default function InputComponent({
   commandWidth,
   blockAddNewGlobalVariable = false,
   hasRefreshButton = false,
-}: InputComponentType): JSX.Element {
+ }: InputComponentType) {
   const [pwdVisible, setPwdVisible] = useState(false);
   const refInput = useRef<HTMLInputElement>(null);
   const [showOptions, setShowOptions] = useState<boolean>(false);
@@ -61,10 +62,8 @@ export default function InputComponent({
   }
 
   return (
-    <div className="relative w-full">
-      {isForm ? (
-        <Form.Control asChild>
-          <Input
+    <div className="relative w-full">{isForm ? (
+        <Form.Control asChild><Input
             name={name}
             id={"form-" + formId}
             ref={refInput}
@@ -95,13 +94,11 @@ export default function InputComponent({
             }}
             onKeyDown={(e) => {
               handleKeyDown(e, value, "");
-              if (blurOnEnter && e.key === "Enter") refInput.current?.blur();
+              if (blurOnEnter && e.key === "general.enter") refInput.current?.blur();
             }}
           />
-        </Form.Control>
-      ) : (
-        <>
-          {isObjectOption ? (
+        </Form.Control>) : (
+        <>{isObjectOption ? (
             // Content to render when isObjectOption is true
             <CustomInputPopoverObject
               refInput={refInput}
@@ -127,8 +124,7 @@ export default function InputComponent({
               blurOnEnter={blurOnEnter}
               optionsPlaceholder={optionsPlaceholder}
               className={className}
-            />
-          ) : (
+            />) : (
             <CustomInputPopover
               refInput={refInput}
               handleKeyDown={handleKeyDown}
@@ -161,8 +157,7 @@ export default function InputComponent({
               hasRefreshButton={hasRefreshButton}
             />
           )}
-        </>
-      )}
+        </>)}
 
       {(setSelectedOption || setSelectedOptions) &&
         !blockAddNewGlobalVariable && (
@@ -171,11 +166,9 @@ export default function InputComponent({
               password && selectedOption === "" ? "right-8" : "right-0",
               "absolute inset-y-0 flex items-center pr-2.5",
               disabled && "cursor-not-allowed opacity-50",
-            )}
-          >
-            <button
+            )}><button
               disabled={disabled}
-              onClick={(e) => {
+              onClick={(e) =>{
                 if (disabled) return;
                 setShowOptions(!showOptions);
                 e.preventDefault();
@@ -186,9 +179,7 @@ export default function InputComponent({
                   ? "text-accent-emerald-foreground"
                   : "text-placeholder-foreground",
                 !disabled && "hover:text-foreground",
-              )}
-            >
-              <ForwardedIconComponent
+              )}><ForwardedIconComponent
                 name={
                   getIconName(
                     disabled!,
@@ -206,8 +197,7 @@ export default function InputComponent({
                 aria-hidden="true"
               />
             </button>
-          </span>
-        )}
+          </span>)}
 
       {password && (!setSelectedOption || selectedOption === "") && (
         <button
@@ -219,23 +209,20 @@ export default function InputComponent({
               ? "input-component-true-button"
               : "input-component-false-button",
           )}
-          onClick={(event) => {
+          onClick={(event) =>{
             event.preventDefault();
             setPwdVisible(!pwdVisible);
           }}
-        >
-          {pwdVisible ? (
+        >{pwdVisible ? (
             <ForwardedIconComponent
               name="Eye"
               className="relative top-[1px] h-5 w-5 text-placeholder-foreground hover:text-foreground"
-            />
-          ) : (
+            />) : (
             <ForwardedIconComponent
-              name="EyeOff"
+              name="general.eyeoff"
               className="relative top-[1px] h-5 w-5 text-placeholder-foreground hover:text-foreground"
             />
-          )}
-        </button>
+          )}</button>
       )}
     </div>
   );

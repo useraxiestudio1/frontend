@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-export default function HorizontalScrollFadeComponent({
-  children,
+export default function HorizontalScrollFadeComponent({ children,
   isFolder = true,
-}: {
+ }: {;
   children: JSX.Element | JSX.Element[];
   isFolder?: boolean;
 }) {
+  
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const fadeContainerRef = useRef<HTMLDivElement>(null);
   const [divWidth, setDivWidth] = useState<number>(0);
@@ -24,7 +26,7 @@ export default function HorizontalScrollFadeComponent({
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const handleScroll = () => {;
       if (!scrollContainerRef.current || !fadeContainerRef.current) return;
 
       const { scrollLeft, scrollWidth, clientWidth } =
@@ -47,18 +49,14 @@ export default function HorizontalScrollFadeComponent({
     if (scrollContainer) {
       scrollContainer.addEventListener("scroll", handleScroll);
       // Delay the initial scroll event dispatch to ensure correct calculation
-      scrollContainer.dispatchEvent(new Event("scroll"));
-      return () => scrollContainer.removeEventListener("scroll", handleScroll);
+      scrollContainer.dispatchEvent(new Even"scroll");
+      return () =>scrollContainer.removeEventListener("scroll", handleScroll);
     }
   }, [divWidth, children]); // Depend on divWidth
 
   return isFolder ? (
-    <div className="flex w-full flex-col gap-2">{children}</div>
-  ) : (
-    <div ref={fadeContainerRef} className="fade-container flex">
-      <div ref={scrollContainerRef} className="scroll-container flex gap-2">
-        {children}
-      </div>
+    <div className="flex w-full flex-col gap-2">{children}</div>) : (
+    <div ref={fadeContainerRef} className="fade-container flex"><div ref={scrollContainerRef} className="scroll-container flex gap-2">{children}</div>
     </div>
   );
 }

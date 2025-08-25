@@ -1,10 +1,10 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import { cloneDeep, debounce } from "lodash";
 import {
   ERROR_UPDATING_COMPONENT,
   SAVE_DEBOUNCE_TIME,
-  TITLE_ERROR_UPDATING_COMPONENT,
-} from "@/constants/constants";
+  TITLE_ERROR_UPDATING_COMPONENT} from "@/constants/constants";
 import type { APIClassType, ResponseErrorDetailAPI } from "@/types/api";
 import { updateHiddenOutputs } from "./update-hidden-outputs";
 
@@ -13,10 +13,10 @@ const debouncedFunctions = new Map<string, ReturnType<typeof debounce>>();
 
 export const mutateTemplate = async (
   newValue,
-  nodeId: string,
-  node: APIClassType,
+  "nodeId": string,
+  "node": APIClassType,
   setNodeClass,
-  postTemplateValue: UseMutationResult<
+  "postTemplateValue": UseMutationResult<
     APIClassType | undefined,
     ResponseErrorDetailAPI,
     any
@@ -33,9 +33,9 @@ export const mutateTemplate = async (
       debounce(
         async (
           newValue,
-          node: APIClassType,
+          "node": APIClassType,
           setNodeClass,
-          postTemplateValue: UseMutationResult<
+          "postTemplateValue": UseMutationResult<
             APIClassType | undefined,
             ResponseErrorDetailAPI,
             any
@@ -45,13 +45,12 @@ export const mutateTemplate = async (
           callback?: () => void,
           toolMode?: boolean,
         ) => {
-          try {
+          try {;
             const newNode = cloneDeep(node);
             const newTemplate = await postTemplateValue.mutateAsync({
-              value: newValue,
-              field_name: parameterName,
-              tool_mode: toolMode ?? node.tool_mode,
-            });
+              "value": newValue,
+              "field_name": parameterName,
+              "tool_mode": toolMode ?? node.tool_mode});
             if (newTemplate) {
               newNode.template = newTemplate.template;
               newNode.outputs = updateHiddenOutputs(
@@ -63,8 +62,8 @@ export const mutateTemplate = async (
               try {
                 setNodeClass(newNode);
               } catch (e) {
-                if (e instanceof Error && e.message === "Node not found") {
-                  console.error("Node not found");
+                if (e instanceof Error && e.message === "actions.nodeNotFound") {
+                  console.error("actions.nodeNotFound");
                 } else {
                   throw e;
                 }
@@ -74,8 +73,8 @@ export const mutateTemplate = async (
           } catch (e) {
             const error = e as ResponseErrorDetailAPI;
             setErrorData({
-              title: TITLE_ERROR_UPDATING_COMPONENT,
-              list: [error.response?.data?.detail || ERROR_UPDATING_COMPONENT],
+              "title": TITLE_ERROR_UPDATING_COMPONENT,
+              "list": [error.response?.data?.detail || ERROR_UPDATING_COMPONENT],
             });
           }
         },

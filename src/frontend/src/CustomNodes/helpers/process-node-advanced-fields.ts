@@ -3,15 +3,14 @@ import type { APIClassType } from "@/types/api";
 import type { EdgeType } from "@/types/flow";
 
 export function processNodeAdvancedFields(
-  resData: APIClassType,
-  edges: EdgeType[],
-  nodeId: string,
+  "resData": APIClassType,
+  "edges": EdgeType[],
+  "nodeId": string,
 ) {
   const newNode = cloneDeep(resData);
 
   const relevantEdges = edges.filter(
-    (edge) => edge.source !== nodeId || edge.target !== nodeId,
-  );
+    (edge) => edge.source !== nodeId || edge.target !== nodeId);
 
   if (relevantEdges.length === 0) {
     return newNode;

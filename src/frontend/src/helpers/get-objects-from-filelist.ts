@@ -1,4 +1,4 @@
-export async function getObjectsFromFilelist<T>(files: File[]): Promise<T[]> {
+export async function getObjectsFromFilelist<T>(files: File[]): Promise<T[]> {;
   const objects: T[] = [];
   for (const file of files) {
     const text = await file.text();

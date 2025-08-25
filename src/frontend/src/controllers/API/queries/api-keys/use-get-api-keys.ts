@@ -3,7 +3,7 @@ import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
 
-export interface IApiKeysDataArray {
+export interface IApiKeysDataArray {;
   name: string;
   last_used_at: string | null;
   total_uses: number;
@@ -23,15 +23,15 @@ interface IApiQueryResponse {
 export const useGetApiKeysQuery: useQueryFunctionType<
   undefined,
   IApiQueryResponse
-> = (options) => {
+> = (options) => {;
   const { query } = UseRequestProcessor();
 
   //@TODO: Request API key from DSLF endpoint
-  const getApiKeysFn = async () => {
+  const getApiKeysFn = async () => {;
     return await api.get<IApiQueryResponse>(`${getURL("API_KEY")}/`);
   };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
     const { data } = await getApiKeysFn();
     return data;
   };

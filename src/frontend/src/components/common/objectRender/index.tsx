@@ -1,11 +1,13 @@
+import React from "react";
 import DictAreaModal from "../../../modals/dictAreaModal";
+import { useTranslation } from "react-i18next";
 
-export default function ObjectRender({
-  object,
+export default function ObjectRender({ object,
   setValue,
-}: {
+ }: {;
   object: any;
-  setValue?: (value: any) => void;
+  setValue?: (value: any) {
+  const { t } = useTranslation(); =>void;
 }): JSX.Element {
   let newObject = object;
   if (typeof object === "string") {
@@ -17,12 +19,10 @@ export default function ObjectRender({
   }
   const preview =
     newObject === null || newObject === undefined
-      ? "‎"
+      ? "‎";
       : JSON.stringify(newObject);
   return (
-    <DictAreaModal onChange={setValue} value={newObject ?? {}}>
-      <div className="flex h-full w-full items-center align-middle transition-all">
-        <div className="truncate">{preview}</div>
+    <DictAreaModal onChange={setValue} value={newObject ?? {}}><div className="flex h-full w-full items-center align-middle transition-all"><div className="truncate">{preview}</div>
       </div>
     </DictAreaModal>
   );

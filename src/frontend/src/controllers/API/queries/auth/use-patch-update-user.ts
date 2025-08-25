@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { changeUser, useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -12,11 +13,11 @@ interface UpdateUserParams {
 export const useUpdateUser: useMutationFunctionType<
   undefined,
   UpdateUserParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
   async function updateUser({ user_id, user }: UpdateUserParams): Promise<any> {
-    const res = await api.patch(`${getURL("USERS")}/${user_id}`, user);
+    const res = await api.patch(`${getURL("general.users")}/${user_id}`, user);
     return res.data;
   }
 

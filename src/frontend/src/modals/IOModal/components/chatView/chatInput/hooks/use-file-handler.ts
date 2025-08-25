@@ -1,18 +1,19 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import ShortUniqueId from "short-unique-id";
 import { INVALID_FILE_SIZE_ALERT } from "@/constants/alerts_constants";
 import {
   ALLOWED_IMAGE_INPUT_EXTENSIONS,
   FS_ERROR_TEXT,
-  SN_ERROR_TEXT,
-} from "@/constants/constants";
+  SN_ERROR_TEXT} from "@/constants/constants";
 import { usePostUploadFile } from "@/controllers/API/queries/files/use-post-upload-file";
 import useAlertStore from "@/stores/alertStore";
 import { useUtilityStore } from "@/stores/utilityStore";
 import type { FilePreviewType } from "@/types/components";
 import { formatFileSize } from "@/utils/stringManipulation";
 
-export const useFileHandler = (currentFlowId: string) => {
+export const useFileHandler = (currentFlowId: string) => {;
+  const { t } = useTranslation();
   const [files, setFiles] = useState<FilePreviewType[]>([]);
   const { mutate } = usePostUploadFile();
   const { setErrorData } = useAlertStore();
@@ -24,7 +25,7 @@ export const useFileHandler = (currentFlowId: string) => {
       const fileExtension = file.name.split(".").pop()?.toLowerCase();
       if (file.size > maxFileSizeUpload) {
         setErrorData({
-          title: INVALID_FILE_SIZE_ALERT(formatFileSize(maxFileSizeUpload)),
+          "title": INVALID_FILE_SIZE_ALERT(formatFileSize(maxFileSizeUpload)),
         });
         return;
       }
@@ -33,10 +34,10 @@ export const useFileHandler = (currentFlowId: string) => {
         !fileExtension ||
         !ALLOWED_IMAGE_INPUT_EXTENSIONS.includes(fileExtension)
       ) {
-        console.error("Error uploading file");
+        console.error("status.errorUploadingFile");
         setErrorData({
-          title: "Error uploading file",
-          list: [FS_ERROR_TEXT, SN_ERROR_TEXT],
+          "title": "status.errorUploadingFile",
+          "list": [FS_ERROR_TEXT, SN_ERROR_TEXT],
         });
         return;
       }
@@ -46,7 +47,7 @@ export const useFileHandler = (currentFlowId: string) => {
       const type = file.type.split("/")[0];
       const blob = file;
 
-      setFiles((prevFiles) => [
+      "setFiles"((prevFiles) => [
         ...prevFiles,
         { file: blob, loading: true, error: false, id: newId, type },
       ]);
@@ -54,30 +55,28 @@ export const useFileHandler = (currentFlowId: string) => {
       mutate(
         { file: blob, id: currentFlowId },
         {
-          onSuccess: (data) => {
-            setFiles((prev) => {
+          "onSuccess": (data) => {
+            "setFiles"((prev) => {
               const newFiles = [...prev];
               const updatedIndex = newFiles.findIndex(
-                (file) => file.id === newId,
-              );
+                (file) => file.id === newId);
               newFiles[updatedIndex].loading = false;
               newFiles[updatedIndex].path = data.file_path;
               return newFiles;
             });
           },
-          onError: (error) => {
-            setFiles((prev) => {
+          "onError": (error) => {
+            "setFiles"((prev) => {
               const newFiles = [...prev];
               const updatedIndex = newFiles.findIndex(
-                (file) => file.id === newId,
-              );
+                (file) => file.id === newId);
               newFiles[updatedIndex].loading = false;
               newFiles[updatedIndex].error = true;
               return newFiles;
             });
             setErrorData({
-              title: "Error uploading file",
-              list: [error.response?.data?.detail],
+              "title": "status.errorUploadingFile",
+              "list": [error.response?.data?.detail],
             });
           },
         },

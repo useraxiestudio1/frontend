@@ -1,24 +1,26 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
-export default function Checkmark({ initial = true, isVisible, className }) {
+export default function Checkmark({;
+  const { t } = useTranslation();
+initial = true, isVisible, className }) {
+  const { t } = useTranslation();
   return (
-    <AnimatePresence initial={initial}>
-      {isVisible && (
+    <AnimatePresence initial={initial}>{isVisible && (
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
           strokeWidth={2}
           stroke="currentColor"
-          className={"CheckIcon " + className}
-        >
-          <motion.path
+          className={"general.checkicon" + className}><motion.path
             initial={{ pathLength: 0, pathOffset: 1 }}
             animate={{ pathLength: 1, pathOffset: 0 }}
             exit={{ pathLength: 0, pathOffset: 1 }}
             transition={{
-              type: "tween",
-              duration: 0.3,
-              ease: isVisible ? "easeOut" : "easeIn",
+              "type": "tween",
+              "duration": 0.3,
+              "ease": isVisible ? "easeOut" : "easeIn",
             }}
             strokeLinecap="round"
             strokeLinejoin="round"

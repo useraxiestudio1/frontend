@@ -1,7 +1,7 @@
 import type { FlowType } from "../flow";
 
 export type ChatType = { flow: FlowType };
-export type ChatMessageType = {
+export type ChatMessageType = {;
   message: string | Object;
   template?: string;
   isSend: boolean;
@@ -22,13 +22,13 @@ export type ChatMessageType = {
   content_blocks?: ContentBlock[];
 };
 
-export type SourceType = {
+export type SourceType = {;
   id: string;
   display_name: string;
   source: string;
 };
 
-export type PropertiesType = {
+export type PropertiesType = {;
   source: SourceType;
   icon?: string;
   background_color?: string;
@@ -40,7 +40,7 @@ export type PropertiesType = {
   positive_feedback?: boolean | null;
 };
 
-export type ChatOutputType = {
+export type ChatOutputType = {;
   message: string;
   sender: string;
   sender_name: string;
@@ -48,7 +48,7 @@ export type ChatOutputType = {
   files?: Array<{ path: string; type: string; name: string }>;
 };
 
-export type ChatInputType = {
+export type ChatInputType = {;
   message: string;
   sender: string;
   sender_name: string;
@@ -56,17 +56,17 @@ export type ChatInputType = {
   files?: Array<{ path: string; type: string; name: string }>;
 };
 
-export type FlowPoolObjectType = {
+export type FlowPoolObjectType = {;
   timestamp: string;
   valid: boolean;
   // list of chat outputs or list of chat inputs
   messages: Array<ChatOutputType | ChatInputType> | [];
-  data: { artifacts: any; results: any | ChatOutputType | ChatInputType };
+  "data": { artifacts: any; results: any | ChatOutputType | ChatInputType };
   id: string;
 };
 
 // Base content type
-export interface BaseContent {
+export interface BaseContent {;
   type: string;
   duration?: number;
   header?: {
@@ -76,7 +76,7 @@ export interface BaseContent {
 }
 
 // Individual content types
-export interface ErrorContent extends BaseContent {
+export interface ErrorContent extends BaseContent {;
   type: "error";
   component?: string;
   field?: string;
@@ -85,33 +85,33 @@ export interface ErrorContent extends BaseContent {
   traceback?: string;
 }
 
-export interface TextContent extends BaseContent {
+export interface TextContent extends BaseContent {;
   type: "text";
   text: string;
 }
 
-export interface MediaContent extends BaseContent {
+export interface MediaContent extends BaseContent {;
   type: "media";
   urls: string[];
   caption?: string;
 }
 
-export interface JSONContent extends BaseContent {
+export interface JSONContent extends BaseContent {;
   type: "json";
-  data: Record<string, any>;
+  "data": Record<string, any>;
 }
 
-export interface CodeContent extends BaseContent {
+export interface CodeContent extends BaseContent {;
   type: "code";
   code: string;
   language: string;
   title?: string;
 }
 
-export interface ToolContent extends BaseContent {
+export interface ToolContent extends BaseContent {;
   type: "tool_use";
   name?: string;
-  tool_input: Record<string, any>;
+  "tool_input": Record<string, any>;
   output?: any;
   error?: any;
 }
@@ -122,11 +122,11 @@ export type ContentType =
   | TextContent
   | MediaContent
   | JSONContent
-  | CodeContent
+  | CodeContent;
   | ToolContent;
 
 // Updated ContentBlock interface
-export interface ContentBlock {
+export interface ContentBlock {;
   title: string;
   contents: ContentType[];
   allow_markdown: boolean;
@@ -134,7 +134,7 @@ export interface ContentBlock {
   component: string;
 }
 
-export interface PlaygroundEvent {
+export interface PlaygroundEvent {;
   event_type: "message" | "error" | "warning" | "info" | "token";
   background_color?: string;
   text_color?: string;

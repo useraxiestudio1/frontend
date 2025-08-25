@@ -1,9 +1,9 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import SvgArXivIcon from "./ArXivIcon";
 
 export const ArXivIcon = forwardRef<SVGSVGElement, React.PropsWithChildren<{}>>(
-  (props, ref) => {
+  (props, ref) => {;
     return <SvgArXivIcon ref={ref} {...props} />;
   },
 );

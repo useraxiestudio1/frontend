@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Edge, Node } from "@xyflow/react";
 import type { AxiosError } from "axios";
 import { flushSync } from "react-dom";
@@ -90,7 +91,7 @@ export async function updateVerticesOrder(
   runId?: string;
   verticesToRun: string[];
 }> {
-  logFlowLoad("Updating vertices order");
+  logFlowLoad(t("general.updatingVerticesOrder"));
   return new Promise(async (resolve, reject) => {
     const setErrorData = useAlertStore.getState().setErrorData;
     let orderResponse;
@@ -107,10 +108,10 @@ export async function updateVerticesOrder(
       logFlowLoad("Error getting vertices order:", error);
       setErrorData({
         title: MISSED_ERROR_ALERT,
-        list: [error.response?.data?.detail ?? "Unknown Error"],
+        list: [error.response?.data?.detail ?? t("status.unknownError")],
       });
       useFlowStore.getState().setIsBuilding(false);
-      throw new Error("Invalid components");
+      throw new Error(t("general.invalidComponents"));
     }
     // orderResponse.data.ids,
     // for each id we need to build the VertexLayerElementType object as
@@ -141,7 +142,7 @@ export async function updateVerticesOrder(
 export async function buildFlowVerticesWithFallback(
   params: BuildVerticesParams,
 ) {
-  logFlowLoad("Starting flow load");
+  logFlowLoad(t("general.startingFlowLoad"));
   try {
     // Use the event_delivery parameter directly
     return await buildFlowVertices({ ...params });
@@ -328,7 +329,7 @@ export async function buildFlowVertices({
       const verticesStartTimeMs: Map<string, number> = new Map();
 
       return performStreamingRequest({
-        method: "POST",
+        method: t("general.post"),
         url: buildUrl,
         body: postData,
         onData: async (event) => {
@@ -345,12 +346,12 @@ export async function buildFlowVertices({
         },
         onError: (statusCode) => {
           if (statusCode === 404) {
-            throw new Error("Flow not found");
+            throw new Error(t("actions.flowNotFound"));
           }
-          throw new Error("Error processing build events");
+          throw new Error(t("status.errorProcessingBuildEvents"));
         },
         onNetworkError: (error: Error) => {
-          if (error.name === "AbortError") {
+          if (error.name === t("status.aborterror")) {
             onBuildStopped && onBuildStopped();
             return;
           }
@@ -369,7 +370,7 @@ export async function buildFlowVertices({
     // Otherwise, use the existing two-step process (job_id + events endpoint)
     // First, start the build and get the job ID
     const buildResponse = await fetch(buildUrl, {
-      method: "POST",
+      method: t("general.post"),
       headers: {
         "Content-Type": "application/json",
       },
@@ -378,9 +379,9 @@ export async function buildFlowVertices({
 
     if (!buildResponse.ok) {
       if (buildResponse.status === 404) {
-        throw new Error("Flow not found");
+        throw new Error(t("actions.flowNotFound"));
       }
-      throw new Error("Error starting build process");
+      throw new Error(t("status.errorStartingBuildProcess"));
     }
 
     const { job_id } = await buildResponse.json();
@@ -392,7 +393,7 @@ export async function buildFlowVertices({
     buildController.signal.addEventListener("abort", () => {
       try {
         fetch(cancelBuildUrl, {
-          method: "POST",
+          method: t("general.post"),
           headers: {
             "Content-Type": "application/json",
           },
@@ -425,12 +426,12 @@ export async function buildFlowVertices({
         },
         onError: (statusCode) => {
           if (statusCode === 404) {
-            throw new Error("Build job not found");
+            throw new Error(t("actions.buildJobNotFound"));
           }
-          throw new Error("Error processing build events");
+          throw new Error(t("status.errorProcessingBuildEvents"));
         },
         onNetworkError: (error: Error) => {
-          if (error.name === "AbortError") {
+          if (error.name === t("status.aborterror")) {
             onBuildStopped && onBuildStopped();
             return;
           }
@@ -459,11 +460,11 @@ export async function buildFlowVertices({
     }
   } catch (error: unknown) {
     console.error("Build process error:", error);
-    if (error instanceof Error && error.name === "AbortError") {
+    if (error instanceof Error && error.name === t("status.aborterror")) {
       onBuildStopped && onBuildStopped();
       return;
     }
-    onBuildError!("Error Building Flow", [
+    onBuildError!(t("status.errorBuildingFlow"), [
       (error as Error).message ||
         "Axie Studio was not able to connect to the server. Please make sure your connection is working properly.",
     ]);
@@ -516,6 +517,7 @@ async function onEvent(
 
   // Helper to update status and register start times for an array of vertex IDs.
   const onStartVertices = (ids: Array<string>) => {
+  const { t } = useTranslation();
     useFlowStore.getState().updateBuildStatus(ids, BuildStatus.TO_BUILD);
     if (onBuildStart) {
       onBuildStart(ids.map((id) => ({ id: id, reference: id })));
@@ -638,7 +640,7 @@ async function onEvent(
         useMessagesStore.getState().addMessage(data);
         // Use a falsy check to correctly determine if the source ID is missing.
         if (!data?.properties?.source?.id) {
-          onBuildError && onBuildError("Error Building Flow", [data.text]);
+          onBuildError && onBuildError(t("status.errorBuildingFlow"), [data.text]);
         }
       }
       buildResults.push(false);

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import { customGetDownloadTypeFolders } from "@/customization/utils/custom-get-download-folders";
 import type { useMutationFunctionType } from "@/types/api";
@@ -12,15 +13,15 @@ interface IGetDownloadFolders {
 export const useGetDownloadFolders: useMutationFunctionType<
   any, // Changed to any since we're getting the full response
   IGetDownloadFolders
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
   const downloadFoldersFn = async (
-    payload: IGetDownloadFolders,
+    "payload": IGetDownloadFolders,
   ): Promise<any> => {
     const response = await api.get<any>(
-      `${getURL("PROJECTS")}/download/${payload.folderId}`,
-      customGetDownloadTypeFolders(),
+      `${getURL("general.projects")}/download/${payload.folderId}`,
+      customGetDownloadTypeFolders()
     );
     return response;
   };

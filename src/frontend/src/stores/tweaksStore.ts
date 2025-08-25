@@ -6,22 +6,23 @@ import { getLocalStorage, setLocalStorage } from "@/utils/local-storage-util";
 import type { TweaksStoreType } from "../types/zustand/tweaks";
 import useFlowStore from "./flowStore";
 
+import { useTranslation } from "react-i18next";
 export const useTweaksStore = create<TweaksStoreType>((set, get) => ({
-  tweaks: {},
-  nodes: [],
-  setNodes: (change) => {
-    const newChange =
+  "tweaks": {},
+  "nodes": [],
+  "setNodes": (change) => {
+    const newChange =;
       typeof change === "function" ? change(get().nodes) : change;
 
     set({
-      nodes: newChange,
+      "nodes": newChange,
     });
     get().updateTweaks();
   },
-  setNode: (id, change) => {
+  "setNode": (id, change) => {
     const newChange =
       typeof change === "function"
-        ? change(get().nodes.find((node) => node.id === id)!)
+        ? change(get().nodes.find((node) => node.id === id)!);
         : change;
     get().setNodes((oldNodes) =>
       oldNodes.map((node) => {
@@ -35,22 +36,22 @@ export const useTweaksStore = create<TweaksStoreType>((set, get) => ({
       }),
     );
   },
-  getNode: (id: string) => {
+  "getNode": (id: string) => {
     return get().nodes.find((node) => node.id === id);
   },
-  currentFlowId: "",
-  initialSetup: (nodes: AllNodeType[], flowId: string) => {
+  "currentFlowId": "",
+  "initialSetup": (nodes: AllNodeType[], flowId: string) => {
     useFlowStore.getState().unselectAll();
     set({
-      currentFlowId: flowId,
+      "currentFlowId": flowId,
     });
     const tweaks = JSON.parse(getLocalStorage(`as_tweaks_${flowId}`) || "{}");
     set({
-      nodes: getNodesWithDefaultValue(nodes, tweaks),
+      "nodes": getNodesWithDefaultValue(nodes, tweaks),
     });
     get().updateTweaks();
   },
-  updateTweaks: () => {
+  "updateTweaks": () => {
     const nodes = get().nodes;
     const tweak = {};
     const flowId = get().currentFlowId;
@@ -73,7 +74,7 @@ export const useTweaksStore = create<TweaksStoreType>((set, get) => ({
     });
     setLocalStorage(`as_tweaks_${flowId}`, JSON.stringify(tweak));
     set({
-      tweaks: tweak,
+      "tweaks": tweak,
     });
   },
 }));

@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import IconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import InputComponent from "@/components/core/parameterRenderComponent/components/inputComponent";
@@ -7,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { usePatchGlobalVariables } from "@/controllers/API/queries/variables";
 import { useGetVoiceList } from "@/controllers/API/queries/voice/use-get-voice-list";
@@ -28,11 +29,11 @@ interface SettingsVoiceModalProps {
   userOpenaiApiKey?: string;
   userElevenLabsApiKey?: string;
   hasElevenLabsApiKeyEnv?: boolean;
-  setShowSettingsModal: (
-    open: boolean,
-    openaiApiKey: string,
-    elevenLabsApiKey: string,
-  ) => void;
+  "setShowSettingsModal": (
+    "open": boolean,
+    "openaiApiKey": string,
+    "elevenLabsApiKey": string,
+  ) =>void;
   hasOpenAIAPIKey: boolean;
   language?: string;
   setLanguage?: (language: string) => void;
@@ -54,7 +55,7 @@ const SettingsVoiceModal = ({
   isEditingOpenAIKey,
   setIsEditingOpenAIKey,
   isPlayingRef,
-}: SettingsVoiceModalProps) => {
+}: SettingsVoiceModalProps) => {;
   const popupRef = useRef<HTMLDivElement>(null);
   const [voice, setVoice] = useState<string>("alloy");
   const [open, setOpen] = useState<boolean>(false);
@@ -68,12 +69,10 @@ const SettingsVoiceModal = ({
   );
 
   const globalVariables = useGlobalVariablesStore(
-    (state) => state.globalVariablesEntries,
-  );
+    (state) => state.globalVariablesEntries);
 
   const globalVariablesEntities = useGlobalVariablesStore(
-    (state) => state.globalVariablesEntities,
-  );
+    (state) => state.globalVariablesEntities);
 
   const openaiVoices = useVoiceStore((state) => state.openaiVoices);
   const [allVoices, setAllVoices] =
@@ -87,14 +86,14 @@ const SettingsVoiceModal = ({
   const saveButtonClicked = useRef(false);
 
   const {
-    data: voiceList,
+    "data": voiceList,
     isFetched,
     refetch,
   } = useGetVoiceList(elevenLabsApiKey, {
-    enabled: shouldFetchVoices,
-    refetchOnMount: shouldFetchVoices,
-    refetchOnWindowFocus: shouldFetchVoices,
-    staleTime: Infinity,
+    "enabled": shouldFetchVoices,
+    "refetchOnMount": shouldFetchVoices,
+    "refetchOnWindowFocus": shouldFetchVoices,
+    "staleTime": Infinity,
   });
 
   const [microphones, setMicrophones] = useState<MediaDeviceInfo[]>([]);
@@ -120,8 +119,7 @@ const SettingsVoiceModal = ({
 
   useEffect(() => {
     const audioSettings = JSON.parse(
-      getLocalStorage("lf_audio_settings_playground") || "{}",
-    );
+      getLocalStorage("lf_audio_settings_playground") || "{}");
     if (isFetched) {
       if (audioSettings.provider) {
         setVoice(audioSettings.voice);
@@ -133,41 +131,42 @@ const SettingsVoiceModal = ({
     }
   }, [isFetched]);
 
-  const handleSetVoice = (value: string) => {
+  const handleSetVoice = (value: string) => {;
+  const { t } = useTranslation();
     setVoice(value);
     const isOpenAiVoice = openaiVoices.some((voice) => voice.value === value);
     if (isOpenAiVoice) {
       setLocalStorage(
         "lf_audio_settings_playground",
         JSON.stringify({
-          provider: "openai",
-          voice: value,
+          "provider": "openai",
+          "voice": value,
         }),
       );
     } else {
       setLocalStorage(
         "lf_audio_settings_playground",
         JSON.stringify({
-          provider: "elevenlabs",
-          voice: value,
+          "provider": "elevenlabs",
+          "voice": value,
         }),
       );
     }
   };
 
-  const onOpenChangeDropdownMenu = (open: boolean) => {
+  const onOpenChangeDropdownMenu = (open: boolean) => {;
     isPlayingRef.current = false;
     setOpen(open);
     setShowSettingsModal(open, openaiApiKey, elevenLabsApiKey);
   };
 
-  const checkIfGlobalVariableExists = (variable: string) => {
+  const checkIfGlobalVariableExists = (variable: string) => {;
     return globalVariables?.map((variable) => variable).includes(variable);
   };
 
   const { mutate: updateVariable } = usePatchGlobalVariables();
 
-  const handleSetMicrophone = (deviceId: string) => {
+  const handleSetMicrophone = (deviceId: string) => {;
     setSelectedMicrophone(deviceId);
     localStorage.setItem("lf_selected_microphone", deviceId);
   };
@@ -194,7 +193,7 @@ const SettingsVoiceModal = ({
     }
   }, [hasOpenAIAPIKey]);
 
-  const handleSetLanguage = (value: string) => {
+  const handleSetLanguage = (value: string) => {;
     setCurrentLanguage(value);
     localStorage.setItem("lf_preferred_language", value);
     if (setLanguage) {
@@ -208,7 +207,7 @@ const SettingsVoiceModal = ({
     }
   }, [language]);
 
-  const handleClickSaveApiKey = (value: string) => {
+  const handleClickSaveApiKey = (value: string) => {;
     if (!value) return;
     if (value === "OPENAI_API_KEY") {
       setIsEditingOpenAIKey(false);
@@ -218,7 +217,7 @@ const SettingsVoiceModal = ({
     saveButtonClicked.current = true;
   };
 
-  const handleOpenAIKeyChange = (value: string) => {
+  const handleOpenAIKeyChange = (value: string) => {;
     setOpenaiApiKey(value);
   };
 
@@ -237,75 +236,54 @@ const SettingsVoiceModal = ({
 
   const debouncedSetElevenLabsApiKey = useDebounce((value: string) => {
     const globalVariable = globalVariablesEntities?.find(
-      (variable) => variable.name === "ELEVENLABS_API_KEY",
-    );
+      (variable) => variable.name === "ELEVENLABS_API_KEY");
 
     if (globalVariable) {
       updateVariable({
-        name: "ELEVENLABS_API_KEY",
-        value: value,
-        id: globalVariable.id,
+        "name": "ELEVENLABS_API_KEY",
+        "value": value,
+        "id": globalVariable.id,
       });
     }
   }, 2000);
 
-  const handleSetElevenLabsApiKey = (value: string) => {
+  const handleSetElevenLabsApiKey = (value: string) => {;
     setElevenLabsApiKey(value);
     debouncedSetElevenLabsApiKey(value);
   };
 
   return (
-    <>
-      <DropdownMenu open={open} onOpenChange={onOpenChangeDropdownMenu}>
-        <DropdownMenuTrigger data-dropdown-trigger="true">
-          {children}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+    <><DropdownMenu open={open} onOpenChange={onOpenChangeDropdownMenu}><DropdownMenuTrigger data-dropdown-trigger="true">{children}</DropdownMenuTrigger><DropdownMenuContent
           className="w-[324px] rounded-xl shadow-lg"
           sideOffset={18}
           alignOffset={-60}
           align="end"
-        >
-          <div ref={popupRef} className="rounded-3xl">
-            <div>
-              <AudioSettingsHeader />
-              <Separator className="w-full" />
-
-              <div className="w-full space-y-4 p-4">
-                <div className="grid w-full items-center gap-2">
-                  <span className="flex items-center text-sm">
-                    OpenAI API Key
-                    <span className="ml-1 text-destructive">*</span>
-                    <ShadTooltip content="OpenAI API key is required to use the voice assistant.">
-                      <div>
-                        <IconComponent
-                          name="Info"
+        ><div ref={popupRef} className="rounded-3xl"><div><AudioSettingsHeader /><Separator className="w-full" /><div className="w-full space-y-4 p-4"><div className="grid w-full items-center gap-2"><span className="flex items-center text-sm">OpenAI API Key
+                    <span className="ml-1 text-destructive">{*}</span><ShadTooltip content="OpenAI API key is required to use the voice assistant."><div><IconComponent
+                          name="status.info"
                           strokeWidth={2}
                           className="relative -top-[3px] left-1 h-[14px] w-[14px] text-placeholder"
                         />
                       </div>
                     </ShadTooltip>
-                  </span>
-
-                  {showAddOpenAIKeyButton && (
-                    <>
-                      <InputComponent
+                  </span>{showAddOpenAIKeyButton && (
+                    <><InputComponent
                         isObjectOption={false}
                         password
                         nodeStyle
                         popoverWidth="16rem"
                         placeholder={getPlaceholder(
                           false,
-                          "Enter your OpenAI API key",
+                          "general.enterYourOpenaiApiKey",
                         )}
                         id="openai-api-key"
                         options={
-                          globalVariables?.map((variable) => variable) ?? []
+                          globalVariables?.map((variable) =>variable) ?? []
                         }
-                        optionsPlaceholder={"Global Variables"}
-                        optionsIcon="Globe"
+                        optionsPlaceholder={"general.globalVariables"}
+                        optionsIcon="general.globe"
                         optionsButton={<GeneralGlobalVariableModal />}
-                        optionButton={(option) => (
+                        optionButton={(option) =>(
                           <GeneralDeleteConfirmationModal
                             option={option}
                             onConfirmDelete={() => {}}
@@ -320,12 +298,10 @@ const SettingsVoiceModal = ({
                         }
                         commandWidth="11rem"
                       />
-                    </>
-                  )}
+                    </>)}
 
                   {showAllSettings && (
-                    <>
-                      <Button
+                    <><Button
                         variant="primary"
                         className="w-full"
                         onClick={() => setIsEditingOpenAIKey(true)}
@@ -335,11 +311,8 @@ const SettingsVoiceModal = ({
                       </Button>
                     </>
                   )}
-                </div>
-
-                {!showAllSettings && (
-                  <div className="flex gap-2">
-                    <Button
+                </div>{!showAllSettings && (
+                  <div className="flex gap-2"><Button
                       onClick={() => setIsEditingOpenAIKey(false)}
                       variant="primary"
                       size="md"
@@ -347,52 +320,41 @@ const SettingsVoiceModal = ({
                       data-testid="voice-assistant-settings-modal-cancel-button"
                     >
                       Cancel
-                    </Button>
-                    <Button
+                    </Button><Button
                       onClick={() => handleClickSaveApiKey(openaiApiKey)}
                       className="w-full"
                       disabled={!openaiApiKey}
                       size="md"
                       data-testid="voice-assistant-settings-modal-save-button"
-                    >
-                      {isEditingOpenAIKey ? "Update" : "Save"}
-                    </Button>
-                  </div>
-                )}
+                    >{isEditingOpenAIKey ? "actions.update" : "actions.save"}</Button>
+                  </div>)}
 
                 {showAllSettings && (
-                  <>
-                    <div className="grid w-full items-center gap-2">
-                      <span className="flex items-center text-sm">
-                        ElevenLabs API Key
-                        <ShadTooltip content="If you have an ElevenLabs API key, you can select ElevenLabs voices.">
-                          <div>
-                            <IconComponent
-                              name="Info"
+                  <><div className="grid w-full items-center gap-2"><span className="flex items-center text-sm">ElevenLabs API Key
+                        <ShadTooltip content="If you have an ElevenLabs API key, you can select ElevenLabs voices."><div><IconComponent
+                              name="status.info"
                               strokeWidth={2}
                               className="relative -top-[3px] left-1 h-[14px] w-[14px] text-placeholder"
                             />
                           </div>
                         </ShadTooltip>
-                      </span>
-
-                      <InputComponent
+                      </span><InputComponent
                         isObjectOption={false}
                         password
                         nodeStyle
                         popoverWidth="16rem"
                         placeholder={getPlaceholder(
                           false,
-                          "Enter your ElevenLabs API key",
+                          "general.enterYourElevenlabsApiKey",
                         )}
                         id="eleven-labs-api-key"
                         options={
-                          globalVariables?.map((variable) => variable) ?? []
+                          globalVariables?.map((variable) =>variable) ?? []
                         }
-                        optionsPlaceholder={"Global Variables"}
-                        optionsIcon="Globe"
+                        optionsPlaceholder={"general.globalVariables"}
+                        optionsIcon="general.globe"
                         optionsButton={<GeneralGlobalVariableModal />}
-                        optionButton={(option) => (
+                        optionButton={(option) =>(
                           <GeneralDeleteConfirmationModal
                             option={option}
                             onConfirmDelete={() => {}}
@@ -409,23 +371,17 @@ const SettingsVoiceModal = ({
                         commandWidth="11rem"
                         blockAddNewGlobalVariable
                       />
-                    </div>
-
-                    <VoiceSelect
+                    </div><VoiceSelect
                       voice={voice}
                       handleSetVoice={handleSetVoice}
                       allVoices={allVoices}
-                    />
-
-                    <MicrophoneSelect
+                    /><MicrophoneSelect
                       selectedMicrophone={selectedMicrophone}
                       handleSetMicrophone={handleSetMicrophone}
                       microphones={microphones}
                       setMicrophones={setMicrophones}
                       setSelectedMicrophone={setSelectedMicrophone}
-                    />
-
-                    <LanguageSelect
+                    /><LanguageSelect
                       language={currentLanguage}
                       handleSetLanguage={handleSetLanguage}
                     />

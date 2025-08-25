@@ -1,5 +1,6 @@
 import { memo, type ReactNode, useCallback, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Light as SyntaxHighlighter } from "react-syntax-highlighter";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
@@ -65,7 +66,7 @@ const MemoizedCodeTag = memo(
               aria-hidden="true"
             />
             <span>
-              {apiKey === "" ? "Generate API key" : "API key generated"}
+              {apiKey === "" ? t("general.generateApiKey") : t("general.apiKeyGenerated")}
             </span>
           </Button>
         )}
@@ -88,23 +89,23 @@ const MemoizedCodeTag = memo(
     </div>
   ),
 );
-MemoizedCodeTag.displayName = "MemoizedCodeTag";
+MemoizedCodeTag.displayName = t("general.memoizedcodetag");
 
 const autoInstallers = [
   {
     name: "cursor",
-    title: "Cursor",
-    icon: "Cursor",
+    title: t("general.cursor"),
+    icon: t("general.cursor"),
   },
   {
     name: "claude",
-    title: "Claude",
-    icon: "Claude",
+    title: t("general.claude"),
+    icon: t("general.claude"),
   },
   {
     name: "windsurf",
-    title: "Windsurf",
-    icon: "Windsurf",
+    title: t("general.windsurf"),
+    icon: t("general.windsurf"),
   },
 ];
 
@@ -112,21 +113,22 @@ const operatingSystemTabs = [
   {
     name: "macoslinux",
     title: "macOS/Linux",
-    icon: "FaApple",
+    icon: t("general.faapple"),
   },
   {
     name: "windows",
-    title: "Windows",
-    icon: "FaWindows",
+    title: t("general.windows"),
+    icon: t("general.fawindows"),
   },
   {
     name: "wsl",
     title: "WSL",
-    icon: "FaLinux",
+    icon: t("general.falinux"),
   },
 ];
 
 const McpServerTab = ({ folderName }: { folderName: string }) => {
+  const { t } = useTranslation();
   const isDarkMode = useTheme().dark;
   const { folderId } = useParams();
   const myCollectionId = useFolderStore((state) => state.myCollectionId);
@@ -161,7 +163,7 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
   const isLocalConnection = useCustomIsLocalConnection();
 
   const [selectedMode, setSelectedMode] = useState(
-    isLocalConnection ? "Auto install" : "JSON",
+    isLocalConnection ? t('mcpServer.autoInstall') : t('mcpServer.json'),
   );
 
   const handleOnNewValue = (value: any) => {
@@ -249,16 +251,16 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
       case "basic":
         return `
         "--headers",
-        "Authorization",
+        t("general.authorization"),
         "Basic ${btoa(
-          `${currentAuthSettings.username || "USERNAME"}:${
-            currentAuthSettings.password || "PASSWORD"
+          `${currentAuthSettings.username || t("forms.username")}:${
+            currentAuthSettings.password || t("forms.password")
           }`,
         )}",`;
       case "bearer":
         return `
         "--headers",
-        "Authorization",
+        t("general.authorization"),
         "Bearer ${currentAuthSettings.bearer_token || "YOUR_BEARER_TOKEN"}",`;
       case "iam":
         return `
@@ -392,11 +394,11 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
         <div className="w-full xl:w-2/5">
           <div className="flex flex-row justify-between pt-1">
             <ShadTooltip
-              content="Flows in this project can be exposed as callable MCP tools."
+              content={t('mcpServer.flowsTooltip')}
               side="right"
             >
               <div className="flex items-center text-mmd font-medium hover:cursor-help">
-                Flows/Tools
+                {t('mcpServer.flowsTools')}
                 <ForwardedIconComponent
                   name="info"
                   className="ml-1.5 h-4 w-4 text-muted-foreground"
@@ -408,11 +410,11 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
           <div className="flex flex-row flex-wrap gap-2 pt-2">
             <ToolsComponent
               value={flowsMCPData}
-              title="MCP Server Tools"
-              description="Select tools to add to this server"
+              title={t('mcpServer.mcpServerTools')}
+              description={t('mcpServer.selectToolsDescription')}
               handleOnNewValue={handleOnNewValue}
               id="mcp-server-tools"
-              button_description="Edit Tools"
+              button_description={t('mcpServer.editTools')}
               editNode={false}
               isAction
               disabled={false}
@@ -423,19 +425,19 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
           {ENABLE_MCP_COMPOSER && (
             <div className="flex justify-between">
               <span className="flex gap-2 items-center">
-                Auth:
+                {t('mcpServer.auth')}:
                 {!hasAuthentication ? (
                   <span className="text-accent-amber-foreground flex gap-2 text-mmd items-center">
                     <ForwardedIconComponent
-                      name="AlertTriangle"
+                      name=t("general.alerttriangle")
                       className="h-4 w-4 shrink-0"
                     />
-                    None (public)
+                    {t('mcpServer.nonePublic')}
                   </span>
                 ) : (
                   <span className="text-accent-emerald-foreground flex gap-2 text-mmd items-center">
                     <ForwardedIconComponent
-                      name="Check"
+                      name=t("general.check")
                       className="h-4 w-4 shrink-0"
                     />
                     {AUTH_METHODS[
@@ -450,16 +452,16 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
                 onClick={() => setAuthModalOpen(true)}
               >
                 <ForwardedIconComponent
-                  name="Fingerprint"
+                  name=t("general.fingerprint")
                   className="h-4 w-4 shrink-0"
                 />
-                {hasAuthentication ? "Edit Auth" : "Add Auth"}
+                {hasAuthentication ? t('mcpServer.editAuth') : t('mcpServer.addAuth')}
               </Button>
             </div>
           )}
           <div className={cn("flex flex-col", !ENABLE_MCP_COMPOSER && "mt-2")}>
             <div className="flex flex-row justify-start border-b border-border">
-              {[{ name: "Auto install" }, { name: "JSON" }].map((item) => (
+              {[{ name: t('mcpServer.autoInstall') }, { name: t('mcpServer.json') }].map((item) => (
                 <Button
                   unstyled
                   key={item.name}
@@ -475,7 +477,7 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
               ))}
             </div>
           </div>
-          {selectedMode === "JSON" && (
+          {selectedMode === t("general.json") && (
             <>
               <div className="flex flex-col gap-4">
                 <Tabs
@@ -533,13 +535,13 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
               </div>
             </>
           )}
-          {selectedMode === "Auto install" && (
+          {selectedMode === t("general.autoInstall") && (
             <div className="flex flex-col gap-1">
               {!isLocalConnection && (
                 <div className="mb-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
                   <div className="flex items-center gap-3">
                     <ForwardedIconComponent
-                      name="AlertTriangle"
+                      name=t("general.alerttriangle")
                       className="h-4 w-4 shrink-0"
                     />
                     <span>
@@ -604,10 +606,10 @@ const McpServerTab = ({ folderName }: { folderName: string }) => {
                   <ForwardedIconComponent
                     name={
                       installedMCP?.includes(installer.name)
-                        ? "Check"
+                        ? t("general.check")
                         : loadingMCP.includes(installer.name)
                           ? "Loader2"
-                          : "Plus"
+                          : t("general.plus")
                     }
                     className={cn(
                       "h-4 w-4",

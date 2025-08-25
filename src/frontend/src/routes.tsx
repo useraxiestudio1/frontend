@@ -1,4 +1,5 @@
-import { lazy } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -37,29 +38,27 @@ import ShortcutsPage from "./pages/SettingsPage/pages/ShortcutsPage";
 import SubscriptionPage from "./pages/SettingsPage/pages/SubscriptionPage";
 import ViewPage from "./pages/ViewPage";
 
-const AdminPage = lazy(() => import("./pages/AdminPage"));
-const LoginAdminPage = lazy(() => import("./pages/AdminPage/LoginPage"));
-const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage"));
-const SignUpPage = lazy(() => import("./pages/SignUpPage"));
-const EmailVerificationPage = lazy(() => import("./pages/EmailVerificationPage"));
-const ForgotPasswordPage = lazy(() => import("./pages/ForgotPasswordPage"));
-const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
-const ChangePasswordPage = lazy(() => import("./pages/ChangePasswordPage"));
-const PricingPage = lazy(() => import("./pages/PricingPage"));
-const SubscriptionSuccessPage = lazy(() => import("./pages/SubscriptionSuccessPage"));
+const AdminPage = lazy(() =>import("./pages/AdminPage");
+const LoginAdminPage = lazy(() => import("./pages/AdminPage/LoginPage");
+const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage");
+const SignUpPage = lazy(() => import("./pages/SignUpPage");
+const EmailVerificationPage = lazy(() => import("./pages/EmailVerificationPage");
+const ForgotPasswordPage = lazy(() => import("./pages/ForgotPasswordPage");
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage");
+const ChangePasswordPage = lazy(() => import("./pages/ChangePasswordPage");
+const PricingPage = lazy(() => import("./pages/PricingPage");
+const SubscriptionSuccessPage = lazy(() => import("./pages/SubscriptionSuccessPage");
 
-const PlaygroundPage = lazy(() => import("./pages/Playground"));
+const PlaygroundPage = lazy(() => import("./pages/Playground");
 
 
 
 const router = createBrowserRouter(
   createRoutesFromElements([
-    <Route path="/playground/:id/">
-      <Route
+    <Route path="/playground/:id/"><Route
         path=""
         element={
-          <ContextWrapper key={1}>
-            <PlaygroundPage />
+          <ContextWrapper key={1}><PlaygroundPage />
           </ContextWrapper>
         }
       />
@@ -67,25 +66,14 @@ const router = createBrowserRouter(
     <Route
       path={ENABLE_CUSTOM_PARAM ? "/:customParam?" : "/"}
       element={
-        <ContextWrapper key={2}>
-          <Outlet />
-        </ContextWrapper>
-      }
+        <ContextWrapper key={2}><Outlet />
+        </ContextWrapper>}
     >
-      <Route path="" element={<AppInitPage />}>
-        <Route path="" element={<AppWrapperPage />}>
-          <Route
+      <Route path="" element={<AppInitPage />}><Route path="" element={<AppWrapperPage />}><Route
             path=""
             element={
-              <ProtectedRoute>
-                <Outlet />
-              </ProtectedRoute>
-            }
-          >
-            <Route path="" element={<AppAuthenticatedPage />}>
-              <Route path="" element={<CustomDashboardWrapperPage />}>
-                <Route path="" element={<CollectionPage />}>
-                  <Route
+              <ProtectedRoute><Outlet />
+              </ProtectedRoute>}><Route path="" element={<AppAuthenticatedPage />}><Route path="" element={<CustomDashboardWrapperPage />}><Route path="" element={<CollectionPage />}><Route
                     index
                     element={<CustomNavigate replace to={"flows"} />}
                   />
@@ -98,34 +86,24 @@ const router = createBrowserRouter(
                   />
                   <Route
                     path="components/"
-                    element={<HomePage key="components" type="components" />}
-                  >
-                    <Route
+                    element={<HomePage key="components" type="components" />}><Route
                       path="folder/:folderId"
                       element={<HomePage key="components" type="components" />}
                     />
-                  </Route>
-                  <Route
+                  </Route><Route
                     path="all/"
-                    element={<HomePage key="flows" type="flows" />}
-                  >
-                    <Route
+                    element={<HomePage key="flows" type="flows" />}><Route
                       path="folder/:folderId"
                       element={<HomePage key="flows" type="flows" />}
                     />
-                  </Route>
-                  <Route
+                  </Route><Route
                     path="mcp/"
-                    element={<HomePage key="mcp" type="mcp" />}
-                  >
-                    <Route
+                    element={<HomePage key="mcp" type="mcp" />}><Route
                       path="folder/:folderId"
                       element={<HomePage key="mcp" type="mcp" />}
                     />
                   </Route>
-                </Route>
-                <Route path="settings" element={<SettingsPage />}>
-                  <Route
+                </Route><Route path="settings" element={<SettingsPage />}><Route
                     index
                     element={<CustomNavigate replace to={"general"} />}
                   />
@@ -138,113 +116,88 @@ const router = createBrowserRouter(
                   <Route
                     path="general/:scrollId?"
                     element={
-                      <AuthSettingsGuard>
-                        <GeneralPage />
-                      </AuthSettingsGuard>
-                    }
+                      <AuthSettingsGuard><GeneralPage />
+                      </AuthSettingsGuard>}
                   />
                   <Route path="shortcuts" element={<ShortcutsPage />} />
                   <Route path="messages" element={<MessagesPage />} />
                   <Route path="subscription" element={<SubscriptionPage />} />
                   {CustomRoutesStore()}
-                </Route>
-                {CustomRoutesStorePages()}
-                <Route path="account">
-                  <Route path="delete" element={<DeleteAccountPage />}></Route>
-                </Route>
-                <Route
+                </Route>{CustomRoutesStorePages()}
+                <Route path="account"><Route path="delete" element={<DeleteAccountPage />}></Route>
+                </Route><Route
                   path="admin"
                   element={
-                    <ProtectedAdminRoute>
-                      <AdminPage />
+                    <ProtectedAdminRoute><AdminPage />
                     </ProtectedAdminRoute>
                   }
                 />
-              </Route>
-              <Route path="flow/:id/">
-                <Route path="" element={<CustomDashboardWrapperPage />}>
-                  <Route path="folder/:folderId/" element={<FlowPage />} />
+              </Route><Route path="flow/:id/"><Route path="" element={<CustomDashboardWrapperPage />}><Route path="folder/:folderId/" element={<FlowPage />} />
                   <Route path="" element={<FlowPage />} />
-                </Route>
-                <Route path="view" element={<ViewPage />} />
+                </Route><Route path="view" element={<ViewPage />} />
               </Route>
             </Route>
-          </Route>
-          <Route
+          </Route><Route
             path="login"
             element={
-              <ProtectedLoginRoute>
-                <LoginPage />
-              </ProtectedLoginRoute>
-            }
+              <ProtectedLoginRoute><LoginPage />
+              </ProtectedLoginRoute>}
           />
 
           <Route
             path="signup"
             element={
-              <ProtectedLoginRoute>
-                <SignUpPage />
-              </ProtectedLoginRoute>
-            }
+              <ProtectedLoginRoute><SignUpPage />
+              </ProtectedLoginRoute>}
           />
 
           <Route
             path="verify-email"
             element={
-              <EmailVerificationPage />
-            }
+              <EmailVerificationPage />}
           />
 
           <Route
             path="forgot-password"
             element={
-              <ProtectedLoginRoute>
-                <ForgotPasswordPage />
-              </ProtectedLoginRoute>
-            }
+              <ProtectedLoginRoute><ForgotPasswordPage />
+              </ProtectedLoginRoute>}
           />
 
           <Route
             path="reset-password"
             element={
-              <ResetPasswordPage />
-            }
+              <ResetPasswordPage />}
           />
 
           <Route
             path="change-password"
             element={
-              <ProtectedRoute>
-                <ChangePasswordPage />
-              </ProtectedRoute>
-            }
+              <ProtectedRoute><ChangePasswordPage />
+              </ProtectedRoute>}
           />
 
           <Route
             path="pricing"
             element={
-              <PricingPage />
-            }
+              <PricingPage />}
           />
 
           <Route
             path="subscription-success"
             element={
-              <SubscriptionSuccessPage />
-            }
+              <SubscriptionSuccessPage />}
           />
 
           <Route
             path="login/admin"
             element={
-              <ProtectedLoginRoute>
-                <LoginAdminPage />
+              <ProtectedLoginRoute><LoginAdminPage />
               </ProtectedLoginRoute>
             }
           />
         </Route>
-      </Route>
-      <Route path="*" element={<CustomNavigate replace to="/" />} />
+      </Route><Route path="*" element={<CustomNavigate replace to="/" />} />
     </Route>,
   ]),
   { basename: BASENAME || undefined },

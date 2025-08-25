@@ -1,10 +1,10 @@
 import type { Users } from "../api";
 
-export type AuthContextType = {
+export type AuthContextType = {;
   accessToken: string | null;
-  login: (
-    accessToken: string,
-    autoLogin: string,
+  "login": (
+    "accessToken": string,
+    "autoLogin": string,
     refreshToken?: string,
   ) => void;
   userData: Users | null;

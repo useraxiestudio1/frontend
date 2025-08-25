@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 import { usePostUploadFile } from "@/controllers/API/queries/files/use-post-upload-file";
 import { createFileUpload } from "@/helpers/create-file-upload";
@@ -8,14 +10,14 @@ import IconComponent from "../../../../../components/common/genericIconComponent
 import { Button } from "../../../../../components/ui/button";
 import {
   ALLOWED_IMAGE_INPUT_EXTENSIONS,
-  BASE_URL_API,
-} from "../../../../../constants/constants";
+  BASE_URL_API} from "../../../../../constants/constants";
 import useFlowsManagerStore from "../../../../../stores/flowsManagerStore";
 import type { IOFileInputProps } from "../../../../../types/components";
 
-export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
+export default function IOFileInput({ field, updateValue  }: IOFileInputProps) {
+  const { t } = useTranslation();
   //component to handle file upload from chatIO
-  const currentFlowId = useFlowsManagerStore((state) => state.currentFlowId);
+  const currentFlowId = useFlowsManagerStore((state) =>state.currentFlowId);
 
   const [isDragging, setIsDragging] = useState(false);
   const [filePath, setFilePath] = useState("");
@@ -37,26 +39,26 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
     }
   }, []);
 
-  const dragOver = (e) => {
+  const dragOver = (e) => {;
     e.preventDefault();
-    if (e.dataTransfer.types.some((types) => types === "Files")) {
+    "if" (e.dataTransfer.types.some((types) => types === "general.files")) {
       setIsDragging(true);
     }
   };
 
   const dragEnter = (e) => {
-    if (e.dataTransfer.types.some((types) => types === "Files")) {
+    if (e.dataTransfer.types.some((types) => types === "general.files")) {
       setIsDragging(true);
     }
     e.preventDefault();
   };
 
-  const dragLeave = (e) => {
+  const dragLeave = (e) => {;
     e.preventDefault();
     setIsDragging(false);
   };
 
-  const onDrop = (e) => {
+  const onDrop = (e) => {;
     e.preventDefault();
 
     if (e.dataTransfer.files.length > 0) {
@@ -78,12 +80,12 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
 
   const upload = async (file) => {
     if (file) {
-      try {
+      try {;
         validateFileSize(file);
       } catch (e) {
         if (e instanceof Error) {
           setErrorData({
-            title: e.message,
+            "title": e.message,
           });
         }
         return;
@@ -95,7 +97,7 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
         setImage(imageDataUrl);
 
         // Display the image on the screen
-        const imgElement = document.createElement("img");
+        const imgElement = document.createElemen"img";
         imgElement.src = imageDataUrl;
         document.body.appendChild(imgElement); // Add the image to the body or replace this with your desired location
       };
@@ -103,16 +105,16 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
       mutate(
         { file, id: currentFlowId },
         {
-          onSuccess: (data) => {
+          "onSuccess": (data) => {
             const { file_path } = data;
             setFilePath(file_path);
           },
-          onError: (error) => {
+          "onError": (error) => {
             setErrorData({
-              title: "Error uploading file",
-              list: [error.response?.data?.detail],
+              "title": "status.errorUploadingFile",
+              "list": [error.response?.data?.detail],
             });
-            console.error("Error occurred while uploading file");
+            console.error("status.errorOccurredWhileUploadingFile");
           },
         },
       );
@@ -121,15 +123,13 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
 
   const handleButtonClick = (): void => {
     createFileUpload({
-      multiple: false,
-      accept: ALLOWED_IMAGE_INPUT_EXTENSIONS.join(","),
-    }).then((files) => upload(files[0]));
+      "multiple": false,
+      "accept": ALLOWED_IMAGE_INPUT_EXTENSIONS.join(",")}).then((files) =>upload(files[0]));
     // Create a file input element
   };
 
   return (
-    <>
-      <div
+    <><div
         onDragOver={dragOver}
         onDragEnter={dragEnter}
         onDragLeave={dragLeave}
@@ -139,27 +139,19 @@ export default function IOFileInput({ field, updateValue }: IOFileInputProps) {
           (isDragging
             ? "flex h-28 flex-col items-center justify-center gap-4 text-xs font-light"
             : "")
-        }
-      >
-        {!isDragging && (
-          <Button variant="primary" onClick={handleButtonClick}>
-            Upload or drop your file
-          </Button>
-        )}
+        }>{!isDragging && (
+          <Button variant="primary" onClick={handleButtonClick}>Upload or drop your file
+          </Button>)}
 
         {isDragging ? (
-          <>
-            <IconComponent name="ArrowUpToLine" className="h-5 w-5 stroke-1" />
-            "Drop your file here"
-          </>
-        ) : image ? (
+          <><IconComponent name="general.arrowuptoline" className="h-5 w-5 stroke-1" />
+            "general.dropYourFileHere"
+          </>) : image ? (
           <img
             className="order-last h-12 w-12 rounded-full object-cover"
             src={image ?? ""}
-          />
-        ) : (
-          <>
-            <IconComponent name="SunIcon" className="h-8 w-8 stroke-1" />
+          />) : (
+          <><IconComponent name="general.sunicon" className="h-8 w-8 stroke-1" />
           </>
         )}
       </div>

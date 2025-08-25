@@ -1,9 +1,10 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import {
   useIsFetching,
   usePrefetchQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+  useQueryClient} from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import InputListComponent from "@/components/core/parameterRenderComponent/components/inputListComponent";
@@ -14,8 +15,7 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs-button";
+  TabsTrigger} from "@/components/ui/tabs-button";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_MCP_SERVER_NAME_LENGTH } from "@/constants/constants";
 import { useAddMCPServer } from "@/controllers/API/queries/mcp/use-add-mcp-server";
@@ -30,17 +30,17 @@ import { cn } from "@/utils/utils";
 
 //TODO IMPLEMENT FORM LOGIC
 
-export default function AddMcpServerModal({
-  children,
+export default function AddMcpServerModal({ children,
   initialData,
-  open: myOpen,
-  setOpen: mySetOpen,
+  "open": myOpen,
+  "setOpen": mySetOpen,
   onSuccess,
-}: {
+ }: {;
   children?: JSX.Element;
   initialData?: MCPServerType;
   open?: boolean;
-  setOpen?: (a: boolean | ((o?: boolean) => boolean)) => void;
+  setOpen?: (a: boolean | ((o?: boolean) {
+  const { t } = useTranslation(); =>boolean)) => void;
   onSuccess?: (server: string) => void;
 }): JSX.Element {
   const [open, setOpen] =
@@ -49,7 +49,7 @@ export default function AddMcpServerModal({
       : useState(false);
 
   const [type, setType] = useState(
-    initialData ? (initialData.command ? "STDIO" : "SSE") : "JSON",
+    initialData ? (initialData.command ? "general.stdio" : "SSE") : "JSON",
   );
   const [jsonValue, setJsonValue] = useState("");
   const [error, setError] = useState<string | null>(
@@ -65,7 +65,7 @@ export default function AddMcpServerModal({
   const modifyMCPServer = initialData ? patchMCPServer : addMCPServer;
   const isPending = isAddPending || isPatchPending;
 
-  const changeType = (type: string) => {
+  const changeType = (type: string) => {;
     setType(type);
     setError(null);
     setJsonValue("");
@@ -95,7 +95,7 @@ export default function AddMcpServerModal({
 
   useEffect(() => {
     if (open) {
-      setType(initialData ? (initialData.command ? "STDIO" : "SSE") : "JSON");
+      setType(initialData ? (initialData.command ? "general.stdio" : "SSE") : "JSON");
       setError(null);
       setJsonValue("");
       setStdioName(initialData?.name || "");
@@ -109,9 +109,9 @@ export default function AddMcpServerModal({
     }
   }, [open]);
 
-  function parseEnvList(envList: any): Record<string, string> {
+  function parseEnvList(envList: any): Record<string, string>{
     // envList is an array of objects with one key each
-    const env: Record<string, string> = {};
+    const env: Record<string, string>= {};
     if (Array.isArray(envList)) {
       envList.forEach((obj) => {
         const key = Object.keys(obj)[0];
@@ -125,7 +125,7 @@ export default function AddMcpServerModal({
 
   async function submitForm() {
     setError(null);
-    if (type === "STDIO") {
+    if (type === "general.stdio") {
       if (!stdioName.trim() || !stdioCommand.trim()) {
         setError("Name and command are required.");
         return;
@@ -133,14 +133,14 @@ export default function AddMcpServerModal({
       const name = parseString(stdioName, [
         "snake_case",
         "no_blank",
-        "lowercase",
+        "lowercase",;
       ]).slice(0, MAX_MCP_SERVER_NAME_LENGTH);
       try {
         await modifyMCPServer({
           name,
-          command: stdioCommand,
-          args: stdioArgs.filter((a) => a.trim() !== ""),
-          env: parseEnvList(stdioEnv),
+          "command": stdioCommand,
+          "args": stdioArgs.filter((a) => a.trim() !== ""),
+          "env": parseEnvList(stdioEnv),
         });
         if (!initialData) {
           await queryClient.setQueryData(["useGetMCPServers"], (old: any) => {
@@ -167,14 +167,14 @@ export default function AddMcpServerModal({
       const name = parseString(sseName, [
         "snake_case",
         "no_blank",
-        "lowercase",
+        "lowercase",;
       ]).slice(0, MAX_MCP_SERVER_NAME_LENGTH);
       try {
         await modifyMCPServer({
           name,
-          env: parseEnvList(sseEnv),
-          url: sseUrl,
-          headers: parseEnvList(sseHeaders),
+          "env": parseEnvList(sseEnv),
+          "url": sseUrl,
+          "headers": parseEnvList(sseHeaders),
         });
         if (!initialData) {
           await queryClient.setQueryData(["useGetMCPServers"], (old: any) => {
@@ -198,14 +198,14 @@ export default function AddMcpServerModal({
     try {
       servers = extractMcpServersFromJson(jsonValue).map((server) => ({
         ...server,
-        name: parseString(server.name, [
+        "name": parseString(server.name, [
           "snake_case",
           "no_blank",
           "lowercase",
         ]).slice(0, MAX_MCP_SERVER_NAME_LENGTH),
       }));
     } catch (e: any) {
-      setError(e.message || "Invalid input");
+      setError(e.message || "general.invalidInput");
       return;
     }
     if (servers.length === 0) {
@@ -219,8 +219,8 @@ export default function AddMcpServerModal({
           return [
             ...old,
             ...servers.map((server) => ({
-              name: server.name,
-              toolsCount: 0,
+              "name": server.name,
+              "toolsCount": 0,
             })),
           ];
         });
@@ -241,50 +241,33 @@ export default function AddMcpServerModal({
       size="x-small"
       onSubmit={submitForm}
       className="!p-0"
-    >
-      <BaseModal.Trigger>{children}</BaseModal.Trigger>
-      <BaseModal.Content className="flex flex-col justify-between overflow-hidden">
-        <div className="flex h-full w-full flex-col overflow-hidden">
-          <div className="flex flex-col gap-3 p-4 tracking-normal">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <ForwardedIconComponent
+    ><BaseModal.Trigger>{children}</BaseModal.Trigger><BaseModal.Content className="flex flex-col justify-between overflow-hidden"><div className="flex h-full w-full flex-col overflow-hidden"><div className="flex flex-col gap-3 p-4 tracking-normal"><div className="flex items-center gap-2 text-sm font-medium"><ForwardedIconComponent
                 name="Mcp"
                 className="h-4 w-4 text-primary"
                 aria-hidden="true"
-              />
-              {initialData ? "Update MCP Server" : "Add MCP Server"}
-            </div>
-            <span className="text-mmd font-normal text-muted-foreground">
-              Save MCP Servers. Manage added servers in{" "}
+              />{initialData ? "general.updateMcpServer" : "general.addMcpServer"}</div><span className="text-mmd font-normal text-muted-foreground">Save MCP Servers. Manage added servers in{" "}
               <CustomLink className="underline" to="/settings/mcp-servers">
                 settings
               </CustomLink>
               .
             </span>
-          </div>
-          <div className="flex h-full w-full flex-col gap-4 overflow-hidden">
-            <Tabs
+          </div><div className="flex h-full w-full flex-col gap-4 overflow-hidden"><Tabs
               defaultValue={type}
               onValueChange={changeType}
               className="w-full"
-            >
-              <div className="px-4">
-                <TabsList className="mb-4 grid w-full grid-cols-3">
-                  <TabsTrigger
+            ><div className="px-4"><TabsList className="mb-4 grid w-full grid-cols-3"><TabsTrigger
                     disabled={!!initialData && type !== "JSON"}
                     data-testid="json-tab"
                     value="JSON"
                   >
                     JSON
-                  </TabsTrigger>
-                  <TabsTrigger
+                  </TabsTrigger><TabsTrigger
                     data-testid="stdio-tab"
-                    disabled={!!initialData && type !== "STDIO"}
-                    value="STDIO"
+                    disabled={!!initialData && type !== "general.stdio"}
+                    value="general.stdio"
                   >
                     STDIO
-                  </TabsTrigger>
-                  <TabsTrigger
+                  </TabsTrigger><TabsTrigger
                     data-testid="sse-tab"
                     disabled={!!initialData && type !== "SSE"}
                     value="SSE"
@@ -292,78 +275,52 @@ export default function AddMcpServerModal({
                     SSE
                   </TabsTrigger>
                 </TabsList>
-              </div>
-              <div
+              </div><div
                 className="relative flex max-h-[280px] min-h-[280px] w-full flex-1 flex-col gap-2 overflow-y-auto border-y p-4 pt-2"
                 id="global-variable-modal-inputs"
-              >
-                {error && (
-                  <ShadTooltip content={error}>
-                    <div
+              >{error && (
+                  <ShadTooltip content={error}><div
                       className={cn(
                         "absolute right-4 top-4 truncate text-xs font-medium text-red-500",
                         type === "JSON" ? "w-3/5" : "w-4/5",
-                      )}
-                    >
-                      {error}
-                    </div>
-                  </ShadTooltip>
-                )}
-                <TabsContent value="JSON">
-                  <div className="flex flex-col gap-2">
-                    <Label className="!text-mmd">Paste in JSON config</Label>
-                    <Textarea
+                      )}>{error}</div>
+                  </ShadTooltip>)}
+                <TabsContent value="JSON"><div className="flex flex-col gap-2"><Label className="!text-mmd">{Paste in JSON config}</Label><Textarea
                       value={jsonValue}
                       data-testid="json-input"
                       onChange={(e) => setJsonValue(e.target.value)}
                       className="min-h-[225px] font-mono text-mmd"
-                      placeholder="Paste in JSON config to add server"
+                      placeholder="actions.pasteInJsonConfigToAddServer"
                       disabled={isPending}
                     />
                   </div>
-                </TabsContent>
-                <TabsContent value="STDIO">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-2">
-                      <Label className="flex items-start gap-1 !text-mmd">
-                        Name <span className="text-red-500">*</span>
-                      </Label>
-                      <Input
+                </TabsContent><TabsContent value="general.stdio"><div className="flex flex-col gap-4"><div className="flex flex-col gap-2"><Label className="flex items-start gap-1 !text-mmd">{Name}<span className="text-red-500">*</span>
+                      </Label><Input
                         value={stdioName}
                         onChange={(e) => setStdioName(e.target.value)}
-                        placeholder="Type server name..."
+                        placeholder={"placeholders.Type server name..."}
                         data-testid="stdio-name-input"
                         disabled={isPending}
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="flex items-start gap-1 !text-mmd">
-                        Command<span className="text-red-500">*</span>
-                      </Label>
-                      <Input
+                    </div><div className="flex flex-col gap-2"><Label className="flex items-start gap-1 !text-mmd">{Command}<span className="text-red-500">*</span>
+                      </Label><Input
                         value={stdioCommand}
                         onChange={(e) => setStdioCommand(e.target.value)}
-                        placeholder="Type command..."
+                        placeholder={"placeholders.Type command..."}
                         data-testid="stdio-command-input"
                         disabled={isPending}
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="!text-mmd">Arguments</Label>
-                      <InputListComponent
+                    </div><div className="flex flex-col gap-2"><Label className="!text-mmd">{Arguments}</Label><InputListComponent
                         value={stdioArgs}
                         handleOnNewValue={({ value }) => setStdioArgs(value)}
                         disabled={isPending}
-                        placeholder="Type argument..."
-                        listAddLabel="Add Argument"
+                        placeholder={"placeholders.Type argument..."}
+                        listAddLabel="general.addArgument"
                         editNode={false}
                         id="stdio-args"
                         data-testid="stdio-args-input"
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="!text-mmd">Environment Variables</Label>
-                      <IOKeyPairInput
+                    </div><div className="flex flex-col gap-2"><Label className="!text-mmd">{Environment Variables}</Label><IOKeyPairInput
                         value={stdioEnv}
                         onChange={setStdioEnv}
                         duplicateKey={false}
@@ -373,36 +330,23 @@ export default function AddMcpServerModal({
                       />
                     </div>
                   </div>
-                </TabsContent>
-                <TabsContent value="SSE">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-2">
-                      <Label className="flex items-start gap-1 !text-mmd">
-                        Name<span className="text-red-500">*</span>
-                      </Label>
-                      <Input
+                </TabsContent><TabsContent value="SSE"><div className="flex flex-col gap-4"><div className="flex flex-col gap-2"><Label className="flex items-start gap-1 !text-mmd">{Name}<span className="text-red-500">*</span>
+                      </Label><Input
                         value={sseName}
                         onChange={(e) => setSseName(e.target.value)}
-                        placeholder="Name"
+                        placeholder="forms.name"
                         data-testid="sse-name-input"
                         disabled={isPending}
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="flex items-start gap-1 !text-mmd">
-                        SSE URL<span className="text-red-500">*</span>
-                      </Label>
-                      <Input
+                    </div><div className="flex flex-col gap-2"><Label className="flex items-start gap-1 !text-mmd">{SSE URL}<span className="text-red-500">{*}</span>
+                      </Label><Input
                         value={sseUrl}
                         onChange={(e) => setSseUrl(e.target.value)}
-                        placeholder="SSE URL"
+                        placeholder="general.sseUrl"
                         data-testid="sse-url-input"
                         disabled={isPending}
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="!text-mmd">Headers</Label>
-                      <IOKeyPairInput
+                    </div><div className="flex flex-col gap-2"><Label className="!text-mmd">{Headers}</Label><IOKeyPairInput
                         value={sseHeaders}
                         onChange={setSseHeaders}
                         duplicateKey={false}
@@ -410,10 +354,7 @@ export default function AddMcpServerModal({
                         isInputField={true}
                         testId="sse-headers"
                       />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <Label className="!text-mmd">Environment Variables</Label>
-                      <IOKeyPairInput
+                    </div><div className="flex flex-col gap-2"><Label className="!text-mmd">{Environment Variables}</Label><IOKeyPairInput
                         value={sseEnv}
                         onChange={setSseEnv}
                         duplicateKey={false}
@@ -427,20 +368,12 @@ export default function AddMcpServerModal({
               </div>
             </Tabs>
           </div>
-        </div>
-        <div className="flex justify-end gap-2 p-4">
-          <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
-            <span className="text-mmd font-normal">Cancel</span>
-          </Button>
-          <Button
+        </div><div className="flex justify-end gap-2 p-4"><Button variant="outline" size="sm" onClick={() =>{setOpen(false)}>}<span className="text-mmd font-normal">{Cancel}</span>
+          </Button><Button
             size="sm"
             onClick={submitForm}
             data-testid="add-mcp-server-button"
-            loading={isPending}
-          >
-            <span className="text-mmd">
-              {initialData ? "Update Server" : "Add Server"}
-            </span>
+            loading={isPending}><span className="text-mmd">{initialData ? "general.updateServer" : "general.addServer"}</span>
           </Button>
         </div>
       </BaseModal.Content>

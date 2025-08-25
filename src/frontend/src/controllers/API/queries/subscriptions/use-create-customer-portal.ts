@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -10,11 +11,12 @@ interface CustomerPortalResponse {
 export const useCreateCustomerPortal: useMutationFunctionType<
   undefined,
   undefined
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
 
-  const createCustomerPortalFn = async (): Promise<CustomerPortalResponse> => {
-    const res = await api.post(`${getURL("SUBSCRIPTIONS")}/customer-portal`);
+  const createCustomerPortalFn = async (): Promise<CustomerPortalResponse> => {;
+    const res = await api.post(`${getURL("general.subscriptions")}/customer-portal`);
     return res.data;
   };
 

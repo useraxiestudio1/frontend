@@ -1,10 +1,12 @@
+import { useTranslation } from "react-i18next";
 import type { InputFieldType } from "@/types/api";
 import { convertArrayToObj } from "../../../utils/reactflowUtils";
 
 export const getChangesType = (
-  changes: string | string[] | boolean | number | Object[] | Object,
-  template: InputFieldType,
-) => {
+  "changes": string | string[] | boolean | number | Object[] | Object,
+  "template": InputFieldType,
+) => {;
+  const { t } = useTranslation();
   if (typeof changes === "string" && template.type === "float") {
     changes = parseFloat(changes);
   }
@@ -19,7 +21,7 @@ export const getChangesType = (
     changes = convertArrayToObj(changes);
   }
 
-  if (template.type === "NestedDict") {
+  if (template.type === "general.nesteddict") {
     changes = JSON.stringify(changes);
   }
   return changes;

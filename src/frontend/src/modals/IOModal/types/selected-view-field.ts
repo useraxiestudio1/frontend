@@ -1,16 +1,16 @@
 import type { Node } from "reactflow";
-export type SelectedViewFieldProps = {
-  selectedViewField: { type: string; id: string } | undefined;
-  setSelectedViewField: (
-    field: { type: string; id: string } | undefined,
+export type SelectedViewFieldProps = {;
+  "selectedViewField": { type: string; id: string } | undefined;
+  "setSelectedViewField": (
+    "field": { type: string; id: string } | undefined,
   ) => void;
-  haveChat: { type: string; id: string; displayName: string } | undefined;
-  inputs: Array<{
+  "haveChat": { type: string; id: string; displayName: string } | undefined;
+  "inputs": Array<{
     type: string;
     id: string;
     displayName: string;
   }>;
-  outputs: Array<{
+  "outputs": Array<{
     type: string;
     id: string;
     displayName: string;

@@ -1,18 +1,23 @@
+import React from "react";
+import { useState } from "react";
+import { useEffect } from "react";
 import { NodeToolbar } from "@xyflow/react";
-import { useEffect, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import ShadTooltip from "../../../../components/common/shadTooltipComponent";
 import { Button } from "../../../../components/ui/button";
 import { GradientGroup } from "../../../../icons/GradientSparkles";
 import useFlowStore from "../../../../stores/flowStore";
 import { validateSelection } from "../../../../utils/reactflowUtils";
-export default function SelectionMenu({
+import { useTranslation } from "react-i18next";
+export default function SelectionMenu({;
+  const { t } = useTranslation();
+
   onClick,
   nodes,
   isVisible,
   lastSelection,
 }) {
-  const edges = useFlowStore((state) => state.edges);
+  const edges = useFlowStore((state) =>state.edges);
   const unselectAll = useFlowStore((state) => state.unselectAll);
   const [disable, setDisable] = useState<boolean>(
     lastSelection && edges.length > 0
@@ -59,19 +64,13 @@ export default function SelectionMenu({
       isVisible={isOpen}
       offset={5}
       nodeId={
-        lastNodes && lastNodes.length > 0 ? lastNodes.map((n) => n.id) : []
-      }
-    >
-      <div className="h-10 w-28 overflow-hidden">
-        <div
+        lastNodes && lastNodes.length >0 ? lastNodes.map((n) => n.id) : []
+      }><div className="h-10 w-28 overflow-hidden"><div
           className={
             "duration-400 h-10 w-24 rounded-md border border-indigo-300 bg-background px-2.5 text-primary shadow-inner transition-all ease-in-out" +
             (isTransitioning ? " opacity-100" : " opacity-0")
-          }
-        >
-          {errors.length > 0 ? (
-            <ShadTooltip content={errors[0]} side={"top"}>
-              <Button
+          }>{errors.length >0 ? (
+            <ShadTooltip content={errors[0]} side={"top"}><Button
                 unstyled
                 className={`${
                   disable
@@ -81,17 +80,13 @@ export default function SelectionMenu({
                 onClick={onClick}
                 disabled={disable}
                 data-testid="error-group-node"
-              >
-                <GradientGroup
+              ><GradientGroup
                   strokeWidth={1.5}
                   size={22}
                   className="text-primary"
                   disabled={disable}
-                />
-                Group
-              </Button>
-            </ShadTooltip>
-          ) : (
+                />{"ui.group"}</Button>
+            </ShadTooltip>) : (
             <Button
               unstyled
               className={`${
@@ -102,15 +97,12 @@ export default function SelectionMenu({
               onClick={onClick}
               disabled={disable}
               data-testid="group-node"
-            >
-              <GradientGroup
+            ><GradientGroup
                 strokeWidth={1.5}
                 size={22}
                 className="text-primary"
                 disabled={disable}
-              />
-              Group
-            </Button>
+              />{"ui.group"}</Button>
           )}
         </div>
       </div>

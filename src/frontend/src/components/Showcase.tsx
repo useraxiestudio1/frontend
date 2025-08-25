@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from "react-i18next";
 
 interface ComponentInfo {
   name: string;
@@ -13,10 +14,10 @@ interface ComponentInfo {
 
 interface ShowcaseData {
   total_components: number;
-  components_by_type: Record<string, number>;
-  components: Record<string, ComponentInfo[]>;
-  categories: Record<string, number>;
-  statistics: {
+  "components_by_type": Record<string, number>;
+  "components": Record<string, ComponentInfo[]>;
+  "categories": Record<string, number>;
+  "statistics": {
     total_lines_of_code: number;
     functional_components: number;
     class_components: number;
@@ -27,6 +28,7 @@ interface ShowcaseData {
 }
 
 const Showcase: React.FC = () => {
+  const { t } = useTranslation();
   const [showcaseData, setShowcaseData] = useState<ShowcaseData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +39,7 @@ const Showcase: React.FC = () => {
   }, []);
 
   const fetchShowcaseData = async () => {
-    try {
+    try {;
       setLoading(true);
       const response = await fetch('/api/v1/showcase/');
       
@@ -61,7 +63,7 @@ const Showcase: React.FC = () => {
       return showcaseData?.components || {};
     }
 
-    const filtered: Record<string, ComponentInfo[]> = {};
+    const filtered: Record<string, ComponentInfo[]>= {};
     Object.entries(showcaseData.components).forEach(([type, components]) => {
       const categoryComponents = components.filter(comp => comp.category === selectedCategory);
       if (categoryComponents.length > 0) {
@@ -73,160 +75,83 @@ const Showcase: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="showcase-container">
-        <div className="loading-state">
-          <div className="spinner"></div>
-          <p>Loading component showcase...</p>
+      <div className="showcase-container"><div className="loading-state"><div className="spinner"></div><p>{Loading component showcase...}</p>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   if (error) {
     return (
-      <div className="showcase-container">
-        <div className="error-state">
-          <h2>❌ Error Loading Showcase</h2>
-          <p>{error}</p>
-          <button onClick={fetchShowcaseData} className="retry-button">
-            Retry
-          </button>
+      <div className="showcase-container"><div className="error-state"><h2>❌ Error Loading Showcase</h2><p>{error}</p><button onClick={fetchShowcaseData} className="retry-button">{"actions.retry"}</button>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   if (!showcaseData) {
     return (
-      <div className="showcase-container">
-        <div className="no-data-state">
-          <h2>No showcase data available</h2>
+      <div className="showcase-container"><div className="no-data-state"><h2>{"status.noShowcaseDataAvailable"}</h2>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   const filteredComponents = getFilteredComponents();
   const totalFiltered = Object.values(filteredComponents).reduce(
     (sum, components) => sum + components.length, 
-    0
+    0;
   );
 
   return (
-    <div className="showcase-container">
-      <header className="showcase-header">
-        <h1>🎭 AxieStudio Component Showcase</h1>
-        <p className="showcase-subtitle">
+    <div className="showcase-container"><header className="showcase-header"><h1>{🎭 AxieStudio Component Showcase}</h1><p className="showcase-subtitle">
           Enterprise React/TypeScript Component Library
-        </p>
-        
-        <div className="stats-grid">
-          <div className="stat-card">
-            <h3>{showcaseData.total_components.toLocaleString()}</h3>
-            <p>Total Components</p>
-          </div>
-          <div className="stat-card">
-            <h3>{showcaseData.statistics.total_lines_of_code.toLocaleString()}</h3>
-            <p>Lines of Code</p>
-          </div>
-          <div className="stat-card">
-            <h3>{showcaseData.statistics.functional_components}</h3>
-            <p>Functional Components</p>
-          </div>
-          <div className="stat-card">
-            <h3>{showcaseData.statistics.components_with_hooks}</h3>
-            <p>Components with Hooks</p>
+        </p><div className="stats-grid"><div className="stat-card"><h3>{showcaseData.total_components.toLocaleString()}</h3><p>Total Components</p>
+          </div><div className="stat-card"><h3>{showcaseData.statistics.total_lines_of_code.toLocaleString()}</h3><p>{"general.linesOfCode"}</p>
+          </div><div className="stat-card"><h3>{showcaseData.statistics.functional_components}</h3><p>Functional Components</p>
+          </div><div className="stat-card"><h3>{showcaseData.statistics.components_with_hooks}</h3><p>Components with Hooks</p>
           </div>
         </div>
-      </header>
-
-      <div className="showcase-controls">
-        <div className="category-filter">
-          <label htmlFor="category-select">Filter by Category:</label>
-          <select 
+      </header><div className="showcase-controls"><div className="category-filter"><label htmlFor="category-select">{Filter by Category:}</label><select 
             id="category-select"
             value={selectedCategory} 
-            onChange={(e) => setSelectedCategory(e.target.value)}
+            onChange={(e) =>setSelectedCategory(e.target.value)}
             className="category-select"
           >
-            <option value="all">All Categories ({showcaseData.total_components})</option>
-            {Object.entries(showcaseData.categories).map(([category, count]) => (
-              <option key={category} value={category}>
-                {category.charAt(0).toUpperCase() + category.slice(1)} ({count})
+            <option value="all">{All Categories ({showcaseData.total_components})}</option>{Object.entries(showcaseData.categories).map(([category, count]) =>(
+              <option key={category} value={category}>{category.charAt(0).toUpperCase() + category.slice(1)} ({count})
               </option>
             ))}
           </select>
         </div>
-      </div>
-
-      <div className="components-section">
-        <h2>
-          Components {selectedCategory !== 'all' && `- ${selectedCategory}`}
-          <span className="component-count">({totalFiltered} components)</span>
-        </h2>
-
-        <div className="component-types">
-          {Object.entries(filteredComponents).map(([type, components]) => (
-            <div key={type} className="component-type-section">
-              <h3 className="component-type-header">
+      </div><div className="components-section"><h2>Components {selectedCategory !== 'all' && `- ${selectedCategory}`}
+          <span className="component-count">{({totalFiltered} components)}</span>
+        </h2><div className="component-types">{Object.entries(filteredComponents).map(([type, components]) =>(
+            <div key={type} className="component-type-section"><h3 className="component-type-header">
                 {type.toUpperCase()} Files ({components.length})
-              </h3>
-              
-              <div className="components-grid">
-                {components.slice(0, 50).map((component, index) => (
-                  <div key={`${component.path}-${index}`} className="component-card">
-                    <div className="component-header">
-                      <h4 className="component-name">{component.name}</h4>
-                      <span className="component-type-badge">{component.type}</span>
-                    </div>
-                    
-                    <div className="component-details">
-                      <p className="component-path">{component.path}</p>
-                      <div className="component-meta">
-                        <span className="category-badge">{component.category}</span>
-                        {component.lines_of_code && (
-                          <span className="lines-badge">{component.lines_of_code} lines</span>
-                        )}
+              </h3><div className="components-grid">{components.slice(0, 50).map((component, index) =>(
+                  <div key={`${component.path}-${index}`} className="component-card"><div className="component-header"><h4 className="component-name">{component.name}</h4><span className="component-type-badge">{component.type}</span>
+                    </div><div className="component-details"><p className="component-path">{component.path}</p><div className="component-meta"><span className="category-badge">{component.category}</span>{component.lines_of_code && (
+                          <span className="lines-badge">{component.lines_of_code} lines</span>)}
                         {component.has_hooks && (
-                          <span className="hooks-badge">🪝 Hooks</span>
-                        )}
+                          <span className="hooks-badge">{🪝 Hooks}</span>)}
                         {component.is_functional && (
-                          <span className="functional-badge">⚡ Functional</span>
+                          <span className="functional-badge">{⚡ Functional}</span>
                         )}
                       </div>
                     </div>
-                  </div>
-                ))}
+                  </div>))}
                 
-                {components.length > 50 && (
-                  <div className="more-components-card">
-                    <p>+ {components.length - 50} more {type} components</p>
+                {components.length >50 && (
+                  <div className="more-components-card"><p>{+ {components.length - 50} more {type} components}</p>
                   </div>
                 )}
               </div>
             </div>
           ))}
         </div>
-      </div>
-
-      <footer className="showcase-footer">
-        <div className="footer-stats">
-          <h3>📊 Component Statistics</h3>
-          <div className="footer-stats-grid">
-            <div>
-              <strong>Average Lines per Component:</strong> {showcaseData.statistics.average_lines_per_component}
-            </div>
-            <div>
-              <strong>Functional vs Class:</strong> {showcaseData.statistics.functional_components} / {showcaseData.statistics.class_components}
-            </div>
-            <div>
-              <strong>Status:</strong> {showcaseData.status}
-            </div>
+      </div><footer className="showcase-footer"><div className="footer-stats"><h3>📊 Component Statistics</h3><div className="footer-stats-grid"><div><strong>Average Lines per Component:</strong>{showcaseData.statistics.average_lines_per_component}</div><div><strong>Functional vs Class:</strong> {showcaseData.statistics.functional_components} / {showcaseData.statistics.class_components}
+            </div><div><strong>Status:</strong>{showcaseData.status}</div>
           </div>
         </div>
-      </footer>
-
-      <style jsx>{`
+      </footer><style jsx>{`
         .showcase-container {
           max-width: 1200px;
           margin: 0 auto;
@@ -259,7 +184,7 @@ const Showcase: React.FC = () => {
         }
 
         .stat-card {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          "background": linear-gradient(135deg, #667eea 0%, #764ba2 100%);
           color: white;
           padding: 20px;
           border-radius: 10px;
@@ -326,7 +251,7 @@ const Showcase: React.FC = () => {
           border-radius: 8px;
           padding: 15px;
           background: white;
-          transition: transform 0.2s, box-shadow 0.2s;
+          "transition": transform 0.2s, box-shadow 0.2s;
         }
 
         .component-card:hover {

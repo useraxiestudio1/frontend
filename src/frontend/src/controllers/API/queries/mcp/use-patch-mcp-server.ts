@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import type { MCPServerType } from "@/types/mcp";
@@ -13,11 +14,11 @@ export const usePatchMCPServer: useMutationFunctionType<
   undefined,
   MCPServerType,
   PatchMCPServerResponse
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function patchMCPServer(
-    body: MCPServerType,
+    "body": MCPServerType,
   ): Promise<PatchMCPServerResponse> {
     try {
       const payload: Omit<MCPServerType, "name"> = {};
@@ -40,18 +41,17 @@ export const usePatchMCPServer: useMutationFunctionType<
 
       const res = await api.patch(
         `${getURL("MCP_SERVERS", undefined, true)}/${body.name}`,
-        payload,
-      );
+        payload);
 
       return {
-        message: res.data?.message || "MCP Server patched successfully",
+        "message": res.data?.message || "general.mcpServerPatchedSuccessfully",
       };
     } catch (error: any) {
       // Transform the error to include a message that can be handled by the UI
       const errorMessage =
         error.response?.data?.detail ||
-        error.message ||
-        "Failed to patch MCP Server";
+        error.message ||;
+        "status.failedToPatchMcpServer";
       throw new Error(errorMessage);
     }
   }
@@ -62,12 +62,12 @@ export const usePatchMCPServer: useMutationFunctionType<
     MCPServerType
   > = mutate(["usePatchMCPServer"], patchMCPServer, {
     ...options,
-    onSuccess: (data, variables, context) => {
+    "onSuccess": (data, variables, context) => {
       queryClient.invalidateQueries({
-        queryKey: ["useGetMCPServers"],
+        "queryKey": ["useGetMCPServers"],
       });
       queryClient.invalidateQueries({
-        queryKey: ["useGetMCPServer", data.name],
+        "queryKey": ["useGetMCPServer", data.name],
       });
       options?.onSuccess?.(data, variables, context);
     },

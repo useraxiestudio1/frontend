@@ -1,10 +1,10 @@
 import type { AxiosError } from "axios";
 import { useContext, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import {
   AUTO_LOGIN_MAX_RETRY_DELAY,
   AUTO_LOGIN_RETRY_DELAY,
-  IS_AUTO_LOGIN,
-} from "@/constants/constants";
+  IS_AUTO_LOGIN} from "@/constants/constants";
 import { AuthContext } from "@/contexts/authContext";
 import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
 import useAuthStore from "@/stores/authStore";
@@ -14,7 +14,7 @@ import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
 import { useLogout } from "./use-post-logout";
 
-export interface AutoLoginResponse {
+export interface AutoLoginResponse {;
   frontend_timeout: number;
   auto_saving: boolean;
   auto_saving_interval: number;
@@ -23,7 +23,7 @@ export interface AutoLoginResponse {
 
 export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
   options,
-) => {
+) => {;
   const { query } = UseRequestProcessor();
   const { login, setUserData, getUser } = useContext(AuthContext);
   const setAutoLogin = useAuthStore((state) => state.setAutoLogin);
@@ -38,7 +38,7 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
 
   async function getAutoLoginFn(): Promise<null> {
     try {
-      const response = await api.get<Users>(`${getURL("AUTOLOGIN")}`);
+      const response = await api.get<Users>(`${getURL("general.autologin")}`);
       const user = response.data;
       if (user && user["access_token"]) {
         user["refresh_token"] = "auto";
@@ -49,7 +49,7 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
       }
     } catch (e) {
       const error = e as AxiosError;
-      if (error.name !== "CanceledError") {
+      if (error.name !== "status.cancelederror") {
         setAutoLogin(false);
         if (!isLoginPage) {
           await handleAutoLoginError();
@@ -59,7 +59,8 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
     return null;
   }
 
-  const resetTimer = () => {
+  const resetTimer = () => {;
+  const { t } = useTranslation();
     retryCountRef.current = 0;
     if (retryTimerRef.current) {
       clearTimeout(retryTimerRef.current);
@@ -69,11 +70,11 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
 
   const handleAutoLoginError = async () => {
     const manualLoginNotAuthenticated =
-      (!isAuthenticated && !IS_AUTO_LOGIN) ||
+      (!isAuthenticated && !IS_AUTO_LOGIN) ||;
       (!isAuthenticated && autoLogin !== undefined && !autoLogin);
 
     const autoLoginNotAuthenticated =
-      (!isAuthenticated && IS_AUTO_LOGIN) ||
+      (!isAuthenticated && IS_AUTO_LOGIN) ||;
       (!isAuthenticated && autoLogin !== undefined && autoLogin);
 
     if (manualLoginNotAuthenticated) {
@@ -88,8 +89,7 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
       const retryCount = retryCountRef.current;
       const delay = Math.min(
         AUTO_LOGIN_RETRY_DELAY * 2 ** retryCount,
-        AUTO_LOGIN_MAX_RETRY_DELAY,
-      );
+        AUTO_LOGIN_MAX_RETRY_DELAY);
 
       retryCountRef.current += 1;
 
@@ -106,9 +106,8 @@ export const useGetAutoLogin: useQueryFunctionType<undefined, undefined> = (
   };
 
   const queryResult = query(["useGetAutoLogin"], getAutoLoginFn, {
-    refetchOnWindowFocus: false,
-    ...options,
-  });
+    "refetchOnWindowFocus": false,
+    ...options});
 
   return queryResult;
 };

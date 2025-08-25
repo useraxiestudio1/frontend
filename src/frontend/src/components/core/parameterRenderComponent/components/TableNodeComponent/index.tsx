@@ -1,10 +1,11 @@
+import React from "react";
 import type {
   DataTypeDefinition,
-  SelectionChangedEvent,
-} from "ag-grid-community";
+  SelectionChangedEvent} from "ag-grid-community";
 import type { AgGridReact } from "ag-grid-react";
 import { cloneDeep } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import TableModal from "@/modals/tableModal";
 import { isMarkdownTable } from "@/utils/markdownUtils";
@@ -13,8 +14,7 @@ import { ForwardedIconComponent } from "../../../../common/genericIconComponent"
 import { Button } from "../../../../ui/button";
 import type { InputProps, TableComponentType } from "../../types";
 
-export default function TableNodeComponent({
-  tableTitle,
+export default function TableNodeComponent({ tableTitle,
   description,
   value,
   editNode = false,
@@ -24,18 +24,19 @@ export default function TableNodeComponent({
   disabled = false,
   table_options,
   trigger_icon = "Table",
-  trigger_text = "Open Table",
+  trigger_text = "general.openTable",
   table_icon,
-}: InputProps<any[], TableComponentType>): JSX.Element {
-  const dataTypeDefinitions: {
+ }: InputProps<any[], TableComponentType>) {
+  
+  const dataTypeDefinitions: {;
     [cellDataType: string]: DataTypeDefinition<any>;
   } = useMemo(() => {
     return {
       // override `date` to handle custom date format `dd/mm/yyyy`
-      date: {
-        baseDataType: "date",
-        extendsDataType: "date",
-        valueParser: (params) => {
+      "date": {
+        "baseDataType": "date",
+        "extendsDataType": "date",
+        "valueParser": (params) => {
           if (params.newValue == null) {
             return null;
           }
@@ -49,7 +50,7 @@ export default function TableNodeComponent({
               )
             : null;
         },
-        valueFormatter: (params) => {
+        "valueFormatter": (params) => {
           let date = params.value;
           if (typeof params.value === "string") {
             date = new Date(params.value);
@@ -60,10 +61,10 @@ export default function TableNodeComponent({
             : `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
         },
       },
-      number: {
-        baseDataType: "number",
-        extendsDataType: "number",
-        valueFormatter: (params) =>
+      "number": {
+        "baseDataType": "number",
+        "extendsDataType": "number",
+        "valueFormatter": (params) =>
           params.value == null ? "‎" : `${params.value}`,
       },
     };
@@ -78,24 +79,19 @@ export default function TableNodeComponent({
   }, [value]);
 
   const componentColumns = columns
-    ? columns
+    ? columns;
     : generateBackendColumnsFromValue(tempValue ?? [], table_options);
   let AgColumns = FormatColumns(componentColumns);
   // add info to each column
-  AgColumns = AgColumns.map((col) => {
+  AgColumns = AgColumns.map((col) =>{
     if (col.context?.info) {
       return {
         ...col,
-        headerComponent: () => (
-          <div className="flex items-center gap-1">
-            <div>{col.headerName}</div>
-            <ShadTooltip content={col.context?.info}>
-              <div>
-                <ForwardedIconComponent name="Info" className="h-4 w-4" />
+        "headerComponent": () =>(
+          <div className="flex items-center gap-1"><div>{col.headerName}</div><ShadTooltip content={col.context?.info}><div><ForwardedIconComponent name="status.info" className="h-4 w-4" />
               </div>
             </ShadTooltip>
-          </div>
-        ),
+          </div>),
       };
     }
     return col;
@@ -110,7 +106,7 @@ export default function TableNodeComponent({
   function deleteRow() {
     if (agGrid.current && selectedNodes.length > 0) {
       agGrid.current.api.applyTransaction({
-        remove: selectedNodes.map((node) => node.data),
+        "remove": selectedNodes.map((node) => node.data),
       });
       setSelectedNodes([]);
       setAllRows();
@@ -149,12 +145,12 @@ export default function TableNodeComponent({
     .map((column) => {
       const isCustomEdit =
         column.formatter &&
-        ((column.formatter === "text" && column.edit_mode === "modal") ||
+        ((column.formatter === "text" && column.edit_mode === "modal") ||;
           column.formatter === "json");
       return {
-        field: column.name,
-        onUpdate: updateComponent,
-        editableCell: isCustomEdit ? false : true,
+        "field": column.name,
+        "onUpdate": updateComponent,
+        "editableCell": isCustomEdit ? false : true,
       };
     })
     .filter(
@@ -171,8 +167,7 @@ export default function TableNodeComponent({
       // More robust header detection - check if first line contains column names
       const firstLineCells = lines[0].split("\t");
       const hasHeader = firstLineCells.some((cell) =>
-        columns.some((col) => col.name === cell.trim()),
-      );
+        columns.some((col) => col.name === cell.trim()));
       const dataLines = hasHeader ? lines.slice(1) : lines;
 
       return dataLines.map((line) => {
@@ -193,18 +188,18 @@ export default function TableNodeComponent({
     if (isMarkdownTable(clipboard)) {
       const lines = clipboard
         .trim()
-        .split(/\r?\n/)
-        .filter((l) => l.includes("|"));
+        .split(/\r?\n/);
+        .filter((l) =>l.includes("|"));
       if (lines.length < 2) return [];
 
       // Validate that second line is a separator (contains dashes)
-      if (lines.length > 1 && !lines[1].includes("-")) {
+      if (lines.length >1 && !lines[1].includes("-")) {
         // No separator found, treat all lines as data
         const dataLines = lines;
         return dataLines.map((line) => {
           const cells = line
             .split("|")
-            .slice(1, -1)
+            .slice(1, -1);
             .map((c) => c.trim());
           const row = {};
           columns.forEach((col, i) => {
@@ -219,7 +214,7 @@ export default function TableNodeComponent({
       return dataLines.map((line) => {
         const cells = line
           .split("|")
-          .slice(1, -1)
+          .slice(1, -1);
           .map((c) => c.trim());
         const row = {};
         columns.forEach((col, i) => {
@@ -236,7 +231,7 @@ export default function TableNodeComponent({
       className={
         "flex w-full items-center" + (disabled ? " cursor-not-allowed" : "")
       }
-      onPaste={(e) => {
+      onPaste={(e) =>{
         if (!isModalOpen) return;
         try {
           const clipboard = e.clipboardData.getData("text");
@@ -248,17 +243,15 @@ export default function TableNodeComponent({
             // toast.success(`Imported ${rows.length} rows successfully`);
           } else {
             // Consider adding a toast notification for failed parsing:
-            // toast.error("Could not parse clipboard data as table format");
+            // toast.error("general.couldNotParseClipboardDataAsTableFormat");
           }
         } catch (error) {
           console.error("Error parsing clipboard data:", error);
           // Consider adding a toast notification for errors:
-          // toast.error("Error importing clipboard data");
+          // toast.error("status.errorImportingClipboardData");
         }
       }}
-    >
-      <div className="flex w-full items-center gap-3" data-testid={"div-" + id}>
-        <TableModal
+    ><div className="flex w-full items-center gap-3" data-testid={"div-" + id}><TableModal
           open={isModalOpen}
           setOpen={setIsModalOpen}
           stopEditingWhenCellsLoseFocus={true}
@@ -269,7 +262,7 @@ export default function TableNodeComponent({
           tableTitle={tableTitle}
           description={description}
           ref={agGrid}
-          onSelectionChanged={(event: SelectionChangedEvent) => {
+          onSelectionChanged={(event: SelectionChangedEvent) =>{
             setSelectedNodes(event.api.getSelectedNodes());
           }}
           rowSelection={table_options?.block_select ? undefined : "multiple"}
@@ -278,8 +271,8 @@ export default function TableNodeComponent({
           addRow={addRow}
           onDelete={deleteRow}
           gridOptions={{
-            ensureDomOrder: true,
-            suppressRowClickSelection: true,
+            "ensureDomOrder": true,
+            "suppressRowClickSelection": true,
           }}
           onDuplicate={duplicateRow}
           displayEmptyAlert={false}
@@ -288,22 +281,17 @@ export default function TableNodeComponent({
           rowData={tempValue}
           context={{ field_parsers: table_options?.field_parsers }}
           onSave={handleSave}
-          onCancel={handleCancel}
-        >
-          <Button
+          onCancel={handleCancel}><Button
             disabled={disabled}
             variant="primary"
             size={editNode ? "xs" : "default"}
             className={
               "w-full " +
               (disabled ? "pointer-events-none cursor-not-allowed" : "")
-            }
-          >
-            <ForwardedIconComponent
+            }><ForwardedIconComponent
               name={trigger_icon}
               className="mt-px h-4 w-4"
-            />
-            <span className="font-normal">{trigger_text}</span>
+            /><span className="font-normal">{trigger_text}</span>
           </Button>
         </TableModal>
       </div>

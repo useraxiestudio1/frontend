@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useGlobalVariablesStore } from "@/stores/globalVariablesStore/globalVariables";
 import getUnavailableFields from "@/stores/globalVariablesStore/utils/get-unavailable-fields";
@@ -9,18 +10,17 @@ import { UseRequestProcessor } from "../../services/request-processor";
 
 export const useGetGlobalVariablesMutation: useMutationFunctionType<
   undefined
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
 
   const setGlobalVariablesEntries = useGlobalVariablesStore(
-    (state) => state.setGlobalVariablesEntries,
-  );
+    (state) => state.setGlobalVariablesEntries);
   const setUnavailableFields = useGlobalVariablesStore(
-    (state) => state.setUnavailableFields,
-  );
+    (state) => state.setUnavailableFields);
 
-  const getGlobalVariablesFn = async (): Promise<GlobalVariable[]> => {
-    const res = await api.get(`${getURL("VARIABLES")}/`);
+  const getGlobalVariablesFn = async (): Promise<GlobalVariable[]> => {;
+    const res = await api.get(`${getURL("variables.variables")}/`);
     setGlobalVariablesEntries(res.data.map((entry) => entry.name));
     setUnavailableFields(getUnavailableFields(res.data));
     return res.data;

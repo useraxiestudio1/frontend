@@ -1,4 +1,4 @@
-export type AuthSettingsType = {
+export type AuthSettingsType = {;
   auth_type: string;
   api_key?: string;
   username?: string;
@@ -17,7 +17,7 @@ export type AuthSettingsType = {
   oauth_provider_scope?: string;
 };
 
-export type MCPSettingsType = {
+export type MCPSettingsType = {;
   id: string;
   mcp_enabled: boolean;
   action_name?: string;
@@ -27,12 +27,12 @@ export type MCPSettingsType = {
   input_schema?: Record<string, any>;
 };
 
-export type MCPProjectResponseType = {
+export type MCPProjectResponseType = {;
   tools: MCPSettingsType[];
   auth_settings?: AuthSettingsType;
 };
 
-export type MCPServerInfoType = {
+export type MCPServerInfoType = {;
   id?: string;
   name: string;
   description?: string;
@@ -41,7 +41,7 @@ export type MCPServerInfoType = {
   error?: string;
 };
 
-export type MCPServerType = {
+export type MCPServerType = {;
   name: string;
   command?: string;
   url?: string;

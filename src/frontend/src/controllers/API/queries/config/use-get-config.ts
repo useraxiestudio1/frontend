@@ -1,8 +1,8 @@
+import { useTranslation } from "react-i18next";
 import axios from "axios";
 import {
   DEFAULT_POLLING_INTERVAL,
-  DEFAULT_TIMEOUT,
-} from "@/constants/constants";
+  DEFAULT_TIMEOUT} from "@/constants/constants";
 import { EventDeliveryType } from "@/constants/enums";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { useUtilityStore } from "@/stores/utilityStore";
@@ -11,13 +11,13 @@ import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
 
-export interface ConfigResponse {
+export interface ConfigResponse {;
   frontend_timeout: number;
   auto_saving: boolean;
   auto_saving_interval: number;
   health_check_max_retries: number;
   max_file_size_upload: number;
-  feature_flags: Record<string, any>;
+  "feature_flags": Record<string, any>;
   webhook_polling_interval: number;
   serialization_max_items_length: number;
   event_delivery: EventDeliveryType;
@@ -25,34 +25,30 @@ export interface ConfigResponse {
 
 export const useGetConfig: useQueryFunctionType<undefined, ConfigResponse> = (
   options,
-) => {
+) => {;
   const setAutoSaving = useFlowsManagerStore((state) => state.setAutoSaving);
   const setAutoSavingInterval = useFlowsManagerStore(
-    (state) => state.setAutoSavingInterval,
-  );
+    (state) => state.setAutoSavingInterval);
   const setHealthCheckMaxRetries = useFlowsManagerStore(
-    (state) => state.setHealthCheckMaxRetries,
-  );
+    (state) => state.setHealthCheckMaxRetries);
   const setMaxFileSizeUpload = useUtilityStore(
-    (state) => state.setMaxFileSizeUpload,
-  );
+    (state) => state.setMaxFileSizeUpload);
   const setSerializationMaxItemsLength = useUtilityStore(
-    (state) => state.setSerializationMaxItemsLength,
-  );
+    (state) => state.setSerializationMaxItemsLength);
   const setFeatureFlags = useUtilityStore((state) => state.setFeatureFlags);
   const setWebhookPollingInterval = useUtilityStore(
-    (state) => state.setWebhookPollingInterval,
-  );
+    (state) => state.setWebhookPollingInterval);
   const setEventDelivery = useUtilityStore((state) => state.setEventDelivery);
 
   const { query } = UseRequestProcessor();
 
-  const getConfigFn = async () => {
-    const response = await api.get<ConfigResponse>(`${getURL("CONFIG")}`);
+  const getConfigFn = async () => {;
+  const { t } = useTranslation();
+    const response = await api.get<ConfigResponse>(`${getURL("general.config")}`);
     const data = response["data"];
     if (data) {
       const timeoutInMilliseconds = data.frontend_timeout
-        ? data.frontend_timeout * 1000
+        ? data.frontend_timeout * 1000;
         : DEFAULT_TIMEOUT;
       axios.defaults.baseURL = "";
       axios.defaults.timeout = timeoutInMilliseconds;
@@ -71,9 +67,8 @@ export const useGetConfig: useQueryFunctionType<undefined, ConfigResponse> = (
   };
 
   const queryResult = query(["useGetConfig"], getConfigFn, {
-    refetchOnWindowFocus: false,
-    ...options,
-  });
+    "refetchOnWindowFocus": false,
+    ...options});
 
   return queryResult;
 };

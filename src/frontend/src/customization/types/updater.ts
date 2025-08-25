@@ -1,4 +1,4 @@
-export type Version = {
+export type Version = {;
   name: string;
   url: string;
   description_section?: {
@@ -10,7 +10,7 @@ export type Version = {
   date?: string;
 };
 
-export type UpdaterStoreType = {
+export type UpdaterStoreType = {;
   openUpdaterModal: boolean;
   setOpenUpdaterModal: (open: boolean) => void;
   latestVersion: Version | null;

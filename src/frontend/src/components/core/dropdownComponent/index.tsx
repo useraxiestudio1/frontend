@@ -1,7 +1,9 @@
+import React from "react";
 import { PopoverAnchor } from "@radix-ui/react-popover";
 import Fuse from "fuse.js";
 import { cloneDeep } from "lodash";
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import NodeDialog from "@/CustomNodes/GenericNode/components/NodeDialogComponent";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
 import LoadingTextComponent from "@/components/common/loadingTextComponent";
@@ -10,15 +12,13 @@ import { usePostTemplateValue } from "@/controllers/API/queries/nodes/use-post-t
 import useAlertStore from "@/stores/alertStore";
 import {
   convertStringToHTML,
-  getStatusColor,
-} from "@/utils/stringManipulation";
+  getStatusColor} from "@/utils/stringManipulation";
 import type { DropDownComponent } from "../../../types/components";
 import {
   cn,
   filterNullOptions,
   formatName,
-  formatPlaceholderName,
-} from "../../../utils/utils";
+  formatPlaceholderName} from "../../../utils/utils";
 import { default as ForwardedIconComponent } from "../../common/genericIconComponent";
 import ShadTooltip from "../../common/shadTooltipComponent";
 import { Button } from "../../ui/button";
@@ -27,18 +27,15 @@ import {
   CommandGroup,
   CommandItem,
   CommandList,
-  CommandSeparator,
-} from "../../ui/command";
+  CommandSeparator} from "../../ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverContentWithoutPortal,
-  PopoverTrigger,
-} from "../../ui/popover";
+  PopoverTrigger} from "../../ui/popover";
 import type { BaseInputProps } from "../parameterRenderComponent/types";
 
-export default function Dropdown({
-  disabled,
+export default function Dropdown({ disabled,
   isLoading,
   value,
   options,
@@ -57,11 +54,11 @@ export default function Dropdown({
   handleOnNewValue,
   toggle,
   ...baseInputProps
-}: BaseInputProps & DropDownComponent): JSX.Element {
+ }: BaseInputProps & DropDownComponent) {
+  
   const validOptions = useMemo(
-    () => filterNullOptions(options),
-    [options, value],
-  );
+    () =>filterNullOptions(options)
+    [options, value]);
 
   // Initialize state and refs
   const [open, setOpen] = useState(children ? true : false);
@@ -82,7 +79,7 @@ export default function Dropdown({
     // We should only reset the value if it's not in options and not in filteredOptions
     // and not a recently added custom value
     if (!options.includes(value) && !filteredOptions.includes(value)) {
-      if (value) onSelect("", undefined, true);
+      if (value) onSelect(""), undefined, true);
       return null;
     }
     return value;
@@ -90,7 +87,7 @@ export default function Dropdown({
 
   // Initialize utilities and constants
   const _placeholderName = name
-    ? formatPlaceholderName(name)
+    ? formatPlaceholderName(name);
     : "Choose an option...";
   const { firstWord } = formatName(name);
   const fuse = new Fuse(validOptions, { keys: ["name", "value"] });
@@ -100,23 +97,21 @@ export default function Dropdown({
 
   // API and store hooks
   const postTemplateValue = usePostTemplateValue({
-    parameterId: name,
-    nodeId: nodeId,
-    node: nodeClass,
-  });
-  const setErrorData = useAlertStore((state) => state.setErrorData);
+    "parameterId": name,
+    "nodeId": nodeId,
+    "node": nodeClass});
+  const setErrorData = useAlertStore((state) =>state.setErrorData);
 
   // Utility functions
   const filterMetadataKeys = (
-    metadata: Record<string, any> = {},
-    excludeKeys: string[] = ["api_endpoint", "icon", "status", "org_id"],
+    "metadata": Record<string, any>= {},
+    "excludeKeys": string[] = ["api_endpoint", "icon", "status", "org_id"],
   ) => {
     return Object.fromEntries(
-      Object.entries(metadata).filter(([key]) => !excludeKeys.includes(key)),
-    );
+      Object.entries(metadata).filter(([key]) =>!excludeKeys.includes(key)));
   };
 
-  const searchRoleByTerm = async (event: ChangeEvent<HTMLInputElement>) => {
+  const searchRoleByTerm = async (event: ChangeEvent<HTMLInputElement>) => {;
     const value = event.target.value;
     setCustomValue(value);
 
@@ -124,8 +119,7 @@ export default function Dropdown({
       // If search is cleared, show all options
       // Preserve any custom values that were in filteredOptions
       const customValuesInFiltered = filteredOptions.filter(
-        (option) => !validOptions.includes(option) && option === customValue,
-      );
+        (option) => !validOptions.includes(option) && option === customValue);
       setFilteredOptions([...validOptions, ...customValuesInFiltered]);
       setFilteredMetadata(optionsMetaData);
       return;
@@ -137,10 +131,10 @@ export default function Dropdown({
 
     // If the search value exactly matches one of the custom options, include it
     const customOptions = filteredOptions.filter(
-      (option) => !validOptions.includes(option),
+      (option) => !validOptions.includes(option)
     );
     const matchingCustomOption = customOptions.find(
-      (option) => option.toLowerCase() === value.toLowerCase(),
+      (option) => option.toLowerCase() === value.toLowerCase()
     );
 
     // Include matching custom options or allow adding the current search if combobox is true
@@ -160,8 +154,8 @@ export default function Dropdown({
 
     // Create a new metadata array that directly maps to filtered options
     if (optionsMetaData) {
-      // Create a map of option -> metadata for quick lookup
-      const metadataMap: Record<string, any> = {};
+      // Create a map of option ->metadata for quick lookup
+      const metadataMap: Record<string, any>= {};
       validOptions.forEach((option, index) => {
         if (optionsMetaData[index]) {
           metadataMap[option] = optionsMetaData[index];
@@ -176,7 +170,7 @@ export default function Dropdown({
     }
   };
 
-  const handleRefreshButtonPress = async () => {
+  const handleRefreshButtonPress = async () => {;
     setRefreshOptions(true);
     setOpen(false);
 
@@ -194,7 +188,7 @@ export default function Dropdown({
     });
   };
 
-  const formatTooltipContent = (option: string, index: number) => {
+  const formatTooltipContent = (option: string, index: number) => {;
     if (!filteredMetadata?.[index]) return option;
 
     const metadata = filteredMetadata[index];
@@ -203,7 +197,7 @@ export default function Dropdown({
       .map(([key, value]) => {
         const displayValue =
           typeof value === "string" && value.length > 20
-            ? `${value.substring(0, 30)}...`
+            ? `${value.substring(0, 30)}...`;
             : String(value);
         return `${key}: ${displayValue}`;
       });
@@ -216,7 +210,7 @@ export default function Dropdown({
   // Effects
   useEffect(() => {
     if (disabled && value !== "") {
-      onSelect("", undefined, true);
+      onSelect(""), undefined, true);
     }
   }, [disabled]);
 
@@ -224,8 +218,7 @@ export default function Dropdown({
     if (open) {
       // Check if filteredOptions contains any custom values not in validOptions
       const customValuesInFiltered = filteredOptions.filter(
-        (option) => !validOptions.includes(option) && option === customValue,
-      );
+        (option) => !validOptions.includes(option) && option === customValue);
 
       // If there are custom values, preserve them when resetting filtered options
       if (customValuesInFiltered.length > 0 && combobox) {
@@ -233,7 +226,7 @@ export default function Dropdown({
 
         // Reset filteredMetadata to match the new filteredOptions
         if (optionsMetaData) {
-          const metadataMap: Record<string, any> = {};
+          const metadataMap: Record<string, any>= {};
           validOptions.forEach((option, index) => {
             if (optionsMetaData[index]) {
               metadataMap[option] = optionsMetaData[index];
@@ -241,8 +234,7 @@ export default function Dropdown({
           });
 
           const newMetadata = [...validOptions, ...customValuesInFiltered].map(
-            (option) => metadataMap[option],
-          );
+            (option) => metadataMap[option]);
           setFilteredMetadata(newMetadata);
         }
       } else {
@@ -251,12 +243,12 @@ export default function Dropdown({
       }
     }
     if (!combobox && value && !validOptions.includes(value)) {
-      onSelect("", undefined, true);
+      onSelect(""), undefined, true);
     }
   }, [open, validOptions]);
 
   const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
+    if (event.key === "general.enter") {
       if (open && customValue) {
         const newOptions = [...validOptions];
         if (!newOptions.includes(customValue)) {
@@ -272,20 +264,17 @@ export default function Dropdown({
     }
   };
 
-  const renderLoadingButton = () => (
+  const renderLoadingButton = () =>(
     <Button
       className="dropdown-component-false-outline w-full justify-between py-2 font-normal"
       variant="primary"
       size="xs"
-    >
-      <LoadingTextComponent text="Loading options" />
-    </Button>
-  );
+    ><LoadingTextComponent text="status.loadingOptions" />;
+    </Button>);
 
   const renderSelectedIcon = () => {
     const selectedIndex = filteredOptions.findIndex(
-      (option) => option === value,
-    );
+      (option) =>option === value);
     const iconMetadata =
       selectedIndex >= 0 ? filteredMetadata?.[selectedIndex]?.icon : undefined;
 
@@ -293,14 +282,11 @@ export default function Dropdown({
       <ForwardedIconComponent
         name={iconMetadata}
         className="h-4 w-4 flex-shrink-0"
-      />
-    ) : null;
+      />) : null;
   };
 
   const renderTriggerButton = () => (
-    <div className="flex w-full flex-col">
-      <PopoverTrigger asChild>
-        <Button
+    <div className="flex w-full flex-col"><PopoverTrigger asChild><Button
           disabled={
             disabled ||
             (Object.keys(validOptions).length === 0 &&
@@ -318,15 +304,11 @@ export default function Dropdown({
               ? "dropdown-component-outline input-edit-node"
               : "dropdown-component-false-outline py-2",
             "no-focus-visible w-full justify-between font-normal disabled:bg-muted disabled:text-muted-foreground",
-          )}
-        >
-          <span
+          )}><span
             className="flex w-full items-center gap-2 overflow-hidden"
             data-testid={`value-dropdown-${id}`}
-          >
-            {value && <>{renderSelectedIcon()}</>}
-            <span className="truncate">
-              {disabled ? (
+          >{value && <>{renderSelectedIcon()}</>}
+            <span className="truncate">{disabled ? (
                 RECEIVING_INPUT_VALUE
               ) : (
                 <>
@@ -336,9 +318,8 @@ export default function Dropdown({
                 </>
               )}
             </span>
-          </span>
-          <ForwardedIconComponent
-            name={disabled ? "Lock" : "ChevronsUpDown"}
+          </span><ForwardedIconComponent
+            name={disabled ? "general.lock" : "ChevronsUpDown"}
             className={cn(
               "ml-2 h-4 w-4 shrink-0 text-foreground",
               disabled
@@ -347,97 +328,75 @@ export default function Dropdown({
             )}
           />
         </Button>
-      </PopoverTrigger>
-      {helperText && (
+      </PopoverTrigger>{helperText && (
         <span className="pt-2 text-xs text-muted-foreground">
-          {convertStringToHTML(helperText)}
-        </span>
-      )}
-    </div>
-  );
+          {convertStringToHTML(helperText)}</span>
+      )};
+    </div>);
 
   const renderSearchInput = () => (
-    <div className="flex items-center border-b px-2.5">
-      <ForwardedIconComponent
+    <div className="flex items-center border-b px-2.5"><ForwardedIconComponent
         name="search"
         className="mr-2 h-4 w-4 shrink-0 opacity-50"
-      />
-      <input
+      /><input
         onChange={searchRoleByTerm}
         onKeyDown={handleInputKeyDown}
-        placeholder="Search options..."
+        placeholder={"placeholders.Search options..."}
         className="flex h-9 w-full rounded-md bg-transparent py-3 text-[13px] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
         autoComplete="off"
         data-testid="dropdown_search_input"
-      />
-    </div>
-  );
+      />;
+    </div>);
 
   const renderOptionsList = () => (
-    <CommandList className="max-h-[300px] overflow-y-auto">
-      <CommandGroup defaultChecked={false} className="p-0">
-        {filteredOptions?.length > 0 ? (
+    <CommandList className="max-h-[300px] overflow-y-auto"><CommandGroup defaultChecked={false} className="p-0">{filteredOptions?.length >0 ? (
           filteredOptions?.map((option, index) => (
             <ShadTooltip
               key={index}
               delayDuration={700}
               styleClasses="whitespace-pre-wrap"
-              content={formatTooltipContent(option, index)}
-            >
-              <div>
-                <CommandItem
+              content={formatTooltipContent(option, index)}><div><CommandItem
                   value={option}
-                  onSelect={(currentValue) => {
+                  onSelect={(currentValue) =>{;
                     onSelect(currentValue);
                     setOpen(false);
                   }}
                   className="w-full items-center rounded-none"
                   data-testid={`${option}-${index}-option`}
-                >
-                  <div
+                ><div
                     className="flex w-full items-center gap-2"
                     data-testid={`dropdown-option-${index}-container`}
-                  >
-                    {filteredMetadata?.[index]?.icon && (
+                  >{filteredMetadata?.[index]?.icon && (
                       <ForwardedIconComponent
-                        name={filteredMetadata?.[index]?.icon || "Unknown"}
+                        name={filteredMetadata?.[index]?.icon || "general.unknown"}
                         className="h-4 w-4 shrink-0 text-primary"
-                      />
-                    )}
+                      />)}
                     <div
                       className={cn("flex w-full", {
                         "pl-2": !filteredMetadata?.[index]?.icon,
                       })}
-                    >
-                      <div
+                    ><div
                         className={cn("truncate text-[13px]", {
                           "w-1/2": filteredMetadata?.length !== 0,
                         })}
-                      >
-                        {option}
-                      </div>
-                      {filteredMetadata?.[index]?.status && (
+                      >{option}</div>{filteredMetadata?.[index]?.status && (
                         <span
                           className={`flex items-center pl-2 text-xs ${getStatusColor(
                             filteredMetadata?.[index]?.status,
                           )}`}
-                        >
-                          <LoadingTextComponent
+                        ><LoadingTextComponent
                             text={filteredMetadata?.[
                               index
                             ]?.status?.toLowerCase()}
                           />
-                        </span>
-                      )}
+                        </span>)}
 
-                      {filteredMetadata && filteredMetadata?.length > 0 && (
-                        <div className="ml-auto flex items-center overflow-hidden pl-2 text-muted-foreground">
-                          {Object.entries(
+                      {filteredMetadata && filteredMetadata?.length >0 && (
+                        <div className="ml-auto flex items-center overflow-hidden pl-2 text-muted-foreground">{Object.entries(
                             filterMetadataKeys(filteredMetadata?.[index] || {}),
                           )
                             .filter(
-                              ([key, value]) =>
-                                value !== null && key !== "icon",
+                              ([key, value]) =>value !== null && key !== "icon",
                             )
                             .map(([key, value], i, arr) => (
                               <div
@@ -446,28 +405,23 @@ export default function Dropdown({
                                   "flex-1 overflow-hidden":
                                     i === arr.length - 1,
                                 })}
-                              >
-                                {i > 0 && (
+                              >{i >0 && (
                                   <ForwardedIconComponent
-                                    name="Circle"
+                                    name="general.circle"
                                     className="mx-1 h-1 w-1 flex-shrink-0 overflow-visible fill-muted-foreground"
-                                  />
-                                )}
-                                <div className="truncate text-xs">
+                                  />)}<div className="truncate text-xs">
                                   {`${String(value)} ${key}`}
                                 </div>
                               </div>
                             ))}
-                        </div>
-                      )}
+                        </div>)}
                       <div
                         className={cn("pl-2", {
                           "ml-auto":
                             !filteredMetadata || filteredMetadata.length === 0,
                         })}
-                      >
-                        <ForwardedIconComponent
-                          name="Check"
+                      ><ForwardedIconComponent
+                          name="general.check"
                           className={cn(
                             "h-4 w-4 shrink-0 text-primary",
                             value === option ? "opacity-100" : "opacity-0",
@@ -478,53 +432,41 @@ export default function Dropdown({
                   </div>
                 </CommandItem>
               </div>
-            </ShadTooltip>
-          ))
+            </ShadTooltip>))
         ) : (
           <CommandItem disabled className="text-center text-sm">
             No options found
           </CommandItem>
         )}
-      </CommandGroup>
-      <CommandSeparator />
-      {dialogInputs && dialogInputs?.fields && (
-        <CommandGroup className="p-0">
-          <CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-none py-2.5 text-xs font-semibold text-muted-foreground">
-            <Button
+      </CommandGroup><CommandSeparator />{dialogInputs && dialogInputs?.fields && (
+        <CommandGroup className="p-0"><CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-none py-2.5 text-xs font-semibold text-muted-foreground"><Button
               className="w-full"
               unstyled
-              onClick={() => {
+              onClick={() =>{
                 setOpenDialog(true);
               }}
-            >
-              <div className="flex items-center gap-2 pl-1">
-                <ForwardedIconComponent
-                  name="Plus"
+            ><div className="flex items-center gap-2 pl-1"><ForwardedIconComponent
+                  name="general.plus"
                   className="h-3 w-3 text-primary"
                 />
                 {`New ${firstWord}`}
               </div>
             </Button>
-          </CommandItem>
-          <CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-none py-2.5 text-xs font-semibold text-muted-foreground">
-            <Button
+          </CommandItem><CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-none py-2.5 text-xs font-semibold text-muted-foreground"><Button
               className="w-full"
               unstyled
               data-testid={`refresh-dropdown-list-${name}`}
-              onClick={() => {
+              onClick={() =>{
                 handleRefreshButtonPress();
               }}
-            >
-              <div className="flex items-center gap-2 pl-1">
-                <ForwardedIconComponent
-                  name="RefreshCcw"
+            ><div className="flex items-center gap-2 pl-1"><ForwardedIconComponent
+                  name="general.refreshccw"
                   className={cn("refresh-icon h-3 w-3 text-primary")}
                 />
                 Refresh list
               </div>
             </Button>
-          </CommandItem>
-          <NodeDialog
+          </CommandItem><NodeDialog
             open={openDialog}
             dialogInputs={dialogInputs}
             onClose={() => {
@@ -537,8 +479,7 @@ export default function Dropdown({
           />
         </CommandGroup>
       )}
-    </CommandList>
-  );
+    </CommandList>);
 
   const renderPopoverContent = () => (
     <PopoverContentDropdown
@@ -548,24 +489,18 @@ export default function Dropdown({
       style={
         children ? {} : { minWidth: refButton?.current?.clientWidth ?? "200px" }
       }
-    >
-      <Command className="flex flex-col">
-        {options?.length > 0 && renderSearchInput()}
+    ><Command className="flex flex-col">{options?.length > 0 && renderSearchInput()}
         {renderOptionsList()}
         {!dialogInputs?.fields && hasRefreshButton && (
-          <div className="sticky bottom-0 border-t bg-background">
-            <CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-b-md py-3 text-xs font-semibold text-muted-foreground">
-              <Button
+          <div className="sticky bottom-0 border-t bg-background"><CommandItem className="flex cursor-pointer items-center justify-start gap-2 truncate rounded-b-md py-3 text-xs font-semibold text-muted-foreground"><Button
                 className="w-full"
                 unstyled
                 data-testid={`refresh-dropdown-list-${name}`}
-                onClick={() => {
+                onClick={() =>{;
                   handleRefreshButtonPress();
                 }}
-              >
-                <div className="flex items-center gap-2 pl-1">
-                  <ForwardedIconComponent
-                    name="RefreshCcw"
+              ><div className="flex items-center gap-2 pl-1"><ForwardedIconComponent
+                    name="general.refreshccw"
                     className={cn("refresh-icon h-3 w-3 text-primary")}
                   />
                   Refresh list
@@ -575,39 +510,31 @@ export default function Dropdown({
           </div>
         )}
       </Command>
-    </PopoverContentDropdown>
-  );
+    </PopoverContentDropdown>);
 
   // Loading state
   if (Object.keys(validOptions).length === 0 && !combobox && isLoading) {
     return (
-      <div>
-        <span className="text-sm italic">Loading...</span>
-      </div>
-    );
+      <div><span className="text-sm italic">{Loading...}</span>
+      </div>);
   }
 
   // Main render
   return (
-    <Popover open={open} onOpenChange={children ? () => {} : setOpen}>
-      {children ? (
-        <PopoverAnchor>{children}</PopoverAnchor>
-      ) : refreshOptions || isLoading ? (
+    <Popover open={open} onOpenChange={children ? () =>{} : setOpen}>{children ? (
+        <PopoverAnchor>{children}</PopoverAnchor>) : refreshOptions || isLoading ? (
         renderLoadingButton()
       ) : validOptions.length === 1 &&
         toggle &&
         !combobox &&
         value === validOptions[0] ? (
-        <div className="flex w-full items-center gap-2 truncate">
-          {optionsMetaData?.[0]?.icon && (
+        <div className="flex w-full items-center gap-2 truncate">{optionsMetaData?.[0]?.icon && (
             <ForwardedIconComponent
               name={optionsMetaData?.[0]?.icon}
               className="h-4 w-4 flex-shrink-0"
-            />
-          )}
+            />)}
           <span className="truncate text-sm">{value}</span>
-        </div>
-      ) : (
+        </div>) : (
         <div className="w-full truncate">{renderTriggerButton()}</div>
       )}
       {renderPopoverContent()}

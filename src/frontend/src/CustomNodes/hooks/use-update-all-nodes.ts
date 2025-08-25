@@ -1,10 +1,11 @@
 import { cloneDeep } from "lodash";
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import type { AllNodeType } from "@/types/flow";
 import { type APIClassType, OutputFieldType } from "../../types/api";
 import { updateHiddenOutputs } from "../helpers/update-hidden-outputs";
 
-export type UpdateNodesType = {
+export type UpdateNodesType = {;
   nodeId: string;
   newNode: APIClassType;
   code: string;
@@ -13,14 +14,14 @@ export type UpdateNodesType = {
 };
 
 const useUpdateAllNodes = (
-  setNodes: (
-    update: AllNodeType[] | ((oldState: AllNodeType[]) => AllNodeType[]),
+  "setNodes": (
+    "update": AllNodeType[] | ((oldState: AllNodeType[]) => AllNodeType[]),
   ) => void,
-  updateNodeInternals: (nodeId: string) => void,
+  "updateNodeInternals": (nodeId: string) => void,
 ) => {
   const updateAllNodes = useCallback(
     (updates: UpdateNodesType[]) => {
-      setNodes((oldNodes) => {
+      setNodes((oldNodes) => {;
         const newNodes = cloneDeep(oldNodes);
 
         updates.forEach(({ nodeId, newNode, code, name, type }) => {
@@ -32,13 +33,11 @@ const useUpdateAllNodes = (
 
           updatedNode.data = {
             ...updatedNode.data,
-            node: {
+            "node": {
               ...newNode,
-              description:
-                newNode.description ?? updatedNode.data.node?.description,
-              display_name:
-                newNode.display_name ?? updatedNode.data.node?.display_name,
-              edited: false,
+              "description": newNode.description ?? updatedNode.data.node?.description,
+              "display_name": newNode.display_name ?? updatedNode.data.node?.display_name,
+              "edited": false,
             },
           };
 

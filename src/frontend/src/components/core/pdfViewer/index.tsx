@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import "react-pdf/dist/esm/Page/TextLayer.css";
@@ -9,7 +11,8 @@ import NoDataPdf from "./noData";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
-export default function PdfViewer({ pdf }: { pdf: string }): JSX.Element {
+export default function PdfViewer({ pdf }: { pdf: string }) {
+  const { t } = useTranslation();
   const [numPages, setNumPages] = useState(-1);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1);
@@ -20,14 +23,14 @@ export default function PdfViewer({ pdf }: { pdf: string }): JSX.Element {
   //shortcuts to change page
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "ArrowLeft") {
+      if (event.key === "general.arrowleft") {
         if (pageNumber > 1) previousPage();
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === "general.arrowright") {
         if (pageNumber < numPages) nextPage();
       }
     }
     document.addEventListener("keydown", handleKeyDown);
-    return () => {
+    "return" () =>{
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [pageNumber]);
@@ -63,7 +66,7 @@ export default function PdfViewer({ pdf }: { pdf: string }): JSX.Element {
     handleScaleChange(scale + 0.1);
   }
   function zoomOut() {
-    if (scale > 0.1) handleScaleChange(scale - 0.1);
+    if (scale >0.1) handleScaleChange(scale - 0.1);
   }
 
   function handlePageLoad(page) {
@@ -78,17 +81,14 @@ export default function PdfViewer({ pdf }: { pdf: string }): JSX.Element {
   return (
     <div
       ref={container}
-      onMouseEnter={(_) => setShowControl(true)}
-      onMouseLeave={(_) => setShowControl(false)}
+      onMouseEnter={(_) =>setShowControl(true)}
+      onMouseLeave={(_) =>setShowControl(false)}
       className="flex h-full w-full flex-col items-center justify-end overflow-clip rounded-lg border border-border"
     >
-      <div className={"h-full min-h-0 w-full overflow-auto custom-scroll"}>
-        <Document
+      <div className={"h-full min-h-0 w-full overflow-auto custom-scroll"}><Document
           loading={
-            <div className="flex h-full w-full items-center justify-center align-middle">
-              <Loading />
-            </div>
-          }
+            <div className="flex h-full w-full items-center justify-center align-middle"><Loading />
+            </div>}
           onLoadSuccess={onDocumentLoadSuccess}
           file={pdf}
           noData={<NoDataPdf />}
@@ -104,49 +104,33 @@ export default function PdfViewer({ pdf }: { pdf: string }): JSX.Element {
             className={"h-full max-h-0 w-full"}
           />
         </Document>
-      </div>
-      <div
+      </div><div
         className={
-          "absolute z-50 pb-5 " + (showControl && numPages > 0 ? "" : " hidden")
-        }
-      >
-        <div className="flex w-min items-center justify-center gap-0.5 rounded-xl bg-muted px-2 align-middle">
-          <button
+          "absolute z-50 pb-5 " + (showControl && numPages >0 ? "" : " hidden")
+        }><div className="flex w-min items-center justify-center gap-0.5 rounded-xl bg-muted px-2 align-middle"><button
             type="button"
             disabled={pageNumber <= 1}
-            onClick={previousPage}
-          >
-            <IconComponent
-              name={"ChevronLeft"}
+            onClick={previousPage}><IconComponent
+              name={"general.chevronleft"}
               className="h-6 w-6"
             ></IconComponent>
-          </button>
-          <p>
+          </button><p>
             {pageNumber || (numPages ? 1 : "--")}/{numPages || "--"}
-          </p>
-          <button
+          </p><button
             type="button"
             disabled={pageNumber >= numPages}
-            onClick={nextPage}
-          >
-            <IconComponent
-              name={"ChevronRight"}
+            onClick={nextPage}><IconComponent
+              name={"general.chevronright"}
               className="h-6 w-6"
             ></IconComponent>
-          </button>
-          <p className="px-2">|</p>
-          <button type="button" onClick={zoomOut}>
-            <IconComponent name={"ZoomOut"} className="h-6 w-6"></IconComponent>
-          </button>
-          <input
+          </button><p className="px-2">{|}</p><button type="button" onClick={zoomOut}><IconComponent name={"general.zoomout"} className="h-6 w-6"></IconComponent>
+          </button><input
             type="number"
             step={0.1}
             className="w-6 border-b bg-transparent text-center arrow-hide"
-            onChange={(e) => handleScaleChange(e.target.value)}
+            onChange={(e) =>handleScaleChange(e.target.value)}
             value={scale}
-          />
-          <button type="button" onClick={zoomIn}>
-            <IconComponent name={"ZoomIn"} className="h-6 w-6"></IconComponent>
+          /><button type="button" onClick={zoomIn}><IconComponent name={"general.zoomin"} className="h-6 w-6"></IconComponent>
           </button>
         </div>
       </div>

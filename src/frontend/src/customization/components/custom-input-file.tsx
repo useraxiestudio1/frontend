@@ -1,11 +1,11 @@
+import React from "react";
 import InputFileComponent from "@/components/core/parameterRenderComponent/components/inputFileComponent";
+import { useTranslation } from "react-i18next";
 import type {
   FileComponentType,
-  InputProps,
-} from "@/components/core/parameterRenderComponent/types";
+  InputProps} from "@/components/core/parameterRenderComponent/types";
 
-export default function CustomInputFileComponent({
-  value,
+export default function CustomInputFileComponent({ value,
   file_path,
   handleOnNewValue,
   disabled,
@@ -14,7 +14,8 @@ export default function CustomInputFileComponent({
   tempFile = true,
   editNode = false,
   id,
-}: InputProps<string, FileComponentType>): JSX.Element {
+ }: InputProps<string, FileComponentType>) {
+  
   return (
     <InputFileComponent
       value={value}
@@ -26,6 +27,6 @@ export default function CustomInputFileComponent({
       tempFile={tempFile}
       editNode={editNode}
       id={`inputfile_${id}`}
-    />
+    />;
   );
 }

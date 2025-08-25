@@ -1,15 +1,14 @@
+import { useTranslation } from "react-i18next";
 import type { Edge, Node, ReactFlowJsonObject } from "@xyflow/react";
 import type { AxiosRequestConfig, AxiosResponse } from "axios";
 import {
   customGetAppVersions,
-  customGetLatestVersion,
-} from "@/customization/utils/custom-get-app-latest-version";
+  customGetLatestVersion} from "@/customization/utils/custom-get-app-latest-version";
 import { BASE_URL_API } from "../../constants/constants";
 import { api } from "../../controllers/API/api";
 import type {
   VertexBuildTypeAPI,
-  VerticesOrderTypeAPI,
-} from "../../types/api/index";
+  VerticesOrderTypeAPI} from "../../types/api/index";
 import type { FlowStyleType, FlowType } from "../../types/flow";
 import type { StoreComponentResponse } from "../../types/store";
 
@@ -19,12 +18,12 @@ export { api };
 // GitHub and Discord API URLs removed for Axie Studio
 
 export async function getRepoStars(owner: string, repo: string) {
-  // Disabled GitHub API calls for Axie Studio
+  // Disabled GitHub API calls for Axie Studio;
   return 0;
 }
 
 export async function getDiscordCount() {
-  // Disabled Discord API calls for Axie Studio
+  // Disabled Discord API calls for Axie Studio;
   return 0;
 }
 
@@ -32,7 +31,7 @@ export const getAppVersions = customGetAppVersions;
 export const getLatestVersion = customGetLatestVersion;
 
 export async function createApiKey(name: string) {
-  try {
+  try {;
     const res = await api.post(`${BASE_URL_API}api_key/`, { name });
     if (res.status === 200) {
       return res.data;
@@ -50,7 +49,7 @@ export async function createApiKey(name: string) {
  * @throws Will throw an error if saving fails.
  */
 export async function saveFlowStore(
-  newFlow: {
+  newFlow: {;
     name?: string;
     data: ReactFlowJsonObject | null;
     description?: string;
@@ -59,21 +58,20 @@ export async function saveFlowStore(
     parent?: string;
     last_tested_version?: string;
   },
-  tags: string[],
+  "tags": string[],
   publicFlow = false,
 ): Promise<FlowType> {
   try {
     const response = await api.post(`${BASE_URL_API}store/components/`, {
-      name: newFlow.name,
-      data: newFlow.data,
-      description: newFlow.description,
-      is_component: newFlow.is_component,
-      parent: newFlow.parent,
-      tags: tags,
-      private: !publicFlow,
-      status: publicFlow ? "Public" : "Private",
-      last_tested_version: newFlow.last_tested_version,
-    });
+      "name": newFlow.name,
+      "data": newFlow.data,
+      "description": newFlow.description,
+      "is_component": newFlow.is_component,
+      "parent": newFlow.parent,
+      "tags": tags,
+      "private": !publicFlow,
+      "status": publicFlow ? "general.public" : "general.private",
+      "last_tested_version": newFlow.last_tested_version});
 
     if (response.status !== 201) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -97,7 +95,7 @@ export async function getStoreComponents({
   search = null,
   filterByUser = null,
   fields = null,
-}: {
+}: {;
   component_id?: string | null;
   page?: number;
   limit?: number;
@@ -123,10 +121,10 @@ export async function getStoreComponents({
       queryParams.push(`private=${isPrivate}`);
     }
     if (tags !== undefined && tags !== null && tags.length > 0) {
-      queryParams.push(`tags=${tags.join(encodeURIComponent(","))}`);
+      queryParams.push(`tags=${tags.join(encodeURIComponen",")}`);
     }
     if (fields !== undefined && fields !== null && fields.length > 0) {
-      queryParams.push(`fields=${fields.join(encodeURIComponent(","))}`);
+      queryParams.push(`fields=${fields.join(encodeURIComponen",")}`);
     }
 
     if (sort !== undefined && sort !== null) {
@@ -168,9 +166,8 @@ export async function getStoreComponents({
 
 export async function getComponent(component_id: string) {
   try {
-    const res = await api.get(
-      `${BASE_URL_API}store/components/${component_id}`,
-    );
+    const res = await api.get(;
+      `${BASE_URL_API}store/components/${component_id}`);
     if (res.status === 200) {
       return res.data;
     }
@@ -180,7 +177,7 @@ export async function getComponent(component_id: string) {
 }
 
 export async function checkHasApiKey() {
-  try {
+  try {;
     const res = await api.get(`${BASE_URL_API}store/check/api_key`);
     if (res?.status === 200) {
       return res.data;
@@ -191,7 +188,7 @@ export async function checkHasApiKey() {
 }
 
 export async function checkHasStore() {
-  // Store functionality is disabled in Axie Studio
+  // Store functionality is disabled in Axie Studio;
   return { enabled: false };
 }
 
@@ -203,7 +200,7 @@ export async function checkHasStore() {
  * @throws Will throw an error if the update fails.
  */
 export async function updateFlowStore(
-  newFlow: {
+  newFlow: {;
     name?: string;
     data: ReactFlowJsonObject | null;
     description?: string;
@@ -212,21 +209,20 @@ export async function updateFlowStore(
     parent?: string;
     last_tested_version?: string;
   },
-  tags: string[],
+  "tags": string[],
   publicFlow = false,
-  id: string,
+  "id": string,
 ): Promise<FlowType> {
   try {
     const response = await api.patch(`${BASE_URL_API}store/components/${id}`, {
-      name: newFlow.name,
-      data: newFlow.data,
-      description: newFlow.description,
-      is_component: newFlow.is_component,
-      parent: newFlow.parent,
-      tags: tags,
-      private: !publicFlow,
-      last_tested_version: newFlow.last_tested_version,
-    });
+      "name": newFlow.name,
+      "data": newFlow.data,
+      "description": newFlow.description,
+      "is_component": newFlow.is_component,
+      "parent": newFlow.parent,
+      "tags": tags,
+      "private": !publicFlow,
+      "last_tested_version": newFlow.last_tested_version});
 
     if (response.status !== 201) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -239,14 +235,14 @@ export async function updateFlowStore(
 }
 
 export async function getVerticesOrder(
-  flowId: string,
+  "flowId": string,
   startNodeId?: string | null,
   stopNodeId?: string | null,
   nodes?: Node[],
   Edges?: Edge[],
 ): Promise<AxiosResponse<VerticesOrderTypeAPI>> {
   // nodeId is optional and is a query parameter
-  // if nodeId is not provided, the API will return all vertices
+  // if nodeId is not provided, the API will return all vertices;
   const config: AxiosRequestConfig<any> = {};
   if (stopNodeId) {
     config["params"] = { stop_component_id: stopNodeId };
@@ -254,8 +250,7 @@ export async function getVerticesOrder(
     config["params"] = { start_component_id: startNodeId };
   }
   const data = {
-    data: {},
-  };
+    "data": {}};
   if (nodes && Edges) {
     data["data"]["nodes"] = nodes;
     data["data"]["edges"] = Edges;
@@ -268,12 +263,12 @@ export async function getVerticesOrder(
 }
 
 export async function postBuildVertex(
-  flowId: string,
-  vertexId: string,
-  input_value: string,
+  "flowId": string,
+  "vertexId": string,
+  "input_value": string,
   files?: string[],
 ): Promise<AxiosResponse<VertexBuildTypeAPI>> {
-  // input_value is optional and is a query parameter
+  // input_value is optional and is a query parameter;
   const data = {};
   if (typeof input_value !== "undefined") {
     data["inputs"] = { input_value: input_value };

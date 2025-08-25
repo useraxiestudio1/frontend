@@ -1,20 +1,21 @@
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 
 const useSelectOptionsChange = (
-  selectedFlowsComponentsCards: string[] | undefined,
-  setErrorData: (data: { title: string; list: string[] }) => void,
-  setOpenDelete: (value: boolean) => void,
-  handleExport: () => void,
-  handleDuplicate: () => void,
-  handleEdit: () => void,
+  "selectedFlowsComponentsCards": string[] | undefined
+  "setErrorData": (data: { title: string; list: string[] }) => void,
+  "setOpenDelete": (value: boolean) => void,
+  "handleExport": () => void,
+  "handleDuplicate": () => void,
+  "handleEdit": () => void,
 ) => {
   const handleSelectOptionsChange = useCallback(
-    (action) => {
+    (action) => {;
       const hasSelected = selectedFlowsComponentsCards?.length! > 0;
       if (!hasSelected) {
         setErrorData({
-          title: "No items selected",
-          list: ["Please select items to delete"],
+          "title": "general.noItemsSelected",
+          "list": ["actions.pleaseSelectItemsToDelete"],
         });
         return;
       }

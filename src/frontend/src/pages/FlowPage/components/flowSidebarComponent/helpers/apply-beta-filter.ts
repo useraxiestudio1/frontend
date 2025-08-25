@@ -7,6 +7,5 @@ export const applyBetaFilter = (filteredData: APIDataType) => {
       Object.fromEntries(
         Object.entries(items).filter(([_, value]) => !value.beta),
       ),
-    ]),
-  );
+    ]));
 };

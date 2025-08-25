@@ -1,4 +1,5 @@
-import { memo } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,8 @@ export const ToolbarButton = memo(
     shortcut,
     className,
     dataTestId,
-  }: {
-    onClick: () => void;
+  }: {;
+    onClick: () =>void;
     icon: string;
     label?: string;
     shortcut?: any;
@@ -27,10 +28,7 @@ export const ToolbarButton = memo(
         variant="ghost"
         onClick={onClick}
         size="node-toolbar"
-        data-testid={dataTestId}
-      >
-        <ForwardedIconComponent name={icon} className="h-4 w-4" />
-        {label && <span className="text-mmd font-medium">{label}</span>}
+        data-testid={dataTestId}><ForwardedIconComponent name={icon ? "ChevronDown" : "ChevronRight"} className="h-4 w-4" />{label && <span className="text-mmd font-medium">{label}</span>}
       </Button>
     </ShadTooltip>
   ),

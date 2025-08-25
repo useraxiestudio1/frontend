@@ -1,11 +1,14 @@
+import React from "react";
 import type { InputProps, StrRenderComponentType } from "../../types";
 import CopyFieldAreaComponent from "../copyFieldAreaComponent";
 import DropdownComponent from "../dropdownComponent";
 import InputGlobalComponent from "../inputGlobalComponent";
 import TextAreaComponent from "../textAreaComponent";
 import WebhookFieldComponent from "../webhookFieldComponent";
+import { useTranslation } from "react-i18next";
 
-export function StrRenderComponent({
+export function StrRenderComponent({ ;
+
   templateData,
   name,
   display_name,
@@ -14,7 +17,8 @@ export function StrRenderComponent({
   nodeClass,
   handleNodeClass,
   ...baseInputProps
-}: InputProps<string, StrRenderComponentType>) {
+ }: InputProps<string, StrRenderComponentType>) {
+  
   const { handleOnNewValue, id, isToolMode, nodeInformationMetadata } =
     baseInputProps;
 
@@ -37,7 +41,7 @@ export function StrRenderComponent({
       return (
         <TextAreaComponent
           {...baseInputProps}
-          updateVisibility={() => {
+          updateVisibility={() =>{
             if (templateData.password !== undefined) {
               handleOnNewValue(
                 { password: !templateData.password },
@@ -47,8 +51,7 @@ export function StrRenderComponent({
           }}
           id={`textarea_${id}`}
           isToolMode={isToolMode}
-        />
-      );
+        />);
     }
 
     return (
@@ -60,8 +63,7 @@ export function StrRenderComponent({
         display_name={display_name}
         id={`input-${name}`}
         isToolMode={isToolMode}
-      />
-    );
+      />);
   }
 
   if (hasOptions) {

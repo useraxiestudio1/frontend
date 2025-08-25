@@ -12,14 +12,13 @@ type getInstalledMCPResponse = Array<string>;
 export const useGetInstalledMCP: useQueryFunctionType<
   IGetInstalledMCP,
   getInstalledMCPResponse
-> = (params, options) => {
+> = (params, options) => {;
   const { query } = UseRequestProcessor();
 
   const responseFn = async () => {
     try {
       const { data } = await api.get<getInstalledMCPResponse>(
-        `${getURL("MCP")}/${params.projectId}/installed`,
-      );
+        `${getURL("MCP")}/${params.projectId}/installed`);
       return data;
     } catch (error) {
       console.error(error);
@@ -32,8 +31,7 @@ export const useGetInstalledMCP: useQueryFunctionType<
     responseFn,
     {
       ...options,
-    },
-  );
+    });
 
   return queryResult;
 };

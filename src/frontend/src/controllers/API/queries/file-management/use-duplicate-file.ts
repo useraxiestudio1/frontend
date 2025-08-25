@@ -13,7 +13,7 @@ interface DuplicateFileQueryParams {
 export const useDuplicateFileV2: useMutationFunctionType<
   DuplicateFileQueryParams,
   void
-> = (params, options?) => {
+> = (params, options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const duplicateFileFn = async (): Promise<any> => {
@@ -21,17 +21,15 @@ export const useDuplicateFileV2: useMutationFunctionType<
     const response = await fetch(
       `${getURL("FILE_MANAGEMENT", { id: params.id }, true)}`,
       {
-        headers: {
-          Accept: "*/*",
+        "headers": {
+          "Accept": "*/*",
         },
-      },
-    );
+      });
     const blob = await response.blob();
 
     // Create a File object from the blob
     const file = new File([blob], params.filename + "." + params.type, {
-      type: blob.type,
-    });
+      "type": blob.type});
 
     // Upload the file
     const formData = new FormData();
@@ -39,8 +37,7 @@ export const useDuplicateFileV2: useMutationFunctionType<
 
     const uploadResponse = await api.post<any>(
       `${getURL("FILE_MANAGEMENT", {}, true)}/`,
-      formData,
-    );
+      formData);
 
     return uploadResponse.data;
   };
@@ -49,9 +46,9 @@ export const useDuplicateFileV2: useMutationFunctionType<
     ["useDuplicateFileV2"],
     duplicateFileFn,
     {
-      onSettled: (data, error, variables, context) => {
+      "onSettled": (data, error, variables, context) => {
         queryClient.invalidateQueries({
-          queryKey: ["useGetFilesV2"],
+          "queryKey": ["useGetFilesV2"],
         });
         options?.onSettled?.(data, error, variables, context);
       },

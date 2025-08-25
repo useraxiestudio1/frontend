@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -11,13 +12,13 @@ interface IDeleteBuilds {
 export const useDeleteBuilds: useMutationFunctionType<
   undefined,
   IDeleteBuilds
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const deleteBuildsFn = async (payload: IDeleteBuilds): Promise<any> => {
+  const deleteBuildsFn = async (payload: IDeleteBuilds): Promise<any> => {;
     const config = {};
     config["params"] = { flow_id: payload.flowId };
-    const res = await api.delete<any>(`${getURL("BUILDS")}`, config);
+    const res = await api.delete<any>(`${getURL("general.builds")}`, config);
     return res.data;
   };
 

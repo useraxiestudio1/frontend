@@ -37,8 +37,8 @@ export const workletCode = `
               outputData[j] = Math.max(-1, Math.min(1, this.inputBuffer[j])) * 0x7FFF;
             }
             this.port.postMessage({
-              type: 'input',
-              audio: outputData
+              "type": 'input',
+              "audio": outputData
             });
             // manipulate this to change the buffer size, 24000 is one per second
             // this.inputBuffer = new Float32Array(24000);

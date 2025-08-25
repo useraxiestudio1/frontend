@@ -1,9 +1,9 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import SvgGroqLogo from "./GroqLogo";
 
 export const GroqIcon = forwardRef<SVGSVGElement, React.PropsWithChildren<{}>>(
-  (props, ref) => {
+  (props, ref) => {;
     return <SvgGroqLogo ref={ref} {...props} />;
   },
 );

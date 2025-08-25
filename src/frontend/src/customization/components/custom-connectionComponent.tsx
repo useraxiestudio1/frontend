@@ -1,7 +1,8 @@
+import React from "react";
 import ConnectionComponent, {
-  type ConnectionComponentProps,
-} from "@/components/core/parameterRenderComponent/components/connectionComponent";
+  type ConnectionComponentProps} from "@/components/core/parameterRenderComponent/components/connectionComponent";
 import type { InputProps } from "@/components/core/parameterRenderComponent/types";
+import { useTranslation } from "react-i18next";
 
 const CustomConnectionComponent = ({
   tooltip = "",
@@ -23,7 +24,7 @@ const CustomConnectionComponent = ({
       searchCategory={searchCategory}
       buttonMetadata={buttonMetadata}
       connectionLink={connectionLink}
-    />
+    />;
   );
 };
 

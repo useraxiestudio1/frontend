@@ -1,3 +1,3 @@
-export const customMcpOpen = () => {
+export const customMcpOpen = () => {;
   return "_blank";
 };

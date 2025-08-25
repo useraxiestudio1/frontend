@@ -1,6 +1,7 @@
+import React from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useUpdateNodeInternals } from "@xyflow/react";
 import _, { cloneDeep } from "lodash";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from 'react-i18next';
 import { countHandlesFn } from "@/CustomNodes/helpers/count-handles";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
@@ -19,8 +20,7 @@ import {
   Select,
   SelectContentWithoutPortal,
   SelectItem,
-  SelectTrigger,
-} from "../../../../components/ui/select-custom";
+  SelectTrigger} from "../../../../components/ui/select-custom";
 import useAlertStore from "../../../../stores/alertStore";
 import { useDarkStore } from "../../../../stores/darkStore";
 import useFlowStore from "../../../../stores/flowStore";
@@ -34,8 +34,7 @@ import {
   createFlowComponent,
   downloadNode,
   expandGroupNode,
-  updateFlowPosition,
-} from "../../../../utils/reactflowUtils";
+  updateFlowPosition} from "../../../../utils/reactflowUtils";
 import { cn, getNodeLength } from "../../../../utils/utils";
 import { ToolbarButton } from "./components/toolbar-button";
 import ToolbarModals from "./components/toolbar-modals";
@@ -57,9 +56,9 @@ const NodeToolbarComponent = memo(
     isUserEdited,
     hasBreakingChange,
     setOpenShowMoreOptions,
-  }: nodeToolbarPropsType): JSX.Element => {
+  }: nodeToolbarPropsType): JSX.Element =>{;
     const { t } = useTranslation();
-    const version = useDarkStore((state) => state.version);
+    const version = useDarkStore((state) =>state.version);
     const [showModalAdvanced, setShowModalAdvanced] = useState(false);
     const [showconfirmShare, setShowconfirmShare] = useState(false);
     const [showOverrideModal, setShowOverrideModal] = useState(false);
@@ -67,12 +66,11 @@ const NodeToolbarComponent = memo(
       createFlowComponent(cloneDeep(data), version),
     );
     const updateFreezeStatus = useFlowStore(
-      (state) => state.updateFreezeStatus,
-    );
+      (state) => state.updateFreezeStatus);
     const { hasStore, hasApiKey, validApiKey } = useStoreStore((state) => ({
-      hasStore: state.hasStore,
-      hasApiKey: state.hasApiKey,
-      validApiKey: state.validApiKey,
+      "hasStore": state.hasStore,
+      "hasApiKey": state.hasApiKey,
+      "validApiKey": state.validApiKey,
     }));
     const shortcuts = useShortcutsStore((state) => state.shortcuts);
     const currentFlowId = useFlowsManagerStore((state) => state.currentFlowId);
@@ -87,7 +85,7 @@ const NodeToolbarComponent = memo(
     const flows = useFlowsManagerStore((state) => state.flows);
     const takeSnapshot = useFlowsManagerStore((state) => state.takeSnapshot);
     const { mutate: FreezeAllVertices } = usePostRetrieveVertexOrder({
-      onSuccess: ({ vertices_to_run }) => {
+      "onSuccess": ({ vertices_to_run }) => {
         updateFreezeStatus(vertices_to_run, !data.node?.frozen);
         vertices_to_run.forEach((vertex) => {
           updateNodeInternals(vertex);
@@ -96,39 +94,33 @@ const NodeToolbarComponent = memo(
     });
 
     const postToolModeValue = usePostTemplateValue({
-      node: data.node!,
-      nodeId: data.id,
-      parameterId: "tool_mode",
-    });
+      "node": data.node!,
+      "nodeId": data.id,
+      "parameterId": "tool_mode"});
 
     const isSaved = flows?.some((flow) =>
-      Object.values(flow).includes(data.node?.display_name!),
+      Object.values(flow).includes(data.node?.display_name!)
     );
 
     const nodeLength = useMemo(() => getNodeLength(data), [data]);
     const hasCode = useMemo(
       () => Object.keys(data.node!.template).includes("code"),
-      [data.node],
-    );
+      [data.node]);
     const isGroup = useMemo(
       () => (data.node?.flow ? true : false),
-      [data.node],
-    );
+      [data.node]);
 
     const hasToolMode = useMemo(
       () => checkHasToolMode(data.node?.template ?? {}) && !isGroup,
-      [data.node?.template, isGroup],
-    );
+      [data.node?.template, isGroup]);
     const addFlow = useAddFlow();
 
     const isMinimal = useMemo(
-      () => countHandlesFn(data) <= 1 && numberOfOutputHandles <= 1,
-      [data, numberOfOutputHandles],
-    );
+      () =>{countHandlesFn(data) }<= 1 && numberOfOutputHandles <= 1,
+      [data, numberOfOutputHandles]);
 
     const [toolMode, setToolMode] = useState(
-      () =>
-        data.node?.tool_mode ||
+      () =>data.node?.tool_mode ||
         data.node?.outputs?.some(
           (output) => output.name === "component_as_tool",
         ) ||
@@ -151,11 +143,11 @@ const NodeToolbarComponent = memo(
       data.id,
     );
 
-    const handleNodeClass = (newNodeClass: APIClassType, type: string) => {
+    const handleNodeClass = (newNodeClass: APIClassType, type: string) => {;
       handleNodeClassHook(newNodeClass, type);
     };
 
-    const handleActivateToolMode = () => {
+    const handleActivateToolMode = () => {;
       const newValue = !toolMode;
       setToolMode(newValue);
       mutateTemplate(
@@ -178,8 +170,7 @@ const NodeToolbarComponent = memo(
         return;
       }
       setNoticeData({
-        title:
-          "Minimization only available for components with one handle or fewer.",
+        "title": "Minimization only available for components with one handle or fewer.",
       });
     }, [isMinimal, showNode, data.id]);
 
@@ -236,8 +227,8 @@ const NodeToolbarComponent = memo(
         return;
       }
       addFlow({
-        flow: flowComponent,
-        override: false,
+        "flow": flowComponent,
+        "override": false,
       });
       setSuccessData({ title: `${data.id} saved successfully` });
     }, [isSaved, data.id, flowComponent, addFlow]);
@@ -247,7 +238,7 @@ const NodeToolbarComponent = memo(
         return customOpenNewTab(data.node.documentation);
       }
       setNoticeData({
-        title: `${data.id} docs is not available at the moment.`,
+        "title": `${data.id} docs is not available at the moment.`,
       });
     }, [data.id, data.node?.documentation]);
 
@@ -256,18 +247,18 @@ const NodeToolbarComponent = memo(
       showModalAdvanced,
       openModal,
       showconfirmShare,
-      FreezeAllVertices: () => {
+      "FreezeAllVertices": () => {
         FreezeAllVertices({ flowId: currentFlowId, stopNodeId: data.id });
       },
-      downloadFunction: () => downloadNode(flowComponent!),
-      displayDocs: openDocs,
+      "downloadFunction": () => downloadNode(flowComponent!),
+      "displayDocs": openDocs,
       saveComponent,
-      showAdvance: () => setShowModalAdvanced((state) => !state),
+      "showAdvance": () => setShowModalAdvanced((state) => !state),
       handleCodeModal,
       shareComponent,
-      ungroup: handleungroup,
-      minimizeFunction: handleMinimize,
-      activateToolMode: handleActivateToolMode,
+      "ungroup": handleungroup,
+      "minimizeFunction": handleMinimize,
+      "activateToolMode": handleActivateToolMode,
       hasToolMode,
     });
 
@@ -278,8 +269,7 @@ const NodeToolbarComponent = memo(
     }, [showModalAdvanced]);
 
     const setLastCopiedSelection = useFlowStore(
-      (state) => state.setLastCopiedSelection,
-    );
+      (state) => state.setLastCopiedSelection);
 
     const setSuccessData = useAlertStore((state) => state.setSuccessData);
     const setNoticeData = useAlertStore((state) => state.setNoticeData);
@@ -300,7 +290,7 @@ const NodeToolbarComponent = memo(
     const [selectedValue, setSelectedValue] = useState(null);
 
     const handleSelectChange = useCallback(
-      (event) => {
+      (event) => {;
         let nodes;
         setSelectedValue(event);
 
@@ -328,10 +318,10 @@ const NodeToolbarComponent = memo(
           case "Download":
             downloadNode(flowComponent!);
             break;
-          case "SaveAll":
+          case "actions.saveall":
             addFlow({
-              flow: flowComponent,
-              override: false,
+              "flow": flowComponent,
+              "override": false,
             });
             break;
           case "documentation":
@@ -361,14 +351,14 @@ const NodeToolbarComponent = memo(
             nodes = useFlowStore.getState().nodes;
             paste(
               {
-                nodes: [nodes.find((node) => node.id === data.id)!],
-                edges: [],
+                "nodes": [nodes.find((node) => node.id === data.id)!],
+                "edges": [],
               },
               {
-                x: 50,
-                y: 10,
-                paneX: nodes.find((node) => node.id === data.id)?.position.x,
-                paneY: nodes.find((node) => node.id === data.id)?.position.y,
+                "x": 50,
+                "y": 10,
+                "paneX": nodes.find((node) => node.id === data.id)?.position.x,
+                "paneY": nodes.find((node) => node.id === data.id)?.position.y,
               },
             );
             break;
@@ -401,27 +391,27 @@ const NodeToolbarComponent = memo(
     );
 
     const { handleOnNewValue: handleOnNewValueHook } = useHandleOnNewValue({
-      node: data.node!,
-      nodeId: data.id,
+      "node": data.node!,
+      "nodeId": data.id,
       name,
     });
 
-    const handleOnNewValue = (value: string | string[]) => {
+    const handleOnNewValue = (value: string | string[]) => {;
       handleOnNewValueHook({ value });
     };
 
     const selectTriggerRef = useRef(null);
 
-    const handleButtonClick = () => {
+    const handleButtonClick = () => {;
       (selectTriggerRef.current! as HTMLElement)?.click();
     };
 
-    const handleOpenChange = (open: boolean) => {
+    const handleOpenChange = (open: boolean) => {;
       setOpenShowMoreOptions && setOpenShowMoreOptions(open);
     };
 
-    const isCustomComponent = useMemo(() => {
-      const isCustom = data.type === "CustomComponent" && !data.node?.edited;
+    const isCustomComponent = useMemo(() => {;
+      const isCustom = data.type === "general.customcomponent" && !data.node?.edited;
       if (isCustom) {
         data.node.edited = true;
       }
@@ -429,25 +419,24 @@ const NodeToolbarComponent = memo(
     }, [data.type, data.node]);
 
     const renderToolbarButtons = useMemo(
-      () => (
-        <>
-          {hasCode && (
+      () =>(
+        <>{hasCode && (
             <ToolbarButton
               className={isCustomComponent ? "animate-pulse-pink" : ""}
-              icon="Code"
-              label={t('flow.code')}
-              onClick={() => setOpenModal(true)}
+              icon="general.code"
+              label={'flow.code'}
+              onClick={() =>setOpenModal(true)}
               shortcut={shortcuts.find((s) =>
                 s.name.toLowerCase().startsWith("code"),
               )}
               dataTestId="code-button-modal"
             />
           )}
-          {nodeLength > 0 && (
+          {nodeLength >0 && (
             <ToolbarButton
-              icon="SlidersHorizontal"
-              label={t('flow.controls')}
-              onClick={() => setShowModalAdvanced(true)}
+              icon="general.slidershorizontal"
+              label={'flow.controls'}
+              onClick={() =>setShowModalAdvanced(true)}
               shortcut={shortcuts.find((s) =>
                 s.name.toLowerCase().startsWith("advanced"),
               )}
@@ -456,14 +445,14 @@ const NodeToolbarComponent = memo(
           )}
           {!hasToolMode && (
             <ToolbarButton
-              icon="FreezeAll"
-              label={t('flow.freeze')}
+              icon="general.freezeall"
+              label={'flow.freeze'}
               dataTestId="freeze-all-button-modal"
-              onClick={() => {
+              onClick={() =>{;
                 takeSnapshot();
                 FreezeAllVertices({
-                  flowId: currentFlowId,
-                  stopNodeId: data.id,
+                  "flowId": currentFlowId,
+                  "stopNodeId": data.id,
                 });
               }}
               shortcut={shortcuts.find((s) =>
@@ -477,7 +466,7 @@ const NodeToolbarComponent = memo(
               content={
                 <ShortcutDisplay
                   {...shortcuts.find(
-                    ({ name }) => name.toLowerCase() === "tool mode",
+                    ({ name }) =>name.toLowerCase() === "tool mode",
                   )!}
                 />
               }
@@ -489,23 +478,20 @@ const NodeToolbarComponent = memo(
                   toolMode && "text-primary",
                 )}
                 variant="ghost"
-                onClick={(event) => {
+                onClick={(event) =>{
                   event.preventDefault();
                   takeSnapshot();
                   handleSelectChange("toolMode");
                 }}
                 size="node-toolbar"
                 data-testid="tool-mode-button"
-              >
-                <IconComponent
+              ><IconComponent
                   name="Hammer"
                   className={cn(
                     "h-4 w-4 transition-all",
                     toolMode ? "text-primary" : "",
                   )}
-                />
-                <span className="text-mmd font-medium">Tool Mode</span>
-                <ToggleShadComponent
+                /><span className="text-mmd font-medium">{Tool Mode}</span><ToggleShadComponent
                   value={toolMode}
                   editNode={false}
                   handleOnNewValue={() => {
@@ -520,8 +506,7 @@ const NodeToolbarComponent = memo(
               </Button>
             </ShadTooltip>
           )}
-        </>
-      ),
+        </>),
       [
         hasCode,
         nodeLength,
@@ -538,194 +523,154 @@ const NodeToolbarComponent = memo(
     );
 
     return (
-      <>
-        <div className="noflow nopan nodelete nodrag">
-          <div className="toolbar-wrapper">
-            {renderToolbarButtons}
-            <Select
+      <><div className="noflow nopan nodelete nodrag"><div className="toolbar-wrapper">{renderToolbarButtons}<Select
               onValueChange={handleSelectChange}
               value={selectedValue!}
-              onOpenChange={handleOpenChange}
-            >
-              <SelectTrigger className="w-62">
-                <ShadTooltip content={t('flow.showMore')} side="top">
-                  <div data-testid="more-options-modal">
-                    <Button
+              onOpenChange={handleOpenChange}><SelectTrigger className="w-62"><ShadTooltip content={'flow.showMore'} side="top"><div data-testid="more-options-modal"><Button
                       className="node-toolbar-buttons h-[2rem] w-[2rem]"
                       variant="ghost"
                       onClick={handleButtonClick}
                       size="node-toolbar"
                       asChild
-                    >
-                      <IconComponent
-                        name="MoreHorizontal"
+                    ><IconComponent
+                        name="general.morehorizontal"
                         className="h-4 w-4"
                       />
                     </Button>
                   </div>
                 </ShadTooltip>
-              </SelectTrigger>
-              <SelectContentWithoutPortal
-                className={"relative top-1 w-56 bg-background"}
-              >
-                <SelectItem value={"save"}>
-                  <ToolbarSelectItem
+              </SelectTrigger><SelectContentWithoutPortal
+                className={"relative top-1 w-56 bg-background"}><SelectItem value={"save"}><ToolbarSelectItem
                     shortcut={
-                      shortcuts.find((obj) => obj.name === "Save Component")
+                      shortcuts.find((obj) => obj.name === "actions.saveComponent")
                         ?.shortcut!
                     }
-                    value={"Save"}
-                    icon={"SaveAll"}
+                    value={"actions.save"}
+                    icon={"actions.saveall"}
                     dataTestId="save-button-modal"
                   />
-                </SelectItem>
-                                    <SelectItem value={"duplicate"}>
-                      <ToolbarSelectItem
+                </SelectItem><SelectItem value={"duplicate"}><ToolbarSelectItem
                         shortcut={
-                          shortcuts.find((obj) => obj.name === "Duplicate")
+                          shortcuts.find((obj) => obj.name === "general.duplicate")
                             ?.shortcut!
                         }
-                        value={t('flow.duplicate')}
-                        icon={"Copy"}
+                        value={'flow.duplicate'}
+                        icon={"actions.copy"}
                         dataTestId="copy-button-modal"
                       />
-                    </SelectItem>
-                    <SelectItem value={"copy"}>
-                      <ToolbarSelectItem
+                    </SelectItem><SelectItem value={"copy"}><ToolbarSelectItem
                         shortcut={
-                          shortcuts.find((obj) => obj.name === "Copy")?.shortcut!
+                          shortcuts.find((obj) => obj.name === "actions.copy")?.shortcut!
                         }
-                        value={t('flow.copy')}
-                        icon={"Clipboard"}
+                        value={'flow.copy'}
+                        icon={"general.clipboard"}
                         dataTestId="copy-button-modal"
                       />
-                    </SelectItem>
-                {isOutdated && (
-                  <SelectItem value={"update"}>
-                    <ToolbarSelectItem
+                    </SelectItem>{isOutdated && (
+                  <SelectItem value={"update"}><ToolbarSelectItem
                       shortcut={
-                        shortcuts.find((obj) => obj.name === "Update")
+                        shortcuts.find((obj) => obj.name === "actions.update")
                           ?.shortcut!
                       }
                       style={
                         hasBreakingChange ? "text-accent-amber-foreground" : ""
                       }
-                      value={isUserEdited ? t('flow.restore') : t('flow.update')}
-                      icon={isUserEdited ? "RefreshCcwDot" : "CircleArrowUp"}
+                      value={isUserEdited ? 'flow.restore' : 'flow.update'}
+                      icon={isUserEdited ? "general.refreshccwdot" : "general.circlearrowup"}
                       dataTestId="update-button-modal"
                     />
-                  </SelectItem>
-                )}
+                  </SelectItem>)}
                 {hasStore && (
                   <SelectItem
                     value={"Share"}
-                    disabled={!hasApiKey || !validApiKey}
-                  >
-                    <ToolbarSelectItem
+                    disabled={!hasApiKey || !validApiKey}><ToolbarSelectItem
                       shortcut={
-                        shortcuts.find((obj) => obj.name === "Component Share")
+                        shortcuts.find((obj) => obj.name === "general.componentShare")
                           ?.shortcut!
                       }
-                      value={t('flow.share')}
+                      value={'flow.share'}
                       icon={"Share3"}
                       dataTestId="share-button-modal"
                     />
-                  </SelectItem>
-                )}
+                  </SelectItem>)}
 
                 <SelectItem
                   value={"documentation"}
-                  disabled={data.node?.documentation === ""}
-                >
-                  <ToolbarSelectItem
+                  disabled={data.node?.documentation === ""}><ToolbarSelectItem
                     shortcut={
-                      shortcuts.find((obj) => obj.name === "Docs")?.shortcut!
+                      shortcuts.find((obj) => obj.name === "general.docs")?.shortcut!
                     }
-                    value={t('flow.docs')}
-                    icon={"FileText"}
+                    value={'flow.docs'}
+                    icon={"general.filetext"}
                     dataTestId="docs-button-modal"
                   />
-                </SelectItem>
-                {(isMinimal || !showNode) && (
+                </SelectItem>{(isMinimal || !showNode) && (
                   <SelectItem
                     value={"show"}
                     data-testid={`${showNode ? "minimize" : "expand"}-button-modal`}
-                  >
-                    <ToolbarSelectItem
+                  ><ToolbarSelectItem
                       shortcut={
-                        shortcuts.find((obj) => obj.name === "Minimize")
+                        shortcuts.find((obj) => obj.name === "general.minimize")
                           ?.shortcut!
                       }
-                      value={showNode ? t('flow.minimize') : t('flow.expand')}
+                      value={showNode ? 'flow.minimize' : 'flow.expand'}
                       icon={showNode ? "Minimize2" : "Maximize2"}
                     />
-                  </SelectItem>
-                )}
+                  </SelectItem>)}
                 {isGroup && (
-                  <SelectItem value="ungroup">
-                    <ToolbarSelectItem
+                  <SelectItem value="ungroup"><ToolbarSelectItem
                       shortcut={
                         shortcuts.find((obj) => obj.name === "Group")?.shortcut!
                       }
-                      value={t('flow.ungroup')}
-                      icon={"Ungroup"}
+                      value={'flow.ungroup'}
+                      icon={"general.ungroup"}
                       dataTestId="group-button-modal"
                     />
-                  </SelectItem>
-                )}
+                  </SelectItem>)}
                 {hasToolMode && (
                   <SelectItem
                     value="freezeAll"
                     data-testid="freeze-all-button-modal"
-                  >
-                    <ToolbarSelectItem
+                  ><ToolbarSelectItem
                       shortcut={
                         shortcuts.find((obj) =>
                           obj.name.toLowerCase().startsWith("freeze"),
                         )?.shortcut!
                       }
-                      value={t('flow.freeze')}
-                      icon={"FreezeAll"}
+                      value={'flow.freeze'}
+                      icon={"general.freezeall"}
                       dataTestId="freeze-path-button"
                       style={`${frozen ? " text-ice" : ""} transition-all`}
                     />
-                  </SelectItem>
-                )}
-                <SelectItem value="Download">
-                  <ToolbarSelectItem
+                  </SelectItem>)}
+                <SelectItem value="Download"><ToolbarSelectItem
                     shortcut={
                       shortcuts.find((obj) => obj.name === "Download")
                         ?.shortcut!
                     }
-                    value={t('flow.download')}
+                    value={'flow.download'}
                     icon={"Download"}
                     dataTestId="download-button-modal"
                   />
-                </SelectItem>
-                <SelectItem value={"delete"} className="focus:bg-red-400/[.20]">
-                  <ToolbarSelectItem
+                </SelectItem><SelectItem value={"delete"} className="focus:bg-red-400/[.20]"><ToolbarSelectItem
                     shortcut={
-                      shortcuts.find((obj) => obj.name === "Delete")
+                      shortcuts.find((obj) =>obj.name === "actions.delete")
                         ?.shortcut!
                     }
-                    value={t('flow.delete')}
+                    value={'flow.delete'}
                     icon={"Trash2"}
                     dataTestId="delete-button-modal"
-                  />
-                  <span className="">{t('flow.delete')}</span>{" "}
-                  <ShortcutDisplay
-                    display_name="Delete"
+                  /><span className="">{'flow.delete'}</span>{" "}<ShortcutDisplay
+                    display_name="actions.delete"
                     shortcut={
-                      shortcuts.find((obj) => obj.name === "Delete")
+                      shortcuts.find((obj) => obj.name === "actions.delete")
                         ?.shortcut!
                     }
                   />
                 </SelectItem>
               </SelectContentWithoutPortal>
             </Select>
-          </div>
-
-          <ToolbarModals
+          </div><ToolbarModals
             showModalAdvanced={showModalAdvanced}
             showconfirmShare={showconfirmShare}
             showOverrideModal={showOverrideModal}
@@ -750,6 +695,6 @@ const NodeToolbarComponent = memo(
   },
 );
 
-NodeToolbarComponent.displayName = "NodeToolbarComponent";
+NodeToolbarComponent.displayName = "general.nodetoolbarcomponent";
 
 export default NodeToolbarComponent;

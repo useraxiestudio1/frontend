@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import ForwardedIconComponent from "../../../../../../components/common/genericIconComponent";
 import { Button } from "../../../../../../components/ui/button";
@@ -7,22 +9,19 @@ const UploadFileButton = ({
   handleFileChange,
   handleButtonClick,
   isBuilding,
-}) => {
+}) =>{
   return (
     <ShadTooltip
       styleClasses="z-50"
       side="right"
       content="Attach image (png, jpg, jpeg)"
-    >
-      <div>
-        <input
+    ><div><input
           disabled={isBuilding}
           type="file"
           ref={fileInputRef}
           style={{ display: "none" }}
           onChange={handleFileChange}
-        />
-        <Button
+        /><Button
           disabled={isBuilding}
           className={`btn-playground-actions ${
             isBuilding
@@ -31,11 +30,10 @@ const UploadFileButton = ({
           }`}
           onClick={handleButtonClick}
           unstyled
-        >
-          <ForwardedIconComponent className="h-[18px] w-[18px]" name="Image" />
+        ><ForwardedIconComponent className="h-[18px] w-[18px]" name="general.image" />
         </Button>
       </div>
-    </ShadTooltip>
+    </ShadTooltip>;
   );
 };
 

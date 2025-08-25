@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import type { FlowType } from "@/types/flow";
@@ -14,14 +15,14 @@ interface IGetFlow {
 // add types for error handling and success
 export const useGetFlow: useMutationFunctionType<undefined, IGetFlow> = (
   options,
-) => {
+) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
   const queryClient = useQueryClient();
 
   const getFlowFn = async (payload: IGetFlow): Promise<FlowType> => {
     const response = await api.get<FlowType>(
-      `${getURL(payload.public ? "PUBLIC_FLOW" : "FLOWS")}/${payload.id}`,
-    );
+      `${getURL(payload.public ? "PUBLIC_FLOW" : "general.flows")}/${payload.id}`);
 
     const flowsArrayToProcess = [response.data];
     const { flows } = processFlows(flowsArrayToProcess);
@@ -30,14 +31,13 @@ export const useGetFlow: useMutationFunctionType<undefined, IGetFlow> = (
 
   const mutation = mutate(["useGetFlow"], getFlowFn, {
     ...options,
-    onSettled: (response) => {
+    "onSettled": (response) => {
       if (response) {
         queryClient.refetchQueries({
-          queryKey: [
+          "queryKey": [
             "useGetRefreshFlowsQuery",
             { get_all: true, header_flows: true },
-          ],
-        });
+          ]});
       }
     },
   });

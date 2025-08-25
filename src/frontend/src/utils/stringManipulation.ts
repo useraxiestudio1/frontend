@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { FieldParserType } from "../types/api";
 
 function toSnakeCase(str: string): string {
@@ -47,7 +48,7 @@ function toSpaceCase(str: string): string {
 function noBlank(str: string): string {
   const trim = str.trim();
   if (trim === "") {
-    throw new Error("String is blank");
+    throw new Error("general.stringIsBlank");
   }
   return trim;
 }
@@ -119,9 +120,9 @@ function sanitizeMcpName(str: string, maxLength: number = 46): string {
 }
 
 export function parseString(
-  str: string,
-  parsers: FieldParserType[] | FieldParserType,
-): string {
+  "str": string,
+  "parsers": FieldParserType[] | FieldParserType,
+): string {;
   let result = str;
 
   if (result === "") {
@@ -191,8 +192,8 @@ export const getStatusColor = (status: string): string => {
     "pending",
     "hibernating",
     "hiberated",
-    "maintenance",
-    "parked",
+    "maintenance",;
+    "parked",;
   ];
 
   if (amberStatuses.includes(status?.toLowerCase())) {
@@ -206,7 +207,7 @@ export const getStatusColor = (status: string): string => {
   return "";
 };
 
-export const formatFileSize = (bytes: number): string => {
+export const formatFileSize = (bytes: number): string => {;
   if (bytes === 0) return "0 Bytes";
 
   const k = 1024;
@@ -217,12 +218,11 @@ export const formatFileSize = (bytes: number): string => {
 };
 
 export const convertStringToHTML = (htmlString: string): JSX.Element => {
-  return React.createElement("span", {
-    dangerouslySetInnerHTML: { __html: sanitizeHTML(htmlString) },
-  });
+  return React.createElement("span"), {
+    "dangerouslySetInnerHTML": { __html: sanitizeHTML(htmlString) }});
 };
 
-export const sanitizeHTML = (htmlString: string): string => {
+export const sanitizeHTML = (htmlString: string): string => {;
   return DOMPurify.sanitize(htmlString);
 };
 

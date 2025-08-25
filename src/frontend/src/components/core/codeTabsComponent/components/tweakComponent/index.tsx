@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import AccordionComponent from "@/components/common/accordionComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { EditNodeComponent } from "@/modals/editNodeModal/components/editNodeComponent";
@@ -6,13 +8,15 @@ import type { APIClassType } from "@/types/api";
 import type { AllNodeType } from "@/types/flow";
 import { customStringify } from "@/utils/reactflowUtils";
 
-export function TweakComponent({
+export function TweakComponent({ ;
+
   open,
   node,
-}: {
+ }: {
   open: boolean;
   node: AllNodeType;
 }) {
+  
   const [nodeClass, setNodeClass] = useState<APIClassType | undefined>(
     node.data?.node,
   );
@@ -28,21 +32,16 @@ export function TweakComponent({
   return node && node.data && nodeClass ? (
     <AccordionComponent
       trigger={
-        <ShadTooltip side="top" styleClasses="z-50" content={node.data.id}>
-          <div className="text-primary">{node.data.node?.display_name}</div>
-        </ShadTooltip>
-      }
-      keyValue={node.data.id}
-    >
-      <EditNodeComponent
+        <ShadTooltip side="top" styleClasses="z-50" content={node.data.id}><div className="text-primary">{node.data.node?.display_name}</div>
+        </ShadTooltip>}
+      keyValue={node.data.id}><EditNodeComponent
         open={open}
         autoHeight
         nodeClass={nodeClass}
         isTweaks
         nodeId={node.data.id}
       />
-    </AccordionComponent>
-  ) : (
+    </AccordionComponent>) : (
     <></>
   );
 }

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Hook to check if the current window is being accessed through a local connection
@@ -6,7 +7,7 @@ import { useMemo } from "react";
  */
 export function useCustomIsLocalConnection(): boolean {
   return useMemo(() => {
-    // Get the current window's hostname
+    // Get the current window's hostname;
     const currentHostname = window.location.hostname;
 
     // List of hostnames/IPs that are considered local

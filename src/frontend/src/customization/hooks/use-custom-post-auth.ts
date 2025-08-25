@@ -3,10 +3,10 @@ import type { useQueryFunctionType } from "@/types/api";
 
 export const useCustomPostAuth: useQueryFunctionType<undefined, null> = (
   options,
-) => {
+) => {;
   const { query } = UseRequestProcessor();
 
-  const getPostAuthFn = async () => {
+  const getPostAuthFn = async () => {;
     return null;
   };
 

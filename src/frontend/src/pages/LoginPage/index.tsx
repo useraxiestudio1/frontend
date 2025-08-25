@@ -1,5 +1,5 @@
+import React from "react";
 import * as Form from "@radix-ui/react-form";
-import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useLoginUser } from "@/controllers/API/queries/auth";
@@ -18,7 +18,7 @@ import type {
 } from "../../types/components";
 
 export default function LoginPage(): JSX.Element {
-  const { t } = useTranslation();
+
   const [inputState, setInputState] =
     useState<loginInputStateType>(CONTROL_LOGIN_STATE);
 
@@ -65,7 +65,7 @@ export default function LoginPage(): JSX.Element {
 
   return (
     <Form.Root
-      onSubmit={(event) => {
+      onSubmit={(event) =>{
         if (password === "") {
           event.preventDefault();
           return;
@@ -75,43 +75,30 @@ export default function LoginPage(): JSX.Element {
         event.preventDefault();
       }}
       className="h-screen w-full"
-    >
-      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30">
-        <div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl">
-          <div className="flex flex-col items-center gap-4">
-            <img
+    ><div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30"><div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl"><div className="flex flex-col items-center gap-4"><img
               src="/logo192.png"
-              alt="Axie Studio logo"
+              alt=t("ui.axieStudioLogo")
               className="h-12 w-12 rounded-xl object-contain"
-              onError={(e) => {
+              onError={(e) =>{
                 // Fallback to text logo if image fails to load
                 e.currentTarget.style.display = 'none';
                 e.currentTarget.nextElementSibling.style.display = 'flex';
               }}
               style={{ maxWidth: '48px', maxHeight: '48px' }}
-            />
-            <div
+            /><div
               className="h-12 w-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center font-bold text-lg"
               style={{ display: 'none' }}
             >
               AX
-            </div>
-            <div className="text-center">
-              <h1 className="text-2xl font-light text-foreground tracking-tight">
+            </div><div className="text-center"><h1 className="text-2xl font-light text-foreground tracking-tight">
                 {t('auth.welcome')}
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
+              </h1><p className="text-sm text-muted-foreground mt-1">
                 {t('auth.signInToContinue')}
               </p>
             </div>
-          </div>
-          <div className="w-full space-y-5">
-            <Form.Field name="username">
-              <Form.Label className="text-sm font-medium text-foreground data-[invalid]:text-destructive">
+          </div><div className="w-full space-y-5"><Form.Field name="username"><Form.Label className="text-sm font-medium text-foreground data-[invalid]:text-destructive">
                 {t('auth.username')}
-              </Form.Label>
-              <Form.Control asChild>
-                <Input
+              </Form.Label><Form.Control asChild><Input
                   type="username"
                   onChange={({ target: { value } }) => {
                     handleInput({ target: { name: "username", value } });
@@ -121,18 +108,13 @@ export default function LoginPage(): JSX.Element {
                   required
                   placeholder={t('auth.enterUsername')}
                 />
-              </Form.Control>
-              <Form.Message match="valueMissing" className="text-xs text-destructive mt-1">
+              </Form.Control><Form.Message match="valueMissing" className="text-xs text-destructive mt-1">
                 {t('auth.pleaseEnterUsername')}
               </Form.Message>
-            </Form.Field>
-
-            <Form.Field name="password">
-              <Form.Label className="text-sm font-medium text-foreground data-[invalid]:text-destructive">
+            </Form.Field><Form.Field name="password"><Form.Label className="text-sm font-medium text-foreground data-[invalid]:text-destructive">
                 {t('auth.password')}
-              </Form.Label>
-              <InputComponent
-                onChange={(value) => {
+              </Form.Label><InputComponent
+                onChange={(value) =>{
                   handleInput({ target: { name: "password", value } });
                 }}
                 value={password}
@@ -141,31 +123,19 @@ export default function LoginPage(): JSX.Element {
                 required
                 placeholder={t('auth.enterPassword')}
                 className="w-full h-11 mt-2 border-border/60 focus:border-primary/60 focus:ring-1 focus:ring-primary/20"
-              />
-              <Form.Message className="text-xs text-destructive mt-1" match="valueMissing">
+              /><Form.Message className="text-xs text-destructive mt-1" match="valueMissing">
                 {t('auth.pleaseEnterPassword')}
               </Form.Message>
-            </Form.Field>
-
-            <Form.Submit asChild>
-              <Button className="w-full h-11 mt-8 bg-primary hover:bg-primary/90 text-primary-foreground font-medium" type="submit">
+            </Form.Field><Form.Submit asChild><Button className="w-full h-11 mt-8 bg-primary hover:bg-primary/90 text-primary-foreground font-medium" type="submit">
                 {t('auth.signin')}
               </Button>
-            </Form.Submit>
-
-            <div className="text-center mt-4 space-y-2">
-              <p className="text-sm text-muted-foreground">
-                <CustomLink to="/forgot-password" className="text-primary hover:underline font-medium">
+            </Form.Submit><div className="text-center mt-4 space-y-2"><p className="text-sm text-muted-foreground"><CustomLink to="/forgot-password" className="text-primary hover:underline font-medium">
                   {t('auth.forgotPassword')}
                 </CustomLink>
-              </p>
-              <p className="text-sm text-muted-foreground">
-                <CustomLink to="/verify-email" className="text-primary hover:underline font-medium">
+              </p><p className="text-sm text-muted-foreground"><CustomLink to="/verify-email" className="text-primary hover:underline font-medium">
                   {t('auth.accountNotActivated')}
                 </CustomLink>
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {t('auth.dontHaveAccount')}{" "}
+              </p><p className="text-sm text-muted-foreground">{t('auth.dontHaveAccount')}{" "}
                 <CustomLink to="/signup" className="text-primary hover:underline font-medium">
                   {t('auth.signUp')}
                 </CustomLink>

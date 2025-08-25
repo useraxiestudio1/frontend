@@ -1,5 +1,7 @@
-import type { CustomCellRendererProps } from "ag-grid-react";
+import React from "react";
 import { useMemo } from "react";
+import type { CustomCellRendererProps } from "ag-grid-react";
+import { useTranslation } from "react-i18next";
 import useHandleOnNewValue from "@/CustomNodes/hooks/use-handle-new-value";
 import useHandleNodeClass from "@/CustomNodes/hooks/use-handle-node-class";
 import { ParameterRenderComponent } from "@/components/core/parameterRenderComponent";
@@ -12,10 +14,12 @@ import type { APIClassType } from "@/types/api";
 import { isTargetHandleConnected } from "@/utils/reactflowUtils";
 import { cn } from "@/utils/utils";
 
-export default function TableNodeCellRender({
-  value: { nodeId, parameterId, isTweaks },
+export default function TableNodeCellRender({;
+  const { t } = useTranslation();
+
+  "value": { nodeId, parameterId, isTweaks },
 }: CustomCellRendererProps) {
-  const edges = useFlowStore((state) => state.edges);
+  const edges = useFlowStore((state) =>state.edges);
   const node = useFlowStore((state) => state.getNode(nodeId));
   const parameter = node?.data?.node?.template?.[parameterId];
   const currentFlow = useFlowStore((state) => state.currentFlow);
@@ -27,14 +31,13 @@ export default function TableNodeCellRender({
     edges,
     parameterId,
     parameter,
-    nodeId,
-  );
+    nodeId);
 
   const { handleOnNewValue } = useHandleOnNewValue({
-    node: node?.data.node as APIClassType,
+    "node": node?.data.node as APIClassType,
     nodeId,
-    name: parameterId,
-    setNode: isTweaks ? () => {} : undefined,
+    "name": parameterId,
+    "setNode": isTweaks ? () => {} : undefined,
   });
 
   const { handleNodeClass } = useHandleNodeClass(
@@ -44,11 +47,11 @@ export default function TableNodeCellRender({
 
   const nodeInformationMetadata: NodeInfoType = useMemo(() => {
     return {
-      flowId: currentFlow?.id ?? "",
-      nodeType: node?.data?.type?.toLowerCase() ?? "",
-      flowName: currentFlow?.name ?? "",
-      isAuth: shouldDisplayApiKey!,
-      variableName: parameterId,
+      "flowId": currentFlow?.id ?? "",
+      "nodeType": node?.data?.type?.toLowerCase() ?? "",
+      "flowName": currentFlow?.name ?? "",
+      "isAuth": shouldDisplayApiKey!,
+      "variableName": parameterId,
     };
   }, [nodeId, shouldDisplayApiKey, parameterId]);
 
@@ -58,9 +61,7 @@ export default function TableNodeCellRender({
         className={cn(
           "group mx-auto flex h-full max-h-48 w-[300px] items-center justify-center overflow-auto px-1 py-2.5 custom-scroll",
           isTweaks && "pointer-events-none opacity-30",
-        )}
-      >
-        <ParameterRenderComponent
+        )}><ParameterRenderComponent
           nodeId={nodeId}
           handleOnNewValue={handleOnNewValue}
           placeholder={parameter.placeholder}

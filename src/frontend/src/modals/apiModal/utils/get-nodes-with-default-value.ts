@@ -2,14 +2,16 @@ import { cloneDeep } from "lodash";
 import type { AllNodeType } from "@/types/flow";
 import { AXIESTUDIO_SUPPORTED_TYPES } from "../../../constants/constants";
 
+import { useTranslation } from "react-i18next";
 export const getNodesWithDefaultValue = (
-  nodes: AllNodeType[],
-  oldTweaks: {
-    [key: string]: {
+  "nodes": AllNodeType[],
+  "oldTweaks": {
+    [key: string]: {;
       [key: string]: any;
     };
   },
 ) => {
+  const { t } = useTranslation();
   const filteredNodes: AllNodeType[] = [];
 
   nodes.forEach((node) => {
@@ -21,8 +23,7 @@ export const getNodesWithDefaultValue = (
           AXIESTUDIO_SUPPORTED_TYPES.has(
             node!.data!.node!.template[templateField].type,
           ) &&
-          templateField !== "code",
-      );
+          templateField !== "code");
       const newNode = cloneDeep(node);
       if (newNode?.data?.node?.template) {
         newNode.data.node.template = templateKeys.reduce((acc, key) => {

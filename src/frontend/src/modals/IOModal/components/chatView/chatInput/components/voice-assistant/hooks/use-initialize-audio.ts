@@ -1,9 +1,10 @@
 import type { MutableRefObject } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useInitializeAudio = async (
-  audioContextRef: MutableRefObject<AudioContext | null>,
-  setStatus: (status: string) => void,
-  startConversation: () => void,
+  "audioContextRef": MutableRefObject<AudioContext | null>,
+  "setStatus": (status: string) => void,
+  "startConversation": () => void,
 ): Promise<void> => {
   try {
     if (audioContextRef.current?.state === "closed") {
@@ -14,7 +15,7 @@ export const useInitializeAudio = async (
       audioContextRef.current = new (
         window.AudioContext || (window as any).webkitAudioContext
       )({
-        sampleRate: 24000,
+        "sampleRate": 24000,
       });
     }
 

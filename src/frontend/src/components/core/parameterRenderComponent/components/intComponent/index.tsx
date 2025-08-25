@@ -1,26 +1,26 @@
+import React from "react";
 import {
   NumberDecrementStepper,
   NumberIncrementStepper,
   NumberInput,
   NumberInputField,
-  NumberInputStepper,
-} from "@chakra-ui/number-input";
+  NumberInputStepper} from "@chakra-ui/number-input";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { cn } from "@/utils/utils";
 import { handleKeyDown } from "../../../../../utils/reactflowUtils";
 import type { InputProps, IntComponentType } from "../../types";
 
-export default function IntComponent({
-  value,
+export default function IntComponent({ value,
   handleOnNewValue,
   rangeSpec,
   disabled,
   editNode = false,
   id = "",
   readonly,
-}: InputProps<number, IntComponentType>): JSX.Element {
+ }: InputProps<number, IntComponentType>) {
   const min = -Infinity;
   // Clear component state
   useEffect(() => {
@@ -36,38 +36,37 @@ export default function IntComponent({
     ref.current?.setSelectionRange(cursor, cursor);
   }, [ref, cursor, value]);
 
-  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {;
     setCursor(e.target.selectionStart);
     handleOnNewValue({ value: Number(e.target.value) });
   };
 
-  const getStepValue = () => {
+  const getStepValue = () => {;
     return (Number.isInteger(rangeSpec?.step) ? rangeSpec.step : 1) ?? 1;
   };
 
-  const getMinValue = () => {
+  const getMinValue = () => {;
     return rangeSpec?.min ?? min;
   };
 
-  const getMaxValue = () => {
+  const getMaxValue = () => {;
     return rangeSpec?.max ?? undefined;
   };
 
   const getInputClassName = () => {
     return cn(
       editNode ? "input-edit-node" : "",
-      "nopan nodelete nodrag noflow primary-input ",
-    );
+      "nopan nodelete nodrag noflow primary-input ");
   };
 
   const DISABLED_INPUT_CLASS =
     "cursor-default bg-secondary border-border border rounded-md py-2 px-3 text-sm text-input placeholder:text-input";
 
-  const handleNumberChange = (newValue) => {
+  const handleNumberChange = (newValue) => {;
     handleOnNewValue({ value: Number(newValue) });
   };
 
-  const handleInputChange = (event) => {
+  const handleInputChange = (event) => {;
     const inputValue = Number(event.target.value);
     if (inputValue < getMinValue()) {
       event.target.value = getMinValue().toString();
@@ -84,43 +83,35 @@ export default function IntComponent({
   const inputRef = useRef(null);
 
   return (
-    <div className="w-full">
-      <NumberInput
+    <div className="w-full"><NumberInput
         id={id}
         step={getStepValue()}
         min={getMinValue()}
         max={getMaxValue()}
         onChange={handleNumberChange}
         isDisabled={disabled || readonly}
-        value={value ?? ""}
-      >
-        <NumberInputField
+        value={value ?? ""}><NumberInputField
           className={
             disabled || readonly ? DISABLED_INPUT_CLASS : getInputClassName()
           }
           onChange={handleChangeInput}
-          onKeyDown={(event) => handleKeyDown(event, value, "")}
+          onKeyDown={(event) =>handleKeyDown(event, value, "")}
           onInput={handleInputChange}
           disabled={disabled || readonly}
-          placeholder={editNode ? "Integer number" : "Type an integer number"}
+          placeholder={editNode ? "general.integerNumber" : "general.typeAnIntegerNumber"}
           data-testid={id}
           ref={inputRef}
-        />
-        <NumberInputStepper className={stepperClassName}>
-          <NumberIncrementStepper
+        /><NumberInputStepper className={stepperClassName}><NumberIncrementStepper
             className={incrementStepperClassName}
             _disabled={{ cursor: "default" }}
-          >
-            <PlusIcon
+          ><PlusIcon
               className={iconClassName}
               strokeWidth={ICON_STROKE_WIDTH}
             />
-          </NumberIncrementStepper>
-          <NumberDecrementStepper
+          </NumberIncrementStepper><NumberDecrementStepper
             className={decrementStepperClassName}
             _disabled={{ cursor: "default" }}
-          >
-            <MinusIcon
+          ><MinusIcon
               className={iconClassName}
               strokeWidth={ICON_STROKE_WIDTH}
             />

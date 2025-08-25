@@ -1,3 +1,4 @@
+import React from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -8,16 +9,16 @@ import { Check, Crown, Zap } from "lucide-react";
 import { useCreateCheckout, useGetSubscriptionStatus } from "@/controllers/API/queries/subscriptions";
 import useAlertStore from "@/stores/alertStore";
 
-export default function PricingPage(): JSX.Element {
+export default function PricingPage(): JSX.Element {;
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const setErrorData = useAlertStore((state) => state.setErrorData);
+  const setErrorData = useAlertStore((state) =>state.setErrorData);
   const { t } = useTranslation();
   
   const { mutate: createCheckout } = useCreateCheckout();
   const { data: subscriptionStatus } = useGetSubscriptionStatus();
 
-  const handleSubscribe = () => {
+  const handleSubscribe = () => {;
     setIsLoading(true);
     
     const successUrl = `${window.location.origin}/subscription-success`;
@@ -26,14 +27,14 @@ export default function PricingPage(): JSX.Element {
     createCheckout(
       { success_url: successUrl, cancel_url: cancelUrl },
       {
-        onSuccess: (data) => {
+        "onSuccess": (data) => {
           window.location.href = data.checkout_url;
         },
-        onError: (error) => {
+        "onError": (error) => {
           setIsLoading(false);
           setErrorData({
-            title: t('pricing.subscriptionError'),
-            list: [error?.response?.data?.detail || t('pricing.failedCheckout')],
+            "title": 'pricing.subscriptionError',
+            "list": [error?.response?.data?.detail || 'pricing.failedCheckout'],
           });
         },
       }
@@ -41,7 +42,7 @@ export default function PricingPage(): JSX.Element {
   };
 
   const handleContinueToApp = () => {
-    // Smart redirect: Check if user came from signup, redirect to flows
+    // Smart redirect: Check if user came from signup, redirect to flows;
     const urlParams = new URLSearchParams(window.location.search);
     const fromSignup = urlParams.get('from') === 'signup';
 
@@ -57,158 +58,73 @@ export default function PricingPage(): JSX.Element {
   const trialExpired = subscriptionStatus?.trial_expired;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Choose Your Plan
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4"><div className="max-w-4xl w-full"><div className="text-center mb-12"><h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">{"ui.chooseYourPlan"}</h1><p className="text-xl text-gray-600 dark:text-gray-300">
             Start with a 7-day free trial, then continue with our Pro plan
           </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-          {/* Free Trial Card */}
-          <Card className="relative border-2 border-gray-200 dark:border-gray-700">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-2xl">Free Trial</CardTitle>
-                <Zap className="h-6 w-6 text-blue-500" />
-              </div>
-              <CardDescription>Perfect for getting started</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold mb-4">
-                $0
-                <span className="text-lg font-normal text-gray-500"> / 7 days</span>
-              </div>
-              <ul className="space-y-3">
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.fullAccess')}</span>
+        </div><div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">{/* Free Trial Card */}<Card className="relative border-2 border-gray-200 dark:border-gray-700"><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-2xl">{"ui.freeTrial"}</CardTitle><Zap className="h-6 w-6 text-blue-500" />
+              </div><CardDescription>{"ui.perfectForGettingStarted"}</CardDescription>
+            </CardHeader><CardContent><div className="text-3xl font-bold mb-4">$0
+                <span className="text-lg font-normal text-gray-500">{ / 7 days}</span>
+              </div><ul className="space-y-3"><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.fullAccess'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.unlimitedFlows'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.communitySupport'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.noCreditCard'}</span>
                 </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.unlimitedFlows')}</span>
-                </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.communitySupport')}</span>
-                </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.noCreditCard')}</span>
-                </li>
-              </ul>
-              {isOnTrial && !trialExpired && (
-                <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                  <p className="text-sm text-blue-700 dark:text-blue-300">
+              </ul>{isOnTrial && !trialExpired && (
+                <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg"><p className="text-sm text-blue-700 dark:text-blue-300">
                     You have {subscriptionStatus?.trial_days_left} days left in your trial
                   </p>
                 </div>
               )}
-            </CardContent>
-            <CardFooter>
-              {isOnTrial && !trialExpired ? (
+            </CardContent><CardFooter>{isOnTrial && !trialExpired ? (
                 <Button
                   onClick={handleContinueToApp}
                   className="w-full"
                   variant="outline"
-                >
-                  Continue to App
-                </Button>
-              ) : !subscriptionStatus ? (
+                >{"actions.continueToApp"}</Button>) : !subscriptionStatus ? (
                 <Button
                   onClick={handleContinueToApp}
                   className="w-full"
                   variant="outline"
-                >
-                  Start Free Trial
-                </Button>
-              ) : (
+                >{"actions.startFreeTrial"}</Button>) : (
                 <Button
                   disabled
                   className="w-full"
                   variant="outline"
-                >
-                  {trialExpired ? t('pricing.trialExpired') : t('pricing.currentPlan')}
-                </Button>
+                >{trialExpired ? 'pricing.trialExpired' : 'pricing.currentPlan'}</Button>
               )}
             </CardFooter>
-          </Card>
-
-          {/* Pro Plan Card */}
-          <Card className="relative border-2 border-blue-500 dark:border-blue-400 shadow-lg">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <Badge className="bg-blue-500 text-white px-3 py-1">
-                <Crown className="h-3 w-3 mr-1" />
+          </Card>{/* Pro Plan Card */}<Card className="relative border-2 border-blue-500 dark:border-blue-400 shadow-lg"><div className="absolute -top-3 left-1/2 transform -translate-x-1/2"><Badge className="bg-blue-500 text-white px-3 py-1"><Crown className="h-3 w-3 mr-1" />
                 Recommended
               </Badge>
-            </div>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-2xl">Pro Subscription</CardTitle>
-                <Crown className="h-6 w-6 text-blue-500" />
-              </div>
-              <CardDescription>For serious AI workflow automation</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold mb-4">
-                $45
-                <span className="text-lg font-normal text-gray-500"> / month</span>
-              </div>
-              <ul className="space-y-3">
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.everythingInFree')}</span>
+            </div><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-2xl">{Pro Subscription}</CardTitle><Crown className="h-6 w-6 text-blue-500" />
+              </div><CardDescription>{For serious AI workflow automation}</CardDescription>
+            </CardHeader><CardContent><div className="text-3xl font-bold mb-4">$45
+                <span className="text-lg font-normal text-gray-500">{ / month}</span>
+              </div><ul className="space-y-3"><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.everythingInFree'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.unlimitedUsage'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.prioritySupport'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.advancedIntegrations'}</span>
+                </li><li className="flex items-center"><Check className="h-4 w-4 text-green-500 mr-2" /><span>{'pricing.teamCollaboration'}</span>
                 </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.unlimitedUsage')}</span>
-                </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.prioritySupport')}</span>
-                </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.advancedIntegrations')}</span>
-                </li>
-                <li className="flex items-center">
-                  <Check className="h-4 w-4 text-green-500 mr-2" />
-                  <span>{t('pricing.teamCollaboration')}</span>
-                </li>
-              </ul>
-              {trialExpired && (
-                <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                  <p className="text-sm text-red-700 dark:text-red-300">
+              </ul>{trialExpired && (
+                <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg"><p className="text-sm text-red-700 dark:text-red-300">
                     Your trial has expired. Subscribe to continue using Axie Studio.
                   </p>
                 </div>
-              )}
-            </CardContent>
-            <CardFooter>
-              {isSubscribed ? (
+              )}</CardContent><CardFooter>{isSubscribed ? (
                 <Button disabled className="w-full">
                   Current Plan
-                </Button>
-              ) : (
+                </Button>) : (
                 <Button 
                   onClick={handleSubscribe} 
                   disabled={isLoading}
                   className="w-full bg-blue-500 hover:bg-blue-600"
-                >
-                  {isLoading ? t('pricing.processing') : t('pricing.startSubscription')}
-                </Button>
+                >{isLoading ? 'pricing.processing' : 'pricing.startSubscription'}</Button>
               )}
             </CardFooter>
           </Card>
-        </div>
-
-        <div className="text-center mt-8">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Cancel anytime. No hidden fees. 
+        </div><div className="text-center mt-8"><p className="text-sm text-gray-500 dark:text-gray-400">Cancel anytime. No hidden fees. 
             {!isSubscribed && !trialExpired && (
               <span className="block mt-1">
                 Your subscription will start after your 7-day free trial ends.

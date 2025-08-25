@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import useAlertStore from "@/stores/alertStore";
 import useFlowStore from "@/stores/flowStore";
 import { useUtilityStore } from "@/stores/utilityStore";
@@ -109,14 +110,14 @@ export const useGetBuildsMutation: useMutationFunctionType<
     payload: IGetBuilds,
   ): Promise<{ vertex_builds: FlowPoolType } | undefined> => {
     if (requestInProgressRef.current[payload.flowId]) {
-      return Promise.reject("Request already in progress");
+      return Promise.reject(t("api.requestInProgress"));
     }
 
     try {
       requestInProgressRef.current[payload.flowId] = true;
       const config = {};
       config["params"] = { flow_id: payload.flowId };
-      const res = await api.get<any>(`${getURL("BUILDS")}`, config);
+      const res = await api.get<any>(`${getURL(t("general.builds"))}`, config);
 
       if (currentFlow) {
         const flowPool = res?.data?.vertex_builds;
@@ -129,10 +130,10 @@ export const useGetBuildsMutation: useMutationFunctionType<
           Object.keys(flowPool).forEach((key) => {
             const nodeBuild = flowPool[key];
             if (nodeBuild.length > 0 && nodeBuild[0]?.valid === false) {
-              const errorMessage = nodeBuild?.[0]?.params || "Unknown error";
+              const errorMessage = nodeBuild?.[0]?.params || t("status.unknownError");
               if (errorMessage) {
                 setErrorData({
-                  title: "Last build failed",
+                  title: t("status.lastBuildFailed"),
                   list: [errorMessage],
                 });
                 errorDisplayCountRef.current = 1;
@@ -151,8 +152,9 @@ export const useGetBuildsMutation: useMutationFunctionType<
   };
 
   const startPolling = (payload: IGetBuilds) => {
+  const { t } = useTranslation();
     if (requestInProgressRef.current[payload.flowId]) {
-      return Promise.reject("Request already in progress");
+      return Promise.reject(t("api.requestInProgress"));
     }
 
     if (!webhookPollingInterval || webhookPollingInterval === 0) {
@@ -215,7 +217,7 @@ export const useGetBuildsMutation: useMutationFunctionType<
   const mutation = mutate(
     ["useGetBuildsMutation"],
     (payload: IGetBuilds) =>
-      startPolling(payload) ?? Promise.reject("Failed to start polling"),
+      startPolling(payload) ?? Promise.reject(t("api.failedToStartPolling")),
     {
       ...options,
       retry: 0,

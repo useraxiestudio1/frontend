@@ -1,5 +1,7 @@
+import React from "react";
 import { DialogClose } from "@radix-ui/react-dialog";
 import { Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/button";
 import {
   Dialog,
@@ -7,20 +9,19 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from "../../components/ui/dialog";
+  DialogTrigger} from "../../components/ui/dialog";
 
-export default function DeleteConfirmationModal({
-  children,
+export default function DeleteConfirmationModal({ children,
   onConfirm,
   description,
   asChild,
   open,
   setOpen,
   note = "",
-}: {
+ }: {;
   children?: JSX.Element;
-  onConfirm: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  "onConfirm": (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
+  const { t } = useTranslation(); => void;
   description?: string;
   asChild?: boolean;
   open?: boolean;
@@ -28,39 +29,21 @@ export default function DeleteConfirmationModal({
   note?: string;
 }) {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild={!children ? true : asChild} tabIndex={-1}>
-        {children ?? <></>}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>
-            <div className="flex items-center">
-              <Trash2
+    <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild={!children ? true : asChild} tabIndex={-1}>{children ?? <></>}</DialogTrigger><DialogContent><DialogHeader><DialogTitle><div className="flex items-center"><Trash2
                 className="h-6 w-6 pr-1 text-foreground"
                 strokeWidth={1.5}
-              />
-              <span className="pl-2">Delete</span>
+              /><span className="pl-2">{Delete}</span>
             </div>
           </DialogTitle>
-        </DialogHeader>
-        <span className="pb-3 text-sm">
-          This will permanently delete the {description ?? "flow"}
+        </DialogHeader><span className="pb-3 text-sm">This will permanently delete the {description ?? "flow"}
           {note ? " " + note : ""}.<br></br>This can't be undone.
-        </span>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button
+        </span><DialogFooter><DialogClose asChild><Button
               onClick={(e) => e.stopPropagation()}
               className="mr-1"
               variant="outline"
               data-testid="btn_cancel_delete_confirmation_modal"
-            >
-              Cancel
-            </Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button
+            >{"actions.cancel"}</Button>
+          </DialogClose><DialogClose asChild><Button
               type="submit"
               variant="destructive"
               onClick={(e) => {

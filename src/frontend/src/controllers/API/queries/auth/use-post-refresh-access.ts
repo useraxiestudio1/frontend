@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Cookies } from "react-cookie";
 import { IS_AUTO_LOGIN, AXIESTUDIO_REFRESH_TOKEN } from "@/constants/constants";
 import useAuthStore from "@/stores/authStore";
@@ -17,13 +18,13 @@ export const useRefreshAccessToken: useMutationFunctionType<
   undefined,
   undefined | void,
   IRefreshAccessToken
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
   const cookies = new Cookies();
   const autoLogin = useAuthStore((state) => state.autoLogin);
 
   async function refreshAccess(): Promise<IRefreshAccessToken> {
-    const res = await api.post<IRefreshAccessToken>(`${getURL("REFRESH")}`);
+    const res = await api.post<IRefreshAccessToken>(`${getURL("general.refresh")}`);
     setAuthCookie(cookies, AXIESTUDIO_REFRESH_TOKEN, res.data.refresh_token);
 
     return res.data;
@@ -31,8 +32,7 @@ export const useRefreshAccessToken: useMutationFunctionType<
 
   const mutation = mutate(["useRefreshAccessToken"], refreshAccess, {
     ...options,
-    retry: IS_AUTO_LOGIN || autoLogin ? 0 : 2,
-  });
+    "retry": IS_AUTO_LOGIN || autoLogin ? 0 : 2});
 
   return mutation;
 };

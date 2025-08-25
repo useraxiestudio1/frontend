@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useGetGlobalVariables } from "@/controllers/API/queries/variables";
 import GeneralDeleteConfirmationModal from "@/shared/components/delete-confirmation-modal";
 import { useGlobalVariablesStore } from "@/stores/globalVariablesStore/globalVariables";
@@ -11,8 +13,7 @@ import { getPlaceholder } from "../../helpers/get-placeholder-disabled";
 import type { InputGlobalComponentType, InputProps } from "../../types";
 import InputComponent from "../inputComponent";
 
-export default function InputGlobalComponent({
-  display_name,
+export default function InputGlobalComponent({ display_name,
   disabled,
   handleOnNewValue,
   value,
@@ -23,17 +24,16 @@ export default function InputGlobalComponent({
   placeholder,
   isToolMode = false,
   hasRefreshButton = false,
-}: InputProps<string, InputGlobalComponentType>): JSX.Element {
+ }: InputProps<string, InputGlobalComponentType>) {
   const { data: globalVariables } = useGetGlobalVariables();
   const unavailableFields = useGlobalVariablesStore(
-    (state) => state.unavailableFields,
-  );
+    (state) => state.unavailableFields);
 
   const initialLoadCompleted = useRef(false);
 
   const valueExists = useMemo(() => {
     return (
-      globalVariables?.some((variable) => variable.name === value) ?? false
+      globalVariables?.some((variable) => variable.name === value) ?? false;
     );
   }, [globalVariables, value]);
 
@@ -100,22 +100,18 @@ export default function InputGlobalComponent({
       disabled={disabled}
       password={password ?? false}
       value={value ?? ""}
-      options={globalVariables?.map((variable) => variable.name) ?? []}
-      optionsPlaceholder={"Global Variables"}
-      optionsIcon="Globe"
+      options={globalVariables?.map((variable) =>variable.name) ?? []}
+      optionsPlaceholder={"general.globalVariables"}
+      optionsIcon="general.globe"
       optionsButton={
-        <GlobalVariableModal referenceField={display_name} disabled={disabled}>
-          <CommandItem value="doNotFilter-addNewVariable">
-            <ForwardedIconComponent
-              name="Plus"
+        <GlobalVariableModal referenceField={display_name} disabled={disabled}><CommandItem value="doNotFilter-addNewVariable"><ForwardedIconComponent
+              name="general.plus"
               className={cn("mr-2 h-4 w-4 text-primary")}
               aria-hidden="true"
-            />
-            <span>Add New Variable</span>
+            /><span>{Add New Variable}</span>
           </CommandItem>
-        </GlobalVariableModal>
-      }
-      optionButton={(option) => (
+        </GlobalVariableModal>}
+      optionButton={(option) =>(
         <GeneralDeleteConfirmationModal
           option={option}
           onConfirmDelete={() => handleDelete(option)}
@@ -124,8 +120,8 @@ export default function InputGlobalComponent({
       selectedOption={load_from_db && valueExists ? value : ""}
       setSelectedOption={(value) => {
         handleOnNewValue({
-          value: value,
-          load_from_db: value !== "" ? true : false,
+          "value": value,
+          "load_from_db": value !== "" ? true : false,
         });
       }}
       onChange={(value, skipSnapshot) => {

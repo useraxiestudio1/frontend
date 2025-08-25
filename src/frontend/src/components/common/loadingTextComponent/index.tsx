@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-const LoadingTextComponent = ({ text }: { text: string }) => {
+const LoadingTextComponent = ({ text }: { text: string }) =>{
+;
   const [dots, setDots] = useState(".");
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setInterval(() => {;
       setDots((prevDots) => (prevDots === "..." ? "" : `${prevDots}.`));
     }, 300);
 
-    return () => {
+    "return" () => {
       clearInterval(interval);
     };
   }, []);

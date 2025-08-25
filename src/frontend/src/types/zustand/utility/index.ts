@@ -1,7 +1,7 @@
 import type { EventDeliveryType } from "@/constants/enums";
 import type { Pagination, Tag } from "@/types/utils/types";
 
-export type UtilityStoreType = {
+export type UtilityStoreType = {;
   selectedItems: any[];
   setSelectedItems: (itemId: any) => void;
   healthCheckTimeout: string | null;
@@ -14,8 +14,8 @@ export type UtilityStoreType = {
   setFlowsPagination: (pagination: Pagination) => void;
   tags: Tag[];
   setTags: (tags: Tag[]) => void;
-  featureFlags: Record<string, any>;
-  setFeatureFlags: (featureFlags: Record<string, any>) => void;
+  "featureFlags": Record<string, any>;
+  "setFeatureFlags": (featureFlags: Record<string, any>) => void;
   webhookPollingInterval: number;
   setWebhookPollingInterval: (webhookPollingInterval: number) => void;
   chatValueStore: string;

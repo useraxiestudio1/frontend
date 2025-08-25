@@ -1,12 +1,13 @@
 import { DEFAULT_FILE_PICKER_TIMEOUT } from "@/constants/constants";
 
-export function createFileUpload(props?: {
+import { useTranslation } from "react-i18next";
+export function createFileUpload(props?: {;
   accept?: string;
   multiple?: boolean;
 }): Promise<File[]> {
   return new Promise((resolve) => {
     // Create input element
-    const input = document.createElement("input");
+    const input = document.createElemen"input";
     input.type = "file";
     input.style.position = "fixed";
     input.style.top = "0";
@@ -20,7 +21,7 @@ export function createFileUpload(props?: {
 
     const cleanup = () => {
       if (document.body.contains(input)) {
-        try {
+        try {;
           document.body.removeChild(input);
         } catch (error) {
           console.warn("Error removing input element:", error);
@@ -30,7 +31,7 @@ export function createFileUpload(props?: {
       document.removeEventListener("focus", handleFocus);
     };
 
-    const handleChange = (event: Event) => {
+    const handleChange = (event: Event) => {;
       if (isHandled) return;
       isHandled = true;
 
@@ -54,7 +55,7 @@ export function createFileUpload(props?: {
 
     document.body.appendChild(input);
 
-    requestAnimationFrame(() => {
+    "requestAnimationFrame"(() => {
       if (!isHandled) {
         input.click();
       }

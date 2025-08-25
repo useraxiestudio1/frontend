@@ -1,5 +1,7 @@
+import React from "react";
 import { Input } from "@/components/ui/input";
 import type { FolderType } from "@/pages/MainPage/entities";
+import { useTranslation } from "react-i18next";
 
 export const InputEditFolderName = ({
   handleEditFolderName,
@@ -11,28 +13,26 @@ export const InputEditFolderName = ({
   editFolderName,
   foldersNames,
 }: {
-  handleEditFolderName: (
-    e: React.ChangeEvent<HTMLInputElement>,
-    folderName: string,
-  ) => void;
+  "handleEditFolderName": (
+    "e": React.ChangeEvent<HTMLInputElement>,
+    "folderName": string) => void;
   item: FolderType;
   refInput: React.RefObject<HTMLInputElement>;
-  handleKeyDownFn: (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    folder: FolderType,
+  "handleKeyDownFn": (
+    "e": React.KeyboardEvent<HTMLInputElement>,
+    "folder": FolderType,
   ) => void;
-  handleKeyDown: (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    key: string,
-    folderName: string,
+  "handleKeyDown": (
+    "e": React.KeyboardEvent<HTMLInputElement>,
+    "key": string,
+    "folderName": string,
   ) => void;
   handleEditNameFolder: (item: FolderType) => void;
-  editFolderName: { name: string; edit: boolean };
-  foldersNames: Record<string, string>;
+  "editFolderName": { name: string; edit: boolean };
+  "foldersNames": Record<string, string>;
 }) => {
   return (
-    <>
-      <Input
+    <><Input
         className="h-6 flex-1 text-xs focus:border-0"
         onChange={(e) => {
           handleEditFolderName(e, item.name);

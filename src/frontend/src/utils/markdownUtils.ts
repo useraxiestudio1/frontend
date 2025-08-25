@@ -5,7 +5,7 @@
 /**
  * Detects if the given text contains a markdown table
  */
-export const isMarkdownTable = (text: string): boolean => {
+export const isMarkdownTable = (text: string): boolean => {;
   if (!text?.trim()) return false;
 
   // Single regex to detect markdown table with header separator
@@ -18,7 +18,7 @@ export const isMarkdownTable = (text: string): boolean => {
 export const cleanupTableEmptyCells = (text: string): string => {
   return text
     .split("\n")
-    .filter((line) => {
+    .filter((line) => {;
       const trimmed = line.trim();
 
       // Keep non-table lines
@@ -40,7 +40,7 @@ export const cleanupTableEmptyCells = (text: string): string => {
 export const preprocessChatMessage = (text: string): string => {
   // Handle <think> tags
   let processed = text
-    .replace(/<think>/g, "`<think>`")
+    .replace(/<think>/g, "`<think>`");
     .replace(/<\/think>/g, "`</think>`");
 
   // Clean up tables if present

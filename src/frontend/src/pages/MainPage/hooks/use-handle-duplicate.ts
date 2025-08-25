@@ -8,7 +8,7 @@ type UseDuplicateFlowsParams = {
   flow?: FlowType;
 };
 
-const useDuplicateFlow = ({ flow }: UseDuplicateFlowsParams) => {
+const useDuplicateFlow = ({ flow }: UseDuplicateFlowsParams) => {;
   const { mutateAsync: postAddFlow } = usePostAddFlow();
   const { folderId } = useParams();
   const myCollectionId = useFolderStore((state) => state.myCollectionId);

@@ -1,3 +1,4 @@
+import React from "react";
 import { useContext, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -16,7 +17,7 @@ interface VerificationStep {
   email?: string;
 }
 
-export default function EmailVerificationPage(): JSX.Element {
+export default function EmailVerificationPage(): JSX.Element {;
   const [searchParams] = useSearchParams();
   const navigate = useCustomNavigate();
   const { login } = useContext(AuthContext);
@@ -57,7 +58,7 @@ export default function EmailVerificationPage(): JSX.Element {
   }, [token]);
 
   const verifyEmail = async (verificationToken: string) => {
-    try {
+    try {;
       const response = await api.get(`/api/v1/email/verify?token=${verificationToken}`);
 
       if (response.data.verified) {
@@ -87,8 +88,8 @@ export default function EmailVerificationPage(): JSX.Element {
     }
   };
 
-  const resendVerificationEmail = async () => {
-    const email = prompt("Please enter your email address to resend verification:");
+  const resendVerificationEmail = async () => {;
+    const email = promp"Please enter your email address to resend verification:";
     
     if (!email) return;
 
@@ -105,12 +106,12 @@ export default function EmailVerificationPage(): JSX.Element {
     }
   };
 
-  const goToLogin = () => {
+  const goToLogin = () => {;
     navigate("/login");
   };
 
   // 🎯 NEW: 6-digit code verification functions
-  const handleSendCode = async (e: React.FormEvent) => {
+  const handleSendCode = async (e: React.FormEvent) => {;
     e.preventDefault();
     setIsLoading(true);
     setError('');
@@ -131,15 +132,15 @@ export default function EmailVerificationPage(): JSX.Element {
     }
   };
 
-  const handleVerifyCode = async (e: React.FormEvent) => {
+  const handleVerifyCode = async (e: React.FormEvent) => {;
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
     try {
       const response = await api.post('/api/v1/email/verify-code', {
-        email: currentStep.email,
-        code: verificationCode
+        "email": currentStep.email,
+        code: verificationCode;
       });
 
       if (response.data) {
@@ -175,7 +176,7 @@ export default function EmailVerificationPage(): JSX.Element {
     }
   };
 
-  const handleResendCode = async () => {
+  const handleResendCode = async () => {;
     if (countdown > 0) return;
 
     setIsLoading(true);
@@ -193,72 +194,50 @@ export default function EmailVerificationPage(): JSX.Element {
   };
 
   // 🎯 NEW: Render functions for 6-digit code flow
-  const renderEmailStep = () => (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader className="text-center">
-        <img
+  const renderEmailStep = () =>(
+    <Card className="w-full max-w-md mx-auto"><CardHeader className="text-center"><img
           src="/logo192.png"
-          alt="Axie Studio logo"
+          alt="general.axieStudioLogo"
           className="mx-auto mb-4 w-12 h-12 rounded-full object-contain"
-          onError={(e) => {
-            // Fallback to text logo if image fails to load
+          onError={(e) =>{
+            // Fallback to text logo if image fails to load;
             e.currentTarget.style.display = 'none';
             e.currentTarget.nextElementSibling.style.display = 'flex';
           }}
-        />
-        <div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
+        /><div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
           AS
-        </div>
-        <CardTitle className="text-2xl">Account Not Activated?</CardTitle>
-        <CardDescription>
+        </div><CardTitle className="text-2xl">{Account Not Activated?}</CardTitle><CardDescription>
           Enter your email address to receive a verification code
         </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSendCode} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium mb-2">
+      </CardHeader><CardContent><form onSubmit={handleSendCode} className="space-y-4"><div><label htmlFor="email" className="block text-sm font-medium mb-2">
               Email Address
-            </label>
-            <Input
+            </label><Input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t('verification.enterEmail')}
+              placeholder={'verification.enterEmail'}
               required
               disabled={isLoading}
             />
-          </div>
-
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
+          </div>{error && (
+            <Alert variant="destructive"><AlertDescription>{error}</AlertDescription>
+            </Alert>)}
 
           {success && (
-            <Alert>
-              <AlertDescription>{success}</AlertDescription>
-            </Alert>
-          )}
+            <Alert><AlertDescription>{success}</AlertDescription>
+            </Alert>)}
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <Button type="submit" className="w-full" disabled={isLoading}>{isLoading ? (
+              <><Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending Code...
               </>
             ) : (
-                              t('verification.sendCode')
-            )}
-          </Button>
-
-          <div className="text-center">
-            <Button
+                              'verification.sendCode'
+            )}</Button><div className="text-center"><Button
               type="button"
               variant="ghost"
-              onClick={() => navigate('/login')}
+              onClick={() =>navigate('/login')}
               className="text-sm"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -267,234 +246,157 @@ export default function EmailVerificationPage(): JSX.Element {
           </div>
         </form>
       </CardContent>
-    </Card>
-  );
+    </Card>);
 
   const renderCodeStep = () => (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader className="text-center">
-        <img
+    <Card className="w-full max-w-md mx-auto"><CardHeader className="text-center"><img
           src="/logo192.png"
-          alt="Axie Studio logo"
+          alt="general.axieStudioLogo"
           className="mx-auto mb-4 w-12 h-12 rounded-full object-contain"
-          onError={(e) => {
-            // Fallback to text logo if image fails to load
+          onError={(e) =>{
+            // Fallback to text logo if image fails to load;
             e.currentTarget.style.display = 'none';
             e.currentTarget.nextElementSibling.style.display = 'flex';
           }}
-        />
-        <div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
+        /><div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
           AS
-        </div>
-        <CardTitle className="text-2xl">Enter Verification Code</CardTitle>
-        <CardDescription>
-          We sent a 6-digit code to<br />
-          <strong>{currentStep.email}</strong>
+        </div><CardTitle className="text-2xl">{Enter Verification Code}</CardTitle><CardDescription>{We sent a 6-digit code to}<br /><strong>{currentStep.email}</strong>
         </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleVerifyCode} className="space-y-4">
-          <div>
-            <label htmlFor="code" className="block text-sm font-medium mb-2">
+      </CardHeader><CardContent><form onSubmit={handleVerifyCode} className="space-y-4"><div><label htmlFor="code" className="block text-sm font-medium mb-2">
               6-Digit Code
-            </label>
-            <Input
+            </label><Input
               id="code"
               type="text"
               value={verificationCode}
-              onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              placeholder="123456"
+              onChange={(e) =>setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              placeholder={"placeholders.123456"}
               required
               disabled={isLoading}
               className="text-center text-2xl tracking-widest"
               maxLength={6}
-            />
-            <p className="text-xs text-gray-500 mt-1">
+            /><p className="text-xs text-gray-500 mt-1">
               ⏰ Code expires in 10 minutes
             </p>
-          </div>
-
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
+          </div>{error && (
+            <Alert variant="destructive"><AlertDescription>{error}</AlertDescription>
+            </Alert>)}
 
           {success && (
-            <Alert>
-              <AlertDescription>{success}</AlertDescription>
-            </Alert>
-          )}
+            <Alert><AlertDescription>{success}</AlertDescription>
+            </Alert>)}
 
-          <Button type="submit" className="w-full" disabled={isLoading || verificationCode.length !== 6}>
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <Button type="submit" className="w-full" disabled={isLoading || verificationCode.length !== 6}>{isLoading ? (
+              <><Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Verifying...
               </>
             ) : (
               'Verify & Activate Account'
-            )}
-          </Button>
-
-          <div className="text-center space-y-2">
-            <Button
+            )}</Button><div className="text-center space-y-2"><Button
               type="button"
               variant="ghost"
               onClick={handleResendCode}
               disabled={countdown > 0 || isLoading}
               className="text-sm"
             >
-              {countdown > 0 ? `${t('verification.resendIn')} ${countdown}s` : t('verification.resendCode')}
-            </Button>
-
-            <br />
-
-            <Button
+              {countdown > 0 ? `${'verification.resendIn'} ${countdown}s` : 'verification.resendCode'}
+            </Button><br /><Button
               type="button"
               variant="ghost"
-              onClick={() => setCurrentStep({ step: 'email' })}
+              onClick={() =>setCurrentStep({ step: 'email' })}
               className="text-sm"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" />
+            ><ArrowLeft className="mr-2 h-4 w-4" />
               Change Email
             </Button>
           </div>
         </form>
       </CardContent>
-    </Card>
-  );
+    </Card>);
 
   const renderSuccessStep = () => (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader className="text-center">
-        <img
+    <Card className="w-full max-w-md mx-auto"><CardHeader className="text-center"><img
           src="/logo192.png"
-          alt="Axie Studio logo"
+          alt="general.axieStudioLogo"
           className="mx-auto mb-4 w-12 h-12 rounded-full object-contain"
-          onError={(e) => {
-            // Fallback to text logo if image fails to load
+          onError={(e) =>{
+            // Fallback to text logo if image fails to load;
             e.currentTarget.style.display = 'none';
             e.currentTarget.nextElementSibling.style.display = 'flex';
           }}
-        />
-        <div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
+        /><div className="mx-auto mb-4 w-12 h-12 bg-primary text-primary-foreground rounded-full items-center justify-center font-bold text-sm hidden">
           AS
-        </div>
-        <CardTitle className="text-2xl text-green-600">Account Activated!</CardTitle>
-        <CardDescription>
-          Your account has been successfully activated.<br />
+        </div><CardTitle className="text-2xl text-green-600">{Account Activated!}</CardTitle><CardDescription>{Your account has been successfully activated.}<br />
           Redirecting to dashboard...
         </CardDescription>
-      </CardHeader>
-      <CardContent className="text-center">
-        <div className="animate-spin mx-auto w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full mb-4"></div>
-        <p className="text-sm text-gray-600">
+      </CardHeader><CardContent className="text-center"><div className="animate-spin mx-auto w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full mb-4"></div><p className="text-sm text-gray-600">
           You can now access all features of AxieStudio!
         </p>
       </CardContent>
-    </Card>
-  );
+    </Card>);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <img
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4"><div className="w-full max-w-md">{/* Logo */}<div className="text-center mb-8"><img
             src="/logo192.png"
-            alt={t('common.logoAlt')}
+            alt={'common.logoAlt'}
             className="mx-auto w-16 h-16 rounded-full object-contain mb-4"
-            onError={(e) => {
+            onError={(e) =>{
               // Fallback to text logo if image fails to load
               e.currentTarget.style.display = 'none';
               e.currentTarget.nextElementSibling.style.display = 'flex';
             }}
-          />
-          <div className="mx-auto w-16 h-16 bg-primary text-primary-foreground rounded-full items-center justify-center mb-4 font-bold text-xl hidden">
+          /><div className="mx-auto w-16 h-16 bg-primary text-primary-foreground rounded-full items-center justify-center mb-4 font-bold text-xl hidden">
             AS
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">AxieStudio</h1>
-          <p className="text-gray-600">Email Verification</p>
-        </div>
-
-        {/* Render based on current step */}
+          </div><h1 className="text-2xl font-bold text-gray-900">{AxieStudio}</h1><p className="text-gray-600">{Email Verification}</p>
+        </div>{/* Render based on current step */}
         {currentStep.step === 'email' && renderEmailStep()}
         {currentStep.step === 'code' && renderCodeStep()}
         {currentStep.step === 'success' && renderSuccessStep()}
 
         {/* Legacy token-based verification */}
         {currentStep.step === 'token-verify' && (
-          <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-            <div className="flex flex-col space-y-2 text-center">
-              <h1 className="text-2xl font-semibold tracking-tight">
+          <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]"><div className="flex flex-col space-y-2 text-center"><h1 className="text-2xl font-semibold tracking-tight">
                 Email Verification
-              </h1>
-          
-          {status === "loading" && (
-            <div className="flex flex-col items-center space-y-4">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-              <p className="text-sm text-muted-foreground">
+              </h1>{status === "loading" && (
+            <div className="flex flex-col items-center space-y-4"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div><p className="text-sm text-muted-foreground">
                 Verifying your email address...
               </p>
-            </div>
-          )}
+            </div>)}
 
           {status === "success" && (
-            <div className="flex flex-col items-center space-y-4">
-              <div className="rounded-full bg-green-100 p-3">
-                <svg
+            <div className="flex flex-col items-center space-y-4"><div className="rounded-full bg-green-100 p-3"><svg
                   className="h-6 w-6 text-green-600"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
-                >
-                  <path
+                ><path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-              </div>
-              <p className="text-sm text-muted-foreground">{message}</p>
-              <Button onClick={goToLogin} className="w-full">
+              </div><p className="text-sm text-muted-foreground">{message}</p><Button onClick={goToLogin} className="w-full">
                 Go to Login
               </Button>
-            </div>
-          )}
+            </div>)}
 
           {status === "error" && (
-            <div className="flex flex-col items-center space-y-4">
-              <div className="rounded-full bg-red-100 p-3">
-                <svg
+            <div className="flex flex-col items-center space-y-4"><div className="rounded-full bg-red-100 p-3"><svg
                   className="h-6 w-6 text-red-600"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
-                >
-                  <path
+                ><path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-              </div>
-              <p className="text-sm text-muted-foreground">{message}</p>
-              
-              <div className="flex flex-col space-y-2 w-full">
-                <Button 
+              </div><p className="text-sm text-muted-foreground">{message}</p><div className="flex flex-col space-y-2 w-full"><Button 
                   onClick={resendVerificationEmail} 
                   variant="outline" 
                   className="w-full"
-                  disabled={isResending}
-                >
-                  {isResending ? t('verification.sending') : t('verification.resendVerificationEmail')}
-                </Button>
-                
-                <CustomLink to="/login" className="text-center">
-                  <Button variant="ghost" className="w-full">
+                  disabled={isResending}>{isResending ? 'verification.sending' : 'verification.resendVerificationEmail'}</Button><CustomLink to="/login" className="text-center"><Button variant="ghost" className="w-full">
                     Back to Login
                   </Button>
                 </CustomLink>
@@ -502,12 +404,10 @@ export default function EmailVerificationPage(): JSX.Element {
             </div>
           )}
             </div>
-          </div>
-        )}
+          </div>)}
 
         {/* Help text */}
-        <div className="text-center mt-6 text-sm text-gray-500">
-                      <p>{t('verification.needHelp')}</p>
+        <div className="text-center mt-6 text-sm text-gray-500"><p>{'verification.needHelp'}</p>
         </div>
       </div>
     </div>

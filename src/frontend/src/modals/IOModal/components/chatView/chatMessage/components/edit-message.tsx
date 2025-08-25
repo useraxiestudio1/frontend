@@ -1,3 +1,4 @@
+import React from "react";
 import Markdown from "react-markdown";
 import rehypeMathjax from "rehype-mathjax";
 import rehypeRaw from "rehype-raw";
@@ -6,6 +7,7 @@ import { EMPTY_OUTPUT_SEND_MESSAGE } from "@/constants/constants";
 import { preprocessChatMessage } from "@/utils/markdownUtils";
 import { cn } from "@/utils/utils";
 import CodeTabsComponent from "../../../../../../components/core/codeTabsComponent";
+import { useTranslation } from "react-i18next";
 
 type MarkdownFieldProps = {
   chat: any;
@@ -21,13 +23,12 @@ export const MarkdownField = ({
   chatMessage,
   editedFlag,
   isAudioMessage,
-}: MarkdownFieldProps) => {
-  // Process the chat message to handle <think> tags and clean up tables
+}: MarkdownFieldProps) =>{
+  // Process the chat message to handle <think>tags and clean up tables;
   const processedChatMessage = preprocessChatMessage(chatMessage);
 
   return (
-    <div className="w-full items-baseline gap-2">
-      <Markdown
+    <div className="w-full items-baseline gap-2"><Markdown
         remarkPlugins={[remarkGfm as any]}
         linkTarget="_blank"
         rehypePlugins={[rehypeMathjax, rehypeRaw]}
@@ -48,16 +49,13 @@ export const MarkdownField = ({
           pre({ node, ...props }) {
             return <>{props.children}</>;
           },
-          table: ({ node, ...props }) => {
+          "table": ({ node, ...props }) =>{
             return (
-              <div className="max-w-full overflow-hidden rounded-md border bg-muted">
-                <div className="max-h-[600px] w-full overflow-auto p-4">
-                  <table className="!my-0 w-full">{props.children}</table>
+              <div className="max-w-full overflow-hidden rounded-md border bg-muted"><div className="max-h-[600px] w-full overflow-auto p-4"><table className="!my-0 w-full">{props.children}</table>
                 </div>
-              </div>
-            );
+              </div>);
           },
-          code: ({ node, inline, className, children, ...props }) => {
+          "code": ({ node, inline, className, children, ...props }) => {
             let content = children as string;
             if (
               Array.isArray(children) &&
@@ -72,8 +70,8 @@ export const MarkdownField = ({
                   return <span className="form-modal-markdown-span"></span>;
                 }
 
-                // Specifically handle <think> tags that were wrapped in backticks
-                if (content === "<think>" || content === "</think>") {
+                // Specifically handle <think>tags that were wrapped in backticks
+                if (content === "<think>{" || content === "}</think>") {
                   return <span>{content}</span>;
                 }
               }
@@ -84,21 +82,14 @@ export const MarkdownField = ({
                 <CodeTabsComponent
                   language={(match && match[1]) || ""}
                   code={String(content).replace(/\n$/, "")}
-                />
-              ) : (
-                <code className={className} {...props}>
-                  {content}
-                </code>
+                />) : (
+                <code className={className} {...props}>{content}</code>
               );
             }
           },
         }}
-      >
-        {isEmpty && !chat.stream_url
+      >{isEmpty && !chat.stream_url
           ? EMPTY_OUTPUT_SEND_MESSAGE
-          : processedChatMessage}
-      </Markdown>
-      {editedFlag}
-    </div>
+          : processedChatMessage}</Markdown>{editedFlag}</div>
   );
 };

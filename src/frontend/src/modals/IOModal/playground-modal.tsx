@@ -1,13 +1,14 @@
+import React from "react";
+import { useState, useEffect, useCallback } from "react";
 //import AxieStudioLogoColor from "@/assets/AxieStudioLogocolor.svg?react";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { v5 as uuidv5 } from "uuid";
 import { useShallow } from "zustand/react/shallow";
 import ThemeButtons from "@/components/core/appHeaderComponent/components/ThemeButtons";
 import {
   useDeleteMessages,
-  useGetMessagesQuery,
-} from "@/controllers/API/queries/messages";
+  useGetMessagesQuery} from "@/controllers/API/queries/messages";
 import { useDeleteSession } from "@/controllers/API/queries/messages/use-delete-sessions";
 import { useGetSessionsFromFlowQuery } from "@/controllers/API/queries/messages/use-get-sessions-from-flow";
 import { ENABLE_PUBLISH } from "@/customization/feature-flags";
@@ -32,16 +33,15 @@ import { createNewSessionName } from "./components/chatView/chatInput/components
 import { SelectedViewField } from "./components/selected-view-field";
 import { SidebarOpenView } from "./components/sidebar-open-view";
 
-export default function IOModal({
-  children,
+export default function IOModal({ children,
   open,
   setOpen,
   disable,
   isPlayground,
   canvasOpen,
   playgroundPage,
-}: IOModalPropsType): JSX.Element {
-  const setIOModalOpen = useFlowsManagerStore((state) => state.setIOModalOpen);
+ }: IOModalPropsType) {
+  const setIOModalOpen = useFlowsManagerStore((state) =>state.setIOModalOpen);
   const inputs = useFlowStore((state) => state.inputs);
   const outputs = useFlowStore((state) => state.outputs);
   const nodes = useFlowStore((state) => state.nodes);
@@ -49,31 +49,27 @@ export default function IOModal({
   const setIsBuilding = useFlowStore((state) => state.setIsBuilding);
   const isBuilding = useFlowStore((state) => state.isBuilding);
   const newChatOnPlayground = useFlowStore(
-    (state) => state.newChatOnPlayground,
-  );
+    (state) => state.newChatOnPlayground);
   const setNewChatOnPlayground = useFlowStore(
-    (state) => state.setNewChatOnPlayground,
-  );
+    (state) => state.setNewChatOnPlayground);
 
   const { flowIcon, flowId, flowGradient, flowName } = useFlowStore(
-    useShallow((state) => ({
-      flowIcon: state.currentFlow?.icon,
-      flowId: state.currentFlow?.id,
-      flowGradient: state.currentFlow?.gradient,
-      flowName: state.currentFlow?.name,
+    "useShallow"((state) => ({
+      "flowIcon": state.currentFlow?.icon,
+      "flowId": state.currentFlow?.id,
+      "flowGradient": state.currentFlow?.gradient,
+      "flowName": state.currentFlow?.name,
     })),
   );
-  const filteredInputs = inputs.filter((input) => input.type !== "ChatInput");
-  const chatInput = inputs.find((input) => input.type === "ChatInput");
+  const filteredInputs = inputs.filter((input) => input.type !== "general.chatinput");
+  const chatInput = inputs.find((input) => input.type === "general.chatinput");
   const filteredOutputs = outputs.filter(
-    (output) => output.type !== "ChatOutput",
-  );
-  const chatOutput = outputs.find((output) => output.type === "ChatOutput");
+    (output) => output.type !== "general.chatoutput");
+  const chatOutput = outputs.find((output) => output.type === "general.chatoutput");
   const filteredNodes = nodes.filter(
     (node) =>
       inputs.some((input) => input.id === node.id) ||
-      filteredOutputs.some((output) => output.id === node.id),
-  );
+      filteredOutputs.some((output) => output.id === node.id));
   const haveChat = chatInput || chatOutput;
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -81,7 +77,7 @@ export default function IOModal({
   const clientId = useUtilityStore((state) => state.clientId);
   const realFlowId = useFlowsManagerStore((state) => state.currentFlowId);
   const currentFlowId = playgroundPage
-    ? uuidv5(`${clientId}_${realFlowId}`, uuidv5.DNS)
+    ? uuidv5(`${clientId}_${realFlowId}`, uuidv5.DNS);
     : realFlowId;
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
@@ -90,15 +86,15 @@ export default function IOModal({
   const [visibleSession, setvisibleSession] = useState<string | undefined>(
     currentFlowId,
   );
-  const PlaygroundTitle = playgroundPage && flowName ? flowName : "Playground";
+  const PlaygroundTitle = playgroundPage && flowName ? flowName : "general.playground";
 
   const {
-    data: sessionsFromDb,
-    isLoading: sessionsLoading,
-    refetch: refetchSessions,
+    "data": sessionsFromDb,
+    "isLoading": sessionsLoading,
+    "refetch": refetchSessions,
   } = useGetSessionsFromFlowQuery(
     {
-      id: currentFlowId,
+      "id": currentFlowId,
     },
     { enabled: open },
   );
@@ -116,7 +112,7 @@ export default function IOModal({
 
   useEffect(() => {
     setIOModalOpen(open);
-    return () => {
+    "return" () => {
       setIOModalOpen(false);
     };
   }, [open]);
@@ -136,13 +132,13 @@ export default function IOModal({
     deleteSessionFunction(
       { sessionId: session_id },
       {
-        onSuccess: () => {
+        "onSuccess": () => {
           // Remove the session from local state
           deleteSession(session_id);
 
           // Remove all messages for this session from local state
           const messageIdsToRemove = messages
-            .filter((msg) => msg.session_id === session_id)
+            .filter((msg) => msg.session_id === session_id);
             .map((msg) => msg.id);
 
           if (messageIdsToRemove.length > 0) {
@@ -150,17 +146,17 @@ export default function IOModal({
           }
 
           setSuccessData({
-            title: "Session deleted successfully.",
+            "title": "Session deleted successfully.",
           });
         },
-        onError: () => {
+        "onError": () => {
           // Revert optimistic UI update on error
           if (visibleSession !== session_id) {
             setvisibleSession(session_id);
           }
 
           setErrorData({
-            title: "Error deleting session.",
+            "title": "Error deleting session.",
           });
         },
       },
@@ -188,16 +184,15 @@ export default function IOModal({
   const [sessions, setSessions] = useState<string[]>([]);
   const [sessionId, setSessionId] = useState<string>(currentFlowId);
   const setCurrentSessionId = useUtilityStore(
-    (state) => state.setCurrentSessionId,
-  );
+    (state) => state.setCurrentSessionId);
 
   const { isFetched: messagesFetched, refetch: refetchMessages } =
     useGetMessagesQuery(
       {
-        mode: "union",
-        id: currentFlowId,
-        params: {
-          session_id: visibleSession,
+        "mode": "union",
+        "id": currentFlowId,
+        "params": {
+          "session_id": visibleSession,
         },
       },
       { enabled: open },
@@ -211,21 +206,21 @@ export default function IOModal({
     async ({
       repeat = 1,
       files,
-    }: {
+    }: {;
       repeat: number;
       files?: string[];
-    }): Promise<void> => {
+    }): Promise<void>=> {
       if (isBuilding) return;
       setChatValue("");
       for (let i = 0; i < repeat; i++) {
         await buildFlow({
-          input_value: chatValue,
-          startNodeId: chatInput?.id,
-          files: files,
-          silent: true,
-          session: sessionId,
-          eventDelivery: eventDeliveryConfig,
-        }).catch((err) => {
+          "input_value": chatValue,
+          "startNodeId": chatInput?.id,
+          "files": files,
+          "silent": true,
+          "session": sessionId,
+          "eventDelivery": eventDeliveryConfig,
+        }).catch((err) =>{
           console.error(err);
           throw err;
         });
@@ -237,7 +232,7 @@ export default function IOModal({
   useEffect(() => {
     if (newChatOnPlayground && !sessionsLoading) {
       const handleRefetchAndSetSession = async () => {
-        try {
+        try {;
           const result = await refetchSessions();
           if (result.data?.sessions && result.data.sessions.length > 0) {
             setvisibleSession(
@@ -261,18 +256,17 @@ export default function IOModal({
     } else if (visibleSession) {
       setSessionId(visibleSession);
       setCurrentSessionId(visibleSession);
-      if (selectedViewField?.type === "Session") {
+      if (selectedViewField?.type === "general.session") {
         setSelectedViewField({
-          id: visibleSession,
-          type: "Session",
+          "id": visibleSession,
+          "type": "general.session",
         });
       }
     }
   }, [visibleSession]);
 
   const setPlaygroundScrollBehaves = useUtilityStore(
-    (state) => state.setPlaygroundScrollBehaves,
-  );
+    (state) => state.setPlaygroundScrollBehaves);
 
   useEffect(() => {
     if (open) {
@@ -283,7 +277,7 @@ export default function IOModal({
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 1024) {
-        // 1024px is Tailwind's 'lg' breakpoint
+        // 1024px is Tailwind's 'lg' breakpoint;
         setSidebarOpen(false);
       } else {
         setSidebarOpen(true);
@@ -297,15 +291,15 @@ export default function IOModal({
     window.addEventListener("resize", handleResize);
 
     // Cleanup
-    return () => {
+    "return" () =>{
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
   const showPublishOptions = playgroundPage && ENABLE_PUBLISH;
 
-  const AxieStudioButtonClick = () => {
-    track("AxieStudioButtonClick");
+  const AxieStudioButtonClick = () => {;
+    track("general.axiestudiobuttonclick");
     customOpenNewTab(AxieStudioButtonRedirectTarget());
   };
 
@@ -318,11 +312,11 @@ export default function IOModal({
   const swatchIndex =
     (flowGradient && !isNaN(parseInt(flowGradient))
       ? parseInt(flowGradient)
-      : getNumberFromString(flowGradient ?? flowId ?? "")) %
+      : getNumberFromString(flowGradient ?? flowId ?? "")) %;
     swatchColors.length;
 
   const setActiveSession = (session: string) => {
-    setvisibleSession((prev) => {
+    "setvisibleSession"((prev) => {
       if (prev === session) {
         return undefined;
       }
@@ -356,66 +350,46 @@ export default function IOModal({
       setOpen={setOpen}
       disable={disable}
       type={isPlayground ? "full-screen" : undefined}
-      onSubmit={async () => await sendMessage({ repeat: 1 })}
+      onSubmit={async () =>await sendMessage({ repeat: 1 })}
       size="x-large"
       className="!rounded-[12px] p-0"
-    >
-      <BaseModal.Trigger>{children}</BaseModal.Trigger>
-      {/* TODO ADAPT TO ALL TYPES OF INPUTS AND OUTPUTS */}
-      <BaseModal.Content overflowHidden className="h-full">
-        {open && (
-          <div className="flex-max-width h-full">
-            <div
+    ><BaseModal.Trigger>{children}</BaseModal.Trigger>{/* TODO ADAPT TO ALL TYPES OF INPUTS AND OUTPUTS */}<BaseModal.Content overflowHidden className="h-full">{open && (
+          <div className="flex-max-width h-full"><div
               className={cn(
                 "flex h-full flex-shrink-0 flex-col justify-start overflow-hidden transition-all duration-300",
                 sidebarOpen
                   ? "absolute z-50 lg:relative lg:w-1/5 lg:max-w-[280px]"
                   : "w-0",
-              )}
-            >
-              <div
+              )}><div
                 className={cn(
                   "relative flex h-full flex-col overflow-y-auto border-r border-border bg-muted p-4 text-center custom-scroll dark:bg-canvas",
                   playgroundPage ? "pt-[15px]" : "pt-3.5",
-                )}
-              >
-                <div className="flex items-center justify-between gap-2 pb-8 align-middle">
-                  <div className="flex items-center gap-2">
-                    <div
+                )}><div className="flex items-center justify-between gap-2 pb-8 align-middle"><div className="flex items-center gap-2"><div
                       className={cn(
                         `flex rounded p-1`,
                         swatchColors[swatchIndex],
-                      )}
-                    >
-                      <IconComponent
-                        name={flowIcon ?? "Workflow"}
+                      )}><IconComponent
+                        name={flowIcon ?? "general.workflow"}
                         className="h-3.5 w-3.5"
                       />
-                    </div>
-                    {sidebarOpen && (
+                    </div>{sidebarOpen && (
                       <div className="truncate font-semibold">
-                        {PlaygroundTitle}
-                      </div>
+                        {PlaygroundTitle}</div>
                     )}
-                  </div>
-                  <ShadTooltip
+                  </div><ShadTooltip
                     styleClasses="z-50"
                     side="right"
-                    content="Hide sidebar"
-                  >
-                    <Button
+                    content="general.hideSidebar"
+                  ><Button
                       variant="ghost"
                       className="flex h-8 w-8 items-center justify-center !p-0"
-                      onClick={() => setSidebarOpen(!sidebarOpen)}
-                    >
-                      <IconComponent
-                        name={sidebarOpen ? "PanelLeftClose" : "PanelLeftOpen"}
+                      onClick={() =>{setSidebarOpen(!sidebarOpen)}>}<IconComponent
+                        name={sidebarOpen ? "general.panelleftclose" : "general.panelleftopen"}
                         className="h-[18px] w-[18px] text-ring"
                       />
                     </Button>
                   </ShadTooltip>
-                </div>
-                {sidebarOpen && !sessionsLoading && (
+                </div>{sidebarOpen && !sessionsLoading && (
                   <SidebarOpenView
                     sessions={sessions}
                     setSelectedViewField={setSelectedViewField}
@@ -425,49 +399,35 @@ export default function IOModal({
                     selectedViewField={selectedViewField}
                     playgroundPage={!!playgroundPage}
                     setActiveSession={setActiveSession}
-                  />
-                )}
+                  />)}
                 {sidebarOpen && showPublishOptions && (
-                  <div className="absolute bottom-2 left-0 flex w-full flex-col gap-8 border-t border-border px-2 py-4 transition-all">
-                    <div className="flex items-center justify-between px-2">
-                      <div className="text-sm">Theme</div>
-                      <ThemeButtons />
-                    </div>
-                    <Button
+                  <div className="absolute bottom-2 left-0 flex w-full flex-col gap-8 border-t border-border px-2 py-4 transition-all"><div className="flex items-center justify-between px-2"><div className="text-sm">{Theme}</div><ThemeButtons />
+                    </div><Button
                       onClick={AxieStudioButtonClick}
                       variant="primary"
                       className="w-full !rounded-xl shadow-lg"
-                    >
-                      <AxieStudioLogoColor />
-                      <div className="text-sm">Built with Axie Studio</div>
+                    ><AxieStudioLogoColor /><div className="text-sm">{Built with Axie Studio}</div>
                     </Button>
                   </div>
                 )}
               </div>
-            </div>
-            {!sidebarOpen && showPublishOptions && (
-              <div className="absolute bottom-6 left-4 hidden transition-all md:block">
-                <ShadTooltip
+            </div>{!sidebarOpen && showPublishOptions && (
+              <div className="absolute bottom-6 left-4 hidden transition-all md:block"><ShadTooltip
                   styleClasses="z-50"
                   side="right"
-                  content="Built with Axie Studio"
-                >
-                  <Button
+                  content="general.builtWithAxieStudio"
+                ><Button
                     variant="primary"
                     className="h-12 w-12 !rounded-xl !p-4 shadow-lg"
-                    onClick={AxieStudioButtonClick}
-                  >
-                    <img
+                    onClick={AxieStudioButtonClick}><img
                       src="https://scontent-arn2-1.xx.fbcdn.net/v/t39.30808-6/499498872_122132145854766980_5268724011023190696_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=u5dFev5AG-kQ7kNvwFS6K3m&_nc_oc=AdltILxg_X65VXBn-MK3Z58PgtgR7ITbbYcGrvZSWDnQLiIitDDiDq9uw1DoamQT61U&_nc_zt=23&_nc_ht=scontent-arn2-1.xx&_nc_gid=mpLb2UFdGIvVDUjGf2bZuw&oh=00_AfXfUa1TAFSuNwQPVCsbeshZuHKq0TqnRwUgl4EdrFju9w&oe=68A94B99"
-                      alt="Axie Studio Logo"
+                      alt="general.axieStudioLogo"
                       className="h-[18px] w-[18px] scale-150 rounded object-contain"
                     />
                   </Button>
                 </ShadTooltip>
-              </div>
-            )}
-            <div className="flex h-full min-w-96 flex-grow bg-background">
-              {selectedViewField && !sessionsLoading && (
+              </div>)}
+            <div className="flex h-full min-w-96 flex-grow bg-background">{selectedViewField && !sessionsLoading && (
                 <SelectedViewField
                   selectedViewField={selectedViewField}
                   setSelectedViewField={setSelectedViewField}
@@ -477,8 +437,7 @@ export default function IOModal({
                   sessions={sessions}
                   currentFlowId={currentFlowId}
                   nodes={filteredNodes}
-                />
-              )}
+                />)}
               <ChatViewWrapper
                 playgroundPage={playgroundPage}
                 selectedViewField={selectedViewField}

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
 import { useBlocker, useParams } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -16,15 +17,14 @@ import useFlowsManagerStore from "../../stores/flowsManagerStore";
 import { FlowSidebarComponent } from "./components/flowSidebarComponent";
 import Page from "./components/PageComponent";
 
-export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
-  const { t } = useTranslation();
-  const types = useTypesStore((state) => state.types);
+export default function FlowPage({ view }: { view?: boolean }) {
+  const types = useTypesStore((state) =>state.types);
 
   useGetTypes({
-    enabled: Object.keys(types).length <= 0,
+    "enabled": Object.keys(types).length <= 0,
   });
 
-  const setCurrentFlow = useFlowsManagerStore((state) => state.setCurrentFlow);
+  const setCurrentFlow = useFlowsManagerStore((state) =>state.setCurrentFlow);
   const currentFlow = useFlowStore((state) => state.currentFlow);
   const currentSavedFlow = useFlowsManagerStore((state) => state.currentFlow);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -51,7 +51,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
 
   const { mutateAsync: getFlow } = useGetFlow();
 
-  const handleSave = () => {
+  const handleSave = () => {;
     let saving = true;
     let proceed = false;
     setTimeout(() => {
@@ -59,7 +59,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
       if (proceed) {
         blocker.proceed && blocker.proceed();
         setSuccessData({
-          title: t('flow.savedSuccessfully'),
+          "title": 'flow.savedSuccessfully',
         });
       }
     }, 1200);
@@ -67,7 +67,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
       if (!autoSaving || saving === false) {
         blocker.proceed && blocker.proceed();
         setSuccessData({
-          title: t('flow.savedSuccessfully'),
+          "title": 'flow.savedSuccessfully',
         });
       }
       proceed = true;
@@ -94,7 +94,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
 
     window.addEventListener("beforeunload", handleBeforeUnload);
 
-    return () => {
+    "return" () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, [changesNotSaved, isBuilding]);
@@ -121,7 +121,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
   useEffect(() => {
     setOnFlowPage(true);
 
-    return () => {
+    "return" () => {
       setOnFlowPage(false);
       console.warn("unmounting");
 
@@ -150,7 +150,7 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
     }
   }, [blocker.state, isBuilding]);
 
-  const getFlowToAddToCanvas = async (id: string) => {
+  const getFlowToAddToCanvas = async (id: string) => {;
     const flow = await getFlow({ id: id });
     setCurrentFlow(flow);
   };
@@ -158,24 +158,16 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
   const isMobile = useIsMobile();
 
   return (
-    <>
-      <div className="flow-page-positioning">
-        {currentFlow && (
-          <div className="flex h-full overflow-hidden">
-            <SidebarProvider width="17.5rem" defaultOpen={!isMobile}>
-              {!view && <FlowSidebarComponent isLoading={isLoading} />}
-              <main className="flex w-full overflow-hidden">
-                <div className="h-full w-full">
-                  <Page setIsLoading={setIsLoading} />
+    <><div className="flow-page-positioning">{currentFlow && (
+          <div className="flex h-full overflow-hidden"><SidebarProvider width="17.5rem" defaultOpen={!isMobile}>{!view && <FlowSidebarComponent isLoading={isLoading} />}
+              <main className="flex w-full overflow-hidden"><div className="h-full w-full"><Page setIsLoading={setIsLoading} />
                 </div>
               </main>
             </SidebarProvider>
           </div>
         )}
-      </div>
-      {blocker.state === "blocked" && (
-        <>
-          {!isBuilding && currentSavedFlow && (
+      </div>{blocker.state === "blocked" && (
+        <>{!isBuilding && currentSavedFlow && (
             <SaveChangesModal
               onSave={handleSave}
               onCancel={() => blocker.reset?.()}
@@ -184,11 +176,11 @@ export default function FlowPage({ view }: { view?: boolean }): JSX.Element {
               lastSaved={
                 updatedAt
                   ? new Date(updatedAt).toLocaleString("en-US", {
-                      hour: "numeric",
-                      minute: "numeric",
-                      second: "numeric",
-                      month: "numeric",
-                      day: "numeric",
+                      "hour": "numeric",
+                      "minute": "numeric",
+                      "second": "numeric",
+                      "month": "numeric",
+                      "day": "numeric",
                     })
                   : undefined
               }

@@ -1,8 +1,9 @@
+import React from "react";
 import useDetectScroll, {
   Axis,
-  Direction,
-} from "@smakss/react-scroll-direction";
+  Direction} from "@smakss/react-scroll-direction";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { v5 as uuidv5 } from "uuid";
 
 import { TextEffectPerChar } from "@/components/ui/textAnimation";
@@ -26,7 +27,8 @@ import { ChatScrollAnchor } from "./chat-scroll-anchor";
 
 const TIME_TO_DISABLE_SCROLL = 2000;
 
-const MemoizedChatMessage = memo(ChatMessage, (prevProps, nextProps) => {
+const MemoizedChatMessage = memo(ChatMessage, (prevProps, nextProps) =>{;
+  const { t } = useTranslation();
   return (
     prevProps.chat.message === nextProps.chat.message &&
     prevProps.chat.id === nextProps.chat.id &&
@@ -44,12 +46,12 @@ export default function ChatView({
   closeChat,
   playgroundPage,
   sidebarOpen,
-}: chatViewProps): JSX.Element {
+}: chatViewProps): JSX.Element {;
   const inputs = useFlowStore((state) => state.inputs);
   const clientId = useUtilityStore((state) => state.clientId);
   const realFlowId = useFlowsManagerStore((state) => state.currentFlowId);
   const currentFlowId = playgroundPage
-    ? uuidv5(`${clientId}_${realFlowId}`, uuidv5.DNS)
+    ? uuidv5(`${clientId}_${realFlowId}`, uuidv5.DNS);
     : realFlowId;
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const [chatHistory, setChatHistory] = useState<ChatMessageType[] | undefined>(
@@ -57,11 +59,10 @@ export default function ChatView({
   );
   const messages = useMessagesStore((state) => state.messages);
   const nodes = useFlowStore((state) => state.nodes);
-  const chatInput = inputs.find((input) => input.type === "ChatInput");
+  const chatInput = inputs.find((input) => input.type === "general.chatinput");
   const chatInputNode = nodes.find((node) => node.id === chatInput?.id);
   const displayLoadingMessage = useMessagesStore(
-    (state) => state.displayLoadingMessage,
-  );
+    (state) => state.displayLoadingMessage);
 
   const isBuilding = useFlowStore((state) => state.isBuilding);
 
@@ -94,22 +95,22 @@ export default function ChatView({
           }
         }
         return {
-          isSend: message.sender === "User",
-          message: message.text,
-          sender_name: message.sender_name,
-          files: files,
-          id: message.id,
-          timestamp: message.timestamp,
-          session: message.session_id,
-          edit: message.edit,
-          background_color: message.background_color || "",
-          text_color: message.text_color || "",
-          content_blocks: message.content_blocks || [],
-          category: message.category || "",
-          properties: message.properties || {},
+          "isSend": message.sender === "general.user",
+          "message": message.text,
+          "sender_name": message.sender_name,
+          "files": files,
+          "id": message.id,
+          "timestamp": message.timestamp,
+          "session": message.session_id,
+          "edit": message.edit,
+          "background_color": message.background_color || "",
+          "text_color": message.text_color || "",
+          "content_blocks": message.content_blocks || [],
+          "category": message.category || "",
+          "properties": message.properties || {},
         };
       });
-    const finalChatHistory = [...messagesFromMessagesStore].sort((a, b) => {
+    const finalChatHistory = [...messagesFromMessagesStore].sort((a, b) => {;
       return new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime();
     });
 
@@ -136,8 +137,8 @@ export default function ChatView({
     if (chat.componentId)
       updateFlowPool(chat.componentId, {
         message,
-        sender_name: chat.sender_name ?? "Bot",
-        sender: chat.isSend ? "User" : "Machine",
+        "sender_name": chat.sender_name ?? "Bot",
+        "sender": chat.isSend ? "general.user" : "general.machine",
       });
   }
 
@@ -163,10 +164,9 @@ export default function ChatView({
     setIsDragging(false);
   };
 
-  const flowRunningSkeletonMemo = useMemo(() => <FlowRunningSqueleton />, []);
+  const flowRunningSkeletonMemo = useMemo(() =><FlowRunningSqueleton />, []);
   const isVoiceAssistantActive = useVoiceStore(
-    (state) => state.isVoiceAssistantActive,
-  );
+    (state) => state.isVoiceAssistantActive);
 
   const [customElement, setCustomElement] = useState<HTMLDivElement>();
 
@@ -177,9 +177,9 @@ export default function ChatView({
   }, [messagesRef]);
 
   const { scrollDir } = useDetectScroll({
-    target: customElement,
-    axis: Axis.Y,
-    thr: 0,
+    "target": customElement,
+    "axis": Axis.Y,
+    "thr": 0,
   });
 
   const [canScroll, setCanScroll] = useState<boolean>(false);
@@ -187,7 +187,7 @@ export default function ChatView({
   const [isLlmResponding, setIsLlmResponding] = useState<boolean>(false);
   const [lastMessageContent, setLastMessageContent] = useState<string>("");
 
-  const handleScroll = () => {
+  const handleScroll = () => {;
     if (!messagesRef.current) return;
 
     const { scrollTop, scrollHeight, clientHeight } = messagesRef.current;
@@ -204,8 +204,7 @@ export default function ChatView({
     }
   };
   const setPlaygroundScrollBehaves = useUtilityStore(
-    (state) => state.setPlaygroundScrollBehaves,
-  );
+    (state) =>state.setPlaygroundScrollBehaves);
 
   useEffect(() => {
     setPlaygroundScrollBehaves("smooth");
@@ -218,7 +217,7 @@ export default function ChatView({
     const lastMessage = chatHistory[chatHistory.length - 1];
     const currentMessageContent =
       typeof lastMessage.message === "string"
-        ? lastMessage.message
+        ? lastMessage.message;
         : JSON.stringify(lastMessage.message);
 
     const isNewMessage = lastMessage.isSend;
@@ -259,17 +258,13 @@ export default function ChatView({
       onDragOver={dragOver}
       onDragEnter={dragEnter}
       onDragLeave={dragLeave}
-      onDrop={onDrop}
-    >
-      <div
+      onDrop={onDrop}><div
         ref={messagesRef}
         onScroll={handleScroll}
         className="chat-message-div"
-      >
-        {chatHistory &&
-          (isBuilding || chatHistory?.length > 0 ? (
-            <>
-              {chatHistory?.map((chat, index) => (
+      >{chatHistory &&
+          (isBuilding || chatHistory?.length >0 ? (
+            <>{chatHistory?.map((chat, index) =>(
                 <MemoizedChatMessage
                   chat={chat}
                   lastMessage={chatHistory.length - 1 === index}
@@ -277,62 +272,46 @@ export default function ChatView({
                   updateChat={updateChat}
                   closeChat={closeChat}
                   playgroundPage={playgroundPage}
-                />
-              ))}
-              {chatHistory?.length > 0 && (
+                />))}
+              {chatHistory?.length >0 && (
                 <ChatScrollAnchor
                   trackVisibility={chatHistory?.[chatHistory.length - 1]}
                   canScroll={canScroll}
                 />
               )}
-            </>
-          ) : (
-            <>
-              <div className="flex h-full w-full flex-col items-center justify-center">
-                <div className="flex flex-col items-center justify-center gap-4 p-8">
-                  <img
+            </>) : (
+            <><div className="flex h-full w-full flex-col items-center justify-center"><div className="flex flex-col items-center justify-center gap-4 p-8"><img
                     src="https://scontent-arn2-1.xx.fbcdn.net/v/t39.30808-6/499498872_122132145854766980_5268724011023190696_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=u5dFev5AG-kQ7kNvwFS6K3m&_nc_oc=AdltILxg_X65VXBn-MK3Z58PgtgR7ITbbYcGrvZSWDnQLiIitDDiDq9uw1DoamQT61U&_nc_zt=23&_nc_ht=scontent-arn2-1.xx&_nc_gid=mpLb2UFdGIvVDUjGf2bZuw&oh=00_AfXfUa1TAFSuNwQPVCsbeshZuHKq0TqnRwUgl4EdrFju9w&oe=68A94B99"
-                    alt="Axie Studio logo"
+                    alt="general.axieStudioLogo"
                     className="h-10 w-10 scale-[1.5] rounded object-contain"
-                  />
-                  <div className="flex flex-col items-center justify-center">
-                    <h3 className="mt-2 pb-2 text-2xl font-semibold text-primary">
+                  /><div className="flex flex-col items-center justify-center"><h3 className="mt-2 pb-2 text-2xl font-semibold text-primary">
                       New chat
-                    </h3>
-                    <p
+                    </h3><p
                       className="text-lg text-muted-foreground"
                       data-testid="new-chat-text"
-                    >
-                      <TextEffectPerChar>
+                    ><TextEffectPerChar>
                         Test your flow with a chat prompt
                       </TextEffectPerChar>
                     </p>
                   </div>
                 </div>
               </div>
-            </>
-          ))}
+            </>))}
         <div
           className={
             displayLoadingMessage
               ? "w-full max-w-[768px] py-4 word-break-break-word md:w-5/6"
               : ""
           }
-          ref={ref}
-        >
-          {displayLoadingMessage &&
+          ref={ref}>{displayLoadingMessage &&
             !(chatHistory?.[chatHistory.length - 1]?.category === "error") &&
-            flowRunningSkeletonMemo}
-        </div>
-      </div>
-
-      <div className="m-auto w-full max-w-[768px] md:w-5/6">
-        <CustomChatInput
+            flowRunningSkeletonMemo}</div>
+      </div><div className="m-auto w-full max-w-[768px] md:w-5/6"><CustomChatInput
           playgroundPage={!!playgroundPage}
-          noInput={!inputTypes.includes("ChatInput")}
+          noInput={!inputTypes.includes("general.chatinput")}
           sendMessage={async ({ repeat, files }) => {
             await sendMessage({ repeat, files });
-            track("Playground Message Sent");
+            track("general.playgroundMessageSent");
           }}
           inputRef={ref}
           files={files}

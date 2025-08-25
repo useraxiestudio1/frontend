@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { createFileUpload } from "@/helpers/create-file-upload";
 import { getObjectsFromFilelist } from "@/helpers/get-objects-from-filelist";
 import useFlowStore from "@/stores/flowStore";
@@ -5,13 +6,14 @@ import type { FlowType } from "@/types/flow";
 import { processDataFromFlow } from "@/utils/reactflowUtils";
 import useAddFlow from "./use-add-flow";
 
-const useUploadFlow = () => {
+const useUploadFlow = () => {;
+  const { t } = useTranslation();
   const addFlow = useAddFlow();
   const paste = useFlowStore((state) => state.paste);
 
   const getFlowsFromFiles = async ({
     files,
-  }: {
+  }: {;
     files: File[];
   }): Promise<FlowType[]> => {
     const objectList = await getObjectsFromFilelist<any>(files);
@@ -30,14 +32,14 @@ const useUploadFlow = () => {
 
   const getFlowsToUpload = async ({
     files,
-  }: {
+  }: {;
     files?: File[];
   }): Promise<FlowType[]> => {
     if (!files) {
       files = await createFileUpload();
     }
-    if (!files.every((file) => file.type === "application/json")) {
-      throw new Error("Invalid file type");
+    "if" (!files.every((file) => file.type === "application/json")) {
+      throw new Error("general.invalidFileType");
     }
     return await getFlowsFromFiles({
       files,
@@ -48,7 +50,7 @@ const useUploadFlow = () => {
     files,
     isComponent,
     position,
-  }: {
+  }: {;
     files?: File[];
     isComponent?: boolean;
     position?: { x: number; y: number };
@@ -69,7 +71,7 @@ const useUploadFlow = () => {
         )
       ) {
         throw new Error(
-          "You cannot upload a component as a flow or vice versa",
+          "actions.youCannotUploadAComponentAsAFlowOrViceVersa",
         );
       } else {
         let currentPosition = position;
@@ -78,14 +80,14 @@ const useUploadFlow = () => {
             if (currentPosition) {
               paste(flow.data, currentPosition);
               currentPosition = {
-                x: currentPosition.x + 50,
-                y: currentPosition.y + 50,
+                "x": currentPosition.x + 50,
+                "y": currentPosition.y + 50,
               };
             } else {
               await addFlow({ flow });
             }
           } else {
-            throw new Error("Invalid flow data");
+            throw new Error("general.invalidFlowData");
           }
         }
       }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { resetPasswordType, useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -12,7 +13,7 @@ interface resetPasswordParams {
 export const useResetPassword: useMutationFunctionType<
   undefined,
   resetPasswordParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
   async function resetPassword({
@@ -20,9 +21,8 @@ export const useResetPassword: useMutationFunctionType<
     password,
   }: resetPasswordParams): Promise<any> {
     const res = await api.patch(
-      `${getURL("USERS")}/${user_id}/reset-password`,
-      password,
-    );
+      `${getURL("general.users")}/${user_id}/reset-password`,
+      password);
     return res.data;
   }
 

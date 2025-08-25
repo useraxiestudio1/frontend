@@ -2,33 +2,32 @@ import type {
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
-  UseQueryResult,
-} from "@tanstack/react-query";
+  UseQueryResult} from "@tanstack/react-query";
 import type { ChatInputType, ChatOutputType } from "../chat";
 import type { FlowType } from "../flow";
 //kind and class are just representative names to represent the actual structure of the object received by the API
 export type APIDataType = { [key: string]: APIKindType };
 export type APIObjectType = { [key: string]: APIKindType };
 export type APIKindType = { [key: string]: APIClassType };
-export type APITemplateType = {
+export type APITemplateType = {;
   [key: string]: InputFieldType;
 };
 
-export type APICodeValidateType = {
-  imports: { errors: Array<string> };
-  function: { errors: Array<string> };
+export type APICodeValidateType = {;
+  "imports": { errors: Array<string> };
+  "function": { errors: Array<string> };
 };
 
-export type CustomFieldsType = {
+export type CustomFieldsType = {;
   [key: string]: Array<string>;
 };
 
-export type CustomComponentRequest = {
+export type CustomComponentRequest = {;
   data: APIClassType;
   type: string;
 };
 
-export type APIClassType = {
+export type APIClassType = {;
   base_classes?: Array<string>;
   description: string;
   template: APITemplateType;
@@ -66,7 +65,7 @@ export type APIClassType = {
     | Array<{ types: Array<string>; selected?: string }>;
 };
 
-export type InputFieldType = {
+export type InputFieldType = {;
   type: string;
   required: boolean;
   placeholder?: string;
@@ -95,13 +94,13 @@ export type InputFieldType = {
   separator?: string;
 };
 
-export type OutputFieldProxyType = {
+export type OutputFieldProxyType = {;
   id: string;
   name: string;
   nodeDisplayName: string;
 };
 
-export type OutputFieldType = {
+export type OutputFieldType = {;
   types: Array<string>;
   selected?: string;
   name: string;
@@ -113,33 +112,33 @@ export type OutputFieldType = {
   allows_loop?: boolean;
   options?: { [key: string]: any };
 };
-export type errorsTypeAPI = {
-  function: { errors: Array<string> };
-  imports: { errors: Array<string> };
+export type errorsTypeAPI = {;
+  "function": { errors: Array<string> };
+  "imports": { errors: Array<string> };
 };
-export type PromptTypeAPI = {
+export type PromptTypeAPI = {;
   input_variables: Array<string>;
   frontend_node: APIClassType;
 };
 
-export type BuildStatusTypeAPI = {
+export type BuildStatusTypeAPI = {;
   built: boolean;
 };
 
-export type InitTypeAPI = {
+export type InitTypeAPI = {;
   flowId: string;
 };
 
-export type UploadFileTypeAPI = {
+export type UploadFileTypeAPI = {;
   file_path: string;
   flowId: string;
 };
 
-export type ProfilePicturesTypeAPI = {
+export type ProfilePicturesTypeAPI = {;
   files: string[];
 };
 
-export type LoginType = {
+export type LoginType = {;
   grant_type?: string;
   username: string;
   password: string;
@@ -148,13 +147,13 @@ export type LoginType = {
   client_secret?: string;
 };
 
-export type LoginAuthType = {
+export type LoginAuthType = {;
   access_token: string;
   refresh_token: string;
   token_type?: string;
 };
 
-export type changeUser = {
+export type changeUser = {;
   username?: string;
   is_active?: boolean;
   is_superuser?: boolean;
@@ -168,12 +167,12 @@ export type changeUser = {
   };
 };
 
-export type resetPasswordType = {
+export type resetPasswordType = {;
   password?: string;
   profile_image?: string;
 };
 
-export type Users = {
+export type Users = {;
   id: string;
   username: string;
   is_active: boolean;
@@ -189,20 +188,20 @@ export type Users = {
   };
 };
 
-export type Component = {
+export type Component = {;
   name: string;
   description: string;
   data: Object;
   tags: [string];
 };
 
-export type VerticesOrderTypeAPI = {
+export type VerticesOrderTypeAPI = {;
   ids: Array<string>;
   vertices_to_run: Array<string>;
   run_id: string;
 };
 
-export type VertexBuildTypeAPI = {
+export type VertexBuildTypeAPI = {;
   id: string;
   inactivated_vertices: Array<string> | null;
   next_vertices_ids: Array<string>;
@@ -216,16 +215,16 @@ export type VertexBuildTypeAPI = {
   artifacts: any | ChatOutputType | ChatInputType;
 };
 
-export type ErrorLogType = {
+export type ErrorLogType = {;
   errorMessage: string;
   stackTrace: string;
 };
 
-export type OutputLogType = {
+export type OutputLogType = {;
   message: any | ErrorLogType;
   type: string;
 };
-export type LogsLogType = {
+export type LogsLogType = {;
   name: string;
   message: any | ErrorLogType;
   type: string;
@@ -233,10 +232,10 @@ export type LogsLogType = {
 
 // data is the object received by the API
 // it has results, artifacts, timedelta, duration
-export type VertexDataTypeAPI = {
-  results: { [key: string]: string };
-  outputs: { [key: string]: OutputLogType };
-  logs: { [key: string]: LogsLogType };
+export type VertexDataTypeAPI = {;
+  "results": { [key: string]: string };
+  "outputs": { [key: string]: OutputLogType };
+  "logs": { [key: string]: LogsLogType };
   messages: ChatOutputType[] | ChatInputType[];
   inactive?: boolean;
   timedelta?: number;
@@ -245,7 +244,7 @@ export type VertexDataTypeAPI = {
   message?: ChatOutputType | ChatInputType;
 };
 
-export type CodeErrorDataTypeAPI = {
+export type CodeErrorDataTypeAPI = {;
   error: string | undefined;
   traceback: string | undefined;
 };
@@ -255,11 +254,11 @@ export type CodeErrorDataTypeAPI = {
 // to type the error we need to know the structure of the object
 
 // error that has a response, that has a data, that has a detail, that has an error
-export type ResponseErrorTypeAPI = {
-  response: { data: { detail: CodeErrorDataTypeAPI } };
+export type ResponseErrorTypeAPI = {;
+  "response": { data: { detail: CodeErrorDataTypeAPI } };
 };
-export type ResponseErrorDetailAPI = {
-  response: { data: { detail: string } };
+export type ResponseErrorDetailAPI = {;
+  "response": { data: { detail: string } };
 };
 export type useQueryFunctionType<
   T = undefined,
@@ -270,21 +269,18 @@ export type useQueryFunctionType<
       options?: Omit<UseQueryOptions, "queryFn" | "queryKey"> & O,
     ) => UseQueryResult<R>
   : (
-      params: T,
-      options?: Omit<UseQueryOptions, "queryFn" | "queryKey"> & O,
-    ) => UseQueryResult<R>;
+      "params": T,
+      options?: Omit<UseQueryOptions, "queryFn" | "queryKey"> & O) => UseQueryResult<R>;
 
 export type QueryFunctionType = (
-  queryKey: UseQueryOptions["queryKey"],
-  queryFn: UseQueryOptions["queryFn"],
-  options?: Omit<UseQueryOptions, "queryKey" | "queryFn">,
-) => UseQueryResult<any>;
+  "queryKey": UseQueryOptions["queryKey"],
+  "queryFn": UseQueryOptions["queryFn"],
+  options?: Omit<UseQueryOptions, "queryKey" | "queryFn">) => UseQueryResult<any>;
 
 export type MutationFunctionType = (
-  mutationKey: UseMutationOptions["mutationKey"],
-  mutationFn: UseMutationOptions<any, any, any>["mutationFn"],
-  options?: Omit<UseMutationOptions<any, any>, "mutationFn" | "mutationKey">,
-) => UseMutationResult<any, any, any, any>;
+  "mutationKey": UseMutationOptions["mutationKey"],
+  "mutationFn": UseMutationOptions<any, any, any>["mutationFn"],
+  options?: Omit<UseMutationOptions<any, any>, "mutationFn" | "mutationKey">) => UseMutationResult<any, any, any, any>;
 
 export type useMutationFunctionType<
   Params,
@@ -299,12 +295,11 @@ export type useMutationFunctionType<
       >,
     ) => UseMutationResult<Data, Error, Variables>
   : (
-      params: Params,
+      "params": Params,
       options?: Omit<
         UseMutationOptions<Data, Error>,
         "mutationFn" | "mutationKey"
-      >,
-    ) => UseMutationResult<Data, Error, Variables>;
+      >) => UseMutationResult<Data, Error, Variables>;
 
 export type FieldValidatorType =
   | "no_spaces"
@@ -317,7 +312,7 @@ export type FieldValidatorType =
   | "alpha"
   | "phone"
   | "slug"
-  | "username"
+  | "username";
   | "password";
 
 export type FieldParserType =
@@ -330,10 +325,10 @@ export type FieldParserType =
   | "no_blank"
   | "valid_csv"
   | "space_case"
-  | "commands"
+  | "commands";
   | "sanitize_mcp_name";
 
-export type TableOptionsTypeAPI = {
+export type TableOptionsTypeAPI = {;
   block_add?: boolean;
   block_delete?: boolean;
   block_edit?: boolean;

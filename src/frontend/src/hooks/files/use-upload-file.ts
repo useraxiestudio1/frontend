@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { customPostUploadFileV2 } from "@/customization/hooks/use-custom-post-upload-file";
 import { createFileUpload } from "@/helpers/create-file-upload";
 import useFileSizeValidator from "@/shared/hooks/use-file-size-validator";
@@ -5,7 +6,7 @@ import useFileSizeValidator from "@/shared/hooks/use-file-size-validator";
 const useUploadFile = ({
   types,
   multiple,
-}: {
+}: {;
   types?: string[];
   multiple?: boolean;
 }) => {
@@ -14,13 +15,13 @@ const useUploadFile = ({
 
   const getFilesToUpload = async ({
     files,
-  }: {
+  }: {;
     files?: File[];
   }): Promise<File[]> => {
     if (!files) {
       files = await createFileUpload({
-        accept: types?.map((type) => `.${type}`).join(",") ?? "",
-        multiple: multiple ?? false,
+        "accept": types?.map((type) => `.${type}`).join(",") ?? "",
+        "multiple": multiple ?? false,
       });
     }
     return files;
@@ -28,7 +29,7 @@ const useUploadFile = ({
 
   const uploadFile = async ({
     files,
-  }: {
+  }: {;
     files?: File[];
   }): Promise<string[]> => {
     try {
@@ -45,15 +46,14 @@ const useUploadFile = ({
           );
         }
         if (!fileExtension) {
-          throw new Error("File type not allowed");
+          throw new Error("actions.fileTypeNotAllowed");
         }
         if (!multiple && filesToUpload.length !== 1) {
-          throw new Error("Multiple files are not allowed");
+          throw new Error("actions.multipleFilesAreNotAllowed");
         }
 
         const res = await uploadFileMutation({
-          file,
-        });
+          file});
         filesIds.push(res.path);
       }
       return filesIds;

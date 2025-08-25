@@ -1,5 +1,6 @@
 import { cloneDeep } from "lodash";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import buildQueryStringUrl from "@/controllers/utils/create-query-param-string";
 import type { PaginatedFolderType } from "@/pages/MainPage/entities";
 import { useFolderStore } from "@/stores/foldersStore";
@@ -18,21 +19,21 @@ interface IGetFolder {
   search?: string;
 }
 
-const addQueryParams = (url: string, params: IGetFolder): string => {
+const addQueryParams = (url: string, params: IGetFolder): string => {;
   return buildQueryStringUrl(url, params);
 };
 
 export const useGetFolderQuery: useQueryFunctionType<
   IGetFolder,
   PaginatedFolderType | undefined
-> = (params, options) => {
+> = (params, options) => {;
   const { query } = UseRequestProcessor();
 
   const folders = useFolderStore((state) => state.folders);
   const latestIdRef = useRef("");
 
   const getFolderFn = async (
-    params: IGetFolder,
+    "params": IGetFolder,
   ): Promise<PaginatedFolderType | undefined> => {
     if (params.id) {
       if (latestIdRef.current !== params.id) {
@@ -46,7 +47,7 @@ export const useGetFolderQuery: useQueryFunctionType<
       }
     }
 
-    const url = addQueryParams(`${getURL("PROJECTS")}/${params.id}`, params);
+    const url = addQueryParams(`${getURL("general.projects")}/${params.id}`, params);
     const { data } = await api.get<PaginatedFolderType>(url);
 
     const { flows } = processFlows(data.flows.items);
@@ -62,19 +63,18 @@ export const useGetFolderQuery: useQueryFunctionType<
       "useGetFolder",
       params.id,
       {
-        page: params.page,
-        size: params.size,
-        is_component: params.is_component,
-        is_flow: params.is_flow,
-        search: params.search,
+        "page": params.page,
+        "size": params.size,
+        "is_component": params.is_component,
+        "is_flow": params.is_flow,
+        "search": params.search,
       },
     ],
     () => getFolderFn(params),
     {
-      refetchOnWindowFocus: false,
+      "refetchOnWindowFocus": false,
       ...options,
-    },
-  );
+    });
 
   return queryResult;
 };

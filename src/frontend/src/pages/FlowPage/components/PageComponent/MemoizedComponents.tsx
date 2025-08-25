@@ -1,25 +1,24 @@
+import React from "react";
 import { Background, Panel } from "@xyflow/react";
-import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import CanvasControls, {
-  CustomControlButton,
-} from "@/components/core/canvasControlsComponent";
+  CustomControlButton} from "@/components/core/canvasControlsComponent";
 import LogCanvasControls from "@/components/core/logCanvasControlsComponent";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { cn } from "@/utils/utils";
 
-export const MemoizedBackground = memo(() => (
-  <Background size={2} gap={20} className="" />
-));
+export const MemoizedBackground = memo(() =>(;
+  <Background size={2} gap={20} className="" />));
 
 interface MemoizedCanvasControlsProps {
   setIsAddingNote: (value: boolean) => void;
-  position: { x: number; y: number };
+  "position": { x: number; y: number };
   shadowBoxWidth: number;
   shadowBoxHeight: number;
 }
 
-export const MemoizedLogCanvasControls = memo(() => <LogCanvasControls />);
+export const MemoizedLogCanvasControls = memo(() =><LogCanvasControls />);
 
 export const MemoizedCanvasControls = memo(
   ({
@@ -27,12 +26,12 @@ export const MemoizedCanvasControls = memo(
     position,
     shadowBoxWidth,
     shadowBoxHeight,
-  }: MemoizedCanvasControlsProps) => (
-    <CanvasControls>
-      <CustomControlButton
+  }: MemoizedCanvasControlsProps) =>(
+    <CanvasControls><CustomControlButton
         iconName="sticky-note"
-        tooltipText="Add Note"
-        onClick={() => {
+        tooltipText="general.addNote"
+        onClick={() => {;
+  const { t } = useTranslation();
           setIsAddingNote(true);
           const shadowBox = document.getElementById("shadow-box");
           if (shadowBox) {
@@ -43,8 +42,7 @@ export const MemoizedCanvasControls = memo(
         }}
         testId="add_note"
       />
-    </CanvasControls>
-  ),
+    </CanvasControls>),
 );
 
 export const MemoizedSidebarTrigger = memo(() => (
@@ -55,9 +53,7 @@ export const MemoizedSidebarTrigger = memo(() => (
     )}
     position="top-left"
   >
-    <SidebarTrigger className="h-fit w-fit px-3 py-1.5">
-      <ForwardedIconComponent name="PanelRightClose" className="h-4 w-4" />
-      <span className="text-foreground">Components</span>
+    <SidebarTrigger className="h-fit w-fit px-3 py-1.5"><ForwardedIconComponent name="general.panelrightclose" className="h-4 w-4" /><span className="text-foreground">{Components}</span>
     </SidebarTrigger>
-  </Panel>
+  </Panel>;
 ));

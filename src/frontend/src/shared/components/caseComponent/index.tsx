@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 type BooleanLike = boolean | string | number | null | undefined;
 
@@ -8,7 +9,8 @@ type Props = {
 };
 
 export const Case = memo(({ condition, children }: Props) => {
-  const conditionResult =
+
+  const conditionResult =;
     typeof condition === "function" ? condition() : condition;
 
   return conditionResult ? children : null;

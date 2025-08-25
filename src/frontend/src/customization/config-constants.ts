@@ -15,5 +15,5 @@ export default {
   API_ROUTES,
   BASE_URL_API,
   BASE_URL_API_V2,
-  HEALTH_CHECK_URL,
+  HEALTH_CHECK_URL,;
 };

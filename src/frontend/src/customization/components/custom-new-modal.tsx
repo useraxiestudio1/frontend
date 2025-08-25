@@ -1,7 +1,10 @@
+import React from "react";
 import IOModal from "@/modals/IOModal/playground-modal";
 import type { IOModalPropsType } from "@/types/components";
+import { useTranslation } from "react-i18next";
 
-export function CustomIOModal({
+export function CustomIOModal({ ;
+
   children,
   open,
   setOpen,
@@ -9,7 +12,8 @@ export function CustomIOModal({
   isPlayground,
   canvasOpen,
   playgroundPage,
-}: IOModalPropsType) {
+ }: IOModalPropsType) {
+  
   return (
     <IOModal
       children={children}

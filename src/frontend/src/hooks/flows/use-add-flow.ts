@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { cloneDeep } from "lodash";
 import { useParams } from "react-router-dom";
 import { UUID_PARSING_ERROR } from "@/constants/constants";
@@ -14,16 +15,16 @@ import {
   extractFieldsFromComponenents,
   processDataFromFlow,
   processFlows,
-  updateGroupRecursion,
-} from "@/utils/reactflowUtils";
+  updateGroupRecursion} from "@/utils/reactflowUtils";
 import useDeleteFlow from "./use-delete-flow";
 
-const FLOW_CREATION_ERROR = "Flow creation error";
+const FLOW_CREATION_ERROR = "status.flowCreationError";
 const FOLDER_NOT_FOUND_ERROR = "Folder not found. Redirecting to flows...";
 const FLOW_CREATION_ERROR_MESSAGE =
   "An unexpected error occurred, please try again";
 const REDIRECT_DELAY = 3000;
-const useAddFlow = () => {
+const useAddFlow = () => {;
+  const { t } = useTranslation();
   const flows = useFlowsManagerStore((state) => state.flows);
   const setFlows = useFlowsManagerStore((state) => state.setFlows);
   const { deleteFlow } = useDeleteFlow();
@@ -33,15 +34,13 @@ const useAddFlow = () => {
   const myCollectionId = useFolderStore((state) => state.myCollectionId);
 
   const unavailableFields = useGlobalVariablesStore(
-    (state) => state.unavailableFields,
-  );
+    (state) => state.unavailableFields);
   const globalVariablesEntries = useGlobalVariablesStore(
-    (state) => state.globalVariablesEntries,
-  );
+    (state) => state.globalVariablesEntries);
 
   const { mutate: postAddFlow } = usePostAddFlow();
 
-  const addFlow = async (params?: {
+  const addFlow = async (params?: {;
     flow?: FlowType;
     override?: boolean;
     new_blank?: boolean;
@@ -49,7 +48,7 @@ const useAddFlow = () => {
     return new Promise(async (resolve, reject) => {
       const flow = cloneDeep(params?.flow) ?? undefined;
       const flowData = flow
-        ? await processDataFromFlow(flow)
+        ? await processDataFromFlow(flow);
         : { nodes: [], edges: [], viewport: { zoom: 1, x: 0, y: 0 } };
       flowData?.nodes.forEach((node) => {
         updateGroupRecursion(
@@ -69,15 +68,14 @@ const useAddFlow = () => {
 
       const folder_id = folderId ?? myCollectionId ?? "";
       const flowsToCheckNames = flows?.filter(
-        (f) => f.folder_id === myCollectionId,
-      );
+        (f) => f.folder_id === myCollectionId);
       const newFlow = createNewFlow(flowData!, folder_id, flow);
       const newName = addVersionToDuplicates(newFlow, flowsToCheckNames ?? []);
       newFlow.name = newName;
       newFlow.folder_id = folder_id;
 
       postAddFlow(newFlow, {
-        onSuccess: (createdFlow) => {
+        "onSuccess": (createdFlow) => {
           // Add the new flow to the list of flows.
           const { data, flows: myFlows } = processFlows([
             createdFlow,
@@ -85,8 +83,8 @@ const useAddFlow = () => {
           ]);
           setFlows(myFlows);
           useTypesStore.setState((state) => ({
-            data: { ...state.data, ["saved_components"]: data },
-            ComponentFields: extractFieldsFromComponenents({
+            "data": { ...state.data, ["saved_components"]: data },
+            "ComponentFields": extractFieldsFromComponenents({
               ...state.data,
               ["saved_components"]: data,
             }),
@@ -94,10 +92,10 @@ const useAddFlow = () => {
 
           resolve(createdFlow.id);
         },
-        onError: (error) => {
+        "onError": (error) => {
           if (error?.response?.data?.detail[0]?.type === UUID_PARSING_ERROR) {
             setNoticeData({
-              title: FOLDER_NOT_FOUND_ERROR,
+              "title": FOLDER_NOT_FOUND_ERROR,
             });
             setTimeout(() => {
               window.location.href = `/flows`;
@@ -108,13 +106,13 @@ const useAddFlow = () => {
 
           if (error.response?.data?.detail) {
             useAlertStore.getState().setErrorData({
-              title: FLOW_CREATION_ERROR,
-              list: [error.response?.data?.detail],
+              "title": FLOW_CREATION_ERROR,
+              "list": [error.response?.data?.detail],
             });
           } else {
             useAlertStore.getState().setErrorData({
-              title: FLOW_CREATION_ERROR,
-              list: [error.message ?? FLOW_CREATION_ERROR_MESSAGE],
+              "title": FLOW_CREATION_ERROR,
+              "list": [error.message ?? FLOW_CREATION_ERROR_MESSAGE],
             });
           }
           reject(error); // Re-throw the error so the caller can handle it if needed},

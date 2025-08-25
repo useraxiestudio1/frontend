@@ -1,24 +1,26 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { JsonEditor as VanillaJsonEditor } from "vanilla-jsoneditor";
 import useAlertStore from "@/stores/alertStore";
 import IconComponent from "../../components/common/genericIconComponent";
 import JsonEditor from "../../components/core/jsonEditor";
 import BaseModal from "../baseModal";
 
-export default function DictAreaModal({
-  children,
+export default function DictAreaModal({ children,
   onChange,
   value,
   disabled = false,
-}: {
+ }: {;
   children: JSX.Element;
-  onChange?: (value: Object) => void;
+  onChange?: (value: Object) {
+  const { t } = useTranslation(); =>void;
   value: Object;
   disabled?: boolean;
 }): JSX.Element {
   const [open, setOpen] = useState(false);
 
-  const setErrorData = useAlertStore((state) => state.setErrorData);
+  const setErrorData = useAlertStore((state) =>state.setErrorData);
   ("");
   const jsonEditorRef = useRef<VanillaJsonEditor | null>(null);
 
@@ -30,11 +32,11 @@ export default function DictAreaModal({
 
   const handleSubmit = () => {
     if (onChange) {
-      try {
+      try {;
         const componentValue = jsonEditorRef.current?.get() ?? { json: {} };
         const jsonValue =
           "json" in componentValue
-            ? JSON.parse(JSON.stringify(componentValue.json))
+            ? JSON.parse(JSON.stringify(componentValue.json));
             : JSON.parse(componentValue.text!);
 
         onChange(jsonValue);
@@ -42,14 +44,14 @@ export default function DictAreaModal({
       } catch (error) {
         console.error("Error getting JSON:", error);
         setErrorData({
-          title: "Error getting dictionary",
-          list: ["Check your dictionary format"],
+          "title": "status.errorGettingDictionary",
+          "list": ["general.checkYourDictionaryFormat"],
         });
       }
     }
   };
 
-  const handleChangeType = (type: "array" | "object") => {
+  const handleChangeType = (type: "array" | "object") => {;
     jsonEditorRef?.current?.set(typeChanged(type));
   };
 
@@ -66,15 +68,13 @@ export default function DictAreaModal({
     return { json: {} };
   };
 
-  const IteractiveReader = () => {
+  const IteractiveReader = () =>{
     return (
-      <span>
-        Customize your dictionary, adding or editing key-value pairs as needed.
-        Supports adding new{" "}
-        <span
+      <span>Customize your dictionary, adding or editing key-value pairs as needed.
+        Supports adding new{" "}<span
           onClick={() => handleChangeType("object")}
           className="cursor-pointer underline"
-        >
+        >;
           objects &#123; &#125;
         </span>{" "}
         or{" "}
@@ -84,27 +84,19 @@ export default function DictAreaModal({
         >
           arrays [].
         </span>
-      </span>
-    );
+      </span>);
   };
 
   const renderHeader = () => (
-    <BaseModal.Header description={onChange ? IteractiveReader() : null}>
-      <span className="pr-2">
-        {onChange ? "Edit Dictionary" : "View Dictionary"}
-      </span>
-      <IconComponent
-        name="BookMarked"
+    <BaseModal.Header description={onChange ? IteractiveReader() : null}><span className="pr-2">{onChange ? "actions.editDictionary" : "ui.viewDictionary"}</span><IconComponent
+        name="general.bookmarked"
         className="h-6 w-6 pl-1 text-primary"
         aria-hidden="true"
-      />
-    </BaseModal.Header>
-  );
+      />;
+    </BaseModal.Header>);
 
   const renderContent = () => (
-    <BaseModal.Content overflowHidden>
-      <div className="flex h-[500px] w-full flex-col transition-all">
-        <JsonEditor
+    <BaseModal.Content overflowHidden><div className="flex h-[500px] w-full flex-col transition-all"><JsonEditor
           data={{ json: value }}
           jsonRef={jsonEditorRef}
           readOnly={!onChange}
@@ -112,9 +104,8 @@ export default function DictAreaModal({
           width="100%"
           className="h-full w-full overflow-auto"
         />
-      </div>
-    </BaseModal.Content>
-  );
+      </div>;
+    </BaseModal.Content>);
 
   return (
     <BaseModal
@@ -123,14 +114,9 @@ export default function DictAreaModal({
       disable={disabled}
       setOpen={setOpen}
       className="h-auto min-h-[500px] overflow-visible"
-      onSubmit={onChange ? handleSubmit : undefined}
-    >
-      <BaseModal.Trigger className="h-full" asChild>
-        {children}
-      </BaseModal.Trigger>
-      {renderHeader()}
+      onSubmit={onChange ? handleSubmit : undefined}><BaseModal.Trigger className="h-full" asChild>{children}</BaseModal.Trigger>{renderHeader()}
       {renderContent()}
-      <BaseModal.Footer submit={onChange ? { label: "Save" } : undefined} />
+      <BaseModal.Footer submit={onChange ? { label: "actions.save" } : undefined} />
     </BaseModal>
   );
 }

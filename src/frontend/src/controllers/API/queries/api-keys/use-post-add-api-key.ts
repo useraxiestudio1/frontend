@@ -11,13 +11,12 @@ interface IPostAddApiKey {
 export const usePostAddApiKey: useMutationFunctionType<
   undefined,
   IPostAddApiKey
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
   const postAddApiKeyFn = async (payload: IPostAddApiKey): Promise<any> => {
     const res = await api.post<any>(`${getURL("API_KEY")}/store`, {
-      api_key: payload.key,
-    });
+      "api_key": payload.key});
     return res.data;
   };
 

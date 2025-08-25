@@ -1,4 +1,6 @@
+import React from "react";
 import { cn } from "@/utils/utils";
+import { useTranslation } from "react-i18next";
 
 interface BorderBeamProps {
   className?: string;
@@ -20,7 +22,8 @@ export const BorderBeam = ({
   colorFrom = "#ffaa40",
   colorTo = "#9c40ff",
   delay = 0,
-}: BorderBeamProps) => {
+}: BorderBeamProps) =>{;
+  const { t } = useTranslation();
   return (
     <div
       style={

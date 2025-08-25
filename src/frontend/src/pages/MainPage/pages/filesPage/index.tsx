@@ -1,9 +1,11 @@
+import React from "react";
 import type {
   ColDef,
   NewValueParams,
   SelectionChangedEvent,
 } from "ag-grid-community";
 import type { AgGridReact } from "ag-grid-react";
+import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
@@ -28,10 +30,11 @@ import { cn } from "@/utils/utils";
 import { sortByDate } from "../../utils/sort-flows";
 import DragWrapComponent from "./components/dragWrapComponent";
 
-export const FilesPage = () => {
+export const FilesPage = () =>{
+  const { t } = useTranslation();
   const tableRef = useRef<AgGridReact<any>>(null);
   const { data: files } = useGetFilesV2();
-  const setErrorData = useAlertStore((state) => state.setErrorData);
+  const setErrorData = useAlertStore((state) =>state.setErrorData);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
 
   const [selectedFiles, setSelectedFiles] = useState<any[]>([]);
@@ -41,13 +44,13 @@ export const FilesPage = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Shift") {
+      if (e.key === t("general.shift")) {
         setIsShiftPressed(true);
       }
     };
 
     const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.key === "Shift") {
+      if (e.key === t("general.shift")) {
         setIsShiftPressed(false);
       }
     };
@@ -106,8 +109,8 @@ export const FilesPage = () => {
       });
     } catch (error: any) {
       setErrorData({
-        title: "Error uploading file",
-        list: [error.message || "An error occurred while uploading the file"],
+        title: t("status.errorUploadingFile"),
+        list: [error.message || t("status.anErrorOccurredWhileUploadingTheFile")],
       });
     }
   };
@@ -123,7 +126,7 @@ export const FilesPage = () => {
 
   const colDefs: ColDef[] = [
     {
-      headerName: "Name",
+      headerName: t("forms.name"),
       field: "name",
       flex: 2,
       headerCheckboxSelection: true,
@@ -135,16 +138,13 @@ export const FilesPage = () => {
       cellRenderer: (params) => {
         const type = params.data.path.split(".")[1]?.toLowerCase();
         return (
-          <div className="flex items-center gap-4 font-medium">
-            {params.data.progress !== undefined &&
+          <div className="flex items-center gap-4 font-medium">{params.data.progress !== undefined &&
             params.data.progress !== -1 ? (
               <div className="flex h-6 items-center justify-center text-xs font-semibold text-muted-foreground">
                 {Math.round(params.data.progress * 100)}%
-              </div>
-            ) : (
-              <div className="file-icon pointer-events-none relative">
-                <ForwardedIconComponent
-                  name={FILE_ICONS[type]?.icon ?? "File"}
+              </div>) : (
+              <div className="file-icon pointer-events-none relative"><ForwardedIconComponent
+                  name={FILE_ICONS[type]?.icon ?? t("general.file")}
                   className={cn(
                     "-mx-[3px] h-6 w-6 shrink-0",
                     params.data.progress !== undefined
@@ -152,22 +152,17 @@ export const FilesPage = () => {
                       : (FILE_ICONS[type]?.color ?? undefined),
                   )}
                 />
-              </div>
-            )}
+              </div>)}
             <div
               className={cn(
                 "flex items-center gap-2 text-sm font-medium",
                 params.data.progress !== undefined &&
                   params.data.progress === -1 &&
                   "pointer-events-none text-placeholder-foreground",
-              )}
-            >
-              {params.value}.{type}
-            </div>
-            {params.data.progress !== undefined &&
+              )}>{params.value}.{type}
+            </div>{params.data.progress !== undefined &&
             params.data.progress === -1 ? (
-              <span className="text-xs text-primary">
-                Upload failed,{" "}
+              <span className="text-xs text-primary">Upload failed,{" "}
                 <span
                   className="cursor-pointer text-accent-pink-foreground underline"
                   onClick={(e) => {
@@ -179,16 +174,14 @@ export const FilesPage = () => {
                 >
                   try again?
                 </span>
-              </span>
-            ) : (
+              </span>) : (
               <></>
             )}
-          </div>
-        );
+          </div>);
       }, //This column will be twice as wide as the others
     }, //This column will be twice as wide as the others
     {
-      headerName: "Type",
+      headerName: t("general.type"),
       field: "path",
       flex: 1,
       filter: "agTextColumnFilter",
@@ -200,7 +193,7 @@ export const FilesPage = () => {
         "text-muted-foreground cursor-text select-text group-[.no-select-cells]:cursor-default group-[.no-select-cells]:select-none",
     },
     {
-      headerName: "Size",
+      headerName: t("general.size"),
       field: "size",
       flex: 1,
       valueFormatter: (params) => {
@@ -211,7 +204,7 @@ export const FilesPage = () => {
         "text-muted-foreground cursor-text select-text group-[.no-select-cells]:cursor-default group-[.no-select-cells]:select-none",
     },
     {
-      headerName: "Modified",
+      headerName: t("general.modified"),
       field: "updated_at",
       valueFormatter: (params) => {
         return params.data.progress
@@ -231,19 +224,14 @@ export const FilesPage = () => {
       cellClass: "cursor-default",
       cellRenderer: (params) => {
         return (
-          <div className="flex h-full cursor-default items-center justify-center">
-            {!params.data.progress && (
+          <div className="flex h-full cursor-default items-center justify-center">{!params.data.progress && (
               <FilesContextMenuComponent
                 file={params.data}
-                handleRename={handleOpenRename}
-              >
-                <Button variant="ghost" size="iconMd">
-                  <ForwardedIconComponent name="EllipsisVertical" />
+                handleRename={handleOpenRename ? "ChevronDown" : "ChevronRight"}><Button variant="ghost" size="iconMd"><ForwardedIconComponent name=t("general.ellipsisvertical") />
                 </Button>
               </FilesContextMenuComponent>
             )}
-          </div>
-        );
+          </div>);
       },
     },
   ];
@@ -279,9 +267,9 @@ export const FilesPage = () => {
         },
         onError: (error) => {
           setErrorData({
-            title: "Error deleting files",
+            title: t("status.errorDeletingFiles"),
             list: [
-              error.message || "An error occurred while deleting the files",
+              error.message || t("status.anErrorOccurredWhileDeletingTheFiles"),
             ],
           });
         },
@@ -291,26 +279,22 @@ export const FilesPage = () => {
 
   const UploadButtonComponent = useMemo(() => {
     return (
-      <ShadTooltip content="Upload File" side="bottom">
-        <Button
+      <ShadTooltip content=t("general.uploadFile") side="bottom"><Button
           className="!px-3 md:!px-4 md:!pl-3.5"
-          onClick={async () => {
+          onClick={async () =>{
             await handleUpload();
           }}
           id="upload-file-btn"
           data-testid="upload-file-btn"
-        >
-          <ForwardedIconComponent
-            name="Plus"
+        ><ForwardedIconComponent
+            name=t("general.plus")
             aria-hidden="true"
             className="h-4 w-4"
-          />
-          <span className="hidden whitespace-nowrap font-semibold md:inline">
+          /><span className="hidden whitespace-nowrap font-semibold md:inline">
             Upload
           </span>
         </Button>
-      </ShadTooltip>
-    );
+      </ShadTooltip>);
   }, [uploadFile]);
 
   const [quickFilterText, setQuickFilterText] = useState("");
@@ -319,19 +303,11 @@ export const FilesPage = () => {
     <div
       className="flex h-full w-full flex-col overflow-y-auto"
       data-testid="cards-wrapper"
-    >
-      <div className="flex h-full w-full flex-col xl:container">
-        <div className="flex flex-1 flex-col justify-start px-5 pt-10">
-          <div className="flex h-full flex-col justify-start">
-            <div
+    ><div className="flex h-full w-full flex-col xl:container"><div className="flex flex-1 flex-col justify-start px-5 pt-10"><div className="flex h-full flex-col justify-start"><div
               className="flex items-center pb-8 text-xl font-semibold"
               data-testid="mainpage_title"
-            >
-              <div className="h-7 w-10 transition-all group-data-[open=true]/sidebar-wrapper:md:w-0 lg:hidden">
-                <div className="relative left-0 opacity-100 transition-all group-data-[open=true]/sidebar-wrapper:md:opacity-0">
-                  <SidebarTrigger>
-                    <ForwardedIconComponent
-                      name="PanelLeftOpen"
+            ><div className="h-7 w-10 transition-all group-data-[open=true]/sidebar-wrapper:md:w-0 lg:hidden"><div className="relative left-0 opacity-100 transition-all group-data-[open=true]/sidebar-wrapper:md:opacity-0"><SidebarTrigger><ForwardedIconComponent
+                      name=t("general.panelleftopen")
                       aria-hidden="true"
                       className=""
                     />
@@ -339,12 +315,9 @@ export const FilesPage = () => {
                 </div>
               </div>
               My Files
-            </div>
-            {files && files.length !== 0 ? (
-              <div className="flex justify-between">
-                <div className="flex w-full xl:w-5/12">
-                  <Input
-                    icon="Search"
+            </div>{files && files.length !== 0 ? (
+              <div className="flex justify-between"><div className="flex w-full xl:w-5/12"><Input
+                    icon=t("ui.search")
                     data-testid="search-store-input"
                     type="text"
                     placeholder={`Search files...`}
@@ -354,25 +327,16 @@ export const FilesPage = () => {
                       setQuickFilterText(event.target.value);
                     }}
                   />
-                </div>
-                <div className="flex items-center gap-2">
-                  {UploadButtonComponent}
+                </div><div className="flex items-center gap-2">{UploadButtonComponent}
                   {/* <ImportButtonComponent /> */}
                 </div>
-              </div>
-            ) : (
-              <></>
-            )}
+              </div>) : (
+              <></>)}
 
-            <div className="flex h-full flex-col py-4">
-              {!files || !Array.isArray(files) ? (
-                <div className="flex h-full w-full items-center justify-center">
-                  <Loading />
-                </div>
-              ) : files.length > 0 ? (
-                <DragWrapComponent onFileDrop={onFileDrop}>
-                  <div className="relative h-full">
-                    <TableComponent
+            <div className="flex h-full flex-col py-4">{!files || !Array.isArray(files) ? (
+                <div className="flex h-full w-full items-center justify-center"><Loading />
+                </div>) : files.length > 0 ? (
+                <DragWrapComponent onFileDrop={onFileDrop}><div className="relative h-full"><TableComponent
                       rowHeight={45}
                       headerHeight={45}
                       cellSelection={false}
@@ -390,7 +354,7 @@ export const FilesPage = () => {
                       rowSelection="multiple"
                       onSelectionChanged={handleSelectionChanged}
                       columnDefs={colDefs}
-                      rowData={files.sort((a, b) => {
+                      rowData={files.sort((a, b) =>{
                         return sortByDate(
                           a.updated_at ?? a.created_at,
                           b.updated_at ?? b.created_at,
@@ -410,50 +374,36 @@ export const FilesPage = () => {
                         ensureDomOrder: true,
                         colResizeDefault: "shift",
                       }}
-                    />
-
-                    <div
+                    /><div
                       className={cn(
                         "pointer-events-none absolute top-1.5 z-50 flex h-8 w-full transition-opacity",
-                        selectedFiles.length > 0 ? "opacity-100" : "opacity-0",
-                      )}
-                    >
-                      <div
+                        selectedFiles.length >0 ? "opacity-100" : "opacity-0",
+                      )}><div
                         className={cn(
                           "ml-12 flex h-full flex-1 items-center justify-between bg-background",
-                          selectedFiles.length > 0
+                          selectedFiles.length >0
                             ? "pointer-events-auto"
                             : "pointer-events-none",
-                        )}
-                      >
-                        <span className="text-xs text-muted-foreground">
+                        )}><span className="text-xs text-muted-foreground">
                           {quantitySelected} selected
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <Button
+                        </span><div className="flex items-center gap-2"><Button
                             variant="outline"
                             size="iconMd"
                             onClick={handleDownload}
                             loading={isDownloading}
                             data-testid="bulk-download-btn"
-                          >
-                            <ForwardedIconComponent name="Download" />
-                          </Button>
-
-                          <DeleteConfirmationModal
+                          ><ForwardedIconComponent name=t("actions.download") />
+                          </Button><DeleteConfirmationModal
                             onConfirm={handleDelete}
                             description={
-                              "file" + (quantitySelected > 1 ? "s" : "")
-                            }
-                          >
-                            <Button
+                              "file" + (quantitySelected >1 ? "s" : "")
+                            }><Button
                               variant="destructive"
                               size="iconMd"
                               className="px-2.5 !text-mmd"
                               loading={isDeleting}
                               data-testid="bulk-delete-btn"
-                            >
-                              <ForwardedIconComponent name="Trash2" />
+                            ><ForwardedIconComponent name="Trash2" />
                               Delete
                             </Button>
                           </DeleteConfirmationModal>
@@ -461,21 +411,14 @@ export const FilesPage = () => {
                       </div>
                     </div>
                   </div>
-                </DragWrapComponent>
-              ) : (
+                </DragWrapComponent>) : (
                 <CardsWrapComponent
                   onFileDrop={onFileDrop}
-                  dragMessage="Drop files to upload"
-                >
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-8 pb-8">
-                    <div className="flex flex-col items-center gap-2">
-                      <h3 className="text-2xl font-semibold">No files</h3>
-                      <p className="text-lg text-secondary-foreground">
+                  dragMessage=t("general.dropFilesToUpload")
+                ><div className="flex h-full w-full flex-col items-center justify-center gap-8 pb-8"><div className="flex flex-col items-center gap-2"><h3 className="text-2xl font-semibold">{No files}</h3><p className="text-lg text-secondary-foreground">
                         Upload files or import from your preferred cloud.
                       </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {UploadButtonComponent}
+                    </div><div className="flex items-center gap-2">{UploadButtonComponent}
                       {/* <ImportButtonComponent /> */}
                     </div>
                   </div>

@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import type { ReactFlowJsonObject } from "@xyflow/react";
 import type { AxiosRequestConfig } from "axios";
 import type { useMutationFunctionType } from "@/types/api";
@@ -23,38 +25,37 @@ export const usePostRetrieveVertexOrder: useMutationFunctionType<
   undefined,
   retrieveGetVerticesOrder,
   retrieveGetVerticesOrderResponse
-> = (options) => {
+>= (options) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
 
   const postRetrieveVertexOrder = async ({
     flowId,
-    data: flow,
+    "data": flow,
     startNodeId,
     stopNodeId,
-  }: retrieveGetVerticesOrder): Promise<retrieveGetVerticesOrderResponse> => {
+  }: retrieveGetVerticesOrder): Promise<retrieveGetVerticesOrderResponse>=> {
     // nodeId is optional and is a query parameter
-    // if nodeId is not provided, the API will return all vertices
+    // if nodeId is not provided, the API will return all vertices;
     const config: AxiosRequestConfig<any> = {};
     if (stopNodeId) {
       config["params"] = { stop_component_id: decodeURIComponent(stopNodeId) };
     } else if (startNodeId) {
       config["params"] = {
-        start_component_id: decodeURIComponent(startNodeId),
+        "start_component_id": decodeURIComponent(startNodeId),
       };
     }
     const data = {
-      data: {},
-    };
+      "data": {}};
     if (flow && flow.nodes && flow.edges) {
       const { nodes, edges } = flow;
       data["data"]["nodes"] = nodes;
       data["data"]["edges"] = edges;
     }
     const response = await api.post(
-      `${getURL("BUILD")}/${flowId}/vertices`,
+      `${getURL("general.build")}/${flowId}/vertices`,
       data,
-      config,
-    );
+      config);
 
     return response.data;
   };
@@ -64,10 +65,9 @@ export const usePostRetrieveVertexOrder: useMutationFunctionType<
     postRetrieveVertexOrder,
     {
       ...options,
-      retry: 0,
-      retryDelay: 0,
-    },
-  );
+      "retry": 0,
+      "retryDelay": 0,
+    });
 
   return mutation;
 };

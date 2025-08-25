@@ -1,7 +1,9 @@
+import React from "react";
 import type { AllNodeType } from "@/types/flow";
 import "ag-grid-community/styles/ag-grid.css"; // Mandatory CSS required by the grid
 import "ag-grid-community/styles/ag-theme-balham.css"; // Optional Theme applied to the grid
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   CSVError,
   CSVNoDataError,
@@ -21,20 +23,21 @@ function CsvOutputComponent({
   csvNode: AllNodeType;
   flowPool: VertexBuildTypeAPI;
 }) {
+  const { t } = useTranslation();
   const csvNodeArtifacts = flowPool?.data?.artifacts?.repr;
   const jsonString = csvNodeArtifacts?.replace(/'/g, '"');
   let file = null;
   try {
     file = JSON?.parse(jsonString) || "";
   } catch (_e) {
-    console.error("Error parsing JSON");
+    console.error(t("status.errorParsingJson"));
   }
 
   if (!file) {
     return (
       <div className="align-center flex h-full w-full flex-col items-center justify-center gap-5">
         <div className="align-center flex w-full justify-center gap-2">
-          <ForwardedIconComponent name="Table" />
+          <ForwardedIconComponent name=t("general.table") />
           {CSVViewErrorTitle}
         </div>
         <div className="align-center flex w-full justify-center">
@@ -85,7 +88,7 @@ function CsvOutputComponent({
       {status === "nodata" && (
         <div className="align-center flex h-full w-full flex-col items-center justify-center gap-5">
           <div className="align-center flex w-full justify-center gap-2">
-            <ForwardedIconComponent name="Table" />
+            <ForwardedIconComponent name=t("general.table") />
             {CSVViewErrorTitle}
           </div>
           <div className="align-center flex w-full justify-center">
@@ -98,7 +101,7 @@ function CsvOutputComponent({
       {status === "error" && (
         <div className="align-center flex h-full w-full flex-col items-center justify-center gap-5">
           <div className="align-center flex w-full justify-center gap-2">
-            <ForwardedIconComponent name="Table" />
+            <ForwardedIconComponent name=t("general.table") />
             {CSVViewErrorTitle}
           </div>
           <div className="align-center flex w-full justify-center">
@@ -120,7 +123,7 @@ function CsvOutputComponent({
             columnDefs={colDefs}
             defaultColDef={defaultColDef}
             scrollbarWidth={8}
-            overlayNoRowsTemplate="No data available"
+            overlayNoRowsTemplate={t('csvOutput.noDataAvailable')}
           />
         </div>
       )}

@@ -1,4 +1,4 @@
-export type storeComponent = {
+export type storeComponent = {;
   id: string;
   is_component: boolean;
   tags?: { id: string; name: string }[];
@@ -13,14 +13,14 @@ export type storeComponent = {
   private?: boolean;
 };
 
-export type StoreComponentResponse = {
+export type StoreComponentResponse = {;
   count: number;
   authorized: boolean;
   results: storeComponent[];
 };
 
-export type shortcutsStoreType = {
-  updateUniqueShortcut: (name: string, combination: string) => void;
+export type shortcutsStoreType = {;
+  "updateUniqueShortcut": (name: string, combination: string) => void;
   outputInspection: string;
   play: string;
   flow: string;
@@ -48,13 +48,13 @@ export type shortcutsStoreType = {
   toggleSidebar: string;
   freezePath: string;
   toolMode: string;
-  shortcuts: Array<{
+  "shortcuts": Array<{
     name: string;
     display_name: string;
     shortcut: string;
   }>;
-  setShortcuts: (
-    newShortcuts: Array<{
+  "setShortcuts": (
+    "newShortcuts": Array<{
       name: string;
       display_name: string;
       shortcut: string;

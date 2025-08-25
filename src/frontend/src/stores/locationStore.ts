@@ -1,21 +1,22 @@
 import { create } from "zustand";
 import type { LocationStoreType } from "../types/zustand/location";
 
+import { useTranslation } from "react-i18next";
 export const useLocationStore = create<LocationStoreType>((set, get) => ({
-  routeHistory: [],
-  setRouteHistory: (location) => {
+  "routeHistory": [],
+  setRouteHistory: (location) => {;
     const routeHistoryArray = get().routeHistory;
     routeHistoryArray.push(location);
 
     if (routeHistoryArray?.length > 100) {
       routeHistoryArray.shift();
       set({
-        routeHistory: routeHistoryArray,
+        "routeHistory": routeHistoryArray,
       });
     }
 
     set({
-      routeHistory: routeHistoryArray,
+      "routeHistory": routeHistoryArray,
     });
   },
 }));

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { useQueryFunctionType } from "@/types/api";
 import type { MCPServerInfoType } from "@/types/mcp";
 import { api } from "../../api";
@@ -13,21 +14,21 @@ type getMCPServersResponse = Array<MCPServerInfoType>;
 export const useGetMCPServers: useQueryFunctionType<
   undefined,
   getMCPServersResponse
-> = (options) => {
+> = (options) => {;
+  const { t } = useTranslation();
   const { query, queryClient } = UseRequestProcessor();
 
   // First fetch: action_count=false (fast)
   const responseFn = async () => {
     try {
       const { data } = await api.get<getMCPServersResponse>(
-        `${getURL("MCP_SERVERS", undefined, true)}?action_count=false`,
-      );
+        `${getURL("MCP_SERVERS", undefined, true)}?action_count=false`);
       // Merge with cached data to preserve non-null mode/toolsCount
       const cachedData = queryClient.getQueryData(["useGetMCPServers"]) as
-        | getMCPServersResponse
+        | getMCPServersResponse;
         | undefined;
       if (cachedData && Array.isArray(cachedData)) {
-        const merged = data.map((server) => {
+        const merged = data.map((server) => {;
           const cached = cachedData.find((s) => s.name === server.name);
           return cached &&
             (cached.toolsCount !== null ||
@@ -35,9 +36,9 @@ export const useGetMCPServers: useQueryFunctionType<
               cached.error !== null)
             ? {
                 ...server,
-                toolsCount: cached.toolsCount,
-                mode: cached.mode,
-                error: cached.error,
+                "toolsCount": cached.toolsCount,
+                "mode": cached.mode,
+                "error": cached.error,
               }
             : server;
         });
@@ -54,8 +55,7 @@ export const useGetMCPServers: useQueryFunctionType<
   const fetchWithCounts = async () => {
     try {
       const { data } = await api.get<getMCPServersResponse>(
-        `${getURL("MCP_SERVERS", undefined, true)}?action_count=true`,
-      );
+        `${getURL("MCP_SERVERS", undefined, true)}?action_count=true`);
       return data;
     } catch (error) {
       console.error(error);
@@ -64,8 +64,7 @@ export const useGetMCPServers: useQueryFunctionType<
   };
 
   const queryResult = query(["useGetMCPServers"], responseFn, {
-    ...options,
-  });
+    ...options});
 
   useEffect(() => {
     if (queryResult.data && queryResult.data.length > 0) {

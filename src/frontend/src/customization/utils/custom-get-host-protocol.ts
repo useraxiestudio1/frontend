@@ -1,6 +1,5 @@
 export const customGetHostProtocol = () => {
   return {
-    host: window.location.host,
-    protocol: window.location.protocol,
-  };
+    "host": window.location.host,
+    "protocol": window.location.protocol};
 };

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { ReactFlowJsonObject } from "@xyflow/react";
 import { useFolderStore } from "@/stores/foldersStore";
@@ -22,23 +23,23 @@ interface IPostAddFlow {
 export const usePostAddFlow: useMutationFunctionType<
   undefined,
   IPostAddFlow
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
   const myCollectionId = useFolderStore((state) => state.myCollectionId);
 
   const postAddFlowFn = async (payload: IPostAddFlow): Promise<any> => {
-    const response = await api.post(`${getURL("FLOWS")}/`, {
-      name: payload.name,
-      data: payload.data,
-      description: payload.description,
-      is_component: payload.is_component,
-      folder_id: payload.folder_id || null,
-      icon: payload.icon || null,
-      gradient: payload.gradient || null,
-      endpoint_name: payload.endpoint_name || null,
-      tags: payload.tags || null,
-      mcp_enabled: payload.mcp_enabled || null,
-    });
+    const response = await api.post(`${getURL("general.flows")}/`, {
+      "name": payload.name,
+      "data": payload.data,
+      "description": payload.description,
+      "is_component": payload.is_component,
+      "folder_id": payload.folder_id || null,
+      "icon": payload.icon || null,
+      "gradient": payload.gradient || null,
+      "endpoint_name": payload.endpoint_name || null,
+      "tags": payload.tags || null,
+      "mcp_enabled": payload.mcp_enabled || null});
     return response.data;
   };
 
@@ -47,17 +48,17 @@ export const usePostAddFlow: useMutationFunctionType<
     postAddFlowFn,
     {
       ...options,
-      onSettled: (response) => {
+      "onSettled": (response) => {
         if (response) {
           queryClient.refetchQueries({
-            queryKey: [
+            "queryKey": [
               "useGetRefreshFlowsQuery",
               { get_all: true, header_flows: true },
             ],
           });
 
           queryClient.refetchQueries({
-            queryKey: ["useGetFolder", response.folder_id ?? myCollectionId],
+            "queryKey": ["useGetFolder", response.folder_id ?? myCollectionId],
           });
         }
       },

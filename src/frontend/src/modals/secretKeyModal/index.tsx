@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ENABLE_DATASTAX_AXIESTUDIO } from "@/customization/feature-flags";
 import { useGenerateToken } from "@/customization/hooks/use-custom-generate-token";
 import { COPIED_NOTICE_ALERT } from "../../constants/alerts_constants";
@@ -27,18 +29,17 @@ interface SecretKeyModalProps {
   modalProps?: ModalConfigProps;
 }
 
-export default function SecretKeyModal({
-  children,
+export default function SecretKeyModal({ children,
   data,
   onCloseModal,
   modalProps,
-}: ApiKeyType & { modalProps: SecretKeyModalProps }) {
+ }: ApiKeyType & { modalProps: SecretKeyModalProps }) {
   const [open, setOpen] = useState(false);
   const [apiKeyName, setApiKeyName] = useState(data?.apikeyname ?? "");
   const [apiKeyValue, setApiKeyValue] = useState("");
   const [renderKey, setRenderKey] = useState(false);
   const [textCopied, setTextCopied] = useState(true);
-  const setSuccessData = useAlertStore((state) => state.setSuccessData);
+  const setSuccessData = useAlertStore((state) =>state.setSuccessData);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const generateToken = useGenerateToken();
   const modalConfigProps = modalProps?.modalProps ?? modalProps;
@@ -63,7 +64,7 @@ export default function SecretKeyModal({
       inputRef?.current?.focus();
       inputRef?.current?.select();
       setSuccessData({
-        title: COPIED_NOTICE_ALERT,
+        "title": COPIED_NOTICE_ALERT,
       });
       setTextCopied(false);
 
@@ -91,7 +92,7 @@ export default function SecretKeyModal({
   }
 
   const handleDataStaxKey = async () => {
-    try {
+    try {;
       const { token } = await generateToken();
       setApiKeyValue(token);
       setRenderKey(true);
@@ -114,26 +115,19 @@ export default function SecretKeyModal({
       onSubmit={handleSubmitForm}
       size={modalProps?.size ?? "small-h-full"}
       open={open}
-      setOpen={setOpen}
-    >
-      <BaseModal.Trigger asChild>{children}</BaseModal.Trigger>
-      <BaseModal.Header
+      setOpen={setOpen}><BaseModal.Trigger asChild>{children}</BaseModal.Trigger><BaseModal.Header
         clampDescription={3}
         description={
           renderKey ? (
-            <>{modalConfigProps?.generatedKeyMessage}</>
-          ) : (
-            <>{modalConfigProps?.description}</>
-          )
+            <>{modalConfigProps?.generatedKeyMessage}</>) : (
+            <>{modalConfigProps?.description}</>)
         }
       >
         <HeaderRender
           title={modalConfigProps?.title}
           showIcon={modalConfigProps?.showIcon}
         />
-      </BaseModal.Header>
-      <BaseModal.Content>
-        {renderKey ? (
+      </BaseModal.Header><BaseModal.Content>{renderKey ? (
           <ContentRenderKey
             inputLabel={String(modalConfigProps?.inputLabel ?? "")}
             inputRef={inputRef}
@@ -141,10 +135,8 @@ export default function SecretKeyModal({
             handleCopyClick={handleCopyClick}
             textCopied={textCopied}
             renderKey={renderKey}
-          />
-        ) : ENABLE_DATASTAX_AXIESTUDIO ? (
-          <></>
-        ) : (
+          />) : ENABLE_DATASTAX_AXIESTUDIO ? (
+          <></>) : (
           <FormKeyRender
             modalProps={modalConfigProps}
             apiKeyName={apiKeyName}
@@ -152,10 +144,9 @@ export default function SecretKeyModal({
             setApiKeyName={setApiKeyName}
           />
         )}
-      </BaseModal.Content>
-      <BaseModal.Footer
+      </BaseModal.Content><BaseModal.Footer
         submit={{
-          label: renderKey ? "Done" : (modalConfigProps?.buttonText ?? ""),
+          "label": renderKey ? "actions.done" : (modalConfigProps?.buttonText ?? ""),
         }}
       />
     </BaseModal>

@@ -1,4 +1,4 @@
-export type GetCodesType = {
+export type GetCodesType = {;
   getCurlRunCode?: (GetCodeType) => string;
   getCurlWebhookCode?: (GetCodeType) => string;
   getJsApiCode?: (GetCodeType) => string;
@@ -7,7 +7,7 @@ export type GetCodesType = {
   getWidgetCode?: (GetCodeType) => string;
 };
 
-export type GetCodeType = {
+export type GetCodeType = {;
   flowId: string;
   flowName: string;
   isAuth: boolean;

@@ -1,7 +1,7 @@
 export const getMinOrMaxValue = (
-  valueAsNumber: number,
-  min: number,
-  max: number,
+  "valueAsNumber": number,
+  "min": number,
+  "max": number,
 ) => {
   if (valueAsNumber < min) {
     return min;

@@ -1,5 +1,7 @@
+import React from "react";
+import { useEffect } from "react";
 import { Panel } from "@xyflow/react";
-import { memo, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useHotkeys } from "react-hotkeys-hook";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { track } from "@/customization/utils/analytics";
@@ -11,7 +13,7 @@ import { classNames, cn, isThereModal } from "../../../utils/utils";
 import ForwardedIconComponent from "../../common/genericIconComponent";
 import FlowToolbarOptions from "./components/flow-toolbar-options";
 
-const FlowToolbar = memo(function FlowToolbar(): JSX.Element {
+const FlowToolbar = memo(function FlowToolbar(): JSX.Element {;
   const preventDefault = true;
   const [open, setOpen] = useState<boolean>(false);
   const [openCodeModal, setOpenCodeModal] = useState<boolean>(false);
@@ -43,19 +45,15 @@ const FlowToolbar = memo(function FlowToolbar(): JSX.Element {
 
   useEffect(() => {
     if (open) {
-      track("Playground Button Clicked");
+      track("general.playgroundButtonClicked");
     }
   }, [open]);
 
   return (
-    <>
-      <Panel className="!top-auto !m-2" position="top-right">
-        <div
+    <><Panel className="!top-auto !m-2" position="top-right"><div
           className={cn(
             "hover:shadow-round-btn-shadow flex h-11 items-center justify-center gap-7 rounded-md border bg-background px-1.5 shadow transition-all",
-          )}
-        >
-          <FlowToolbarOptions />
+          )}><FlowToolbarOptions />
         </div>
       </Panel>
     </>

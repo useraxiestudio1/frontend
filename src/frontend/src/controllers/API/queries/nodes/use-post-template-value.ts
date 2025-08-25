@@ -3,8 +3,7 @@ import useFlowStore from "@/stores/flowStore";
 import type {
   APIClassType,
   ResponseErrorDetailAPI,
-  useMutationFunctionType,
-} from "@/types/api";
+  useMutationFunctionType} from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -25,13 +24,13 @@ export const usePostTemplateValue: useMutationFunctionType<
   IPostTemplateValue,
   APIClassType,
   ResponseErrorDetailAPI
-> = ({ parameterId, nodeId, node }, options?) => {
+> = ({ parameterId, nodeId, node }, options?) => {;
   const { mutate } = UseRequestProcessor();
   const getNode = useFlowStore((state) => state.getNode);
 
   const postTemplateValueFn = async (
-    payload: IPostTemplateValue,
-  ): Promise<APIClassType | undefined> => {
+    "payload": IPostTemplateValue,
+  ): Promise<APIClassType | undefined> => {;
     const template = node.template;
 
     if (!template) return;
@@ -39,13 +38,12 @@ export const usePostTemplateValue: useMutationFunctionType<
     const response = await api.post<APIClassType>(
       getURL("CUSTOM_COMPONENT", { update: "update" }),
       {
-        code: template.code.value,
-        template: template,
-        field: parameterId,
-        field_value: payload.value,
-        tool_mode: payload.tool_mode,
-      },
-    );
+        "code": template.code.value,
+        "template": template,
+        "field": parameterId,
+        "field_value": payload.value,
+        "tool_mode": payload.tool_mode,
+      });
     const newTemplate = response.data;
     newTemplate.last_updated = lastUpdated;
     const newNode = getNode(nodeId)?.data?.node as APIClassType | undefined;
@@ -70,7 +68,7 @@ export const usePostTemplateValue: useMutationFunctionType<
     postTemplateValueFn,
     {
       ...options,
-      retry: 0,
+      "retry": 0,
     },
   );
 

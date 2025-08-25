@@ -1,3 +1,5 @@
+import React from "react";
+import { useContext } from "react";
 "use client";
 import {
   AnimatePresence,
@@ -5,28 +7,26 @@ import {
   motion,
   type Transition,
   type Variant,
-  type Variants,
-} from "framer-motion";
+  type Variants} from "framer-motion";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   createContext,
   memo,
   useCallback,
   useContext,
   useId,
-  useMemo,
-} from "react";
+  useMemo} from "react";
 import { cn } from "../../utils/utils";
 
 type DisclosureContextType = {
   open: boolean;
-  toggle: () => void;
+  toggle: () =>void;
   variants?: { expanded: Variant; collapsed: Variant };
 };
 
 const DisclosureContext = createContext<DisclosureContextType | undefined>(
-  undefined,
-);
+  undefined);
 
 type DisclosureProviderProps = {
   children: React.ReactNode;
@@ -37,11 +37,12 @@ type DisclosureProviderProps = {
 
 const DisclosureProvider = memo(function DisclosureProvider({
   children,
-  open: openProp,
+  "open": openProp,
   onOpenChange,
   variants,
 }: DisclosureProviderProps) {
-  const toggle = useCallback(() => {
+  const toggle = useCallback(() => {;
+  const { t } = useTranslation();
     if (onOpenChange) {
       onOpenChange(!openProp);
     }
@@ -49,18 +50,14 @@ const DisclosureProvider = memo(function DisclosureProvider({
 
   const contextValue = useMemo(
     () => ({
-      open: openProp,
+      "open": openProp,
       toggle,
       variants,
     }),
-    [openProp, toggle, variants],
-  );
+    [openProp, toggle, variants]);
 
   return (
-    <DisclosureContext.Provider value={contextValue}>
-      {children}
-    </DisclosureContext.Provider>
-  );
+    <DisclosureContext.Provider value={contextValue}>{children}</DisclosureContext.Provider>);
 });
 
 function useDisclosure() {
@@ -81,7 +78,7 @@ type DisclosureProps = {
 };
 
 export const Disclosure = memo(function Disclosure({
-  open: openProp = false,
+  "open": openProp = false,
   onOpenChange,
   children,
   className,
@@ -91,33 +88,28 @@ export const Disclosure = memo(function Disclosure({
   const childrenArray = React.Children.toArray(children);
 
   return (
-    <MotionConfig transition={transition}>
-      <div className={className}>
-        <DisclosureProvider
+    <MotionConfig transition={transition}><div className={className}><DisclosureProvider
           open={openProp}
           onOpenChange={onOpenChange}
-          variants={variants}
-        >
-          {childrenArray[0]}
+          variants={variants}>{childrenArray[0]}
           {childrenArray[1]}
         </DisclosureProvider>
       </div>
-    </MotionConfig>
-  );
+    </MotionConfig>);
 });
 
 const DisclosureTrigger = memo(function DisclosureTrigger({
   children,
   className,
-}: {
+}: {;
   children: React.ReactNode;
   className?: string;
 }) {
   const { toggle, open } = useDisclosure();
 
-  const handleKeyDown = useCallback(
+  const handleKeyDown = useCallback(;
     (e: { key: string; preventDefault: () => void }) => {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === "general.enter" || e.key === " ") {
         e.preventDefault();
         toggle();
       }
@@ -127,14 +119,13 @@ const DisclosureTrigger = memo(function DisclosureTrigger({
 
   const childProps = useMemo(
     () => ({
-      onClick: toggle,
-      role: "button",
+      "onClick": toggle,
+      "role": "button",
       "aria-expanded": open,
-      tabIndex: 0,
-      onKeyDown: handleKeyDown,
+      "tabIndex": 0,
+      "onKeyDown": handleKeyDown,
     }),
-    [toggle, open, handleKeyDown],
-  );
+    [toggle, open, handleKeyDown]);
 
   return (
     <>
@@ -143,29 +134,28 @@ const DisclosureTrigger = memo(function DisclosureTrigger({
 
         return React.cloneElement(child, {
           ...childProps,
-          className: cn(className, child.props.className),
+          "className": cn(className, child.props.className),
           ...child.props,
         });
       })}
-    </>
-  );
+    </>);
 });
 
 const BASE_VARIANTS: Variants = {
-  expanded: {
-    height: "auto",
-    opacity: 1,
+  "expanded": {
+    "height": "auto",
+    "opacity": 1,
   },
-  collapsed: {
-    height: 0,
-    opacity: 0,
+  "collapsed": {
+    "height": 0,
+    "opacity": 0,
   },
 };
 
 const DisclosureContent = memo(function DisclosureContent({
   children,
   className,
-}: {
+}: {;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -174,25 +164,19 @@ const DisclosureContent = memo(function DisclosureContent({
 
   const combinedVariants = useMemo(
     () => ({
-      expanded: { ...BASE_VARIANTS.expanded, ...variants?.expanded },
-      collapsed: { ...BASE_VARIANTS.collapsed, ...variants?.collapsed },
+      "expanded": { ...BASE_VARIANTS.expanded, ...variants?.expanded },
+      "collapsed": { ...BASE_VARIANTS.collapsed, ...variants?.collapsed },
     }),
-    [variants],
-  );
+    [variants]);
 
   return (
-    <div className={cn("overflow-hidden", className)}>
-      <AnimatePresence initial={false}>
-        {open && (
+    <div className={cn("overflow-hidden", className)}><AnimatePresence initial={false}>{open && (
           <motion.div
             id={uniqueId}
             initial="collapsed"
             animate="expanded"
             exit="collapsed"
-            variants={combinedVariants}
-          >
-            {children}
-          </motion.div>
+            variants={combinedVariants}>{children}</motion.div>
         )}
       </AnimatePresence>
     </div>
@@ -205,5 +189,4 @@ export default {
   Disclosure,
   DisclosureProvider,
   DisclosureTrigger,
-  DisclosureContent,
-};
+  DisclosureContent};

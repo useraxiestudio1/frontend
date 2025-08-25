@@ -1,4 +1,6 @@
-const OpenSearchSVG = (props) => (
+import React from "react";
+import { useTranslation } from "react-i18next";
+const OpenSearchSVG = (props) =>(
   <svg
     xmlns="http://www.w3.org/2000/svg"
     shapeRendering="geometricPrecision"
@@ -10,10 +12,7 @@ const OpenSearchSVG = (props) => (
     width="1em"
     height="1em"
     {...props}
-  >
-    <defs>
-      <clipPath id="clip-corners">
-        <path
+  ><defs><clipPath id="clip-corners"><path
           d="
           M20,0
           H364
@@ -28,9 +27,7 @@ const OpenSearchSVG = (props) => (
         "
         />
       </clipPath>
-    </defs>
-    <g clipPath="url(#clip-corners)">
-      <path
+    </defs><g clipPath="url(#clip-corners)"><path
         fill="none"
         d="
           M184,385
@@ -83,8 +80,7 @@ const OpenSearchSVG = (props) => (
           C215.51,315.438 230.725,309.57 244.62,300.952
           C253.103,295.691 260.909,289.339 269.535,282.983
         "
-      />
-      <path
+      /><path
         fill="#005EB8"
         d="
           M152.153,273
@@ -101,8 +97,7 @@ const OpenSearchSVG = (props) => (
           C201.162,250.941 189.36,267.366 174.204,271.151
           C167.291,272.877 159.84,272.45 152.153,273
         "
-      />
-      <path
+      /><path
         fill="#003B5C"
         d="
           M220.64,157.305
@@ -119,8 +114,7 @@ const OpenSearchSVG = (props) => (
           C256.672,187.243 247.615,176.563 236.44,167.391
           C231.74,163.533 226.154,160.754 220.64,157.305
         "
-      />
-      <path
+      /><path
         fill="#005EB8"
         d="
           M269.277,283.23
@@ -143,7 +137,7 @@ const OpenSearchSVG = (props) => (
         "
       />
     </g>
-  </svg>
+  </svg>;
 );
 
 export default OpenSearchSVG;

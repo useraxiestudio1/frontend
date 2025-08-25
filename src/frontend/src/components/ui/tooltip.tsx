@@ -1,7 +1,9 @@
+import React from "react";
 "use client";
 
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "../../utils/utils";
 
 const TooltipProvider = TooltipPrimitive.Provider;
@@ -12,10 +14,8 @@ const TooltipTrigger = TooltipPrimitive.Trigger;
 
 const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>>(({ className, sideOffset = 4, ...props }, ref) =>(
+  <TooltipPrimitive.Portal><TooltipPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
@@ -23,15 +23,13 @@ const TooltipContent = React.forwardRef<
         className,
       )}
       {...props}
-    />
-  </TooltipPrimitive.Portal>
-));
+    />;
+  </TooltipPrimitive.Portal>));
 TooltipContent.displayName = TooltipPrimitive.Content.displayName;
 
 const TooltipContentWithoutPortal = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>>(({ className, sideOffset = 4, ...props }, ref) =>(
   <TooltipPrimitive.Content
     ref={ref}
     sideOffset={sideOffset}
@@ -40,7 +38,7 @@ const TooltipContentWithoutPortal = React.forwardRef<
       className,
     )}
     {...props}
-  />
+  />;
 ));
 TooltipContentWithoutPortal.displayName = TooltipPrimitive.Content.displayName;
 
@@ -49,5 +47,4 @@ export {
   TooltipContent,
   TooltipContentWithoutPortal,
   TooltipProvider,
-  TooltipTrigger,
-};
+  TooltipTrigger};

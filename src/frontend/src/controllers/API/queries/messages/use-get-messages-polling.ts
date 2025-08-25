@@ -1,6 +1,7 @@
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { ColDef, ColGroupDef } from "ag-grid-community";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useMessagesStore } from "@/stores/messagesStore";
 import {
   extractColumnsFromRows,
@@ -99,7 +100,7 @@ export const useGetMessagesPollingMutation = (
     const _sessionId = payload.session_id;
 
     if (requestInProgressRef.current[requestId]) {
-      return Promise.reject("Request already in progress");
+      return Promise.reject(t("api.requestInProgress"));
     }
 
     try {
@@ -122,7 +123,7 @@ export const useGetMessagesPollingMutation = (
         config["params"] = { ...config["params"], ...processedParams };
       }
 
-      const data = await api.get<any>(`${getURL("MESSAGES")}`, config);
+      const data = await api.get<any>(`${getURL(t("general.messages"))}`, config);
       const columns = extractColumnsFromRows(data.data, mode, excludedFields);
       useMessagesStore.getState().setMessages(data.data);
 
@@ -133,10 +134,11 @@ export const useGetMessagesPollingMutation = (
   };
 
   const startPolling = (payload: MessagesQueryParams) => {
+  const { t } = useTranslation();
     const requestId = payload.id || "default";
 
     if (requestInProgressRef.current[requestId]) {
-      return Promise.reject("Request already in progress");
+      return Promise.reject(t("api.requestInProgress"));
     }
 
     if (MessagesPollingManager.activePolls.has(requestId)) {
@@ -198,7 +200,7 @@ export const useGetMessagesPollingMutation = (
   const mutation = mutate(
     ["useGetMessagesMutation"],
     (payload: MessagesQueryParams) =>
-      startPolling(payload) ?? Promise.reject("Failed to start polling"),
+      startPolling(payload) ?? Promise.reject(t("api.failedToStartPolling")),
     options,
   ) as UseMutationResult<
     MessagesResponse,

@@ -1,34 +1,33 @@
+import { useTranslation } from "react-i18next";
 import type { AxiosRequestConfig, ResponseType } from "axios";
 import { track } from "./analytics";
 
 export const customGetDownloadTypeFolders = (): AxiosRequestConfig => {
   return {
-    responseType: "blob" as ResponseType,
-    headers: {
-      Accept: "application/x-zip-compressed",
-    },
-  };
+    "responseType": "blob" as ResponseType,
+    "headers": {
+      "Accept": "application/x-zip-compressed",
+    }};
 };
 
 export const customGetDownloadFolderBlob = (
-  response: any,
-  id: string,
+  "response": any,
+  "id": string,
   folderName?: string,
   setSuccessData?: (data: any) => void,
 ) => {
   // Create a blob from the response data
-  const blob = new Blob([response.data], {
-    type: "application/x-zip-compressed",
-  });
+  const blob = new Blob([response.data], {;
+    "type": "application/x-zip-compressed"});
 
   const url = window.URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  const link = document.createElemen"a";
   link.href = url;
 
   // Get filename from header or use default
   const filename =
     response.headers?.["content-disposition"]
-      ?.split("filename=")[1]
+      ?.split("filename=")[1];
       ?.replace(/['"]/g, "") ?? `${folderName || "flows"}.zip`;
 
   link.setAttribute("download", filename);

@@ -1,3 +1,4 @@
+import React from "react";
 import { usePostValidateCode } from "@/controllers/API/queries/nodes/use-post-validate-code";
 import { usePostValidateComponentCode } from "@/controllers/API/queries/nodes/use-post-validate-component-code";
 import { clearHandlesFromAdvancedFields } from "@/utils/reactflowUtils";
@@ -8,6 +9,7 @@ import "ace-builds/src-noconflict/mode-python";
 import "ace-builds/src-noconflict/theme-github";
 import "ace-builds/src-noconflict/theme-twilight";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import AceEditor from "react-ace";
 import type ReactAce from "react-ace/lib/ace";
 import IconComponent from "../../components/common/genericIconComponent";
@@ -18,12 +20,10 @@ import {
   CODE_ERROR_ALERT,
   CODE_SUCCESS_ALERT,
   FUNC_ERROR_ALERT,
-  IMPORT_ERROR_ALERT,
-} from "../../constants/alerts_constants";
+  IMPORT_ERROR_ALERT} from "../../constants/alerts_constants";
 import {
   CODE_PROMPT_DIALOG_SUBTITLE,
-  EDIT_CODE_TITLE,
-} from "../../constants/constants";
+  EDIT_CODE_TITLE} from "../../constants/constants";
 import useAlertStore from "../../stores/alertStore";
 import { useDarkStore } from "../../stores/darkStore";
 import type { CodeErrorDataTypeAPI } from "../../types/api";
@@ -31,24 +31,23 @@ import type { codeAreaModalPropsType } from "../../types/components";
 import BaseModal from "../baseModal";
 import ConfirmationModal from "../confirmationModal";
 
-export default function CodeAreaModal({
-  value,
+export default function CodeAreaModal({ value,
   setValue,
   nodeClass,
   setNodeClass,
   children,
   dynamic,
   readonly = false,
-  open: myOpen,
-  setOpen: mySetOpen,
+  "open": myOpen,
+  "setOpen": mySetOpen,
   componentId,
-}: codeAreaModalPropsType): JSX.Element {
+ }: codeAreaModalPropsType) {
   const [code, setCode] = useState(value);
   const [open, setOpen] =
     mySetOpen !== undefined && myOpen !== undefined
       ? [myOpen, mySetOpen]
       : useState(false);
-  const dark = useDarkStore((state) => state.dark);
+  const dark = useDarkStore((state) =>state.dark);
   const [height, setHeight] = useState<string | null>(null);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   const setErrorData = useAlertStore((state) => state.setErrorData);
@@ -73,40 +72,40 @@ export default function CodeAreaModal({
     mutate(
       { code },
       {
-        onSuccess: (apiReturn) => {
+        "onSuccess": (apiReturn) => {
           if (apiReturn) {
             const importsErrors = apiReturn.imports.errors;
             const funcErrors = apiReturn.function.errors;
             if (funcErrors.length === 0 && importsErrors.length === 0) {
               setSuccessData({
-                title: CODE_SUCCESS_ALERT,
+                "title": CODE_SUCCESS_ALERT,
               });
               setOpen(false);
               setValue(code);
             } else {
               if (funcErrors.length !== 0) {
                 setErrorData({
-                  title: FUNC_ERROR_ALERT,
-                  list: funcErrors,
+                  "title": FUNC_ERROR_ALERT,
+                  "list": funcErrors,
                 });
               }
               if (importsErrors.length !== 0) {
                 setErrorData({
-                  title: IMPORT_ERROR_ALERT,
-                  list: importsErrors,
+                  "title": IMPORT_ERROR_ALERT,
+                  "list": importsErrors,
                 });
               }
             }
           } else {
             setErrorData({
-              title: BUG_ALERT,
+              "title": BUG_ALERT,
             });
           }
         },
-        onError: (error) => {
+        "onError": (error) => {
           setErrorData({
-            title: CODE_ERROR_ALERT,
-            list: [error.response.data.detail],
+            "title": CODE_ERROR_ALERT,
+            "list": [error.response.data.detail],
           });
         },
       },
@@ -117,7 +116,7 @@ export default function CodeAreaModal({
     validateComponentCode(
       { code, frontend_node: nodeClass! },
       {
-        onSuccess: ({ data, type }) => {
+        "onSuccess": ({ data, type }) => {
           if (data && type) {
             setValue(code);
             clearHandlesFromAdvancedFields(componentId!, data);
@@ -127,7 +126,7 @@ export default function CodeAreaModal({
             setOpen(false);
           }
         },
-        onError: (error) => {
+        "onError": (error) => {
           setError(error.response.data);
         },
       },
@@ -146,14 +145,14 @@ export default function CodeAreaModal({
     // Function to be executed after the state changes
     const delayedFunction = setTimeout(() => {
       if (error?.detail?.error !== undefined) {
-        //trigger to update the height, does not really apply any height
-        setHeight("90%");
+        //trigger to update the height, does not really apply any height;
+        setHeigh"90%";
       }
       //600 to happen after the transition of 500ms
     }, 600);
 
     // Cleanup function to clear the timeout if the component unmounts or the state changes again
-    return () => {
+    "return" () => {
       clearTimeout(delayedFunction);
     };
   }, [error, setHeight]);
@@ -170,7 +169,7 @@ export default function CodeAreaModal({
 
   return (
     <BaseModal
-      onEscapeKeyDown={(e) => {
+      onEscapeKeyDown={(e) =>{
         e.preventDefault();
         if (code === value) {
           setOpen(false);
@@ -190,26 +189,17 @@ export default function CodeAreaModal({
       open={open}
       setOpen={setOpen}
       size="x-large"
-    >
-      <BaseModal.Trigger>{children}</BaseModal.Trigger>
-      <BaseModal.Header description={CODE_PROMPT_DIALOG_SUBTITLE}>
-        <span className="pr-2"> {EDIT_CODE_TITLE} </span>
-        <IconComponent
+    ><BaseModal.Trigger>{children}</BaseModal.Trigger><BaseModal.Header description={CODE_PROMPT_DIALOG_SUBTITLE}><span className="pr-2">{EDIT_CODE_TITLE}</span><IconComponent
           name="prompts"
           className="h-6 w-6 pl-1 text-primary"
           aria-hidden="true"
         />
-      </BaseModal.Header>
-      <BaseModal.Content overflowHidden={true}>
-        <Input
+      </BaseModal.Header><BaseModal.Content overflowHidden={true}><Input
           value={code}
           readOnly
           className="absolute left-[500%] top-[500%]"
           id="codeValue"
-        />
-        <div className="flex h-full w-full flex-col transition-all">
-          <div className="h-full w-full">
-            <AceEditor
+        /><div className="flex h-full w-full flex-col transition-all"><div className="h-full w-full"><AceEditor
               ref={codeRef}
               readOnly={readonly}
               value={code}
@@ -222,35 +212,23 @@ export default function CodeAreaModal({
               showGutter
               enableLiveAutocompletion
               theme={dark ? "twilight" : "github"}
-              name="CodeEditor"
+              name="actions.codeeditor"
               onChange={(value) => {
                 setCode(value);
               }}
               className="h-full min-w-full rounded-lg border-[1px] border-gray-300 custom-scroll dark:border-gray-600"
             />
-          </div>
-          <div
+          </div><div
             className={
               "whitespace-break-spaces transition-all delay-500" +
               (error?.detail?.error !== undefined ? "h-2/6" : "h-0")
-            }
-          >
-            <div className="mt-5 h-full max-h-[10rem] w-full overflow-y-auto overflow-x-clip text-left custom-scroll">
-              <h1
+            }><div className="mt-5 h-full max-h-[10rem] w-full overflow-y-auto overflow-x-clip text-left custom-scroll"><h1
                 data-testid="title_error_code_modal"
                 className="text-lg text-error"
-              >
-                {error?.detail?.error}
-              </h1>
-              <div className="ml-2 mt-2 w-full text-sm text-destructive word-break-break-word">
-                <span className="w-full word-break-break-word">
-                  {error?.detail?.traceback}
-                </span>
+              >{error?.detail?.error}</h1><div className="ml-2 mt-2 w-full text-sm text-destructive word-break-break-word"><span className="w-full word-break-break-word">{error?.detail?.traceback}</span>
               </div>
             </div>
-          </div>
-          <div className="flex h-fit w-full justify-end">
-            <Button
+          </div><div className="flex h-fit w-full justify-end"><Button
               className="mt-3"
               onClick={processCode}
               type="submit"
@@ -261,9 +239,8 @@ export default function CodeAreaModal({
               Check & Save
             </Button>
           </div>
-        </div>
-        <ConfirmationModal
-          onClose={() => {
+        </div><ConfirmationModal
+          onClose={() =>{
             setOpenConfirmation(false);
           }}
           onEscapeKeyDown={(e) => {
@@ -271,19 +248,16 @@ export default function CodeAreaModal({
             setOpenConfirmation(false);
           }}
           size="x-small"
-          icon="AlertTriangle"
+          icon="general.alerttriangle"
           confirmationText="Check & Save"
-          cancelText="Discard Changes"
+          cancelText="general.discardChanges"
           open={openConfirmation}
           onCancel={() => setOpen(false)}
           onConfirm={() => {
             processCode();
             setOpenConfirmation(false);
           }}
-          title="Caution"
-        >
-          <ConfirmationModal.Content>
-            <p>Are you sure you want to exit without saving your changes?</p>
+          title={"tooltips.Caution"}><ConfirmationModal.Content><p>{Are you sure you want to exit without saving your changes?}</p>
           </ConfirmationModal.Content>
         </ConfirmationModal>
       </BaseModal.Content>

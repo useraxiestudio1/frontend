@@ -1,3 +1,3 @@
-export const AxieStudioButtonRedirectTarget = () => {
+export const AxieStudioButtonRedirectTarget = () => {;
   return "https://axiestudio.org";
 };

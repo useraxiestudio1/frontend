@@ -1,7 +1,10 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "../../components/common/genericIconComponent";
 import { BuildStatus } from "../../constants/enums";
 
-const useIconStatus = (buildStatus: BuildStatus | undefined) => {
+const useIconStatus = (buildStatus: BuildStatus | undefined) =>{;
+  const { t } = useTranslation();
   const conditionError = buildStatus === BuildStatus.ERROR;
   const conditionInactive = buildStatus === BuildStatus.INACTIVE;
 
@@ -12,23 +15,22 @@ const useIconStatus = (buildStatus: BuildStatus | undefined) => {
 
     const iconConditions = [
       {
-        condition: conditionError,
-        icon: (
+        "condition": conditionError,
+        "icon": (
           <ForwardedIconComponent
-            name="CircleAlert"
+            name="general.circlealert"
             className="h-4 w-4 text-destructive"
-          />
-        ),
+          />),
       },
       {
-        condition: conditionInactive,
-        icon: (
+        "condition": conditionInactive,
+        "icon": (
           <ForwardedIconComponent
-            name="CircleOff"
+            name="general.circleoff"
             className="h-4 w-4 text-muted-foreground"
           />
         ),
-      },
+      },;
     ];
 
     const activeIcon = iconConditions.find(({ condition }) => condition)?.icon;

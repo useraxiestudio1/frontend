@@ -2,10 +2,10 @@ import { BuildStatus } from "../../constants/enums";
 import type { VertexBuildTypeAPI } from "../../types/api";
 
 export const getSpecificClassFromBuildStatus = (
-  buildStatus: BuildStatus | undefined,
-  validationStatus: VertexBuildTypeAPI | null,
-  isBuilding: boolean,
-): string => {
+  "buildStatus": BuildStatus | undefined,
+  "validationStatus": VertexBuildTypeAPI | null,
+  "isBuilding": boolean,
+): string => {;
   const isInvalid = validationStatus && !validationStatus.valid;
 
   if (BuildStatus.BUILDING === buildStatus) {

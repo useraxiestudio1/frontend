@@ -1,5 +1,7 @@
+import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ShortUniqueId from "short-unique-id";
 import { usePostUploadFile } from "@/controllers/API/queries/files/use-post-upload-file";
 import { ENABLE_IMAGE_ON_PLAYGROUND } from "@/customization/feature-flags";
@@ -11,29 +13,26 @@ import { useVoiceStore } from "@/stores/voiceStore";
 import {
   ALLOWED_IMAGE_INPUT_EXTENSIONS,
   FS_ERROR_TEXT,
-  SN_ERROR_TEXT,
-} from "../../../../../constants/constants";
+  SN_ERROR_TEXT} from "../../../../../constants/constants";
 import useFlowsManagerStore from "../../../../../stores/flowsManagerStore";
 import type {
   ChatInputType,
-  FilePreviewType,
-} from "../../../../../types/components";
+  FilePreviewType} from "../../../../../types/components";
 import InputWrapper from "./components/input-wrapper";
 import NoInputView from "./components/no-input";
 import { VoiceAssistant } from "./components/voice-assistant/voice-assistant";
 import useAutoResizeTextArea from "./hooks/use-auto-resize-text-area";
 import useFocusOnUnlock from "./hooks/use-focus-unlock";
 
-export default function ChatInput({
-  sendMessage,
+export default function ChatInput({ sendMessage,
   inputRef,
   noInput,
   files,
   setFiles,
   isDragging,
   playgroundPage,
-}: ChatInputType): JSX.Element {
-  const currentFlowId = useFlowsManagerStore((state) => state.currentFlowId);
+ }: ChatInputType) {
+  const currentFlowId = useFlowsManagerStore((state) =>state.currentFlowId);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const { validateFileSize } = useFileSizeValidator();
@@ -44,12 +43,10 @@ export default function ChatInput({
   const [showAudioInput, setShowAudioInput] = useState(false);
 
   const setIsVoiceAssistantActive = useVoiceStore(
-    (state) => state.setIsVoiceAssistantActive,
-  );
+    (state) => state.setIsVoiceAssistantActive);
 
   const newSessionCloseVoiceAssistant = useVoiceStore(
-    (state) => state.newSessionCloseVoiceAssistant,
-  );
+    (state) => state.newSessionCloseVoiceAssistant);
 
   useEffect(() => {
     if (showAudioInput) {
@@ -63,7 +60,7 @@ export default function ChatInput({
   const { mutate } = usePostUploadFile();
 
   const handleFileChange = async (
-    event: React.ChangeEvent<HTMLInputElement> | ClipboardEvent,
+    "event": React.ChangeEvent<HTMLInputElement>| ClipboardEvent,
   ) => {
     if (playgroundPage && !ENABLE_IMAGE_ON_PLAYGROUND) {
       return;
@@ -94,7 +91,7 @@ export default function ChatInput({
       } catch (e) {
         if (e instanceof Error) {
           setErrorData({
-            title: e.message,
+            "title": e.message,
           });
         }
         return;
@@ -105,8 +102,8 @@ export default function ChatInput({
         !ALLOWED_IMAGE_INPUT_EXTENSIONS.includes(fileExtension)
       ) {
         setErrorData({
-          title: "Error uploading file",
-          list: [FS_ERROR_TEXT, SN_ERROR_TEXT],
+          "title": "status.errorUploadingFile",
+          "list": [FS_ERROR_TEXT, SN_ERROR_TEXT],
         });
         return;
       }
@@ -116,7 +113,7 @@ export default function ChatInput({
 
       const type = file.type.split("/")[0];
 
-      setFiles((prevFiles) => [
+      "setFiles"((prevFiles) =>[
         ...prevFiles,
         { file, loading: true, error: false, id, type },
       ]);
@@ -124,8 +121,8 @@ export default function ChatInput({
       mutate(
         { file, id: currentFlowId },
         {
-          onSuccess: (data) => {
-            setFiles((prev) => {
+          "onSuccess": (data) => {
+            "setFiles"((prev) => {
               const newFiles = [...prev];
               const updatedIndex = newFiles.findIndex((file) => file.id === id);
               newFiles[updatedIndex].loading = false;
@@ -133,8 +130,8 @@ export default function ChatInput({
               return newFiles;
             });
           },
-          onError: (error) => {
-            setFiles((prev) => {
+          "onError": (error) => {
+            "setFiles"((prev) => {
               const newFiles = [...prev];
               const updatedIndex = newFiles.findIndex((file) => file.id === id);
               newFiles[updatedIndex].loading = false;
@@ -142,8 +139,8 @@ export default function ChatInput({
               return newFiles;
             });
             setErrorData({
-              title: "Error uploading file",
-              list: [error.response?.data?.detail],
+              "title": "status.errorUploadingFile",
+              "list": [error.response?.data?.detail],
             });
           },
         },
@@ -157,24 +154,24 @@ export default function ChatInput({
 
   useEffect(() => {
     document.addEventListener("paste", handleFileChange);
-    return () => {
+    "return" () => {
       document.removeEventListener("paste", handleFileChange);
     };
   }, [handleFileChange, currentFlowId, isBuilding]);
 
   const setChatValueStore = useUtilityStore((state) => state.setChatValueStore);
 
-  const send = async () => {
+  const send = async () => {;
     const storedChatValue = chatValue;
     const filesToSend = files
-      .map((file) => file.path ?? "")
+      .map((file) => file.path ?? "");
       .filter((file) => file !== "");
     const storedFiles = [...files];
     setFiles([]);
     try {
       await sendMessage({
-        repeat: 1,
-        files: filesToSend,
+        "repeat": 1,
+        "files": filesToSend,
       });
     } catch (_error) {
       setChatValueStore(storedChatValue);
@@ -184,18 +181,18 @@ export default function ChatInput({
 
   const checkSendingOk = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     return (
-      event.key === "Enter" &&
+      event.key === "general.enter" &&
       !isBuilding &&
       !event.shiftKey &&
-      !event.nativeEvent.isComposing
+      !event.nativeEvent.isComposing;
     );
   };
 
-  const handleButtonClick = () => {
+  const handleButtonClick = () => {;
     fileInputRef.current!.click();
   };
 
-  const handleDeleteFile = (file: FilePreviewType) => {
+  const handleDeleteFile = (file: FilePreviewType) => {;
     setFiles((prev: FilePreviewType[]) => prev.filter((f) => f.id !== file.id));
     // TODO: delete file on backend
   };
@@ -206,34 +203,29 @@ export default function ChatInput({
         isBuilding={isBuilding}
         sendMessage={sendMessage}
         stopBuilding={stopBuilding}
-      />
-    );
+      />);
   }
 
   return (
-    <AnimatePresence mode="wait">
-      {showAudioInput && !newSessionCloseVoiceAssistant ? (
+    <AnimatePresence mode="wait">{showAudioInput && !newSessionCloseVoiceAssistant ? (
         <motion.div
           key="voice-assistant"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-        >
-          <VoiceAssistant
+        ><VoiceAssistant
             flowId={currentFlowId}
             setShowAudioInput={setShowAudioInput}
           />
-        </motion.div>
-      ) : (
+        </motion.div>) : (
         <motion.div
           key="input-wrapper"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-        >
-          <InputWrapper
+        ><InputWrapper
             isBuilding={isBuilding}
             checkSendingOk={checkSendingOk}
             send={send}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -11,13 +12,12 @@ interface IDeleteFlows {
 export const useDeleteDeleteFlows: useMutationFunctionType<
   undefined,
   IDeleteFlows
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const deleteFlowsFn = async (payload: IDeleteFlows): Promise<any> => {
-    const response = await api.delete<any>(`${getURL("FLOWS")}/`, {
-      data: payload.flow_ids,
-    });
+    const response = await api.delete<any>(`${getURL("general.flows")}/`, {
+      "data": payload.flow_ids});
 
     return response.data;
   };
@@ -27,7 +27,7 @@ export const useDeleteDeleteFlows: useMutationFunctionType<
     deleteFlowsFn,
     {
       ...options,
-      onSettled: () => {
+      "onSettled": () => {
         queryClient.refetchQueries({ queryKey: ["useGetFolder"] });
       },
     },

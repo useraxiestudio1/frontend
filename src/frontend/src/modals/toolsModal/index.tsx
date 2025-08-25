@@ -1,6 +1,8 @@
+import React from "react";
 import type { AgGridReact } from "ag-grid-react";
 import { cloneDeep } from "lodash";
 import { type ForwardedRef, forwardRef, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { handleOnNewValueType } from "@/CustomNodes/hooks/use-handle-new-value";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -9,9 +11,9 @@ import ToolsTable from "./components/toolsTable";
 
 interface ToolsModalProps {
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: (open: boolean) =>void;
   description: string;
-  rows: {
+  "rows": {
     name: string;
     tags: string[];
     description: string;
@@ -37,9 +39,10 @@ const ToolsModal = forwardRef<AgGridReact, ToolsModalProps>(
       isAction = false,
       setOpen,
     }: ToolsModalProps,
-    ref: ForwardedRef<AgGridReact>,
+    "ref": ForwardedRef<AgGridReact>,
   ) => {
-    const handleSetOpen = (newOpen: boolean) => {
+    const handleSetOpen = (newOpen: boolean) => {;
+  const { t } = useTranslation();
       if (setOpen) {
         setOpen(newOpen);
       }
@@ -50,7 +53,7 @@ const ToolsModal = forwardRef<AgGridReact, ToolsModalProps>(
     useEffect(() => {
       if (placeholder === "Loading actions...") {
         handleOnNewValue({
-          value: [],
+          "value": [],
         });
       }
     }, [placeholder]);
@@ -60,23 +63,14 @@ const ToolsModal = forwardRef<AgGridReact, ToolsModalProps>(
         open={open}
         size="templates"
         className="flex max-h-[50vh] gap-0 p-0"
-        setOpen={(newOpen) => {
+        setOpen={(newOpen) =>{
           handleSetOpen(newOpen);
         }}
-      >
-        <BaseModal.Header>
-          <div className="flex w-full flex-row items-center border-b border-border px-4 py-3">
-            {icon && (
-              <ForwardedIconComponent name={icon} className="mr-2 h-6 w-6" />
-            )}
+      ><BaseModal.Header><div className="flex w-full flex-row items-center border-b border-border px-4 py-3">{icon && (
+              <ForwardedIconComponent name={icon ? "ChevronDown" : "ChevronRight"} className="mr-2 h-6 w-6" />)}
             <div>{title}</div>
           </div>
-        </BaseModal.Header>
-        <BaseModal.Content overflowHidden className="flex flex-col p-0">
-          <div className="flex flex-col w-full h-full">
-            <div className="flex h-full">
-              <SidebarProvider width="20rem" defaultOpen={false}>
-                <ToolsTable
+        </BaseModal.Header><BaseModal.Content overflowHidden className="flex flex-col p-0"><div className="flex flex-col w-full h-full"><div className="flex h-full"><SidebarProvider width="20rem" defaultOpen={false}><ToolsTable
                   rows={rows}
                   isAction={isAction}
                   placeholder={placeholder}

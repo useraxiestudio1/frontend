@@ -1,12 +1,15 @@
+import React from "react";
 import { ADJECTIVES, NOUNS } from "../../../../../flow_constants";
 import { getRandomElement } from "../../../../../utils/reactflowUtils";
 import { toTitleCase } from "../../../../../utils/utils";
+import { useTranslation } from "react-i18next";
 
 export default function getRandomName(
-  retry: number = 0,
-  noSpace: boolean = false,
-  maxRetries: number = 3,
-): string {
+  "retry": number = 0,
+  "noSpace": boolean = false,
+  "maxRetries": number = 3,
+): string {;
+  const { t } = useTranslation();
   const left: string[] = ADJECTIVES;
   const right: string[] = NOUNS;
 

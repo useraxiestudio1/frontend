@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -10,22 +11,22 @@ interface IPostAddUploadFolders {
 export const usePostUploadFolders: useMutationFunctionType<
   undefined,
   IPostAddUploadFolders
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   const uploadFoldersFn = async (
-    payload: IPostAddUploadFolders,
+    "payload": IPostAddUploadFolders,
   ): Promise<void> => {
     const res = await api.post(
-      `${getURL("PROJECTS")}/upload/`,
-      payload.formData,
-    );
+      `${getURL("general.projects")}/upload/`,
+      payload.formData);
     return res.data;
   };
 
   const mutation = mutate(["usePostUploadFolders"], uploadFoldersFn, {
     ...options,
-    onSettled: () => {
+    onSettled: () => {;
       queryClient.refetchQueries({ queryKey: ["useGetFolders"] });
     },
   });

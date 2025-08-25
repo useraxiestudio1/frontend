@@ -1,11 +1,12 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import IconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Button } from "@/components/ui/button";
 import type { TableOptionsTypeAPI } from "@/types/api";
 import { cn } from "@/utils/utils";
 
-export default function TableOptions({
-  resetGrid,
+export default function TableOptions({ resetGrid,
   duplicateRow,
   deleteRow,
   hasSelection,
@@ -13,8 +14,9 @@ export default function TableOptions({
   paginationInfo,
   addRow,
   tableOptions,
-}: {
-  resetGrid: () => void;
+ }: {
+  resetGrid: () {
+  const { t } = useTranslation(); =>void;
   duplicateRow?: () => void;
   deleteRow?: () => void;
   addRow?: () => void;
@@ -24,39 +26,26 @@ export default function TableOptions({
   paginationInfo?: string;
 }): JSX.Element {
   return (
-    <div className={cn("absolute bottom-3 left-6")}>
-      <div className="flex items-center gap-3">
-        {addRow && !tableOptions?.block_add && (
-          <div>
-            <ShadTooltip content={"Add a new row"}>
-              <Button data-testid="add-row-button" unstyled onClick={addRow}>
-                <IconComponent
-                  name="Plus"
+    <div className={cn("absolute bottom-3 left-6")}><div className="flex items-center gap-3">{addRow && !tableOptions?.block_add && (
+          <div><ShadTooltip content={"general.addANewRow"}><Button data-testid="add-row-button" unstyled onClick={addRow}><IconComponent
+                  name="general.plus"
                   className={cn("h-5 w-5 text-primary transition-all")}
                 />
               </Button>
             </ShadTooltip>
-          </div>
-        )}
+          </div>)}
         {duplicateRow && (
-          <div>
-            <ShadTooltip
+          <div><ShadTooltip
               content={
                 !hasSelection ? (
-                  <span>Select items to duplicate</span>
-                ) : (
-                  <span>Duplicate selected items</span>
-                )
-              }
-            >
-              <Button
+                  <span>{Select items to duplicate}</span>) : (
+                  <span>{Duplicate selected items}</span>)
+              }><Button
                 data-testid="duplicate-row-button"
                 unstyled
                 onClick={duplicateRow}
-                disabled={!hasSelection}
-              >
-                <IconComponent
-                  name="Copy"
+                disabled={!hasSelection}><IconComponent
+                  name="actions.copy"
                   className={cn(
                     "h-5 w-5 transition-all",
                     hasSelection
@@ -66,26 +55,18 @@ export default function TableOptions({
                 />
               </Button>
             </ShadTooltip>
-          </div>
-        )}
+          </div>)}
         {deleteRow && (
-          <div>
-            <ShadTooltip
+          <div><ShadTooltip
               content={
                 !hasSelection ? (
-                  <span>Select items to delete</span>
-                ) : (
-                  <span>Delete selected items</span>
-                )
-              }
-            >
-              <Button
+                  <span>{Select items to delete}</span>) : (
+                  <span>{Delete selected items}</span>)
+              }><Button
                 data-testid="delete-row-button"
                 unstyled
                 onClick={deleteRow}
-                disabled={!hasSelection}
-              >
-                <IconComponent
+                disabled={!hasSelection}><IconComponent
                   name="Trash2"
                   className={cn(
                     "h-5 w-5 transition-all",
@@ -96,20 +77,15 @@ export default function TableOptions({
                 />
               </Button>
             </ShadTooltip>
-          </div>
-        )}{" "}
-        <div>
-          <ShadTooltip content="Reset Columns">
-            <Button
+          </div>)}{" "}
+        <div><ShadTooltip content="general.resetColumns"><Button
               data-testid="reset-columns-button"
               unstyled
-              onClick={() => {
+              onClick={() =>{
                 resetGrid();
               }}
-              disabled={!stateChange}
-            >
-              <IconComponent
-                name="RotateCcw"
+              disabled={!stateChange}><IconComponent
+                name="general.rotateccw"
                 strokeWidth={2}
                 className={cn(
                   "h-5 w-5 transition-all",
@@ -120,11 +96,8 @@ export default function TableOptions({
               />
             </Button>
           </ShadTooltip>
-        </div>
-        {paginationInfo && (
-          <div className="ml-2 text-xs text-muted-foreground">
-            <ShadTooltip content="Pagination Info">
-              <span>{paginationInfo}</span>
+        </div>{paginationInfo && (
+          <div className="ml-2 text-xs text-muted-foreground"><ShadTooltip content="status.paginationInfo"><span>{paginationInfo}</span>
             </ShadTooltip>
           </div>
         )}

@@ -1,57 +1,44 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import BaseModal from "../../modals/baseModal";
 
 export default function DeleteAccountPage() {
+  const { t } = useTranslation();
+
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-  const handleDeleteAccount = () => {
+  const handleDeleteAccount = () =>{
     // Implement your account deletion logic here
     // For example, make an API call to delete the account
     // Upon successful deletion, you can redirect the user to another page
     // Implement the logic to redirect the user after account deletion.
-    // For example, use react-router-dom's useHistory hook.
+    // For example, use react-router-dom's useHistory hook.;
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-muted">
-      <div className="flex w-72 flex-col items-center justify-center gap-2">
-        <img
+    <div className="flex h-full w-full flex-col items-center justify-center bg-muted"><div className="flex w-72 flex-col items-center justify-center gap-2"><img
           src="/logo192.png"
-          alt="Axie Studio logo"
+          alt="general.axieStudioLogo"
           className="mb-4 h-10 w-10 scale-[1.5] rounded object-contain"
-        />
-        <span className="mb-4 text-center text-2xl font-semibold text-primary">
+        /><span className="mb-4 text-center text-2xl font-semibold text-primary">
           Delete your account
-        </span>
-        <Input className="bg-background" placeholder="Confirm password" />
-
-        <BaseModal
+        </span><Input className="bg-background" placeholder="forms.confirmPassword" /><BaseModal
           open={showConfirmation}
           setOpen={setShowConfirmation}
           size="x-small"
-        >
-          <BaseModal.Header description="This action is irreversible and will permanently erase all your data and information associated with the account. ">
-            <h3>Are you sure ?</h3>
-          </BaseModal.Header>
-          <BaseModal.Trigger>
-            <Button
+        ><BaseModal.Header description="This action is irreversible and will permanently erase all your data and information associated with the account. "><h3>{Are you sure ?}</h3>
+          </BaseModal.Header><BaseModal.Trigger><Button
               variant="default"
               className="w-full hover:bg-status-red"
-              onClick={() => setShowConfirmation(true)}
-            >
-              Delete account
+              onClick={() => setShowConfirmation(true)}>Delete account
             </Button>
-          </BaseModal.Trigger>
-          <BaseModal.Content>
-            <div className="flex h-full w-full flex-col justify-end">
-              <Button
+          </BaseModal.Trigger><BaseModal.Content><div className="flex h-full w-full flex-col justify-end"><Button
                 variant="default"
                 className="w-full hover:bg-status-red"
-                onClick={() => handleDeleteAccount()}
-              >
-                Delete account
+                onClick={() => handleDeleteAccount()}>Delete account
               </Button>
             </div>
           </BaseModal.Content>

@@ -1,3 +1,4 @@
+import React from "react";
 import { TweaksComponent } from "@/components/core/codeTabsComponent/components/tweaksComponent";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ import "ace-builds/src-noconflict/theme-github";
 import "ace-builds/src-noconflict/theme-twilight";
 import { cloneDeep } from "lodash";
 import { type ChangeEvent, type ReactNode, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import IconComponent from "../../components/common/genericIconComponent";
 import { useTweaksStore } from "../../stores/tweaksStore";
@@ -25,16 +27,16 @@ import APITabsComponent from "./codeTabs/code-tabs";
 const MAX_LENGTH = 20;
 const MIN_LENGTH = 1;
 
-export default function ApiModal({
-  children,
-  open: myOpen,
-  setOpen: mySetOpen,
-}: {
+export default function ApiModal({ children,
+  "open": myOpen,
+  "setOpen": mySetOpen,
+ }: {;
   children: ReactNode;
   open?: boolean;
-  setOpen?: (a: boolean | ((o?: boolean) => boolean)) => void;
+  setOpen?: (a: boolean | ((o?: boolean) {
+  const { t } = useTranslation(); =>boolean)) => void;
 }) {
-  const _autoLogin = useAuthStore((state) => state.autoLogin);
+  const _autoLogin = useAuthStore((state) =>state.autoLogin);
   const nodes = useFlowStore((state) => state.nodes);
   const [openTweaks, setOpenTweaks] = useState(false);
   const tweaks = useTweaksStore((state) => state.tweaks);
@@ -45,17 +47,15 @@ export default function ApiModal({
   const initialSetup = useTweaksStore((state) => state.initialSetup);
 
   const flowEndpointName = useFlowStore(
-    useShallow((state) => state.currentFlow?.endpoint_name),
-  );
+    useShallow((state) => state.currentFlow?.endpoint_name));
 
   const currentFlowId = useFlowStore(
-    useShallow((state) => state.currentFlow?.id),
-  );
+    useShallow((state) => state.currentFlow?.id));
 
   const [endpointName, setEndpointName] = useState(flowEndpointName ?? "");
   const [validEndpointName, setValidEndpointName] = useState(true);
 
-  const handleEndpointNameChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const handleEndpointNameChange = (event: ChangeEvent<HTMLInputElement>) => {;
     const { value } = event.target;
     // Validate the endpoint name
     // use this regex r'^[a-zA-Z0-9_-]+$'
@@ -100,19 +100,15 @@ export default function ApiModal({
   }, [openTweaks]);
 
   return (
-    <>
-      <BaseModal
+    <><BaseModal
         closeButtonClassName="!top-3"
         open={open}
         setOpen={setOpen}
         size="medium"
         className="pt-4"
-      >
-        <BaseModal.Trigger asChild>{children}</BaseModal.Trigger>
-        <BaseModal.Header
+      ><BaseModal.Trigger asChild>{children}</BaseModal.Trigger><BaseModal.Header
           description={
-            <span className="pr-2">
-              API access requires an API key. You can{" "}
+            <span className="pr-2">API access requires an API key. You can{" "}
               <CustomLink
                 to="/settings/api-keys"
                 className="text-accent-pink-foreground"
@@ -121,90 +117,63 @@ export default function ApiModal({
                 create an API key
               </CustomLink>{" "}
               in settings.
-            </span>
-          }
+            </span>}
         >
           <IconComponent
             name="Code2"
             className="h-6 w-6 text-gray-800 dark:text-white"
             aria-hidden="true"
-          />
-          <span className="pl-2">API access</span>
-          {nodes.length > 0 && (
-            <div className="border-r-1 absolute right-12 flex items-center text-mmd font-medium leading-[16px]">
-              <Button
+          /><span className="pl-2">{API access}</span>{nodes.length >0 && (
+            <div className="border-r-1 absolute right-12 flex items-center text-mmd font-medium leading-[16px]"><Button
                 variant="ghost"
                 size="icon"
                 className="h-8 select-none px-3"
-                onClick={() => setOpenTweaks(true)}
+                onClick={() =>setOpenTweaks(true)}
                 data-testid="tweaks-button"
               >
                 <IconComponent
-                  name="SlidersHorizontal"
+                  name="general.slidershorizontal"
                   className="h-3.5 w-3.5"
-                />
-                <span>Input Schema ({Object.keys(tweaks)?.length}) </span>
-              </Button>
-              <Separator orientation="vertical" className="ml-2 h-8" />
+                /><span>{Input Schema ({Object.keys(tweaks)?.length}) }</span>
+              </Button><Separator orientation="vertical" className="ml-2 h-8" />
             </div>
           )}
-        </BaseModal.Header>
-        <BaseModal.Content overflowHidden>
-          {open && (
-            <>
-              <CustomAPIGenerator isOpen={open} />
-              <APITabsComponent />
+        </BaseModal.Header><BaseModal.Content overflowHidden>{open && (
+            <><CustomAPIGenerator isOpen={open} /><APITabsComponent />
             </>
           )}
         </BaseModal.Content>
-      </BaseModal>
-
-      <BaseModal
+      </BaseModal><BaseModal
         open={openTweaks}
         setOpen={setOpenTweaks}
         size="medium-small-tall"
-      >
-        <BaseModal.Header>
-          <IconComponent name="SlidersHorizontal" className="text-f h-6 w-6" />
-          <span className="pl-2">Input Schema</span>
-        </BaseModal.Header>
-        <BaseModal.Content overflowHidden className="flex flex-col gap-4">
-          {true && (
-            <Label>
-              <div className="edit-flow-arrangement mt-2">
-                <span className="shrink-0 text-mmd font-medium">
+      ><BaseModal.Header><IconComponent name="general.slidershorizontal" className="text-f h-6 w-6" /><span className="pl-2">{Input Schema}</span>
+        </BaseModal.Header><BaseModal.Content overflowHidden className="flex flex-col gap-4">{true && (
+            <Label><div className="edit-flow-arrangement mt-2"><span className="shrink-0 text-mmd font-medium">
                   Endpoint Name
-                </span>
-                {!validEndpointName && (
+                </span>{!validEndpointName && (
                   <span className="edit-flow-span">
                     Use only letters, numbers, hyphens, and underscores (
                     {MAX_LENGTH} characters max).
                   </span>
                 )}
-              </div>
-              <Input
+              </div><Input
                 className="nopan nodelete nodrag noflow mt-2 font-normal"
                 onChange={handleEndpointNameChange}
                 type="text"
                 name="endpoint_name"
                 value={endpointName ?? ""}
-                placeholder="An alternative name to run the endpoint"
+                placeholder="forms.anAlternativeNameToRunTheEndpoint"
                 maxLength={MAX_LENGTH}
                 minLength={MIN_LENGTH}
                 id="endpoint_name"
               />
-            </Label>
-          )}
-          <div className="flex flex-1 flex-col gap-2 overflow-hidden">
-            <div className="flex flex-col gap-1">
-              <span className="shrink-0 text-sm font-medium">Expose API</span>
-              <span className="text-mmd text-muted-foreground">
+            </Label>)}
+          <div className="flex flex-1 flex-col gap-2 overflow-hidden"><div className="flex flex-col gap-1"><span className="shrink-0 text-sm font-medium">{Expose API}</span><span className="text-mmd text-muted-foreground">
                 Select which component fields to expose as inputs in this flow's
                 API schema.
               </span>
-            </div>
-            <div className="min-h-0 w-full flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-lg bg-muted custom-scroll">
-              <TweaksComponent open={openTweaks} />
+            </div><div className="min-h-0 w-full flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-lg bg-muted custom-scroll"><TweaksComponent open={openTweaks} />
             </div>
           </div>
         </BaseModal.Content>

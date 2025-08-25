@@ -1,15 +1,16 @@
+import React from "react";
 import { Switch } from "../../../../ui/switch";
 import type { InputProps, ToggleComponentType } from "../../types";
+import { useTranslation } from "react-i18next";
 
-export default function ToggleShadComponent({
-  value,
+export default function ToggleShadComponent({ value,
   editNode,
   handleOnNewValue,
   disabled,
   size,
   showToogle,
   id,
-}: InputProps<boolean, ToggleComponentType>): JSX.Element {
+ }: InputProps<boolean, ToggleComponentType>) {
   let scaleX, scaleY;
   switch (size) {
     case "small":
@@ -36,19 +37,18 @@ export default function ToggleShadComponent({
   }
 
   return (
-    <div onClick={(e) => e.stopPropagation()}>
-      <Switch
+    <div onClick={(e) =>{e.stopPropagation()}>}<Switch
         id={id}
         data-testid={id}
         style={{
-          transform: `scaleX(${scaleX}) scaleY(${scaleY})`,
+          "transform": `scaleX(${scaleX}) scaleY(${scaleY})`,
         }}
         disabled={disabled}
         className=""
         checked={value}
         onCheckedChange={(isEnabled: boolean) => {
           const data = showToogle
-            ? { advanced: !isEnabled }
+            ? { advanced: !isEnabled };
             : { value: isEnabled };
           handleOnNewValue(data);
         }}

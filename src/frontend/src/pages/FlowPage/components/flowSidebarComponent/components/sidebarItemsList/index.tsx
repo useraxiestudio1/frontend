@@ -1,4 +1,6 @@
+import React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import useFlowStore from "@/stores/flowStore";
 import { checkChatInput, checkWebhookInput } from "@/utils/reactflowUtils";
@@ -14,10 +16,10 @@ const SidebarItemsList = ({
   nodeColors,
   onDragStart,
   sensitiveSort,
-}) => {
+}) =>{;
+  const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-1 py-2">
-      {Object.keys(dataFilter[item.name])
+    <div className="flex flex-col gap-1 py-2">{Object.keys(dataFilter[item.name])
         .sort((a, b) => {
           const itemA = dataFilter[item.name][a];
           const itemB = dataFilter[item.name][b];
@@ -39,7 +41,7 @@ const SidebarItemsList = ({
         .map((SBItemName, idx) => {
           const currentItem = dataFilter[item.name][SBItemName];
 
-          if (SBItemName === "ChatInput" || SBItemName === "Webhook") {
+          if (SBItemName === "general.chatinput" || SBItemName === "general.webhook") {
             return (
               <UniqueInputsDraggableComponent
                 item={item}
@@ -48,23 +50,20 @@ const SidebarItemsList = ({
                 idx={idx}
                 onDragStart={onDragStart}
                 nodeColors={nodeColors}
-              />
-            );
+              />);
           }
           return (
             <ShadTooltip
               content={currentItem.display_name}
               side="right"
-              key={idx}
-            >
-              <SidebarDraggableComponent
+              key={idx}><SidebarDraggableComponent
                 sectionName={item.name}
                 apiClass={currentItem}
-                icon={currentItem.icon ?? item.icon ?? "Unknown"}
+                icon={currentItem.icon ?? item.icon ?? "general.unknown"}
                 onDragStart={(event) =>
                   onDragStart(event, {
-                    type: removeCountFromString(SBItemName),
-                    node: currentItem,
+                    "type": removeCountFromString(SBItemName),
+                    "node": currentItem,
                   })
                 }
                 color={nodeColors[item.name]}
@@ -80,8 +79,7 @@ const SidebarItemsList = ({
             </ShadTooltip>
           );
         })}
-    </div>
-  );
+    </div>);
 };
 
 export default SidebarItemsList;
@@ -93,27 +91,26 @@ const UniqueInputsDraggableComponent = ({
   idx,
   onDragStart,
   nodeColors,
-}) => {
+}) => {;
   const nodes = useFlowStore((state) => state.nodes);
   const chatInputAdded = useMemo(() => checkChatInput(nodes), [nodes]);
   const webhookInputAdded = useMemo(() => checkWebhookInput(nodes), [nodes]);
   const uniqueInputsComponents: UniqueInputsComponents = useMemo(() => {
     return {
-      chatInput: chatInputAdded,
-      webhookInput: webhookInputAdded,
+      "chatInput": chatInputAdded,
+      "webhookInput": webhookInputAdded,
     };
   }, [chatInputAdded, webhookInputAdded]);
 
   return (
-    <ShadTooltip content={currentItem.display_name} side="right" key={idx}>
-      <SidebarDraggableComponent
+    <ShadTooltip content={currentItem.display_name} side="right" key={idx}><SidebarDraggableComponent
         sectionName={item.name}
         apiClass={currentItem}
-        icon={currentItem.icon ?? item.icon ?? "Unknown"}
+        icon={currentItem.icon ?? item.icon ?? "general.unknown"}
         onDragStart={(event) =>
           onDragStart(event, {
-            type: removeCountFromString(SBItemName),
-            node: currentItem,
+            "type": removeCountFromString(SBItemName),
+            "node": currentItem,
           })
         }
         color={nodeColors[item.name]}

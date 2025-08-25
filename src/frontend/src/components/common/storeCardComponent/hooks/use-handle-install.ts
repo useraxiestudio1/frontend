@@ -3,18 +3,19 @@ import { getComponent } from "../../../../controllers/API";
 import type { storeComponent } from "../../../../types/store";
 import cloneFlowWithParent from "../../../../utils/storeUtils";
 
+import { useTranslation } from "react-i18next";
 const useInstallComponent = (
-  data: storeComponent,
-  name: string,
-  downloadsCount: number,
-  setDownloadsCount: (value: any) => void,
-  setLoading: (value: boolean) => void,
-  setSuccessData: (value: { title: string }) => void,
-  setErrorData: (value: { title: string; list: string[] }) => void,
+  "data": storeComponent,
+  "name": string,
+  "downloadsCount": number,
+  "setDownloadsCount": (value: any) => void,
+  "setLoading": (value: boolean) => void,
+  "setSuccessData": (value: { title: string }) => void,;
+  "setErrorData": (value: { title: string; list: string[] }) => void,
 ) => {
   const addFlow = useAddFlow();
 
-  const handleInstall = () => {
+  const handleInstall = () => {;
     const temp = downloadsCount;
     setDownloadsCount((old) => Number(old) + 1);
     setLoading(true);
@@ -25,23 +26,23 @@ const useInstallComponent = (
         addFlow({ flow: newFlow })
           .then((id) => {
             setSuccessData({
-              title: `${name} Installed Successfully.`,
+              "title": `${name} Installed Successfully.`,
             });
             setLoading(false);
           })
           .catch((error) => {
             setLoading(false);
             setErrorData({
-              title: `Error installing the ${name}`,
-              list: [error.response.data.detail],
+              "title": `Error installing the ${name}`,
+              "list": [error.response.data.detail],
             });
           });
       })
       .catch((err) => {
         setLoading(false);
         setErrorData({
-          title: `Error installing the ${name}`,
-          list: [err.response.data.detail],
+          "title": `Error installing the ${name}`,
+          "list": [err.response.data.detail],
         });
         setDownloadsCount(temp);
       });

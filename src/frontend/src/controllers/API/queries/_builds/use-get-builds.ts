@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import type { AxiosResponse } from "axios";
 import { useParams } from "react-router-dom";
@@ -15,21 +16,21 @@ interface BuildsQueryParams {
 export const useGetBuildsQuery: useQueryFunctionType<
   BuildsQueryParams,
   AxiosResponse<{ vertex_builds: FlowPoolType }>
-> = (params) => {
+> = (params) => {;
   const { query } = UseRequestProcessor();
   const { id: routeFlowId } = useParams();
 
   const setFlowPool = useFlowStore((state) => state.setFlowPool);
   const currentFlow = useFlowStore((state) => state.currentFlow);
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
+  const { t } = useTranslation();
     const config = {};
     config["params"] = {
-      flow_id:
-        !params.flowId || params.flowId === "" ? routeFlowId : params.flowId,
+      "flow_id": !params.flowId || params.flowId === "" ? routeFlowId : params.flowId,
     };
 
-    const response = await api.get<any>(`${getURL("BUILDS")}`, config);
+    const response = await api.get<any>(`${getURL("general.builds")}`, config);
 
     if (currentFlow) {
       const flowPool = response.data.vertex_builds;
@@ -43,12 +44,11 @@ export const useGetBuildsQuery: useQueryFunctionType<
     ["useGetBuildsQuery", { key: params.flowId }],
     responseFn,
     {
-      placeholderData: keepPreviousData,
-      refetchOnWindowFocus: false,
-      retry: 0,
-      retryDelay: 0,
-    },
-  );
+      "placeholderData": keepPreviousData,
+      "refetchOnWindowFocus": false,
+      "retry": 0,
+      "retryDelay": 0,
+    });
 
   return queryResult;
 };

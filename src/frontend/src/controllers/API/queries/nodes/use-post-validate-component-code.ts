@@ -3,8 +3,7 @@ import type {
   APIClassType,
   CustomComponentRequest,
   ResponseErrorTypeAPI,
-  useMutationFunctionType,
-} from "@/types/api";
+  useMutationFunctionType} from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -19,19 +18,18 @@ export const usePostValidateComponentCode: useMutationFunctionType<
   IPostValidateComponentCode,
   CustomComponentRequest,
   ResponseErrorTypeAPI
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
   const postValidateComponentCodeFn = async (
-    payload: IPostValidateComponentCode,
+    "payload": IPostValidateComponentCode,
   ): Promise<CustomComponentRequest> => {
     const response = await api.post<CustomComponentRequest>(
       getURL("CUSTOM_COMPONENT"),
       {
-        code: payload.code,
-        frontend_node: payload.frontend_node,
-      },
-    );
+        "code": payload.code,
+        "frontend_node": payload.frontend_node,
+      });
 
     return response.data;
   };
@@ -42,8 +40,8 @@ export const usePostValidateComponentCode: useMutationFunctionType<
     IPostValidateComponentCode
   > = mutate(["usePostValidateComponentCode"], postValidateComponentCodeFn, {
     ...options,
-    retry: 0,
-    retryDelay: 0,
+    "retry": 0,
+    "retryDelay": 0,
   });
 
   return mutation;

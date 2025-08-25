@@ -1,7 +1,8 @@
 import { priorityFields } from "../../constants/constants";
 
 export default function sortFields(a, b, fieldOrder) {
-  // Early return for empty fields
+
+  // Early return for empty fields;
   if (!a && !b) return 0;
   if (!a) return 1;
   if (!b) return -1;

@@ -1,11 +1,12 @@
+import React from "react";
 import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { useDeleteFileV2 } from "@/controllers/API/queries/file-management/use-delete-file";
 import { useDuplicateFileV2 } from "@/controllers/API/queries/file-management/use-duplicate-file";
 import { useCustomHandleSingleFileDownload } from "@/customization/hooks/use-custom-handle-single-file-download";
@@ -13,15 +14,15 @@ import ConfirmationModal from "@/modals/confirmationModal";
 import useAlertStore from "@/stores/alertStore";
 import type { FileType } from "@/types/file_management";
 
-export default function FilesContextMenuComponent({
-  children,
+export default function FilesContextMenuComponent({ children,
   file,
   handleRename,
   simplified,
-}: {
+ }: {;
   children: ReactNode;
   file: FileType;
-  handleRename: (id: string, name: string) => void;
+  "handleRename": (id: string, name: string) {
+  const { t } = useTranslation(); =>void;
   simplified?: boolean;
 }) {
   const isLocal = file.provider == null;
@@ -32,18 +33,18 @@ export default function FilesContextMenuComponent({
   const { handleSingleDownload } = useCustomHandleSingleFileDownload(file);
 
   const { mutate: deleteFile } = useDeleteFileV2({
-    id: file.id,
+    "id": file.id,
   });
 
   const { mutate: duplicateFile } = useDuplicateFileV2({
-    id: file.id,
-    filename: file.name,
-    type: file.path.split(".").pop() || "",
+    "id": file.id,
+    "filename": file.name,
+    "type": file.path.split(".").pop() || "",
   });
 
   const handleSelectOptionsChange = (option: string) => {
     switch (option) {
-      case "rename":
+      case "rename":;
         handleRename(file.id, file.name);
         break;
       case "replace":
@@ -63,99 +64,81 @@ export default function FilesContextMenuComponent({
   };
 
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
-        <DropdownMenuContent sideOffset={0} side="bottom" className="-ml-24">
-          <DropdownMenuItem
-            onClick={(e) => {
+    <><DropdownMenu><DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger><DropdownMenuContent sideOffset={0} side="bottom" className="-ml-24"><DropdownMenuItem
+            onClick={(e) =>{
               e.stopPropagation();
               handleSelectOptionsChange("rename");
             }}
             className="cursor-pointer"
             data-testid="btn-rename-file"
-          >
-            <ForwardedIconComponent
-              name="SquarePen"
+          ><ForwardedIconComponent
+              name="general.squarepen"
               aria-hidden="true"
               className="mr-2 h-4 w-4"
             />
             Rename
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={(e) => {
+          </DropdownMenuItem><DropdownMenuItem
+            onClick={(e) =>{
               e.stopPropagation();
               handleSelectOptionsChange("download");
             }}
             className="cursor-pointer"
             data-testid="btn-download-json"
-          >
-            <ForwardedIconComponent
+          ><ForwardedIconComponent
               name="Download"
               aria-hidden="true"
               className="mr-2 h-4 w-4"
             />
             Download
-          </DropdownMenuItem>
-          {!simplified && (
+          </DropdownMenuItem>{!simplified && (
             <DropdownMenuItem
-              onClick={(e) => {
+              onClick={(e) =>{
                 e.stopPropagation();
                 handleSelectOptionsChange("duplicate");
               }}
               className="cursor-pointer"
               data-testid="btn-duplicate-flow"
-            >
-              <ForwardedIconComponent
-                name="CopyPlus"
+            ><ForwardedIconComponent
+                name="actions.copyplus"
                 aria-hidden="true"
                 className="mr-2 h-4 w-4"
               />
               Duplicate
-            </DropdownMenuItem>
-          )}
+            </DropdownMenuItem>)}
           <DropdownMenuItem
-            onClick={(e) => {
+            onClick={(e) =>{
               e.stopPropagation();
               handleSelectOptionsChange("delete");
             }}
             className="cursor-pointer text-destructive"
             data-testid="btn-delete-file"
-          >
-            <ForwardedIconComponent
-              name={isLocal ? "Trash2" : "ListX"}
+          ><ForwardedIconComponent
+              name={isLocal ? "Trash2" : "general.listx"}
               aria-hidden="true"
               className="mr-2 h-4 w-4"
-            />
-            {isLocal ? "Delete" : "Remove"}
-          </DropdownMenuItem>
+            />{isLocal ? "actions.delete" : "actions.remove"}</DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
-      <ConfirmationModal
+      </DropdownMenu><ConfirmationModal
         open={showDeleteConfirmation}
-        onClose={() => setShowDeleteConfirmation(false)}
+        onClose={() =>setShowDeleteConfirmation(false)}
         onCancel={() => setShowDeleteConfirmation(false)}
-        title={isLocal ? "Delete File" : "Remove File"}
+        title={isLocal ? "actions.deleteFile" : "general.removeFile"}
         titleHeader={`Are you sure you want to ${isLocal ? "delete" : "remove"} "${file.name}"?`}
-        cancelText="Cancel"
+        cancelText="actions.cancel"
         size="x-small"
-        confirmationText={isLocal ? "Delete" : "Remove"}
-        icon={isLocal ? "Trash2" : "ListX"}
+        confirmationText={isLocal ? "actions.delete" : "actions.remove"}
+        icon={isLocal ? "Trash2" : "general.listx"}
         destructive
         onConfirm={() => {
           deleteFile();
           setSuccessData({
-            title: "The file has been deleted successfully",
+            "title": "actions.theFileHasBeenDeletedSuccessfully",
           });
           setShowDeleteConfirmation(false);
         }}
-      >
-        <ConfirmationModal.Content>
-          <div className="text-sm text-muted-foreground">
-            {isLocal
+      ><ConfirmationModal.Content><div className="text-sm text-muted-foreground">{isLocal
               ? "This action cannot be undone. The file will be permanently deleted."
-              : "This will remove the file from your list. You can add it back later if needed."}
-          </div>
+              : "This will remove the file from your list. You can add it back later if needed."}</div>
         </ConfirmationModal.Content>
       </ConfirmationModal>
     </>

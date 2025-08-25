@@ -1,6 +1,8 @@
+import React from "react";
 import type { ColDef } from "ag-grid-community";
 import type { AgGridReact } from "ag-grid-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import TableComponent from "@/components/core/parameterRenderComponent/components/tableComponent";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,16 +12,16 @@ import type { ComponentsToUpdateType } from "@/types/zustand/flow";
 import { cn } from "@/utils/utils";
 import BaseModal from "../baseModal";
 
-export default function UpdateComponentModal({
-  open,
+export default function UpdateComponentModal({ open,
   setOpen,
   onUpdateNode,
   children,
   components,
   isMultiple = false,
-}: {
+ }: {;
   open: boolean;
-  setOpen: (open: boolean) => void;
+  "setOpen": (open: boolean) {
+  const { t } = useTranslation(); =>void;
   onUpdateNode: (updatedComponents?: string[]) => void;
   children?: React.ReactNode;
   components: ComponentsToUpdateType[];
@@ -34,12 +36,12 @@ export default function UpdateComponentModal({
   const currentFlow = useFlowStore((state) => state.currentFlow);
 
   const { handleDuplicate } = useDuplicateFlows({
-    flow: currentFlow
+    "flow": currentFlow
       ? { ...currentFlow, name: currentFlow.name + " (Backup)" }
       : undefined,
   });
 
-  const handleUpdate = () => {
+  const handleUpdate = () => {;
     setLoading(true);
     if (backupFlow) {
       handleDuplicate().then(() => {
@@ -61,42 +63,38 @@ export default function UpdateComponentModal({
   const columnDefs: ColDef[] = [
     { field: "id", hide: true },
     {
-      headerName: "Component",
-      field: "display_name",
-      headerClass: "!text-mmd !font-normal",
-      flex: 1,
-      headerCheckboxSelection: true,
-      checkboxSelection: true,
-      resizable: false,
-      cellRenderer: (params) => {
+      "headerName": "general.component",
+      "field": "display_name",
+      "headerClass": "!text-mmd !font-normal",
+      "flex": 1,
+      "headerCheckboxSelection": true,
+      "checkboxSelection": true,
+      "resizable": false,
+      "cellRenderer": (params) => {
         return (
-          <div className="flex items-center gap-3">
-            {params.data.icon && (
+          <div className="flex items-center gap-3">{params.data.icon && (
               <ForwardedIconComponent
                 name={params.data.icon}
                 className="h-4 w-4"
               />
             )}
             {params.value}
-          </div>
-        );
+          </div>);
       },
     },
     {
-      headerName: "Update Type",
-      field: "breakingChange",
-      headerClass: "!text-mmd !font-normal",
-      resizable: false,
-      flex: 1,
-      cellClass: "text-muted-foreground",
-      cellRenderer: (params) => {
+      "headerName": "general.updateType",
+      "field": "breakingChange",
+      "headerClass": "!text-mmd !font-normal",
+      "resizable": false,
+      "flex": 1,
+      "cellClass": "text-muted-foreground",
+      "cellRenderer": (params) =>{
         return params.value ? (
           <span className="font-semibold text-accent-amber-foreground">
             Breaking
-          </span>
-        ) : (
-          <span>Standard</span>
-        );
+          </span>) : (
+          <span>{Standard}</span>);
       },
     },
   ];
@@ -129,49 +127,33 @@ export default function UpdateComponentModal({
       setOpen={setOpen}
       size="small-update"
       className="px-4 py-3"
-    >
-      <BaseModal.Trigger asChild>{children ?? <></>}</BaseModal.Trigger>
-      <BaseModal.Header>
-        <span className="">
+    ><BaseModal.Trigger asChild>{children ?? <></>}</BaseModal.Trigger><BaseModal.Header><span className="">
           Update{" "}
           {isMultiple ? "components" : (components?.[0]?.display_name ?? "")}
         </span>
-      </BaseModal.Header>
-      <BaseModal.Content overflowHidden>
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-            {isMultiple ? (
-              <p>
-                Updates marked as{" "}
-                <span className="font-semibold text-accent-amber-foreground">
+      </BaseModal.Header><BaseModal.Content overflowHidden><div className="flex flex-col gap-6"><div className="flex flex-col gap-3 text-sm text-muted-foreground">{isMultiple ? (
+              <p>Updates marked as{" "}<span className="font-semibold text-accent-amber-foreground">
                   breaking
                 </span>{" "}
                 may change inputs, outputs, or component behavior. In some
                 cases, they will disconnect components from your flow, requiring
                 you to review or reconnect them afterward. Components added from
                 the sidebar always use the latest version.
-              </p>
-            ) : (
-              <>
-                <p>
-                  This update may change inputs, outputs, or component behavior.
+              </p>) : (
+              <><p>This update may change inputs, outputs, or component behavior.
                   In some cases, it will{" "}
                   <span className="font-semibold text-accent-amber-foreground">
                     disconnect this component from your flow
                   </span>
                   , requiring you to review or reconnect it afterward.
-                </p>
-                <p>
+                </p><p>
                   Components added from the sidebar always use the latest
                   version.
                 </p>
               </>
             )}
-          </div>
-          {isMultiple && (
-            <div className="max-h-[200px] overflow-y-auto overflow-x-hidden">
-              <div className="-mx-4">
-                <TableComponent
+          </div>{isMultiple && (
+            <div className="max-h-[200px] overflow-y-auto overflow-x-hidden"><div className="-mx-4"><TableComponent
                   columnDefs={columnDefs}
                   ref={agGrid}
                   domLayout="autoHeight"
@@ -183,7 +165,7 @@ export default function UpdateComponentModal({
                   suppressRowClickSelection={false}
                   onSelectionChanged={(event) => {
                     const selectedIds = event.api
-                      .getSelectedRows()
+                      .getSelectedRows();
                       .map((row) => row.id);
                     setSelectedComponents(new Set(selectedIds));
                   }}
@@ -191,18 +173,14 @@ export default function UpdateComponentModal({
                   tableOptions={{ hide_options: true }}
                 />
               </div>
-            </div>
-          )}
+            </div>)}
           <div
             className={cn(
               "mb-3 flex items-center gap-3 rounded-md border p-3 text-sm transition-all",
               !backupFlow && "border-accent-amber-foreground bg-accent-amber",
-            )}
-          >
-            <Checkbox
+            )}><Checkbox
               checked={backupFlow}
-              onCheckedChange={(checked) =>
-                setBackupFlow(checked === "indeterminate" ? false : checked)
+              onCheckedChange={(checked) =>setBackupFlow(checked === "indeterminate" ? false : checked)
               }
               className="bg-muted"
               id="backupFlow"
@@ -213,12 +191,11 @@ export default function UpdateComponentModal({
             </label>
           </div>
         </div>
-      </BaseModal.Content>
-      <BaseModal.Footer
+      </BaseModal.Content><BaseModal.Footer
         submit={{
-          label: "Update Component" + (components.length > 1 ? "s" : ""),
-          onClick: handleUpdate,
-          disabled: isMultiple && selectedComponents.size === 0,
+          "label": "general.updateComponent" + (components.length > 1 ? "s" : ""),
+          "onClick": handleUpdate,
+          "disabled": isMultiple && selectedComponents.size === 0,
           loading,
         }}
       ></BaseModal.Footer>

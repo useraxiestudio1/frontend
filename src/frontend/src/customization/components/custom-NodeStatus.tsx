@@ -1,9 +1,12 @@
+import React from "react";
 import NodeStatus from "@/CustomNodes/GenericNode/components/NodeStatus";
 import type { BuildStatus } from "@/constants/enums";
 import type { VertexBuildTypeAPI } from "@/types/api";
 import type { NodeDataType } from "@/types/flow";
+import { useTranslation } from "react-i18next";
 
-export function CustomNodeStatus({
+export function CustomNodeStatus({ ;
+
   nodeId,
   display_name,
   selected,
@@ -17,11 +20,12 @@ export function CustomNodeStatus({
   isUserEdited,
   isBreakingChange,
   getValidationStatus,
-}: {
+ }: {
   nodeId: string;
   display_name: string;
   selected?: boolean;
-  setBorderColor: (color: string) => void;
+  "setBorderColor": (color: string) {
+  const { t } = useTranslation(); =>void;
   frozen?: boolean;
   showNode: boolean;
   data: NodeDataType;

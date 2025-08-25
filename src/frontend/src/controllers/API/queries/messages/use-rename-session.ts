@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import useFlowStore from "@/stores/flowStore";
 import type { useMutationFunctionType } from "@/types/api";
@@ -14,10 +15,11 @@ interface UpdateSessionParams {
 export const useUpdateSessionName: useMutationFunctionType<
   undefined,
   UpdateSessionParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
-  const updateSessionApi = async (data: UpdateSessionParams) => {
+  const updateSessionApi = async (data: UpdateSessionParams) => {;
+  const { t } = useTranslation();
     const isPlayground = useFlowStore.getState().playgroundPage;
     const flowId = useFlowStore.getState().currentFlow?.id;
     // if we are in playground we will edit the local storage instead of the API
@@ -31,16 +33,15 @@ export const useUpdateSessionName: useMutationFunctionType<
       });
       sessionStorage.setItem(flowId, JSON.stringify(messagesWithNewSessionId));
       return {
-        data: messagesWithNewSessionId,
+        "data": messagesWithNewSessionId,
       };
     } else {
       const result = await api.patch(
-        `${getURL("MESSAGES")}/session/${data.old_session_id}`,
+        `${getURL("general.messages")}/session/${data.old_session_id}`,
         null,
         {
-          params: { new_session_id: data.new_session_id },
-        },
-      );
+          "params": { new_session_id: data.new_session_id },
+        });
       return result.data;
     }
   };
@@ -48,9 +49,9 @@ export const useUpdateSessionName: useMutationFunctionType<
   const mutation: UseMutationResult<Message[], any, UpdateSessionParams> =
     mutate(["useUpdateSessionName"], updateSessionApi, {
       ...options,
-      onSettled: () => {
+      "onSettled": () => {
         queryClient.invalidateQueries({
-          queryKey: ["useGetSessionsFromFlowQuery"],
+          "queryKey": ["useGetSessionsFromFlowQuery"],
         });
       },
     });

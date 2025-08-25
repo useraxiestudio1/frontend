@@ -1,11 +1,12 @@
+import React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Cookies } from "react-cookie";
 import {
   AXIESTUDIO_ACCESS_TOKEN,
   AXIESTUDIO_API_TOKEN,
   AXIESTUDIO_AUTO_LOGIN_OPTION,
-  AXIESTUDIO_REFRESH_TOKEN,
-} from "@/constants/constants";
+  AXIESTUDIO_REFRESH_TOKEN} from "@/constants/constants";
 import { useGetUserData } from "@/controllers/API/queries/auth";
 import { useGetGlobalVariablesMutation } from "@/controllers/API/queries/variables/use-get-mutation-global-variables";
 import useAuthStore from "@/stores/authStore";
@@ -16,20 +17,24 @@ import type { Users } from "../types/api";
 import type { AuthContextType } from "../types/contexts/auth";
 
 const initialValue: AuthContextType = {
-  accessToken: null,
-  login: () => {},
-  userData: null,
-  setUserData: () => {},
-  authenticationErrorCount: 0,
-  setApiKey: () => {},
-  apiKey: null,
-  storeApiKey: () => {},
-  getUser: () => {},
+  "accessToken": null,
+  "login": () =>{},
+  "userData": null,
+  "setUserData": () => {},
+  "authenticationErrorCount": 0,
+  "setApiKey": () => {},
+  "apiKey": null,
+  "storeApiKey": () => {},
+  "getUser": () => {},
 };
 
 export const AuthContext = createContext<AuthContextType>(initialValue);
 
-export function AuthProvider({ children }): React.ReactElement {
+export function AuthProvider({;
+  const { t } = useTranslation();
+  ;
+children }): React.ReactElement {
+  const { t } = useTranslation();
   const cookies = new Cookies();
   const [accessToken, setAccessToken] = useState<string | null>(
     getAuthCookie(cookies, AXIESTUDIO_ACCESS_TOKEN) ?? null,
@@ -64,14 +69,14 @@ export function AuthProvider({ children }): React.ReactElement {
     mutateLoggedUser(
       {},
       {
-        onSuccess: async (user) => {
+        "onSuccess": async (user) => {
           setUserData(user);
           const isSuperUser = user!.is_superuser;
           useAuthStore.getState().setIsAdmin(isSuperUser);
           checkHasStore();
           fetchApiData();
         },
-        onError: () => {
+        "onError": () => {
           setUserData(null);
         },
       },
@@ -79,8 +84,8 @@ export function AuthProvider({ children }): React.ReactElement {
   }
 
   function login(
-    newAccessToken: string,
-    autoLogin: string,
+    "newAccessToken": string,
+    "autoLogin": string,
     refreshToken?: string,
   ) {
     setAuthCookie(cookies, AXIESTUDIO_ACCESS_TOKEN, newAccessToken);
@@ -112,15 +117,13 @@ export function AuthProvider({ children }): React.ReactElement {
         login,
         setUserData,
         userData,
-        authenticationErrorCount: 0,
+        "authenticationErrorCount": 0,
         setApiKey,
         apiKey,
         storeApiKey,
         getUser,
       }}
-    >
-      {children}
-    </AuthContext.Provider>
+    >{children}</AuthContext.Provider>
   );
 }
 

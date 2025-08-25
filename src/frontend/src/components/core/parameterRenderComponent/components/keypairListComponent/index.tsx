@@ -1,12 +1,13 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import { cloneDeep } from "lodash";
-import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import {
   convertObjToArray,
   convertValuesToNumbers,
-  hasDuplicateKeys,
-} from "@/utils/reactflowUtils";
+  hasDuplicateKeys} from "@/utils/reactflowUtils";
 import { cn } from "@/utils/utils";
 import IconComponent from "../../../../common/genericIconComponent";
 
@@ -17,8 +18,8 @@ const KeypairListComponent = ({
   editNode = false,
   isList = true,
   id,
-}) => {
-  const getTestId = (prefix, index) =>
+}) =>{
+  const getTestId = (prefix, index) =>;
     `${editNode ? "editNode" : ""}${prefix}${index}`;
 
   useEffect(() => {
@@ -31,12 +32,13 @@ const KeypairListComponent = ({
 
   const values =
     Object.keys(value || {})?.length === 0 || !value
-      ? [{ "": "" }]
+      ? [{ "": "" }];
       : convertObjToArray(value, "dict");
 
   Array.isArray(value) ? value : [value];
 
-  const handleNewValue = (newValue: any) => {
+  const handleNewValue = (newValue: any) => {;
+  const { t } = useTranslation();
     const valueToNumbers = convertValuesToNumbers(newValue);
     setDuplicateKey(hasDuplicateKeys(valueToNumbers));
     if (isList) {
@@ -44,7 +46,7 @@ const KeypairListComponent = ({
     } else handleOnNewValue({ value: valueToNumbers[0] });
   };
 
-  const handleChangeKey = (event, idx) => {
+  const handleChangeKey = (event, idx) => {;
     const oldKey = Object.keys(values[idx])[0];
     const updatedObj = { [event.target.value]: values[idx][oldKey] };
 
@@ -54,7 +56,7 @@ const KeypairListComponent = ({
     handleNewValue(newValue);
   };
 
-  const handleChangeValue = (event, idx) => {
+  const handleChangeValue = (event, idx) => {;
     const key = Object.keys(values[idx])[0];
     const updatedObj = { [key]: event.target.value };
 
@@ -64,28 +66,28 @@ const KeypairListComponent = ({
     handleNewValue(newValue);
   };
 
-  const addNewKeyValuePair = () => {
+  const addNewKeyValuePair = () => {;
     const newValues = cloneDeep(values);
     newValues.push({ "": "" });
     handleOnNewValue({ value: newValues });
   };
 
-  const removeKeyValuePair = (index) => {
+  const removeKeyValuePair = (index) => {;
     const newValues = cloneDeep(values);
     newValues.splice(index, 1);
     handleOnNewValue({ value: newValues });
   };
 
-  const getInputClassName = (isEditNode, isDuplicateKey) => {
+  const getInputClassName = (isEditNode, isDuplicateKey) => {;
     return `${isEditNode ? "input-edit-node" : ""} ${isDuplicateKey ? "input-invalid" : ""}`.trim();
   };
 
-  const renderActionButton = (index) => {
+  const renderActionButton = (index) => {;
     const isFirstItem = index === 0;
     const action = isFirstItem
-      ? addNewKeyValuePair
-      : () => removeKeyValuePair(index);
-    const iconName = isFirstItem ? "Plus" : "Trash2";
+      ? addNewKeyValuePair;
+      : () =>removeKeyValuePair(index);
+    const iconName = isFirstItem ? "general.plus" : "Trash2";
 
     return (
       <button
@@ -103,9 +105,7 @@ const KeypairListComponent = ({
             ? "pointer-events-none bg-background hover:bg-background"
             : "",
           isFirstItem ? "bg-background hover:bg-muted" : "hover:bg-smooth-red",
-        )}
-      >
-        <IconComponent
+        )}><IconComponent
           name={iconName}
           className={cn(
             "icon-size justify-self-center text-muted-foreground",
@@ -116,21 +116,19 @@ const KeypairListComponent = ({
           )}
           strokeWidth={ICON_STROKE_WIDTH}
         />
-      </button>
-    );
+      </button>);
   };
 
   const renderKeyValuePair = (obj, index) =>
     Object.keys(obj).map((key, idx) => (
-      <div key={idx} className="flex w-full items-center gap-2">
-        <Input
+      <div key={idx} className="flex w-full items-center gap-2"><Input
           data-testid={getTestId("keypair", index)}
           id={getTestId("keypair", index)}
           type="text"
           value={key.trim()}
           className={getInputClassName(editNode, duplicateKey)}
-          placeholder="Type key..."
-          onChange={(event) => handleChangeKey(event, index)}
+          placeholder={"placeholders.Type key..."}
+          onChange={(event) =>handleChangeKey(event, index)}
         />
         <Input
           data-testid={getTestId("keypair", index + 100)}
@@ -139,24 +137,18 @@ const KeypairListComponent = ({
           disabled={disabled}
           value={obj[key]}
           className={editNode ? "input-edit-node" : ""}
-          placeholder="Type a value..."
-          onChange={(event) => handleChangeValue(event, index)}
+          placeholder={"placeholders.Type a value..."}
+          onChange={(event) =>handleChangeValue(event, index)}
         />
-        <div className="hit-area-icon">
-          {isList && renderActionButton(index)}
-        </div>
-      </div>
-    ));
+        <div className="hit-area-icon">{isList && renderActionButton(index)}</div>;
+      </div>));
 
   return (
     <div
       className={cn(
         "flex h-full flex-col gap-3",
         values?.length > 1 && editNode && "mx-2 my-1",
-      )}
-    >
-      {values?.map((obj, index) => renderKeyValuePair(obj, index))}
-    </div>
+      )}>{values?.map((obj, index) => renderKeyValuePair(obj, index))}</div>
   );
 };
 

@@ -1,13 +1,14 @@
+import React from "react";
+import { useState, useMemo } from "react";
 import { NodeResizer } from "@xyflow/react";
 import { debounce } from "lodash";
-import { useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   COLOR_OPTIONS,
   NOTE_NODE_MAX_HEIGHT,
   NOTE_NODE_MAX_WIDTH,
   NOTE_NODE_MIN_HEIGHT,
-  NOTE_NODE_MIN_WIDTH,
-} from "@/constants/constants";
+  NOTE_NODE_MIN_WIDTH} from "@/constants/constants";
 import { useAlternate } from "@/shared/hooks/use-alternate";
 import useFlowStore from "@/stores/flowStore";
 import type { NoteDataType } from "@/types/flow";
@@ -19,17 +20,16 @@ const CHAR_LIMIT = 2500;
 const DEFAULT_WIDTH = 324;
 const DEFAULT_HEIGHT = 324;
 
-function NoteNode({
-  data,
+function NoteNode({ data,
   selected,
-}: {
+ }: {
   data: NoteDataType;
   selected?: boolean;
 }) {
+  
   const bgColor =
     Object.keys(COLOR_OPTIONS).find(
-      (key) => key === data.node?.template.backgroundColor,
-    ) ?? Object.keys(COLOR_OPTIONS)[0];
+      (key) =>key === data.node?.template.backgroundColor) ?? Object.keys(COLOR_OPTIONS)[0];
   const nodeDiv = useRef<HTMLDivElement>(null);
   const [_resizedNote, setResizedNote] = useState(false);
   const currentFlow = useFlowStore((state) => state.currentFlow);
@@ -38,33 +38,28 @@ function NoteNode({
 
   const nodeData = useMemo(
     () => currentFlow?.data?.nodes.find((node) => node.id === data.id),
-    [currentFlow, data.id],
-  );
+    [currentFlow, data.id]);
 
   const nodeDataWidth = useMemo(
     () => nodeData?.measured?.width ?? DEFAULT_WIDTH,
-    [nodeData?.measured?.width],
-  );
+    [nodeData?.measured?.width]);
   const nodeDataHeight = useMemo(
     () => nodeData?.measured?.height ?? DEFAULT_HEIGHT,
-    [nodeData?.measured?.height],
-  );
+    [nodeData?.measured?.height]);
 
   const dataId = useMemo(() => data.id, [data.id]);
   const dataDescription = useMemo(
     () => data.node?.description,
-    [data.node?.description],
-  );
+    [data.node?.description]);
 
   const debouncedResize = useMemo(
     () =>
-      debounce((width: number, height: number) => {
-        setNode(data.id, (node) => {
+      "debounce"((width: number, height: number) => {
+        "setNode"(data.id, (node) => {
           return {
             ...node,
-            width: width,
-            height: height,
-          };
+            "width": width,
+            "height": height};
         });
       }, 5),
     [],
@@ -73,25 +68,19 @@ function NoteNode({
   const [editNameDescription, set] = useAlternate(false);
 
   const MemoNoteToolbarComponent = useMemo(
-    () =>
-      selected ? (
-        <div className={cn("absolute -top-12 left-1/2 z-50 -translate-x-1/2")}>
-          <NoteToolbarComponent data={data} bgColor={bgColor} />
-        </div>
-      ) : (
-        <></>
-      ),
-    [data, bgColor, selected],
-  );
+    () =>selected ? (
+        <div className={cn("absolute -top-12 left-1/2 z-50 -translate-x-1/2")}><NoteToolbarComponent data={data} bgColor={bgColor} />
+        </div>) : (
+        <></>),
+    [data, bgColor, selected]);
 
   return (
-    <>
-      <NodeResizer
+    <><NodeResizer
         minWidth={Math.max(DEFAULT_WIDTH, NOTE_NODE_MIN_WIDTH)}
         minHeight={Math.max(DEFAULT_HEIGHT, NOTE_NODE_MIN_HEIGHT)}
         maxWidth={NOTE_NODE_MAX_WIDTH}
         maxHeight={NOTE_NODE_MAX_HEIGHT}
-        onResize={(_, params) => {
+        onResize={(_, params) =>{
           const { width, height } = params;
           debouncedResize(width, height);
         }}
@@ -105,13 +94,12 @@ function NoteNode({
           setIsResizing(false);
           debouncedResize.flush();
         }}
-      />
-      <div
+      /><div
         data-testid="note_node"
         style={{
-          minWidth: nodeDataWidth,
-          minHeight: nodeDataHeight,
-          backgroundColor: COLOR_OPTIONS[bgColor] ?? "#00000000",
+          "minWidth": nodeDataWidth,
+          "minHeight": nodeDataHeight,
+          "backgroundColor": COLOR_OPTIONS[bgColor] ?? "#00000000",
         }}
         ref={nodeDiv}
         className={cn(
@@ -121,21 +109,17 @@ function NoteNode({
           COLOR_OPTIONS[bgColor] !== null &&
             `border ${!selected && "-z-50 shadow-sm"}`,
         )}
-      >
-        {MemoNoteToolbarComponent}
-        <div
+      >{MemoNoteToolbarComponent}<div
           style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            overflow: "hidden",
+            "width": "100%",
+            "height": "100%",
+            "display": "flex",
+            "overflow": "hidden",
           }}
           className={cn(
             "flex-1 duration-200 ease-in-out",
             !isResizing && "transition-[width,height]",
-          )}
-        >
-          <NodeDescription
+          )}><NodeDescription
             inputClassName={cn(
               "border-0 ring-0 focus:ring-0 resize-none shadow-none rounded-sm h-full min-w-full",
               COLOR_OPTIONS[bgColor] === null

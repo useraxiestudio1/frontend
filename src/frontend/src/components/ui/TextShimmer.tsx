@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import React, { type JSX, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 
 interface TextShimmerProps {
@@ -13,16 +14,16 @@ interface TextShimmerProps {
 
 export function TextShimmer({
   children,
-  as: Component = "p",
+  "as": Component = "p",
   className,
   duration = 2,
   spread = 2,
 }: TextShimmerProps) {
-  const MotionComponent = motion.create(
-    Component as keyof JSX.IntrinsicElements,
-  );
+  const MotionComponent = motion.create(;
+    Component as keyof JSX.IntrinsicElements);
 
-  const dynamicSpread = useMemo(() => {
+  const dynamicSpread = useMemo(() =>{;
+  const { t } = useTranslation();
     return children.length * spread;
   }, [children, spread]);
 
@@ -38,18 +39,16 @@ export function TextShimmer({
       initial={{ backgroundPosition: "100% center" }}
       animate={{ backgroundPosition: "0% center" }}
       transition={{
-        repeat: Infinity,
+        "repeat": Infinity,
         duration,
-        ease: "linear",
+        "ease": "linear",
       }}
       style={
         {
           "--spread": `${dynamicSpread}px`,
-          backgroundImage: `var(--bg), linear-gradient(var(--base-color), var(--base-color))`,
+          "backgroundImage": `var(--bg), linear-gradient(var(--base-color), var(--base-color))`,
         } as React.CSSProperties
       }
-    >
-      {children}
-    </MotionComponent>
+    >{children}</MotionComponent>
   );
 }

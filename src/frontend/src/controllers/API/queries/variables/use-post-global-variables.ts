@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { AxiosResponse } from "axios";
 import type { useMutationFunctionType } from "@/types/api";
@@ -15,27 +16,26 @@ interface PostGlobalVariablesParams {
 export const usePostGlobalVariables: useMutationFunctionType<
   undefined,
   PostGlobalVariablesParams
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   const postGlobalVariablesFunction = async ({
     name,
     value,
     type,
-    default_fields = [],
-  }): Promise<AxiosResponse<{ name: string; id: string; type: string }>> => {
-    const res = await api.post(`${getURL("VARIABLES")}/`, {
+    default_fields = []}): Promise<AxiosResponse<{ name: string; id: string; type: string }>> => {
+    const res = await api.post(`${getURL("variables.variables")}/`, {
       name,
       value,
       type,
-      default_fields: default_fields,
-    });
+      "default_fields": default_fields});
     return res.data;
   };
 
   const mutation: UseMutationResult<any, any, PostGlobalVariablesParams> =
     mutate(["usePostGlobalVariables"], postGlobalVariablesFunction, {
-      onSettled: () => {
+      "onSettled": () => {
         queryClient.refetchQueries({ queryKey: ["useGetGlobalVariables"] });
       },
       ...options,

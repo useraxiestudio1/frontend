@@ -1,5 +1,7 @@
+import React from "react";
 import _ from "lodash";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "../../../../../utils/utils";
@@ -9,8 +11,7 @@ import type { InputListComponentType, InputProps } from "../../types";
 import { ButtonInputList } from "./components/button-input-list";
 import { DeleteButtonInputList } from "./components/delete-button-input-list";
 
-export default function InputListComponent({
-  value = [""],
+export default function InputListComponent({ value = [""],
   handleOnNewValue,
   disabled,
   editNode = false,
@@ -18,7 +19,7 @@ export default function InputListComponent({
   id,
   placeholder,
   listAddLabel,
-}: InputProps<string[], InputListComponentType>): JSX.Element {
+ }: InputProps<string[], InputListComponentType>) {
   const [_dropdownOpen, setDropdownOpen] = useState<number | null>(null);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -35,7 +36,7 @@ export default function InputListComponent({
   if (!value?.length) value = [""];
 
   const handleInputChange = useCallback(
-    (index: number, newValue: string) => {
+    (index: number, newValue: string) => {;
       const newInputList = _.cloneDeep(value);
       newInputList[index] = newValue;
       handleOnNewValue({ value: newInputList });
@@ -44,7 +45,7 @@ export default function InputListComponent({
   );
 
   const addNewInput = useCallback(
-    (e: React.MouseEvent) => {
+    (e: React.MouseEvent) => {;
       e.preventDefault();
       const newInputList = _.cloneDeep(value);
       newInputList.push("");
@@ -54,7 +55,7 @@ export default function InputListComponent({
   );
 
   const removeInput = useCallback(
-    (index: number, e: React.MouseEvent | KeyboardEvent) => {
+    (index: number, e: React.MouseEvent | KeyboardEvent) => {;
       e.preventDefault();
       const newInputList = _.cloneDeep(value);
       newInputList.splice(index, 1);
@@ -76,30 +77,25 @@ export default function InputListComponent({
   // );
 
   return (
-    <div className={cn("relative w-full", editNode && "max-h-52")}>
-      {!editNode && !disabled && (
+    <div className={cn("relative w-full", editNode && "max-h-52")}>{!editNode && !disabled && (
         <ButtonInputList
           index={0}
           addNewInput={addNewInput}
           disabled={disabled}
           editNode={editNode}
           componentName={componentName || ""}
-          listAddLabel={listAddLabel || "Add More"}
-        />
-      )}
+          listAddLabel={listAddLabel || "general.addMore"}
+        />)}
 
-      <div className="flex w-full flex-col gap-2">
-        {value.map((singleValue, index) => (
-          <div key={index} className="flex w-full items-center">
-            <div className="group relative flex-1">
-              <Input
+      <div className="flex w-full flex-col gap-2">{value.map((singleValue, index) =>(
+          <div key={index} className="flex w-full items-center"><div className="group relative flex-1"><Input
                 ref={index === 0 ? inputRef : null}
                 disabled={disabled}
                 type="text"
                 value={singleValue}
                 className={cn(
                   "w-full text-primary",
-                  value.length > 1 && "pr-10",
+                  value.length >1 && "pr-10",
                   editNode ? "input-edit-node" : "",
                   disabled ? "disabled-state" : "",
                 )}
@@ -112,41 +108,33 @@ export default function InputListComponent({
                 onBlur={() => setFocusedIndex(null)}
               />
 
-              {value.length > 1 && (
-                <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                  <DeleteButtonInputList
+              {value.length >1 && (
+                <div className="absolute right-2 top-1/2 -translate-y-1/2"><DeleteButtonInputList
                     index={index}
                     removeInput={(e) => removeInput(index, e)}
                     disabled={disabled}
                     editNode={editNode}
                     componentName={componentName || ""}
                   />
-                </div>
-              )}
+                </div>)}
               {focusedIndex !== index && !disabled && (
-                <div className="pointer-events-none absolute top-1/2 flex w-full -translate-y-1/2">
-                  <div
+                <div className="pointer-events-none absolute top-1/2 flex w-full -translate-y-1/2"><div
                     className={cn(
                       "flex-1 cursor-text select-text text-nowrap pl-3 text-sm text-muted-foreground truncate-background",
-                      value.length > 1 ? "mr-10" : "mr-3",
-                    )}
-                  >
-                    <span className="opacity-0">{singleValue}</span>
+                      value.length >1 ? "mr-10" : "mr-3",
+                    )}><span className="opacity-0">{singleValue}</span>
                   </div>
                 </div>
               )}
             </div>
-          </div>
-        ))}
+          </div>))}
         {editNode && !disabled && (
           <Button
             unstyled
             onClick={addNewInput}
             className="btn-add-input-list"
             data-testid={`input-list-add-more-${editNode ? "edit" : "view"}`}
-          >
-            <span className="mr-2 text-lg">+</span> {listAddLabel || "Add More"}
-          </Button>
+          ><span className="mr-2 text-lg">+</span>{listAddLabel || "general.addMore"}</Button>
         )}
       </div>
     </div>

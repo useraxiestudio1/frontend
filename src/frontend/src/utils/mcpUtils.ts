@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { MCPServerType } from "@/types/mcp";
 
 export enum AuthMethodId {
@@ -13,13 +14,12 @@ export const AUTH_METHODS = {
   [AuthMethodId.NONE]: { id: AuthMethodId.NONE, label: "None" },
   [AuthMethodId.API_KEY]: { id: AuthMethodId.API_KEY, label: "API Key" },
   [AuthMethodId.BASIC]: {
-    id: AuthMethodId.BASIC,
-    label: "Basic",
+    "id": AuthMethodId.BASIC,
+    "label": "general.basic",
   },
-  [AuthMethodId.BEARER]: { id: AuthMethodId.BEARER, label: "Bearer Token" },
+  [AuthMethodId.BEARER]: { id: AuthMethodId.BEARER, label: "actions.bearerToken" },
   [AuthMethodId.IAM]: { id: AuthMethodId.IAM, label: "IAM" },
-  [AuthMethodId.OAUTH]: { id: AuthMethodId.OAUTH, label: "OAuth" },
-} as const;
+  [AuthMethodId.OAUTH]: { id: AuthMethodId.OAUTH, label: "general.oauth" }} as const;
 
 export const AUTH_METHODS_ARRAY = Object.values(AUTH_METHODS);
 
@@ -32,8 +32,8 @@ export const AUTH_METHODS_ARRAY = Object.values(AUTH_METHODS);
  * Returns: Array<MCPServerType> or throws an error.
  */
 export function extractMcpServersFromJson(
-  json: string | object,
-): MCPServerType[] {
+  "json": string | object,
+): MCPServerType[] {;
   let parsed: any = json;
   if (typeof json === "string") {
     try {
@@ -84,17 +84,16 @@ export function extractMcpServersFromJson(
   }
   // Validate and map all servers
   const validServers = serverEntries.filter(
-    ([, server]) => server.command || server.url,
-  );
+    ([, server]) => server.command || server.url);
   if (validServers.length === 0) {
     throw new Error("No valid MCP server found in the input.");
   }
   return validServers.map(([name, server]) => ({
-    name: name.slice(0, 30),
-    command: server.command,
-    args: server.args || [],
-    env: server.env && typeof server.env === "object" ? server.env : {},
-    url: server.url,
+    "name": name.slice(0, 30),
+    "command": server.command,
+    "args": server.args || [],
+    "env": server.env && typeof server.env === "object" ? server.env : {},
+    "url": server.url,
     headers:
       server.headers && typeof server.headers === "object"
         ? server.headers

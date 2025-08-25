@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { Users, useMutationFunctionType } from "../../../../types/api";
 import { api } from "../../api";
@@ -11,7 +12,8 @@ interface getUsersQueryParams {
 
 export const useGetUsers: useMutationFunctionType<any, getUsersQueryParams> = (
   options?,
-) => {
+) => {;
+  const { t } = useTranslation();
   const { mutate } = UseRequestProcessor();
 
   async function getUsers({
@@ -19,8 +21,7 @@ export const useGetUsers: useMutationFunctionType<any, getUsersQueryParams> = (
     limit,
   }: getUsersQueryParams): Promise<Array<Users>> {
     const res = await api.get(
-      `${getURL("USERS")}/?skip=${skip}&limit=${limit}`,
-    );
+      `${getURL("general.users")}/?skip=${skip}&limit=${limit}`);
     if (res.status === 200) {
       return res.data;
     }

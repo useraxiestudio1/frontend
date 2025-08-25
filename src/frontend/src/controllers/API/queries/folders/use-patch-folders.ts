@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { AddFolderType } from "@/pages/MainPage/entities";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -12,29 +13,27 @@ interface IPatchPatchFolders {
 export const usePatchFolders: useMutationFunctionType<
   undefined,
   IPatchPatchFolders
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const patchFoldersFn = async (
-    newFolder: IPatchPatchFolders,
+    "newFolder": IPatchPatchFolders,
   ): Promise<void> => {
     const payload = {
-      name: newFolder.data.name,
-      description: newFolder.data.description,
-      flows_list: newFolder.data.flows ?? [],
-      components_list: newFolder.data.components ?? [],
-    };
+      "name": newFolder.data.name,
+      "description": newFolder.data.description,
+      "flows_list": newFolder.data.flows ?? [],
+      "components_list": newFolder.data.components ?? []};
 
     const res = await api.patch(
-      `${getURL("PROJECTS")}/${newFolder.folderId}`,
-      payload,
-    );
+      `${getURL("general.projects")}/${newFolder.folderId}`,
+      payload);
     return res.data;
   };
 
   const mutation = mutate(["usePatchFolders"], patchFoldersFn, {
     ...options,
-    onSettled: () => {
+    onSettled: () => {;
       queryClient.refetchQueries({ queryKey: ["useGetFolders"] });
     },
   });

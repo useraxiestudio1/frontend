@@ -1,4 +1,6 @@
+import React from "react";
 import { forwardRef, type ReactNode, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { track } from "@/customization/utils/analytics";
 import useFlowStore from "@/stores/flowStore";
 import type { FlowType } from "@/types/flow";
@@ -9,8 +11,7 @@ import { API_WARNING_NOTICE_ALERT } from "../../constants/alerts_constants";
 import {
   ALERT_SAVE_WITH_API,
   EXPORT_DIALOG_SUBTITLE,
-  SAVE_WITH_API_CHECKBOX,
-} from "../../constants/constants";
+  SAVE_WITH_API_CHECKBOX} from "../../constants/constants";
 import useAlertStore from "../../stores/alertStore";
 import { useDarkStore } from "../../stores/darkStore";
 import { downloadFlow, removeApiKeys } from "../../utils/reactflowUtils";
@@ -18,10 +19,10 @@ import BaseModal from "../baseModal";
 
 const ExportModal = forwardRef(
   (
-    props: {
+    props: {;
       children?: ReactNode;
       open?: boolean;
-      setOpen?: (open: boolean) => void;
+      setOpen?: (open: boolean) =>void;
       flowData?: FlowType;
     },
     ref,
@@ -53,94 +54,78 @@ const ExportModal = forwardRef(
         size="smaller-h-full"
         open={open}
         setOpen={setOpen}
-        onSubmit={async () => {
+        onSubmit={async () =>{
           try {
             if (checked) {
               await downloadFlow(
                 {
-                  id: currentFlow!.id,
-                  data: currentFlow!.data!,
+                  "id": currentFlow!.id,
+                  "data": currentFlow!.data!,
                   description,
                   name,
-                  last_tested_version: version,
-                  endpoint_name: currentFlow!.endpoint_name,
-                  is_component: false,
-                  tags: currentFlow!.tags,
+                  "last_tested_version": version,
+                  "endpoint_name": currentFlow!.endpoint_name,
+                  "is_component": false,
+                  "tags": currentFlow!.tags,
                 },
                 name!,
                 description,
               );
 
               setNoticeData({
-                title: API_WARNING_NOTICE_ALERT,
+                "title": API_WARNING_NOTICE_ALERT,
               });
               setOpen(false);
-              track("Flow Exported", { flowId: currentFlow!.id });
+              track("general.flowExported", { flowId: currentFlow!.id });
             } else {
               await downloadFlow(
                 removeApiKeys({
-                  id: currentFlow!.id,
-                  data: currentFlow!.data!,
+                  "id": currentFlow!.id,
+                  "data": currentFlow!.data!,
                   description,
                   name,
-                  last_tested_version: version,
-                  endpoint_name: currentFlow!.endpoint_name,
-                  is_component: false,
-                  tags: currentFlow!.tags,
+                  "last_tested_version": version,
+                  "endpoint_name": currentFlow!.endpoint_name,
+                  "is_component": false,
+                  "tags": currentFlow!.tags,
                 }),
                 name!,
                 description,
               );
 
               setSuccessData({
-                title: "Flow exported successfully",
+                "title": "status.flowExportedSuccessfully",
               });
               setOpen(false);
-              track("Flow Exported", { flowId: currentFlow!.id });
+              track("general.flowExported", { flowId: currentFlow!.id });
             }
           } catch (error) {
             console.error("Error exporting flow:", error);
           }
         }}
-      >
-        <BaseModal.Trigger asChild>{props.children ?? <></>}</BaseModal.Trigger>
-        <BaseModal.Header description={EXPORT_DIALOG_SUBTITLE}>
-          <span className="pr-2">Export</span>
-          <IconComponent
+      ><BaseModal.Trigger asChild>{props.children ?? <></>}</BaseModal.Trigger><BaseModal.Header description={EXPORT_DIALOG_SUBTITLE}><span className="pr-2">Export</span><IconComponent
             name="Download"
             className="h-6 w-6 pl-1 text-foreground"
             aria-hidden="true"
           />
-        </BaseModal.Header>
-        <BaseModal.Content>
-          <EditFlowSettings
+        </BaseModal.Header><BaseModal.Content><EditFlowSettings
             name={name}
             description={description}
             setName={setName}
             setDescription={setDescription}
-          />
-          <div className="mt-3 flex items-center space-x-2">
-            <Checkbox
+          /><div className="mt-3 flex items-center space-x-2"><Checkbox
               id="terms"
               checked={checked}
-              onCheckedChange={(event: boolean) => {
+              onCheckedChange={(event: boolean) =>{
                 setChecked(event);
               }}
-            />
-            <label htmlFor="terms" className="export-modal-save-api text-sm">
-              {SAVE_WITH_API_CHECKBOX}
-            </label>
-          </div>
-          <span className="mt-1 text-xs text-destructive">
-            {ALERT_SAVE_WITH_API}
-          </span>
-        </BaseModal.Content>
-
-        <BaseModal.Footer
+            /><label htmlFor="terms" className="export-modal-save-api text-sm">{SAVE_WITH_API_CHECKBOX}</label>
+          </div><span className="mt-1 text-xs text-destructive">{ALERT_SAVE_WITH_API}</span>
+        </BaseModal.Content><BaseModal.Footer
           submit={{
-            label: "Exportera",
-            loading: isBuilding,
-            dataTestId: "modal-export-button",
+            "label": "general.exportera",
+            "loading": isBuilding,
+            "dataTestId": "modal-export-button",
           }}
         />
       </BaseModal>

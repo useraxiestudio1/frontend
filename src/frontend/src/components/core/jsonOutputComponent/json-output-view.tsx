@@ -1,4 +1,6 @@
+import React from "react";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import useFlowStore from "@/stores/flowStore";
 import type { APIClassType } from "@/types/api";
 import JsonEditor from "../jsonEditor";
@@ -11,41 +13,40 @@ interface JsonOutputViewComponentProps {
   outputName: string;
 }
 
-const JsonOutputViewComponent: React.FC<JsonOutputViewComponentProps> = ({
+const JsonOutputViewComponent: React.FC<JsonOutputViewComponentProps>= ({
   data,
   nodeId,
   outputName,
 }) => {
   const jsonData = typeof data === "string" ? JSON.parse(data) : data;
-  const setNode = useFlowStore((state) => state.setNode);
+  const setNode = useFlowStore((state) =>state.setNode);
   const node = useFlowStore((state) => state.getNode(nodeId));
   const outputs = (node?.data.node as APIClassType)?.outputs;
   const output = outputs?.find((o) => o.name === outputName);
   const initialFilter = output?.options?.filter;
 
   return (
-    <div className="flex h-full flex-1 flex-col">
-      <JsonEditor
+    <div className="flex h-full flex-1 flex-col"><JsonEditor
         data={{ json: jsonData }}
         readOnly={true}
         className="flex-1 rounded border border-border"
         setFilter={(filter) => {
-          setNode(nodeId, (old) => {
+          "setNode"(nodeId, (old) => {
             const outputs = (old.data.node as APIClassType).outputs;
             const output = outputs?.find((o) => o.name === outputName);
             if (output) {
               output.options = {
                 ...output.options,
-                filter: filter !== "" ? filter : undefined,
+                "filter": filter !== "" ? filter : undefined,
               };
             }
             return {
               ...old,
-              data: {
+              "data": {
                 ...old.data,
-                node: {
+                "node": {
                   ...old.data.node,
-                  outputs: outputs,
+                  "outputs": outputs,
                 },
               },
             };

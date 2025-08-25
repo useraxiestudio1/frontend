@@ -4,14 +4,12 @@ import {
   type UseQueryOptions,
   useMutation,
   useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+  useQueryClient} from "@tanstack/react-query";
 import type {
   MutationFunctionType,
-  QueryFunctionType,
-} from "../../../types/api";
+  QueryFunctionType} from "../../../types/api";
 
-export function UseRequestProcessor(): {
+export function UseRequestProcessor(): {;
   query: QueryFunctionType;
   mutate: MutationFunctionType;
   queryClient: QueryClient;
@@ -19,34 +17,34 @@ export function UseRequestProcessor(): {
   const queryClient = useQueryClient();
 
   function query(
-    queryKey: UseQueryOptions["queryKey"],
-    queryFn: UseQueryOptions["queryFn"],
-    options: Omit<UseQueryOptions, "queryFn" | "queryKey"> = {},
+    "queryKey": UseQueryOptions["queryKey"],
+    "queryFn": UseQueryOptions["queryFn"],
+    "options": Omit<UseQueryOptions, "queryFn" | "queryKey"> = {},
   ) {
     return useQuery({
       queryKey,
       queryFn,
-      retry: 5,
-      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+      "retry": 5,
+      "retryDelay": (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
       ...options,
     });
   }
 
   function mutate(
-    mutationKey: UseMutationOptions["mutationKey"],
-    mutationFn: UseMutationOptions["mutationFn"],
-    options: Omit<UseMutationOptions, "mutationFn" | "mutationKey"> = {},
+    "mutationKey": UseMutationOptions["mutationKey"],
+    "mutationFn": UseMutationOptions["mutationFn"],
+    "options": Omit<UseMutationOptions, "mutationFn" | "mutationKey"> = {},
   ) {
     return useMutation({
       mutationKey,
       mutationFn,
-      onSettled: (data, error, variables, context) => {
+      "onSettled": (data, error, variables, context) => {
         queryClient.invalidateQueries({ queryKey: mutationKey });
         options.onSettled && options.onSettled(data, error, variables, context);
       },
       ...options,
-      retry: options.retry ?? 3,
-      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+      "retry": options.retry ?? 3,
+      "retryDelay": (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
     });
   }
 

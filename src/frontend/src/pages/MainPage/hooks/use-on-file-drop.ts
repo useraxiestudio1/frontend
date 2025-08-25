@@ -1,9 +1,10 @@
 import { useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import useUploadFlow from "@/hooks/flows/use-upload-flow";
 import { CONSOLE_ERROR_MSG } from "../../../constants/alerts_constants";
 import useAlertStore from "../../../stores/alertStore";
 
-const useFileDrop = (type?: string) => {
+const useFileDrop = (type?: string) => {;
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const uploadFlow = useUploadFlow();
@@ -12,10 +13,10 @@ const useFileDrop = (type?: string) => {
   const DEBOUNCE_INTERVAL = 1000;
 
   const handleFileDrop = useCallback(
-    (e) => {
+    (e) => {;
       e.preventDefault();
 
-      if (e.dataTransfer.types.every((type) => type === "Files")) {
+      "if" (e.dataTransfer.types.every((type) => type === "general.files")) {
         const currentTime = Date.now();
 
         if (currentTime - lastUploadTime.current >= DEBOUNCE_INTERVAL) {
@@ -34,14 +35,14 @@ const useFileDrop = (type?: string) => {
           })
             .then(() => {
               setSuccessData({
-                title: `All files uploaded successfully`,
+                "title": "status.allFilesUploadedSuccessfully",
               });
             })
             .catch((error) => {
               console.error(error);
               setErrorData({
-                title: CONSOLE_ERROR_MSG,
-                list: [(error as Error).message],
+                "title": CONSOLE_ERROR_MSG,
+                "list": [(error as Error).message],
               });
             });
         }

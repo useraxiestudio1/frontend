@@ -1,7 +1,11 @@
 // src/constants/constants.ts
 
 import custom from "../customization/config-constants";
+import i18n from "../i18n";
 import type { languageMap } from "../types/components";
+
+// Translation helper function for constants
+const t = (key: string) => i18n.t(key);
 
 /**
  * invalid characters for flow name
@@ -157,20 +161,20 @@ export const CODE_DICT_DIALOG_SUBTITLE =
 export const PROMPT_DIALOG_SUBTITLE =
   "Create your prompt. Prompts can help guide the behavior of a Language Model. Use curly brackets {} to introduce variables.";
 
-export const CHAT_CANNOT_OPEN_TITLE = "Chat Cannot Open";
+export const CHAT_CANNOT_OPEN_TITLE = t("chat.chatCannotOpen");
 
-export const CHAT_CANNOT_OPEN_DESCRIPTION = "This is not a chat flow.";
+export const CHAT_CANNOT_OPEN_DESCRIPTION = t("chat.thisIsNotAChatFlow");
 
-export const FLOW_NOT_BUILT_TITLE = "Flow not built";
+export const FLOW_NOT_BUILT_TITLE = t("chat.flowNotBuilt");
 
 export const FLOW_NOT_BUILT_DESCRIPTION =
-  "Please build the flow before chatting.";
+  t("chat.pleaseBuildTheFlowBeforeChatting");
 
 /**
  * The base text for subtitle of Text Dialog
  * @constant
  */
-export const TEXT_DIALOG_TITLE = "Edit text content";
+export const TEXT_DIALOG_TITLE = t("ui.editTextContent");
 
 /**
  * The base text for subtitle of Import Dialog
@@ -183,21 +187,21 @@ export const IMPORT_DIALOG_SUBTITLE =
  * The text that shows when a tooltip is empty
  * @constant
  */
-export const TOOLTIP_EMPTY = "No compatible components found.";
+export const TOOLTIP_EMPTY = t("ui.noCompatibleComponentsFound");
 
-export const CSVViewErrorTitle = "CSV output";
+export const CSVViewErrorTitle = t("csvOutput.csvOutput");
 
-export const CSVNoDataError = "No data available";
+export const CSVNoDataError = t("csvOutput.noDataAvailable");
 
 export const PDFViewConstant = "Expand the output to see the PDF";
 
-export const CSVError = "Error loading CSV";
+export const CSVError = t("csvOutput.errorLoadingCsv");
 
 export const PDFLoadErrorTitle = "Error loading PDF";
 
 export const PDFCheckFlow = "Please check your flow and try again";
 
-export const PDFErrorTitle = "PDF Output";
+export const PDFErrorTitle = t("pdfOutput.pdfOutput");
 
 export const PDFLoadError = "Run the flow to see the pdf";
 
@@ -206,7 +210,7 @@ export const IMGViewConstant = "Expand the view to see the image";
 export const IMGViewErrorMSG =
   "Run the flow or inform a valid url to see your image";
 
-export const IMGViewErrorTitle = "Image output";
+export const IMGViewErrorTitle = t("imageOutput.imageOutput");
 
 /**
  * The base text for subtitle of code dialog
@@ -555,9 +559,9 @@ export const NOUNS: string[] = [
  * @constant
  *
  */
-export const USER_PROJECTS_HEADER = "My Collection";
+export const USER_PROJECTS_HEADER = t("ui.myCollection");
 
-export const DEFAULT_FOLDER = "Starter Project";
+export const DEFAULT_FOLDER = t("ui.starterProject");
 
 export const MAX_MCP_SERVER_NAME_LENGTH = 30;
 
@@ -566,7 +570,7 @@ export const MAX_MCP_SERVER_NAME_LENGTH = 30;
  * @constant
  *
  */
-export const ADMIN_HEADER_TITLE = "Admin Page";
+export const ADMIN_HEADER_TITLE = t("ui.adminPage");
 
 /**
  * Header description for admin page
@@ -705,19 +709,19 @@ export const TOOLTIP_OUTDATED_NODE =
 
 export const CHAT_SECOND_INITIAL_TEXT = "to inspect previous messages.";
 
-export const TOOLTIP_OPEN_HIDDEN_OUTPUTS = "Expand hidden outputs";
-export const TOOLTIP_HIDDEN_OUTPUTS = "Collapse hidden outputs";
+export const TOOLTIP_OPEN_HIDDEN_OUTPUTS = t("tooltips.expandHiddenOutputs");
+export const TOOLTIP_HIDDEN_OUTPUTS = t("tooltips.collapseHiddenOutputs");
 
-export const ZERO_NOTIFICATIONS = "No new notifications";
+export const ZERO_NOTIFICATIONS = t("tooltips.noNewNotifications");
 
-export const SUCCESS_BUILD = "Built successfully ✨";
+export const SUCCESS_BUILD = t("tooltips.builtSuccessfully");
 
 export const ALERT_SAVE_WITH_API =
   "Caution: Unchecking this box only removes API keys from fields specifically designated for API keys.";
 
-export const SAVE_WITH_API_CHECKBOX = "Save with my API keys";
-export const EDIT_TEXT_MODAL_TITLE = "Edit Text";
-export const EDIT_TEXT_PLACEHOLDER = "Type message here.";
+export const SAVE_WITH_API_CHECKBOX = t("forms.saveWithMyApiKeys");
+export const EDIT_TEXT_MODAL_TITLE = t("forms.editText");
+export const EDIT_TEXT_PLACEHOLDER = t("forms.typeMessageHere");
 export const INPUT_HANDLER_HOVER = "Avaliable input components:";
 export const OUTPUT_HANDLER_HOVER = "Avaliable output components:";
 export const TEXT_INPUT_MODAL_TITLE = "Inputs";
@@ -725,8 +729,8 @@ export const OUTPUTS_MODAL_TITLE = "Outputs";
 export const AXIESTUDIO_CHAT_TITLE = "Axie Studio Chat";
 export const CHAT_INPUT_PLACEHOLDER =
   "No chat input variables found. Click to run your flow.";
-export const CHAT_INPUT_PLACEHOLDER_SEND = "Send a message...";
-export const EDIT_CODE_TITLE = "Edit Code";
+export const CHAT_INPUT_PLACEHOLDER_SEND = t("forms.sendAMessage");
+export const EDIT_CODE_TITLE = t("forms.editCode");
 export const MY_COLLECTION_DESC =
   "Manage your projects. Download and upload entire collections.";
 export const STORE_DESC = "Explore community-shared flows and components.";
@@ -738,10 +742,10 @@ export const CREATE_API_KEY = `Don't have an API key? Sign up at`;
 export const STATUS_BUILD = "Build to validate status.";
 export const STATUS_MISSING_FIELDS_ERROR =
   "Please fill all the required fields.";
-export const STATUS_INACTIVE = "Execution blocked";
-export const STATUS_BUILDING = "Building...";
-export const SAVED_HOVER = "Last saved: ";
-export const RUN_TIMESTAMP_PREFIX = "Last Run: ";
+export const STATUS_INACTIVE = t("status.executionBlocked");
+export const STATUS_BUILDING = t("status.building");
+export const SAVED_HOVER = t("status.lastSaved");
+export const RUN_TIMESTAMP_PREFIX = t("status.lastRun");
 export const STARTER_FOLDER_NAME = "Starter Projects";
 export const PRIORITY_SIDEBAR_ORDER = [
   "saved_components",
@@ -789,7 +793,7 @@ export const IS_MAC =
 
 export const defaultShortcuts = [
   {
-    display_name: "Controls",
+    display_name: t("actions.controls"),
     name: "Advanced Settings",
     shortcut: "mod+shift+a",
   },
@@ -809,8 +813,8 @@ export const defaultShortcuts = [
     shortcut: "space",
   },
   {
-    display_name: "Copy",
-    name: "Copy",
+    display_name: t("actions.copy"),
+    name: t("actions.copy"),
     shortcut: "mod+c",
   },
   {
@@ -839,8 +843,8 @@ export const defaultShortcuts = [
     shortcut: "mod+alt+s",
   },
   {
-    display_name: "Delete",
-    name: "Delete",
+    display_name: t("actions.delete"),
+    name: t("actions.delete"),
     shortcut: "backspace",
   },
   {
@@ -874,8 +878,8 @@ export const defaultShortcuts = [
     shortcut: "mod+x",
   },
   {
-    display_name: "Paste",
-    name: "Paste",
+    display_name: t("actions.paste"),
+    name: t("actions.paste"),
     shortcut: "mod+v",
   },
   {
@@ -884,13 +888,13 @@ export const defaultShortcuts = [
     shortcut: "r",
   },
   {
-    display_name: "Download",
-    name: "Download",
+    display_name: t("actions.download"),
+    name: t("actions.download"),
     shortcut: "mod+j",
   },
   {
-    display_name: "Update",
-    name: "Update",
+    display_name: t("actions.update"),
+    name: t("actions.update"),
     shortcut: "mod+u",
   },
   {
@@ -927,12 +931,12 @@ export const defaultShortcuts = [
 
 export const DEFAULT_TABLE_ALERT_MSG = `Oops! It seems there's no data to display right now. Please check back later.`;
 
-export const DEFAULT_TABLE_ALERT_TITLE = "No Data Available";
+export const DEFAULT_TABLE_ALERT_TITLE = t("table.noDataAvailable");
 
-export const NO_COLUMN_DEFINITION_ALERT_TITLE = "No Column Definitions";
+export const NO_COLUMN_DEFINITION_ALERT_TITLE = t("table.noColumnDefinitions");
 
 export const NO_COLUMN_DEFINITION_ALERT_DESCRIPTION =
-  "There are no column definitions available for this table.";
+  t("table.thereAreNoColumnDefinitionsAvailableForThisTable");
 
 export const LOCATIONS_TO_RETURN = ["/flow/", "/settings/"];
 
@@ -1006,7 +1010,7 @@ export const COLOR_OPTIONS = {
 export const maxSizeFilesInBytes = 10 * 1024 * 1024; // 10MB in bytes
 export const MAX_TEXT_LENGTH = 99999;
 
-export const SEARCH_TABS = ["All", "Flows", "Components"];
+export const SEARCH_TABS = [t("search.all"), t("search.flows"), t("search.components")];
 export const PAGINATION_SIZE = 12;
 export const PAGINATION_PAGE = 1;
 
@@ -1022,14 +1026,14 @@ export const GRADIENT_CLASS =
 export const GRADIENT_CLASS_DISABLED =
   "linear-gradient(to right, hsl(var(--muted) / 0.3), hsl(var(--muted)))";
 
-export const RECEIVING_INPUT_VALUE = "Receiving input";
-export const SELECT_AN_OPTION = "Select an option";
+export const RECEIVING_INPUT_VALUE = t("placeholders.receivingInput");
+export const SELECT_AN_OPTION = t("placeholders.selectAnOption");
 
 export const ICON_STROKE_WIDTH = 1.5;
 
-export const DEFAULT_PLACEHOLDER = "Type something...";
+export const DEFAULT_PLACEHOLDER = t("placeholders.typeSomething");
 
-export const DEFAULT_TOOLSET_PLACEHOLDER = "Used as a tool";
+export const DEFAULT_TOOLSET_PLACEHOLDER = t("placeholders.usedAsATool");
 
 export const SAVE_API_KEY_ALERT = "API key saved successfully";
 export const PLAYGROUND_BUTTON_NAME = "Playground";

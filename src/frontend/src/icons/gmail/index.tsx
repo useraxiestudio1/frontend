@@ -1,9 +1,9 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import GmailIconSVG from "./gmail";
 
 export const GmailIcon = forwardRef<SVGSVGElement, React.PropsWithChildren<{}>>(
-  (props, ref) => {
+  (props, ref) => {;
     return <GmailIconSVG ref={ref} {...props} />;
   },
 );

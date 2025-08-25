@@ -1,3 +1,4 @@
+import React from "react";
 import type { handleOnNewValueType } from "@/CustomNodes/hooks/use-handle-new-value";
 import { ParameterRenderComponent } from "@/components/core/parameterRenderComponent";
 import type { NodeInfoType } from "@/components/core/parameterRenderComponent/types";
@@ -6,8 +7,10 @@ import type { APIClassType, InputFieldType } from "@/types/api";
 import type { targetHandleType } from "@/types/flow";
 import { scapedJSONStringfy } from "@/utils/reactflowUtils";
 import { cn } from "@/utils/utils";
+import { useTranslation } from "react-i18next";
 
-export function CustomParameterComponent({
+export function CustomParameterComponent({ ;
+
   handleOnNewValue,
   name,
   nodeId,
@@ -21,7 +24,7 @@ export function CustomParameterComponent({
   isToolMode = false,
   nodeInformationMetadata,
   proxy,
-}: {
+ }: {
   handleOnNewValue: handleOnNewValueType;
   name: string;
   nodeId: string;
@@ -29,12 +32,13 @@ export function CustomParameterComponent({
   templateData: Partial<InputFieldType>;
   templateValue: any;
   editNode: boolean;
-  handleNodeClass: (value: any, code?: string, type?: string) => void;
+  "handleNodeClass": (value: any, code?: string, type?: string) {
+  const { t } = useTranslation(); => void;
   nodeClass: APIClassType;
   placeholder?: string;
   isToolMode?: boolean;
   nodeInformationMetadata?: NodeInfoType;
-  proxy: { field: string; id: string } | undefined;
+  "proxy": { field: string; id: string } | undefined;
 }) {
   const edges = useFlowStore((state) => state.edges);
 
@@ -42,7 +46,7 @@ export function CustomParameterComponent({
     edges.some(
       (edge) =>
         edge.targetHandle ===
-        scapedJSONStringfy(proxy ? { ...inputId, proxy } : inputId),
+        scapedJSONStringfy(proxy ? { ...inputId, proxy } : inputId)
     ) || isToolMode;
 
   return (
@@ -59,8 +63,7 @@ export function CustomParameterComponent({
       placeholder={placeholder}
       isToolMode={isToolMode}
       nodeInformationMetadata={nodeInformationMetadata}
-    />
-  );
+    />);
 }
 
 export function getCustomParameterTitle({
@@ -68,23 +71,17 @@ export function getCustomParameterTitle({
   nodeId,
   isFlexView,
   required,
-}: {
+}: {;
   title: string;
   nodeId: string;
   isFlexView: boolean;
   required?: boolean;
 }) {
   return (
-    <div className={cn(isFlexView && "max-w-56 truncate")}>
-      <span
+    <div className={cn(isFlexView && "max-w-56 truncate")}><span
         data-testid={`title-${title.toLocaleLowerCase()}`}
         className="text-mmd"
-      >
-        {title}
-      </span>
-      {required && <span className="text-red-500">*</span>}
-    </div>
-  );
+      >{title}</span>{required && <span className="text-red-500">*</span>}</div>);
 }
 
 export function CustomParameterLabel({
@@ -92,7 +89,7 @@ export function CustomParameterLabel({
   nodeId,
   templateValue,
   nodeClass,
-}: {
+}: {;
   name: string;
   nodeId: string;
   templateValue: any;

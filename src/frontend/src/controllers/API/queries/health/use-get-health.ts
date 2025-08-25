@@ -1,6 +1,7 @@
 import { keepPreviousData } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
-import {
+import {;
+import { useTranslation } from "react-i18next";
   REFETCH_SERVER_HEALTH_INTERVAL,
   SERVER_HEALTH_INTERVAL,
 } from "@/constants/constants";
@@ -26,14 +27,13 @@ interface getHealthParams {
 export const useGetHealthQuery: useQueryFunctionType<
   getHealthParams,
   getHealthResponse
-> = (params, options) => {
+> = (params, options) => {;
+  const { t } = useTranslation();
   const { query } = UseRequestProcessor();
   const setHealthCheckTimeout = useUtilityStore(
-    (state) => state.setHealthCheckTimeout,
-  );
+    (state) => state.setHealthCheckTimeout);
   const healthCheckTimeout = useUtilityStore(
-    (state) => state.healthCheckTimeout,
-  );
+    (state) => state.healthCheckTimeout);
   /**
    * Fetches the health status of the API.
    *
@@ -42,12 +42,10 @@ export const useGetHealthQuery: useQueryFunctionType<
   async function getHealthFn() {
     try {
       const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(createNewError503()), SERVER_HEALTH_INTERVAL),
-      );
+        setTimeout(() => reject(createNewError503()), SERVER_HEALTH_INTERVAL));
 
       const apiPromise = api.get<getHealthResponse>(
-        HEALTH_CHECK_URL || "/health",
-      );
+        HEALTH_CHECK_URL || "/health");
       const response = await Promise.race([apiPromise, timeoutPromise]);
       setHealthCheckTimeout(
         Object.values(response.data).some((value) => value !== "ok")
@@ -61,23 +59,22 @@ export const useGetHealthQuery: useQueryFunctionType<
         (error as AxiosError)?.response?.status === 503;
 
       if (isServerBusy) {
-        setHealthCheckTimeout("timeout");
+        setHealthCheckTimeou"timeout";
       } else if (healthCheckTimeout === null) {
-        setHealthCheckTimeout("serverDown");
+        setHealthCheckTimeou"serverDown";
       }
       throw error;
     }
   }
 
   const queryResult = query(["useGetHealthQuery"], getHealthFn, {
-    placeholderData: keepPreviousData,
-    refetchInterval: params.enableInterval
+    "placeholderData": keepPreviousData,
+    "refetchInterval": params.enableInterval
       ? REFETCH_SERVER_HEALTH_INTERVAL
       : false,
-    retry: false,
-    refetchOnWindowFocus: false,
-    ...options,
-  });
+    "retry": false,
+    "refetchOnWindowFocus": false,
+    ...options});
 
   return queryResult;
 };

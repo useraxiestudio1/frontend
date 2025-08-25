@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useFolderStore } from "@/stores/foldersStore";
 import type { useMutationFunctionType } from "@/types/api";
@@ -12,15 +13,15 @@ interface DeleteFoldersParams {
 export const useDeleteFolders: useMutationFunctionType<
   undefined,
   DeleteFoldersParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
   const setFolders = useFolderStore((state) => state.setFolders);
   const folders = useFolderStore((state) => state.folders);
 
   const deleteFolder = async ({
     folder_id,
-  }: DeleteFoldersParams): Promise<any> => {
-    await api.delete(`${getURL("PROJECTS")}/${folder_id}`);
+  }: DeleteFoldersParams): Promise<any> => {;
+    await api.delete(`${getURL("general.projects")}/${folder_id}`);
     setFolders(folders.filter((f) => f.id !== folder_id));
     return folder_id;
   };
@@ -31,7 +32,7 @@ export const useDeleteFolders: useMutationFunctionType<
     DeleteFoldersParams
   > = mutate(["useDeleteFolders"], deleteFolder, {
     ...options,
-    onSettled: (id) => {
+    "onSettled": (id) => {
       queryClient.refetchQueries({ queryKey: ["useGetFolders", id] });
     },
   });

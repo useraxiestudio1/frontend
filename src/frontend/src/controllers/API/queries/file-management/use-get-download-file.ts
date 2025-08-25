@@ -11,24 +11,23 @@ interface DownloadFileQueryParams {
 export const useGetDownloadFileV2: useMutationFunctionType<
   DownloadFileQueryParams,
   void
-> = (params, options) => {
+> = (params, options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const getDownloadFileFn = async () => {
+  const getDownloadFileFn = async () => {;
     if (!params) return;
     // need to use fetch because axios convert blob data to string, and this convertion can corrupt the file
     const response = await fetch(
       `${getURL("FILE_MANAGEMENT", { id: params.id }, true)}`,
       {
-        headers: {
-          Accept: "*/*",
+        "headers": {
+          "Accept": "*/*",
         },
-      },
-    );
+      });
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link = document.createElemen"a";
     link.href = url;
     link.setAttribute("download", params.filename + "." + params.type); // Set the filename
     document.body.appendChild(link);
@@ -42,8 +41,7 @@ export const useGetDownloadFileV2: useMutationFunctionType<
   const queryResult = mutate(
     ["useGetDownloadFileV2", params.id],
     getDownloadFileFn,
-    options,
-  );
+    options);
 
   return queryResult;
 };

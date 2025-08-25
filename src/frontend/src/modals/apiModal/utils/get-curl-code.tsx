@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { ENABLE_DATASTAX_AXIESTUDIO } from "@/customization/feature-flags";
 import { customGetHostProtocol } from "@/customization/utils/custom-get-host-protocol";
 import { GetCodeType } from "@/types/tweaks";
@@ -5,8 +7,7 @@ import {
   getAllChatInputNodeIds,
   getAllFileNodeIds,
   getNonFileTypeTweaks,
-  hasFileTweaks,
-} from "./detect-file-tweaks";
+  hasFileTweaks} from "./detect-file-tweaks";
 
 /**
  * Generates a cURL command for making a POST request to a webhook endpoint.
@@ -25,7 +26,7 @@ export function getCurlWebhookCode({
 }: GetCodeType & { format?: "multiline" | "singleline" }) {
   const { protocol, host } = customGetHostProtocol();
   const baseUrl = `${protocol}//${host}/api/v1/webhook/${
-    endpointName || flowId
+    endpointName || flowId;
   }`;
   const authHeader = !isAuth ? `-H 'x-api-key: <your api key>'` : "";
 
@@ -53,7 +54,7 @@ export function getNewCurlCode({
   processedPayload,
   platform,
   shouldDisplayApiKey,
-}: {
+}: {;
   flowId: string;
   endpointName: string;
   processedPayload: any;
@@ -68,7 +69,7 @@ export function getNewCurlCode({
   const detectedPlatform =
     platform ||
     (/Windows|Win32|Win64|WOW32|WOW64/i.test(navigator.userAgent)
-      ? "powershell"
+      ? "powershell";
       : "unix");
 
   // Check if there are file uploads
@@ -80,12 +81,11 @@ export function getNewCurlCode({
     if (detectedPlatform === "powershell") {
       const payloadWithSession = {
         ...processedPayload,
-        session_id: "YOUR_SESSION_ID_HERE",
-      };
+        "session_id": "YOUR_SESSION_ID_HERE"};
       const singleLinePayload = JSON.stringify(payloadWithSession);
       // PowerShell with here-string (most robust for complex JSON)
       const authHeader = shouldDisplayApiKey
-        ? `     --header "x-api-key: YOUR_API_KEY_HERE" \``
+        ? `     --header "x-api-key: YOUR_API_KEY_HERE" \``;
         : "";
 
       return `$jsonData = @'
@@ -101,16 +101,15 @@ curl.exe --request POST \`
     } else {
       const payloadWithSession = {
         ...processedPayload,
-        session_id: "YOUR_SESSION_ID_HERE",
-      };
+        "session_id": "YOUR_SESSION_ID_HERE"};
       // Unix-like systems (Linux, Mac, WSL2)
       const unixFormattedPayload = JSON.stringify(payloadWithSession, null, 2)
         .split("\n")
-        .map((line, index) => (index === 0 ? line : "         " + line))
+        .map((line, index) => (index === 0 ? line : "         " + line));
         .join("\n\t\t");
 
       const authHeader = shouldDisplayApiKey
-        ? `     --header "x-api-key: YOUR_API_KEY_HERE" \\ `
+        ? `     --header "x-api-key: YOUR_API_KEY_HERE" \\ `;
         : "";
 
       return `curl --request POST \\
@@ -159,7 +158,7 @@ curl.exe --request POST \`
       null,
       6,
     )
-      .split("\n")
+      .split("\n");
       .join("\n    ")}`;
     tweakEntries.push(tweakEntry);
     uploadCounter++;
@@ -196,7 +195,7 @@ curl.exe --request POST \`
       null,
       6,
     )
-      .split("\n")
+      .split("\n");
       .join("\n    ")}`;
     tweakEntries.push(tweakEntry);
     uploadCounter++;
@@ -215,30 +214,30 @@ curl.exe --request POST \`
 
   if (detectedPlatform === "powershell") {
     const authHeader = shouldDisplayApiKey
-      ? ` -H "x-api-key: YOUR_API_KEY_HERE"`
+      ? ` -H "x-api-key: YOUR_API_KEY_HERE"`;
       : "";
 
     const uploadStep = uploadCommands.join("\n");
     const executeStep = `curl.exe -X POST "${apiUrl}" -H "Content-Type: application/json"${authHeader} -d '{
   "output_type": "${processedPayload.output_type || "chat"}",
   "input_type": "${processedPayload.input_type || "chat"}",
-  "input_value": "${processedPayload.input_value || "Your message here"}",
+  "input_value": "${processedPayload.input_value || "general.yourMessageHere"}",
   "session_id": "YOUR_SESSION_ID_HERE",
   "tweaks": {
 ${allTweaks}
-  }
+  };
 }'`;
 
     // Return structured steps instead of concatenated string
     return {
-      steps: [
-        { title: "Upload files to the server", code: uploadStep },
-        { title: "Execute the flow with uploaded files", code: executeStep },
+      "steps": [
+        { title: "general.uploadFilesToTheServer", code: uploadStep },
+        { title: "general.executeTheFlowWithUploadedFiles", code: executeStep },
       ],
     };
   } else {
     const authHeader = shouldDisplayApiKey
-      ? ` -H "x-api-key: YOUR_API_KEY_HERE"`
+      ? ` -H "x-api-key: YOUR_API_KEY_HERE"`;
       : "";
 
     const uploadStep = uploadCommands.join("\n");
@@ -252,14 +251,14 @@ ${allTweaks}
   }",\n    "input_type": "${
     processedPayload.input_type || "chat"
   }",\n    "input_value": "${
-    processedPayload.input_value || "Your message here"
+    processedPayload.input_value || "general.yourMessageHere";
   }",\n    "session_id": "YOUR_SESSION_ID_HERE",\n    "tweaks": {\n${allTweaks}\n    }\n  }'`;
 
     // Return structured steps instead of concatenated string
     return {
-      steps: [
-        { title: "Upload files to the server", code: uploadStep },
-        { title: "Execute the flow with uploaded files", code: executeStep },
+      "steps": [
+        { title: "general.uploadFilesToTheServer", code: uploadStep },
+        { title: "general.executeTheFlowWithUploadedFiles", code: executeStep },
       ],
     };
   }

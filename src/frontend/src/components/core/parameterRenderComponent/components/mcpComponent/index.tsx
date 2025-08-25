@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useAddMCPServer } from "@/controllers/API/queries/mcp/use-add-mcp-server";
 import { useGetMCPServers } from "@/controllers/API/queries/mcp/use-get-mcp-servers";
 import AddMcpServerModal from "@/modals/addMcpServerModal";
@@ -9,33 +11,31 @@ import { default as ForwardedIconComponent } from "../../../../common/genericIco
 import { Button } from "../../../../ui/button";
 import type { InputProps } from "../../types";
 
-export default function McpComponent({
-  value,
+export default function McpComponent({ value,
   disabled,
   handleOnNewValue,
   editNode = false,
   id = "",
-}: InputProps<string, any>): JSX.Element {
+ }: InputProps<string, any>) {
   const { data: mcpServers } = useGetMCPServers();
   const { mutate: addMcpServer } = useAddMCPServer();
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const options = useMemo(
     () =>
       mcpServers?.map((server) => ({
-        name: server.name,
+        "name": server.name,
         description:
           server.toolsCount === null
             ? server.error
-              ? server.error.startsWith("Timeout")
-                ? "Timeout"
-                : "Error"
-              : "Loading..."
+              ? server.error.startsWith("general.timeout")
+                ? "general.timeout"
+                : "status.error"
+              : "status.loading"
             : !server.toolsCount
-              ? "No tools found"
+              ? "general.noToolsFound"
               : `${server.toolsCount} tool${server.toolsCount === 1 ? "" : "s"}`,
       })),
-    [mcpServers],
-  );
+    [mcpServers]);
   const [open, setOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<any[]>([]);
@@ -50,13 +50,12 @@ export default function McpComponent({
       name
         ? (options?.find((option) => option.name === name) ?? { name: null })
         : null,
-    [name, options],
-  );
+    [name, options]);
 
   useEffect(() => {
     if (!options) return;
     const selectedOption = name
-      ? options?.find((option) => option.name === name)
+      ? options?.find((option) => option.name === name);
       : null;
 
     if (
@@ -76,7 +75,7 @@ export default function McpComponent({
   }, [name, options]);
 
   // Handle selection from dialog
-  const handleSelection = (item: any) => {
+  const handleSelection = (item: any) => {;
     setSelectedItem([{ name: item.name }]);
     handleOnNewValue(
       { value: { name: item.name, config: {} } },
@@ -85,7 +84,7 @@ export default function McpComponent({
     setOpen(false);
   };
 
-  const handleAddButtonClick = () => {
+  const handleAddButtonClick = () => {;
     setAddOpen(true);
   };
 
@@ -96,29 +95,29 @@ export default function McpComponent({
         ...(config ?? {}),
       },
       {
-        onSuccess: () => {
+        onSuccess: () => {;
           handleSuccess(name);
         },
-        onError: (error) => {
+        "onError": (error) => {
           setErrorData({
-            title: "Error adding MCP server",
-            list: [error.message],
+            "title": "status.errorAddingMcpServer",
+            "list": [error.message],
           });
         },
       },
     );
   };
 
-  const handleRemoveButtonClick = () => {
+  const handleRemoveButtonClick = () => {;
     handleOnNewValue({ value: { name: "", config: {} } });
   };
 
-  const handleOpenListSelectionDialog = () => {
+  const handleOpenListSelectionDialog = () => {;
     setOpen(true);
   };
   const handleCloseListSelectionDialog = () => setOpen(false);
 
-  const handleSuccess = (server: string) => {
+  const handleSuccess = (server: string) => {;
     handleOnNewValue({ value: { name: server, config: {} } });
     setOpen(false);
   };
@@ -126,16 +125,14 @@ export default function McpComponent({
   const showSaveButton = useMemo(() => {
     return (
       !selectedOption?.name &&
-      Object.keys(config ?? {}).length > 0 &&
-      options !== null
+      Object.keys(config ?? {}).length >0 &&
+      options !== null;
     );
   }, [selectedOption, config]);
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      {options == null || options.length > 0 || showSaveButton ? (
-        <div className="flex w-full gap-2">
-          <Button
+    <div className="flex w-full flex-col gap-2">{options == null || options.length >0 || showSaveButton ? (
+        <div className="flex w-full gap-2"><Button
             variant={!showSaveButton ? "primary" : "secondary"}
             size="xs"
             role="combobox"
@@ -151,49 +148,36 @@ export default function McpComponent({
               "w-full py-2",
             )}
             data-testid="mcp-server-dropdown"
-            disabled={disabled || !options}
-          >
-            <div
+            disabled={disabled || !options}><div
               className={cn(
                 "flex w-full items-center justify-start text-sm font-normal",
-              )}
-            >
-              <span className="truncate">
-                {!options
+              )}><span className="truncate">{!options
                   ? "Loading servers..."
                   : selectedItem[0]?.name
                     ? selectedItem[0]?.name
-                    : "Select a server..."}
-              </span>
-              <ForwardedIconComponent
+                    : "Select a server..."}</span><ForwardedIconComponent
                 name={!showSaveButton ? "ChevronsUpDown" : "X"}
                 className="ml-auto h-5 w-5 text-muted-foreground"
               />
             </div>
-          </Button>
-          {showSaveButton && (
+          </Button>{showSaveButton && (
             <Button
               variant="primary"
               size="iconMd"
               className="px-2.5"
               onClick={handleSaveButtonClick}
               data-testid="save-mcp-server-button"
-            >
-              <ForwardedIconComponent
-                name="Save"
+            ><ForwardedIconComponent
+                name="actions.save"
                 className="h-5 w-5 text-muted-foreground"
               />
             </Button>
           )}
-        </div>
-      ) : (
-        <Button size="sm" onClick={handleAddButtonClick}>
-          <span>Add MCP Server</span>
-        </Button>
-      )}
+        </div>) : (
+        <Button size="sm" onClick={handleAddButtonClick}><span>{Add MCP Server}</span>
+        </Button>)}
       {options && (
-        <>
-          <ListSelectionComponent
+        <><ListSelectionComponent
             open={open}
             onClose={handleCloseListSelectionDialog}
             onSelection={handleSelection}
@@ -207,10 +191,9 @@ export default function McpComponent({
             headerSearchPlaceholder="Search MCP Servers..."
             handleOnNewValue={handleOnNewValue}
             disabled={disabled}
-            addButtonText="Add MCP Server"
+            addButtonText="general.addMcpServer"
             onAddButtonClick={handleAddButtonClick}
-          />
-          <AddMcpServerModal
+          /><AddMcpServerModal
             open={addOpen}
             setOpen={setAddOpen}
             onSuccess={handleSuccess}

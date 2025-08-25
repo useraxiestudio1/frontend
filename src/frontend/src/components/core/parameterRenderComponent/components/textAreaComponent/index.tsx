@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { GRADIENT_CLASS } from "@/constants/constants";
 import { customGetHostProtocol } from "@/customization/utils/custom-get-host-protocol";
 import { getCurlWebhookCode } from "@/modals/apiModal/utils/get-curl-code";
@@ -10,14 +12,13 @@ import { getPlaceholder } from "../../helpers/get-placeholder-disabled";
 import type { InputProps, TextAreaComponentType } from "../../types";
 import { getIconName } from "../inputComponent/components/helpers/get-icon-name";
 
-const inputClasses = {
-  base: ({ isFocused, password }: { isFocused: boolean; password: boolean }) =>
-    `w-full ${isFocused ? "" : "pr-3"} ${password ? "pr-16" : ""}`,
-  editNode: "input-edit-node",
-  normal: ({ isFocused }: { isFocused: boolean }) =>
+const inputClasses = {;
+  "base": ({ isFocused, password }: { isFocused: boolean; password: boolean }) =>`w-full ${isFocused ? "" : "pr-3"} ${password ? "pr-16" : ""}`,
+  "editNode": "input-edit-node",
+  "normal": ({ isFocused }: { isFocused: boolean }) =>
     `primary-input ${isFocused ? "text-primary" : "text-muted-foreground"}`,
-  disabled: "disabled-state",
-  password: "password",
+  "disabled": "disabled-state",
+  "password": "password",
 };
 
 const WEBHOOK_VALUE = "CURL_WEBHOOK";
@@ -27,11 +28,11 @@ const { protocol, host } = customGetHostProtocol();
 const URL_MCP_SSE = `${protocol}//${host}/api/v1/mcp/sse`;
 
 const externalLinkIconClasses = {
-  gradient: ({
+  "gradient": ({
     disabled,
     editNode,
     password,
-  }: {
+  }: {;
     disabled: boolean;
     editNode: boolean;
     password: boolean;
@@ -41,7 +42,7 @@ const externalLinkIconClasses = {
       : editNode
         ? "gradient-fade-input-edit-node"
         : "gradient-fade-input",
-  background: ({
+  "background": ({
     disabled,
     editNode,
   }: {
@@ -53,14 +54,13 @@ const externalLinkIconClasses = {
       : editNode
         ? "background-fade-input-edit-node"
         : "background-fade-input",
-  icon: "icons-parameters-comp absolute right-3 h-4 w-4 shrink-0",
-  editNodeTop: "top-[-1.4rem] h-5",
-  normalTop: "top-[-2.1rem] h-7",
-  iconTop: "top-[-1.7rem]",
+  "icon": "icons-parameters-comp absolute right-3 h-4 w-4 shrink-0",
+  "editNodeTop": "top-[-1.4rem] h-5",
+  "normalTop": "top-[-2.1rem] h-7",
+  "iconTop": "top-[-1.7rem]",
 };
 
-export default function TextAreaComponent({
-  value,
+export default function TextAreaComponent({ value,
   disabled,
   handleOnNewValue,
   editNode = false,
@@ -70,29 +70,26 @@ export default function TextAreaComponent({
   placeholder,
   isToolMode = false,
   nodeInformationMetadata,
-}: InputProps<string, TextAreaComponentType>): JSX.Element {
+ }: InputProps<string, TextAreaComponentType>) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
 
   const isWebhook = useMemo(
     () => nodeInformationMetadata?.nodeType === "webhook",
-    [nodeInformationMetadata?.nodeType],
-  );
+    [nodeInformationMetadata?.nodeType]);
 
   const _isMCPSSE = useMemo(
     () => nodeInformationMetadata?.nodeType === "mcp_sse",
-    [nodeInformationMetadata?.nodeType],
-  );
+    [nodeInformationMetadata?.nodeType]);
 
   useEffect(() => {
     if (isWebhook && value === WEBHOOK_VALUE) {
       const curlWebhookCode = getCurlWebhookCode({
-        flowId: nodeInformationMetadata?.flowId!,
-        isAuth: nodeInformationMetadata?.isAuth!,
-        flowName: nodeInformationMetadata?.flowName!,
-        format: "singleline",
-      });
+        "flowId": nodeInformationMetadata?.flowId!,
+        "isAuth": nodeInformationMetadata?.isAuth!,
+        "flowName": nodeInformationMetadata?.flowName!,
+        "format": "singleline"});
       handleOnNewValue({ value: curlWebhookCode });
     } else if (value === MCP_SSE_VALUE) {
       const mcpSSEUrl = `${URL_MCP_SSE}`;
@@ -106,55 +103,51 @@ export default function TextAreaComponent({
       editNode ? inputClasses.editNode : inputClasses.normal({ isFocused }),
       disabled && inputClasses.disabled,
       password && !passwordVisible && "text-clip",
-      isFocused && "pr-10",
-    );
+      isFocused && "pr-10");
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {;
     handleOnNewValue({ value: e.target.value });
   };
 
   const changeWebhookFormat = (format: "multiline" | "singleline") => {
     if (isWebhook) {
       const curlWebhookCode = getCurlWebhookCode({
-        flowId: nodeInformationMetadata?.flowId!,
-        isAuth: nodeInformationMetadata?.isAuth!,
-        flowName: nodeInformationMetadata?.flowName!,
-        format,
-      });
+        "flowId": nodeInformationMetadata?.flowId!,
+        "isAuth": nodeInformationMetadata?.isAuth!,
+        "flowName": nodeInformationMetadata?.flowName!,
+        format});
       handleOnNewValue({ value: curlWebhookCode });
     }
   };
 
-  const renderIcon = () => (
-    <div>
-      {!disabled && !isFocused && (
+  const renderIcon = () =>(
+    <div>{!disabled && !isFocused && (
         <div
           className={cn(
             externalLinkIconClasses.gradient({
               disabled,
               editNode,
-              password: password!,
+              "password": password!,
             }),
             editNode
               ? externalLinkIconClasses.editNodeTop
               : externalLinkIconClasses.normalTop,
           )}
           style={{
-            pointerEvents: "none",
-            background: isFocused
+            "pointerEvents": "none",
+            "background": isFocused
               ? undefined
               : disabled
                 ? "bg-background"
                 : GRADIENT_CLASS,
           }}
           aria-hidden="true"
-        />
-      )}
+        />)}
 
       <IconComponent
         dataTestId={`button_open_text_area_modal_${id}${editNode ? "_advanced" : ""}`}
-        name={getIconName(disabled, "", "", false, isToolMode) || "Scan"}
+        name={getIconName(disabled, "", "", false, isToolMode) || "general.scan"}
         className={cn(
           "cursor-pointer bg-background",
           externalLinkIconClasses.icon,
@@ -165,14 +158,12 @@ export default function TextAreaComponent({
             ? "bg-muted text-placeholder-foreground"
             : "bg-background text-foreground",
         )}
-      />
-    </div>
-  );
+      />;
+    </div>);
 
   return (
-    <div className={cn("w-full", disabled && "pointer-events-none")}>
-      <Input
-        onFocus={() => setIsFocused(true)}
+    <div className={cn("w-full", disabled && "pointer-events-none")}><Input
+        onFocus={() =>setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         id={id}
         data-testid={id}
@@ -185,29 +176,21 @@ export default function TextAreaComponent({
         ref={inputRef}
         type={password ? (passwordVisible ? "text" : "password") : "text"}
         readOnly={isWebhook}
-      />
-
-      <ComponentTextModal
+      /><ComponentTextModal
         changeVisibility={updateVisibility}
         value={value}
-        setValue={(newValue) => handleOnNewValue({ value: newValue })}
+        setValue={(newValue) =>handleOnNewValue({ value: newValue })}
         disabled={disabled}
-        onCloseModal={() => changeWebhookFormat("singleline")}
-      >
-        <div
-          onClick={() => changeWebhookFormat("multiline")}
+        onCloseModal={() =>{changeWebhookForma"singleline"}>}<div
+          onClick={() => changeWebhookForma"multiline"}
           className="relative w-full"
-        >
-          {renderIcon()}
-        </div>
-      </ComponentTextModal>
-      {password && !isFocused && (
+        >{renderIcon()}</div>
+      </ComponentTextModal>{password && !isFocused && (
         <div
-          onClick={() => {
+          onClick={() =>{
             setPasswordVisible(!passwordVisible);
           }}
-        >
-          <IconComponent
+        ><IconComponent
             name={passwordVisible ? "eye" : "eye-off"}
             className={cn(
               externalLinkIconClasses.icon,

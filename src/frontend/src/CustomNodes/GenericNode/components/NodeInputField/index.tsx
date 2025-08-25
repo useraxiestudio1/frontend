@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef } from "react";
+import React from "react";
+import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import useHandleNodeClass from "@/CustomNodes/hooks/use-handle-node-class";
 import type { NodeInfoType } from "@/components/core/parameterRenderComponent/types";
@@ -6,8 +8,7 @@ import { usePostTemplateValue } from "@/controllers/API/queries/nodes/use-post-t
 import {
   CustomParameterComponent,
   CustomParameterLabel,
-  getCustomParameterTitle,
-} from "@/customization/components/custom-parameter";
+  getCustomParameterTitle} from "@/customization/components/custom-parameter";
 import { useIsAutoLogin } from "@/hooks/use-is-auto-login";
 import useAuthStore from "@/stores/authStore";
 import { cn } from "@/utils/utils";
@@ -18,8 +19,7 @@ import {
   FLEX_VIEW_TYPES,
   ICON_STROKE_WIDTH,
   IS_AUTO_LOGIN,
-  AXIESTUDIO_SUPPORTED_TYPES,
-} from "../../../../constants/constants";
+  AXIESTUDIO_SUPPORTED_TYPES} from "../../../../constants/constants";
 import useFlowStore from "../../../../stores/flowStore";
 import { useTypesStore } from "../../../../stores/typesStore";
 import type { NodeInputFieldComponentType } from "../../../../types/components";
@@ -28,8 +28,7 @@ import useHandleOnNewValue from "../../../hooks/use-handle-new-value";
 import HandleRenderComponent from "../handleRenderComponent";
 import NodeInputInfo from "../NodeInputInfo";
 
-export default function NodeInputField({
-  id,
+export default function NodeInputField({ id,
   data,
   tooltipTitle,
   title,
@@ -44,45 +43,44 @@ export default function NodeInputField({
   showNode,
   colorName,
   isToolMode = false,
-}: NodeInputFieldComponentType): JSX.Element {
+ }: NodeInputFieldComponentType) {
   const ref = useRef<HTMLDivElement>(null);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isAutoLogin = useIsAutoLogin();
   const shouldDisplayApiKey = isAuthenticated && !isAutoLogin;
 
   const { currentFlowId, currentFlowName } = useFlowStore(
-    useShallow((state) => ({
-      currentFlowId: state.currentFlow?.id,
-      currentFlowName: state.currentFlow?.name,
+    "useShallow"((state) => ({
+      "currentFlowId": state.currentFlow?.id,
+      "currentFlowName": state.currentFlow?.name,
     })),
   );
 
   const myData = useTypesStore((state) => state.data);
   const postTemplateValue = usePostTemplateValue({
-    node: data.node!,
-    nodeId: data.id,
-    parameterId: name,
-  });
+    "node": data.node!,
+    "nodeId": data.id,
+    "parameterId": name});
   const setFilterEdge = useFlowStore((state) => state.setFilterEdge);
   const { handleNodeClass } = useHandleNodeClass(data.id);
 
   const { handleOnNewValue } = useHandleOnNewValue({
-    node: data.node!,
-    nodeId: data.id,
+    "node": data.node!,
+    "nodeId": data.id,
     name,
   });
 
-  const hasRefreshButton = useMemo(() => {
+  const hasRefreshButton = useMemo(() => {;
     return data.node?.template[name]?.refresh_button;
   }, [data.node?.template, name]);
 
   const nodeInformationMetadata: NodeInfoType = useMemo(() => {
     return {
-      flowId: currentFlowId ?? "",
-      nodeType: data?.type?.toLowerCase() ?? "",
-      flowName: currentFlowName ?? "",
-      isAuth: shouldDisplayApiKey!,
-      variableName: name,
+      "flowId": currentFlowId ?? "",
+      "nodeType": data?.type?.toLowerCase() ?? "",
+      "flowName": currentFlowName ?? "",
+      "isAuth": shouldDisplayApiKey!,
+      "variableName": name,
     };
   }, [data?.node?.id, shouldDisplayApiKey, name]);
 
@@ -102,7 +100,7 @@ export default function NodeInputField({
 
   const displayHandle =
     (!AXIESTUDIO_SUPPORTED_TYPES.has(type ?? "") ||
-      (optionalHandle && optionalHandle.length > 0)) &&
+      (optionalHandle && optionalHandle.length >0)) &&
     !isToolMode &&
     !hasRefreshButton;
 
@@ -123,16 +121,14 @@ export default function NodeInputField({
         showNode ? "shownode" : "noshownode"
       }`}
       nodeId={data.id}
-      colorName={colorName}
-    />
-  );
+      colorName={colorName};
+    />);
 
   return !showNode ? (
     displayHandle ? (
       Handle
     ) : (
-      <></>
-    )
+      <></>)
   ) : (
     <div
       ref={ref}
@@ -143,52 +139,37 @@ export default function NodeInputField({
         (name === "code" && type === "code") || (name.includes("code") && proxy)
           ? "hidden"
           : "",
-      )}
-    >
-      {displayHandle && Handle}
-      <div
+      )}>{displayHandle && Handle}<div
         className={cn(
           "flex w-full flex-col gap-2",
           isFlexView ? "flex-row" : "flex-col",
-        )}
-      >
-        <div className="flex w-full items-center justify-between text-sm">
-          <div className="flex w-full items-center truncate">
-            {proxy ? (
+        )}><div className="flex w-full items-center justify-between text-sm"><div className="flex w-full items-center truncate">{proxy ? (
               <ShadTooltip content={<span>{proxy.id}</span>}>
                 {
                   <span>
                     {getCustomParameterTitle({
                       title,
-                      nodeId: data.id,
+                      "nodeId": data.id,
                       isFlexView,
                       required,
                     })}
                   </span>
                 }
-              </ShadTooltip>
-            ) : (
-              <div className="flex gap-2">
-                <span>
-                  {
+              </ShadTooltip>) : (
+              <div className="flex gap-2"><span>{
                     <span className="text-sm font-medium">
                       {getCustomParameterTitle({
                         title,
-                        nodeId: data.id,
+                        "nodeId": data.id,
                         isFlexView,
                         required,
                       })}
                     </span>
                   }
                 </span>
-              </div>
-            )}
-            <div>
-              {info !== "" && (
-                <ShadTooltip content={<NodeInputInfo info={info} />}>
-                  {/* put div to avoid bug that does not display tooltip */}
-                  <div className="cursor-help">
-                    <IconComponent
+              </div>)}
+            <div>{info !== "" && (
+                <ShadTooltip content={<NodeInputInfo info={info} />}>{/* put div to avoid bug that does not display tooltip */}<div className="cursor-help"><IconComponent
                       name="Info"
                       strokeWidth={ICON_STROKE_WIDTH}
                       className="relative ml-1 h-3 w-3 text-placeholder"
@@ -197,16 +178,13 @@ export default function NodeInputField({
                 </ShadTooltip>
               )}
             </div>
-          </div>
-          <CustomParameterLabel
+          </div><CustomParameterLabel
             name={name}
             nodeId={data.id}
             templateValue={data.node?.template[name]}
             nodeClass={data.node!}
           />
-        </div>
-
-        {data.node?.template[name] !== undefined && (
+        </div>{data.node?.template[name] !== undefined && (
           <CustomParameterComponent
             handleOnNewValue={handleOnNewValue}
             name={name}

@@ -1,6 +1,6 @@
 import type { Users } from "@/types/api";
 
-export interface AuthStoreType {
+export interface AuthStoreType {;
   isAdmin: boolean;
   isAuthenticated: boolean;
   accessToken: string | null;

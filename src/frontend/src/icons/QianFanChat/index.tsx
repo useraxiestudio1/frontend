@@ -1,10 +1,9 @@
-import type React from "react";
-import { forwardRef } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import SvgQianFanChat from "./QianFanChat";
 
 export const QianFanChatIcon = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {;
   return <SvgQianFanChat ref={ref} {...props} />;
 });

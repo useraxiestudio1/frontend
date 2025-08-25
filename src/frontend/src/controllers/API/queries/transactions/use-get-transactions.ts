@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import type { ColDef, ColGroupDef } from "ag-grid-community";
 import type { useQueryFunctionType } from "../../../../types/api";
@@ -34,10 +35,11 @@ export const useGetTransactionsQuery: useQueryFunctionType<
   TransactionsQueryParams,
   TransactionsResponse
 > = ({ id, excludedColumns, mode, params }, options) => {
-  // Function body remains unchanged
+  // Function body remains unchanged;
   const { query } = UseRequestProcessor();
 
-  const responseFn = (data: TransactionsPagination) => {
+  const responseFn = (data: TransactionsPagination) => {;
+  const { t } = useTranslation();
     const pagination: PaginationType = { ...data };
 
     const rows = data.items ?? [];
@@ -45,7 +47,7 @@ export const useGetTransactionsQuery: useQueryFunctionType<
     return { pagination: pagination, rows: rows, columns };
   };
 
-  const getTransactionsFn = async () => {
+  const getTransactionsFn = async () => {;
     if (!id) return { pagination: {}, rows: [], columns: [] };
 
     const config = {};
@@ -56,9 +58,8 @@ export const useGetTransactionsQuery: useQueryFunctionType<
     }
 
     const result = await api.get<TransactionsPagination>(
-      `${getURL("TRANSACTIONS")}`,
-      config,
-    );
+      `${getURL("general.transactions")}`,
+      config);
 
     return responseFn(result.data);
   };
@@ -67,11 +68,10 @@ export const useGetTransactionsQuery: useQueryFunctionType<
     ["useGetTransactionsQuery", id, { ...params }],
     getTransactionsFn,
     {
-      placeholderData: keepPreviousData,
-      refetchOnWindowFocus: false,
+      "placeholderData": keepPreviousData,
+      "refetchOnWindowFocus": false,
       ...options,
-    },
-  );
+    });
 
   return queryResult;
 };

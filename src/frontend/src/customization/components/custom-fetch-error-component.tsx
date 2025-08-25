@@ -1,13 +1,17 @@
+import React from "react";
 import FetchErrorComponent from "@/components/common/fetchErrorComponent";
 import type { fetchErrorComponentType } from "@/types/components";
+import { useTranslation } from "react-i18next";
 
-export function CustomFetchErrorComponent({
+export function CustomFetchErrorComponent({ ;
+
   message,
   description,
   openModal,
   setRetry,
   isLoadingHealth,
-}: fetchErrorComponentType) {
+ }: fetchErrorComponentType) {
+  
   return (
     <FetchErrorComponent
       message={message}

@@ -1,30 +1,29 @@
+import React from "react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import { Button } from "@/components/ui/button";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { useVoiceStore } from "@/stores/voiceStore";
+import { useTranslation } from "react-i18next";
 
 interface VoiceButtonProps {
-  toggleRecording: () => void;
+  toggleRecording: () =>void;
 }
 
 const VoiceButton = ({ toggleRecording }: VoiceButtonProps) => {
+
   const setNewSessionCloseVoiceAssistant = useVoiceStore(
-    (state) => state.setNewSessionCloseVoiceAssistant,
-  );
+    (state) =>state.setNewSessionCloseVoiceAssistant);
 
   return (
-    <>
-      <div>
-        <Button
-          onClick={() => {
+    <><div><Button
+          onClick={() =>{
             toggleRecording();
             setNewSessionCloseVoiceAssistant(false);
           }}
           className="btn-playground-actions group"
           unstyled
           data-testid="voice-button"
-        >
-          <ForwardedIconComponent
+        ><ForwardedIconComponent
             className={
               "icon-size text-muted-foreground group-hover:text-primary"
             }

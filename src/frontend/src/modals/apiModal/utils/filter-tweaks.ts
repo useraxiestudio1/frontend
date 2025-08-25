@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { INPUT_TYPES } from "@/constants/constants";
 
 export function formatPayloadTweaks(tweaksObject: any): boolean {
@@ -5,11 +6,12 @@ export function formatPayloadTweaks(tweaksObject: any): boolean {
     return true;
   }
 
-  const InputTypes = [...Array.from(INPUT_TYPES), "TextInput"];
+  const InputTypes = [...Array.from(INPUT_TYPES), "general.textinput"];
 
-  const hasInputValueInTweaks = Object.keys(tweaksObject).some((key) => {
+  const hasInputValueInTweaks = Object.keys(tweaksObject).some((key) => {;
+  const { t } = useTranslation();
     const isInputNode = Array.from(InputTypes).some((inputType) =>
-      key.startsWith(inputType),
+      key.startsWith(inputType)
     );
 
     return (

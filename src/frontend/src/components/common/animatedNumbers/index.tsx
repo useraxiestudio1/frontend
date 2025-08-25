@@ -1,10 +1,11 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import {
   motion,
   type SpringOptions,
   useSpring,
-  useTransform,
-} from "framer-motion";
-import { useEffect, useState } from "react";
+  useTransform} from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 
 type AnimatedNumberProps = {
@@ -14,15 +15,16 @@ type AnimatedNumberProps = {
   springOptions?: SpringOptions;
 };
 
-export function AnimatedNumber({
+export function AnimatedNumber({ ;
+
   value,
   humanizedValue,
   className,
   springOptions,
-}: AnimatedNumberProps) {
+ }: AnimatedNumberProps) {
+  
   const spring = useSpring(value, springOptions);
-  const display = useTransform(spring, (current) =>
-    Math.round(current).toLocaleString(),
+  const display = useTransform(spring, (current) =>Math.round(current).toLocaleString()
   );
 
   useEffect(() => {
@@ -30,10 +32,7 @@ export function AnimatedNumber({
   }, [spring, value]);
 
   return (
-    <motion.span className={cn("tabular-nums", className)}>
-      {humanizedValue ?? display}
-    </motion.span>
-  );
+    <motion.span className={cn("tabular-nums", className)}>{humanizedValue ?? display}</motion.span>);
 }
 
 export function AnimatedNumberBasic() {
@@ -44,21 +43,18 @@ export function AnimatedNumberBasic() {
   }, []);
 
   return (
-    <div className="flex w-full items-center justify-center">
-      <svg
+    <div className="flex w-full items-center justify-center"><svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 16 16"
         width="16"
         height="16"
         className="mr-3 h-3 w-3 fill-transparent stroke-zinc-800 stroke-[1.3] dark:stroke-zinc-50"
-      >
-        <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
-      </svg>
-      <AnimatedNumber
+      ><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
+      </svg><AnimatedNumber
         className="inline-flex items-center font-mono text-2xl font-light text-zinc-800 dark:text-zinc-50"
         springOptions={{
-          bounce: 0,
-          duration: 2000,
+          "bounce": 0,
+          "duration": 2000,
         }}
         value={value}
       />

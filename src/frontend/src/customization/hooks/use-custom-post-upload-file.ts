@@ -8,6 +8,6 @@ interface IPostUploadFile {
 export const customPostUploadFileV2: useMutationFunctionType<
   undefined,
   IPostUploadFile
-> = (options?) => {
+> = (options?) => {;
   return usePostUploadFileV2(options);
 };

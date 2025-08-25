@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +22,7 @@ import sortByName from "./utils/sort-by-name";
 //TODO IMPLEMENT FORM LOGIC
 
 export default function GlobalVariableModal({
+  const { t } = useTranslation();
   children,
   asChild,
   initialData,
@@ -39,7 +41,7 @@ export default function GlobalVariableModal({
 }): JSX.Element {
   const [key, setKey] = useState(initialData?.name ?? "");
   const [value, setValue] = useState(initialData?.value ?? "");
-  const [type, setType] = useState(initialData?.type ?? "Credential");
+  const [type, setType] = useState(initialData?.type ?? t("general.credential"));
   const [fields, setFields] = useState<string[]>(
     initialData?.default_fields ?? [],
   );
@@ -68,7 +70,7 @@ export default function GlobalVariableModal({
         setFields([referenceField]);
       }
     } else {
-      setAvailableFields(["System", "System Message", "System Prompt"]);
+      setAvailableFields([t("general.system"), t("general.systemMessage"), t("general.systemPrompt")]);
     }
   }, [globalVariables, componentFields, initialData]);
 
@@ -97,16 +99,16 @@ export default function GlobalVariableModal({
         setOpen(false);
 
         setSuccessData({
-          title: `Variable ${name} ${initialData ? "updated" : "created"} successfully`,
+          title: `${t("variables.variable")} ${name} ${initialData ? t("actions.updated") : t("actions.created")} ${t("status.successfully")}`,
         });
       },
       onError: (error) => {
         const responseError = error as ResponseErrorDetailAPI;
         setErrorData({
-          title: `Error ${initialData ? "updating" : "creating"} variable`,
+          title: `${t("status.error")} ${initialData ? t("actions.updating") : t("actions.creating")} ${t("variables.variable")}`,
           list: [
             responseError?.response?.data?.detail ??
-              `An unexpected error occurred while ${initialData ? "updating a new" : "creating"} variable. Please try again.`,
+              `${t("status.unexpectedError")} ${initialData ? t("actions.updating") : t("actions.creating")} ${t("variables.variable")}. ${t("actions.tryAgain")}.`,
           ],
         });
       },
@@ -137,11 +139,11 @@ export default function GlobalVariableModal({
     >
       <BaseModal.Header description="This variable will be available for use across your flows.">
         <ForwardedIconComponent
-          name="Globe"
+          name=t("general.globe")
           className="h-6 w-6 pr-1 text-primary"
           aria-hidden="true"
         />
-        {initialData ? "Update Variable" : "Create Variable"}
+        {initialData ? t("general.updateVariable") : t("general.createVariable")}
       </BaseModal.Header>
       <BaseModal.Trigger disable={disabled} asChild={asChild}>
         {children}
@@ -159,14 +161,14 @@ export default function GlobalVariableModal({
                 <TabsTrigger
                   disabled={!!initialData?.type}
                   data-testid="credential-tab"
-                  value="Credential"
+                  value=t("general.credential")
                 >
                   Credential
                 </TabsTrigger>
                 <TabsTrigger
                   disabled={!!initialData?.type}
                   data-testid="generic-tab"
-                  value="Generic"
+                  value=t("general.generic")
                 >
                   Generic
                 </TabsTrigger>
@@ -185,7 +187,7 @@ export default function GlobalVariableModal({
 
           <div className="space-y-2">
             <Label>Value*</Label>
-            {type === "Credential" ? (
+            {type === t("general.credential") ? (
               <InputComponent
                 password
                 value={value}
@@ -212,7 +214,7 @@ export default function GlobalVariableModal({
               placeholder="Choose a field for the variable..."
               id="apply-to-fields"
               popoverWidth="29rem"
-              optionsPlaceholder="Fields"
+              optionsPlaceholder=t("general.fields")
             />
             <div className="text-xs text-muted-foreground">
               Selected fields will auto-apply the variable as a default value.
@@ -222,7 +224,7 @@ export default function GlobalVariableModal({
       </BaseModal.Content>
       <BaseModal.Footer
         submit={{
-          label: `${initialData ? "Update" : "Save"} Variable`,
+          label: `${initialData ? t("actions.update") : t("actions.save")} Variable`,
           dataTestId: "save-variable-btn",
         }}
       />

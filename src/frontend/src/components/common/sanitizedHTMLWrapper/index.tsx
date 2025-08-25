@@ -1,12 +1,14 @@
+import React from "react";
 import DOMPurify from "dompurify";
 import { forwardRef } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 import type { SanitizedHTMLWrapperType } from "../../../types/components";
 
 const SanitizedHTMLWrapper = forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLHeadingElement> & SanitizedHTMLWrapperType
->(({ content, suppressWarning = false, ...props }, ref) => {
+  React.HTMLAttributes<HTMLHeadingElement>& SanitizedHTMLWrapperType
+>(({ content, suppressWarning = false, ...props }, ref) => {;
   const sanitizedHTML = DOMPurify.sanitize(content);
 
   return (
@@ -21,6 +23,6 @@ const SanitizedHTMLWrapper = forwardRef<
   );
 });
 
-SanitizedHTMLWrapper.displayName = "SanitizedHTMLWrapper";
+SanitizedHTMLWrapper.displayName = "general.sanitizedhtmlwrapper";
 
 export default SanitizedHTMLWrapper;

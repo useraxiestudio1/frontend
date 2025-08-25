@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { useGetFilesV2 } from "@/controllers/API/queries/file-management";
 import { usePostUploadFile } from "@/controllers/API/queries/files/use-post-upload-file";
@@ -10,18 +12,15 @@ import useFileSizeValidator from "@/shared/hooks/use-file-size-validator";
 import { cn } from "@/utils/utils";
 import {
   CONSOLE_ERROR_MSG,
-  INVALID_FILE_ALERT,
-} from "../../../../../constants/alerts_constants";
+  INVALID_FILE_ALERT} from "../../../../../constants/alerts_constants";
 import useAlertStore from "../../../../../stores/alertStore";
 import useFlowsManagerStore from "../../../../../stores/flowsManagerStore";
 import IconComponent, {
-  ForwardedIconComponent,
-} from "../../../../common/genericIconComponent";
+  ForwardedIconComponent} from "../../../../common/genericIconComponent";
 import { Button } from "../../../../ui/button";
 import type { FileComponentType, InputProps } from "../../types";
 
-export default function InputFileComponent({
-  value,
+export default function InputFileComponent({ value,
   file_path,
   handleOnNewValue,
   disabled,
@@ -30,7 +29,7 @@ export default function InputFileComponent({
   tempFile = true,
   editNode = false,
   id,
-}: InputProps<string, FileComponentType>): JSX.Element {
+ }: InputProps<string, FileComponentType>) {
   const currentFlowId = useFlowsManagerStore((state) => state.currentFlowId);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const { validateFileSize } = useFileSizeValidator();
@@ -56,7 +55,7 @@ export default function InputFileComponent({
 
   const handleButtonClick = (): void => {
     createFileUpload({ multiple: isList, accept: fileTypes?.join(",") }).then(
-      (files) => {
+      (files) => {;
         if (files.length === 0) return;
 
         // For single file mode, only process the first file
@@ -69,15 +68,15 @@ export default function InputFileComponent({
           } catch (e) {
             if (e instanceof Error) {
               setErrorData({
-                title: e.message,
+                "title": e.message,
               });
             }
             return;
           }
           if (!checkFileType(file.name)) {
             setErrorData({
-              title: INVALID_FILE_ALERT,
-              list: [fileTypes?.join(", ") || ""],
+              "title": INVALID_FILE_ALERT,
+              "list": [fileTypes?.join(", ") || ""],
             });
             return;
           }
@@ -86,25 +85,24 @@ export default function InputFileComponent({
         // Upload all files
         Promise.all(
           filesToProcess.map(
-            (file) =>
-              new Promise<{ file_name: string; file_path: string } | null>(
-                async (resolve) => {
+            (file) =>{new Promise}<{ file_name: string; file_path: string } | null>(
+                "async" (resolve) => {
                   const data = await mutateAsync(
                     { file, id: currentFlowId },
                     {
-                      onError: (error) => {
+                      onError: (error) => {;
                         console.error(CONSOLE_ERROR_MSG);
                         setErrorData({
-                          title: "Error uploading file",
-                          list: [error.response?.data?.detail],
+                          "title": "status.errorUploadingFile",
+                          "list": [error.response?.data?.detail],
                         });
                         resolve(null);
                       },
                     },
                   );
                   resolve({
-                    file_name: file.name,
-                    file_path: data.file_path,
+                    "file_name": file.name,
+                    "file_path": data.file_path,
                   });
                 },
               ),
@@ -113,23 +111,21 @@ export default function InputFileComponent({
           .then((results) => {
             console.warn(results);
             // Filter out any failed uploads
-            const successfulUploads = results.filter(
+            const successfulUploads = results.filter(;
               (r): r is { file_name: string; file_path: string } => r !== null,
             );
 
             if (successfulUploads.length > 0) {
               const fileNames = successfulUploads.map(
-                (result) => result.file_name,
-              );
+                (result) => result.file_name);
               const filePaths = successfulUploads.map(
-                (result) => result.file_path,
-              );
+                (result) => result.file_path);
 
               // For single file mode, just use the first result
               // For list mode, join with commas
               handleOnNewValue({
-                value: isList ? fileNames : fileNames[0],
-                file_path: isList ? filePaths : filePaths[0],
+                "value": isList ? fileNames : fileNames[0],
+                "file_path": isList ? filePaths : filePaths[0],
               });
             }
           })
@@ -144,7 +140,7 @@ export default function InputFileComponent({
   const isDisabled = disabled || isPending;
 
   const { data: files } = useGetFilesV2({
-    enabled: !!ENABLE_FILE_MANAGEMENT,
+    "enabled": !!ENABLE_FILE_MANAGEMENT,
   });
 
   const selectedFiles = (
@@ -156,7 +152,7 @@ export default function InputFileComponent({
           : []
       : Array.isArray(file_path)
         ? (file_path ?? [])
-        : [file_path ?? ""]
+        : [file_path ?? ""];
   ).filter((value) => value !== "");
 
   useEffect(() => {
@@ -181,12 +177,12 @@ export default function InputFileComponent({
         }
       }
       handleOnNewValue({
-        value: isList
+        "value": isList
           ? (files
-              ?.filter((f) => selectedFiles.includes(f.path))
+              ?.filter((f) =>selectedFiles.includes(f.path))
               .map((f) => f.name) ?? [])
           : (files?.find((f) => selectedFiles.includes(f.path))?.name ?? ""),
-        file_path: isList
+        "file_path": isList
           ? (files
               ?.filter((f) => selectedFiles.includes(f.path))
               .map((f) => f.path) ?? [])
@@ -196,58 +192,48 @@ export default function InputFileComponent({
   }, [files, value, file_path]);
 
   return (
-    <div className="w-full">
-      <div className="flex flex-col gap-2.5">
-        <div className="flex items-center gap-2.5">
-          {ENABLE_FILE_MANAGEMENT && !tempFile ? (
+    <div className="w-full"><div className="flex flex-col gap-2.5"><div className="flex items-center gap-2.5">{ENABLE_FILE_MANAGEMENT && !tempFile ? (
             files && (
-              <div className="relative flex w-full flex-col gap-2">
-                <div className="nopan nowheel flex max-h-44 flex-col overflow-y-auto">
-                  <FilesRendererComponent
+              <div className="relative flex w-full flex-col gap-2"><div className="nopan nowheel flex max-h-44 flex-col overflow-y-auto"><FilesRendererComponent
                     files={files.filter((file) =>
                       selectedFiles.includes(file.path),
                     )}
                     handleRemove={(path) => {
                       const newSelectedFiles = selectedFiles.filter(
-                        (file) => file !== path,
-                      );
+                        (file) => file !== path);
                       handleOnNewValue({
-                        value: isList
+                        "value": isList
                           ? newSelectedFiles.map(
                               (file) =>
                                 files.find((f) => f.path === file)?.name,
                             )
                           : (files.find((f) => f.path == newSelectedFiles[0]) ??
                             ""),
-                        file_path: isList
+                        "file_path": isList
                           ? newSelectedFiles
                           : (newSelectedFiles[0] ?? ""),
                       });
                     }}
                   />
-                </div>
-                <FileManagerModal
+                </div><FileManagerModal
                   files={files}
                   selectedFiles={selectedFiles}
-                  handleSubmit={(selectedFiles) => {
+                  handleSubmit={(selectedFiles) =>{
                     handleOnNewValue({
-                      value: isList
+                      "value": isList
                         ? selectedFiles.map(
                             (file) => files.find((f) => f.path === file)?.name,
                           )
                         : (files.find((f) => f.path == selectedFiles[0]) ?? ""),
-                      file_path: isList
+                      "file_path": isList
                         ? selectedFiles
                         : (selectedFiles[0] ?? ""),
                     });
                   }}
                   disabled={isDisabled}
                   types={fileTypes}
-                  isList={isList}
-                >
-                  {(selectedFiles.length === 0 || isList) && (
-                    <div data-testid="input-file-component" className="w-full">
-                      <Button
+                  isList={isList}>{(selectedFiles.length === 0 || isList) && (
+                    <div data-testid="input-file-component" className="w-full"><Button
                         disabled={isDisabled}
                         variant={
                           selectedFiles.length !== 0 ? "ghost" : "default"
@@ -260,26 +246,21 @@ export default function InputFileComponent({
                           "font-semibold",
                         )}
                         data-testid="button_open_file_management"
-                      >
-                        {selectedFiles.length !== 0 ? (
+                      >{selectedFiles.length !== 0 ? (
                           <ForwardedIconComponent
-                            name="Plus"
+                            name="general.plus"
                             className="icon-size"
                             strokeWidth={ICON_STROKE_WIDTH}
-                          />
-                        ) : (
-                          <div>Select file{isList ? "s" : ""}</div>
+                          />) : (
+                          <div>{Select file{isList ? "s" : ""}}</div>
                         )}
                       </Button>
                     </div>
                   )}
                 </FileManagerModal>
-              </div>
-            )
+              </div>)
           ) : (
-            <div className="relative flex w-full">
-              <div className="w-full">
-                <input
+            <div className="relative flex w-full"><div className="w-full"><input
                   data-testid="input-file-component"
                   type="text"
                   className={cn(
@@ -292,9 +273,7 @@ export default function InputFileComponent({
                   disabled={isDisabled}
                   onClick={handleButtonClick}
                 />
-              </div>
-              <div>
-                <Button
+              </div><div><Button
                   className={cn(
                     "h-9 w-9 rounded-l-none",
                     value &&
@@ -307,9 +286,8 @@ export default function InputFileComponent({
                   disabled={isDisabled}
                   size="icon"
                   data-testid="button_upload_file"
-                >
-                  <IconComponent
-                    name={value ? "CircleCheckBig" : "Upload"}
+                ><IconComponent
+                    name={value ? "general.circlecheckbig" : "Upload"}
                     className={cn(
                       value && "text-background",
                       isDisabled && "text-muted-foreground",

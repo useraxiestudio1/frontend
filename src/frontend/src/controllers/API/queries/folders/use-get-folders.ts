@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { DEFAULT_FOLDER } from "@/constants/constants";
 import type { FolderType } from "@/pages/MainPage/entities";
 import useAuthStore from "@/stores/authStore";
@@ -10,7 +11,8 @@ import { UseRequestProcessor } from "../../services/request-processor";
 export const useGetFoldersQuery: useQueryFunctionType<
   undefined,
   FolderType[]
-> = (options) => {
+> = (options) => {;
+  const { t } = useTranslation();
   const { query } = UseRequestProcessor();
 
   const setMyCollectionId = useFolderStore((state) => state.setMyCollectionId);
@@ -18,9 +20,9 @@ export const useGetFoldersQuery: useQueryFunctionType<
 
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  const getFoldersFn = async (): Promise<FolderType[]> => {
+  const getFoldersFn = async (): Promise<FolderType[]> => {;
     if (!isAuthenticated) return [];
-    const res = await api.get(`${getURL("PROJECTS")}/`);
+    const res = await api.get(`${getURL("general.projects")}/`);
     const data = res.data;
 
     const myCollectionId = data?.find((f) => f.name === DEFAULT_FOLDER)?.id;

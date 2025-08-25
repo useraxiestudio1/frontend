@@ -3,11 +3,11 @@ import type { NodeDataType } from "../../types/flow";
 import { nodeColors } from "../../utils/styleUtils";
 
 export function getNodeOutputColors(
-  output: OutputFieldType,
-  data: NodeDataType,
-  types: { [char: string]: string },
+  "output": OutputFieldType,
+  "data": NodeDataType,
+  "types": { [char: string]: string },
 ): string[] {
-  // Helper function to get the color based on type
+  // Helper function to get the color based on type;
   const getColorByType = (type) => nodeColors[type] ?? nodeColors.unknown;
 
   // Try to get the color based on the selected node

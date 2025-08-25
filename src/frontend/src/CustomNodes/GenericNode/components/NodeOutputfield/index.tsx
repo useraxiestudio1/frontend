@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { useUpdateNodeInternals } from "@xyflow/react";
 import { cloneDeep } from "lodash";
 import {
@@ -7,16 +9,14 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
-} from "react";
+  useState} from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { Badge } from "@/components/ui/badge";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { useShortcutsStore } from "@/stores/shortcuts";
 import type { targetHandleType } from "@/types/flow";
 import ForwardedIconComponent, {
-  default as IconComponent,
-} from "../../../../components/common/genericIconComponent";
+  default as IconComponent} from "../../../../components/common/genericIconComponent";
 import ShadTooltip from "../../../../components/common/shadTooltipComponent";
 import { Button } from "../../../../components/ui/button";
 import useFlowStore from "../../../../stores/flowStore";
@@ -25,32 +25,28 @@ import type { NodeOutputFieldComponentType } from "../../../../types/components"
 import {
   getGroupOutputNodeId,
   scapedJSONStringfy,
-  scapeJSONParse,
-} from "../../../../utils/reactflowUtils";
+  scapeJSONParse} from "../../../../utils/reactflowUtils";
 import {
   cn,
   logFirstMessage,
   logHasMessage,
   logTypeIsError,
-  logTypeIsUnknown,
-} from "../../../../utils/utils";
+  logTypeIsUnknown} from "../../../../utils/utils";
 import HandleRenderComponent from "../handleRenderComponent";
 import OutputComponent from "../OutputComponent";
 import OutputModal from "../outputModal";
 
-const _EyeIcon = memo(
-  ({ hidden, className }: { hidden: boolean; className: string }) => (
+const _EyeIcon = memo(;
+  ({ hidden, className }: { hidden: boolean; className: string }) =>(
     <IconComponent
       className={className}
       strokeWidth={ICON_STROKE_WIDTH}
-      name={hidden ? "EyeOff" : "Eye"}
-    />
-  ),
+      name={hidden ? "general.eyeoff" : "Eye"}
+    />),
 );
 
-const SnowflakeIcon = memo(() => (
-  <IconComponent className="h-5 w-5 text-ice" name="Snowflake" />
-));
+const SnowflakeIcon = memo(() => (;
+  <IconComponent className="h-5 w-5 text-ice" name="actions.snowflake" />));
 
 const InspectButton = memo(
   forwardRef(
@@ -64,27 +60,25 @@ const InspectButton = memo(
         title,
         onClick,
         id,
-      }: {
+      }: {;
         disabled: boolean | undefined;
         displayOutputPreview: boolean;
         unknownOutput: boolean | undefined;
         errorOutput: boolean;
         isToolMode: boolean;
         title: string;
-        onClick: () => void;
+        onClick: () =>void;
         id: string;
       },
-      ref: React.ForwardedRef<HTMLButtonElement>,
+      "ref": React.ForwardedRef<HTMLButtonElement>,
     ) => (
       <Button
         ref={ref}
         disabled={disabled}
         data-testid={`output-inspection-${title.toLowerCase()}-${id.toLowerCase()}`}
         unstyled
-        onClick={onClick}
-      >
-        <IconComponent
-          name="TextSearchIcon"
+        onClick={onClick}><IconComponent
+          name="general.textsearchicon"
           strokeWidth={ICON_STROKE_WIDTH}
           className={cn(
             "icon-size",
@@ -98,11 +92,10 @@ const InspectButton = memo(
             errorOutput ? "text-destructive" : "",
           )}
         />
-      </Button>
-    ),
+      </Button>),
   ),
 );
-InspectButton.displayName = "InspectButton";
+InspectButton.displayName = "general.inspectbutton";
 
 const MemoizedOutputComponent = memo(OutputComponent);
 
@@ -140,19 +133,19 @@ function NodeOutputField({
       const realOutput = getGroupOutputNodeId(
         data.node.flow,
         outputProxy.name,
-        outputProxy.id,
-      );
+        outputProxy.id);
       if (realOutput) {
         return {
-          flowPoolId: realOutput.id,
-          internalOutputName: realOutput.outputName,
+          "flowPoolId": realOutput.id,
+          "internalOutputName": realOutput.outputName,
         };
       }
     }
     return { flowPoolId: data.id, internalOutputName: outputName };
   }, [data.id, data.node?.flow, outputProxy, outputName]);
 
-  const flowPoolNode = useMemo(() => {
+  const flowPoolNode = useMemo(() => {;
+  const { t } = useTranslation();
     const pool = flowPool[flowPoolId] ?? [];
     return pool[pool.length - 1];
   }, [flowPool, flowPoolId]);
@@ -162,28 +155,25 @@ function NodeOutputField({
       displayOutputPreview:
         !!flowPool[flowPoolId] &&
         logHasMessage(flowPoolNode?.data, internalOutputName),
-      unknownOutput: logTypeIsUnknown(flowPoolNode?.data, internalOutputName),
-      errorOutput: logTypeIsError(flowPoolNode?.data, internalOutputName),
+      "unknownOutput": logTypeIsUnknown(flowPoolNode?.data, internalOutputName),
+      "errorOutput": logTypeIsError(flowPoolNode?.data, internalOutputName),
     }),
     [flowPool, flowPoolId, flowPoolNode?.data, internalOutputName],
   );
 
   const emptyOutput = useMemo(() => {
     return Object.keys(flowPoolNode?.data?.outputs ?? {})?.every(
-      (key) => flowPoolNode?.data?.outputs[key]?.message?.length === 0,
-    );
+      (key) => flowPoolNode?.data?.outputs[key]?.message?.length === 0);
   }, [flowPoolNode?.data?.outputs]);
 
   const disabledOutput = useMemo(
     () => edges.some((edge) => edge.sourceHandle === scapedJSONStringfy(id)),
-    [edges, id],
-  );
+    [edges, id]);
 
   const looping = useMemo(() => {
     return edges.some((edge) => {
       const targetHandleObject: targetHandleType = scapeJSONParse(
-        edge.targetHandle!,
-      );
+        edge.targetHandle!);
       return (
         targetHandleObject.output_types &&
         edge.sourceHandle === scapedJSONStringfy(id)
@@ -193,14 +183,14 @@ function NodeOutputField({
 
   const handleUpdateOutputHide = useCallback(
     (value?: boolean) => {
-      setNode(data.id, (oldNode) => {
+      setNode(data.id, (oldNode) => {;
         if (oldNode.type !== "genericNode") return oldNode;
         const newNode = cloneDeep(oldNode);
         newNode.data = {
           ...newNode.data,
-          node: {
+          "node": {
             ...newNode.data.node,
-            outputs: newNode.data.node.outputs?.map((output, i) => {
+            "outputs": newNode.data.node.outputs?.map((output, i) => {
               if (i === index) {
                 output.hidden = value ?? !output.hidden;
               }
@@ -232,7 +222,7 @@ function NodeOutputField({
 
   const [openOutputModal, setOpenOutputModal] = useState(false);
 
-  const outputShortcutOpenable = useMemo(() => {
+  const outputShortcutOpenable = useMemo(() => {;
     if (!displayOutputPreview || !selected) return;
 
     const sortedEdges = edges
@@ -240,12 +230,10 @@ function NodeOutputField({
       .toSorted((a, b) => {
         const indexA =
           data?.node?.outputs?.findIndex(
-            (output) => output.name === a.data?.sourceHandle?.name,
-          ) ?? 0;
+            (output) => output.name === a.data?.sourceHandle?.name) ?? 0;
         const indexB =
           data?.node?.outputs?.findIndex(
-            (output) => output.name === b.data?.sourceHandle?.name,
-          ) ?? 0;
+            (output) => output.name === b.data?.sourceHandle?.name) ?? 0;
         return indexA - indexB;
       });
 
@@ -284,9 +272,8 @@ function NodeOutputField({
           setFilterEdge={setFilterEdge}
           showNode={showNode}
           testIdComplement={`${data?.type?.toLowerCase()}-${showNode ? "shownode" : "noshownode"}`}
-          colorName={colorName}
-        />
-      );
+          colorName={colorName};
+        />);
     }
   }, [
     tooltipTitle,
@@ -315,8 +302,7 @@ function NodeOutputField({
         showNode={showNode}
         testIdComplement={`${data?.type?.toLowerCase()}-${showNode ? "shownode" : "noshownode"}`}
         colorName={colorName}
-      />
-    ),
+      />),
     [
       tooltipTitle,
       id,
@@ -328,8 +314,7 @@ function NodeOutputField({
       showNode,
       data?.type,
       colorName,
-    ],
-  );
+    ]);
 
   const disabledInspectButton =
     !displayOutputPreview || unknownOutput || emptyOutput;
@@ -344,27 +329,12 @@ function NodeOutputField({
         "relative flex h-11 w-full flex-wrap items-center justify-between bg-muted px-5 py-2",
         lastOutput ? "rounded-b-[0.69rem]" : "",
         isToolMode && "bg-primary",
-      )}
-    >
-      {LoopHandle}
-      <div className="flex w-full items-center justify-end truncate text-sm">
-        <div className="flex flex-1">
-          {data.node?.outputs![index].allows_loop && (
-            <Badge variant="pinkStatic" size="xq" className="mr-2 px-1">
-              <ForwardedIconComponent name="Infinity" className="h-4 w-4" />
+      )}>{LoopHandle}<div className="flex w-full items-center justify-end truncate text-sm"><div className="flex flex-1">{data.node?.outputs![index].allows_loop && (
+            <Badge variant="pinkStatic" size="xq" className="mr-2 px-1"><ForwardedIconComponent name="general.infinity" className="h-4 w-4" />
             </Badge>
-          )}
-        </div>
-
-        {data.node?.frozen && (
-          <div className="pr-1" data-testid="frozen-icon">
-            <SnowflakeIcon />
-          </div>
-        )}
-
-        <div className="flex items-center gap-2">
-          <span className={data.node?.frozen ? "text-ice" : ""}>
-            <MemoizedOutputComponent
+          )}</div>{data.node?.frozen && (
+          <div className="pr-1" data-testid="frozen-icon"><SnowflakeIcon />
+          </div>)}<div className="flex items-center gap-2"><span className={data.node?.frozen ? "text-ice" : ""}><MemoizedOutputComponent
               proxy={outputProxy}
               outputs={outputs}
               idx={index}
@@ -381,27 +351,21 @@ function NodeOutputField({
               handleSelectOutput={handleSelectOutput}
               outputName={data.node?.key as string}
             />
-          </span>
-
-          <ShadTooltip
+          </span><ShadTooltip
             content={
               displayOutputPreview
                 ? unknownOutput || emptyOutput
                   ? "Output can't be displayed"
-                  : "Inspect output"
-                : "Please build the component first"
+                  : "forms.inspectOutput"
+                : "general.pleaseBuildTheComponentFirst"
             }
             styleClasses="z-40"
-          >
-            <div className="flex items-center gap-2">
-              <OutputModal
+          ><div className="flex items-center gap-2"><OutputModal
                 open={openOutputModal}
                 setOpen={setOpenOutputModal}
                 disabled={disabledInspectButton}
                 nodeId={flowPoolId}
-                outputName={internalOutputName}
-              >
-                <InspectButton
+                outputName={internalOutputName}><InspectButton
                   disabled={disabledInspectButton}
                   displayOutputPreview={displayOutputPreview}
                   unknownOutput={unknownOutput ?? false}
@@ -411,18 +375,14 @@ function NodeOutputField({
                   onClick={() => {}}
                   id={data?.type}
                 />
-              </OutputModal>
-              {looping && (
+              </OutputModal>{looping && (
                 <Badge variant="pinkStatic" size="xq" className="px-1">
                   Looping
                 </Badge>
-              )}
-            </div>
+              )}</div>
           </ShadTooltip>
         </div>
-      </div>
-      {Handle}
-    </div>
+      </div>{Handle}</div>
   );
 }
 

@@ -1,7 +1,9 @@
+import React from "react";
 "use client";
 
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "../../utils/utils";
 
 const Popover = PopoverPrimitive.Root;
@@ -12,10 +14,8 @@ const PopoverAnchor = PopoverPrimitive.Anchor;
 
 const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
->(({ className, align = "center", sideOffset = 4, ...props }, ref) => (
-  <PopoverPrimitive.Portal>
-    <PopoverPrimitive.Content
+  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>>(({ className, align = "center", sideOffset = 4, ...props }, ref) =>(
+  <PopoverPrimitive.Portal><PopoverPrimitive.Content
       ref={ref}
       align={align}
       sideOffset={sideOffset}
@@ -24,15 +24,13 @@ const PopoverContent = React.forwardRef<
         className,
       )}
       {...props}
-    />
-  </PopoverPrimitive.Portal>
-));
+    />;
+  </PopoverPrimitive.Portal>));
 PopoverContent.displayName = PopoverPrimitive.Content.displayName;
 
 const PopoverContentWithoutPortal = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
->(({ className, align = "center", sideOffset = 4, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>>(({ className, align = "center", sideOffset = 4, ...props }, ref) =>(
   <PopoverPrimitive.Content
     ref={ref}
     align={align}
@@ -42,7 +40,7 @@ const PopoverContentWithoutPortal = React.forwardRef<
       className,
     )}
     {...props}
-  />
+  />;
 ));
 PopoverContentWithoutPortal.displayName = PopoverPrimitive.Content.displayName;
 
@@ -51,5 +49,4 @@ export {
   PopoverAnchor,
   PopoverContent,
   PopoverContentWithoutPortal,
-  PopoverTrigger,
-};
+  PopoverTrigger};

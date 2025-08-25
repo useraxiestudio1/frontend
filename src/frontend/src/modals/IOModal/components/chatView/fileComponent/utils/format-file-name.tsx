@@ -1,7 +1,9 @@
+import { useTranslation } from "react-i18next";
 export default function formatFileName(
-  name: string,
-  numberToTruncate: number = 25,
-): string {
+  "name": string,
+  "numberToTruncate": number = 25,
+): string {;
+  const { t } = useTranslation();
   if (name[numberToTruncate] === undefined) {
     return name;
   }

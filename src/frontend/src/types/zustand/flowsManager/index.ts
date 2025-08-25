@@ -1,6 +1,6 @@
 import type { FlowType } from "../../flow";
 
-export type FlowsManagerStoreType = {
+export type FlowsManagerStoreType = {;
   autoSaving: boolean;
   setAutoSaving: (autoSaving: boolean) => void;
   getFlowById: (id: string) => FlowType | undefined;
@@ -31,7 +31,7 @@ export type FlowsManagerStoreType = {
   resetStore: () => void;
 };
 
-export type UseUndoRedoOptions = {
+export type UseUndoRedoOptions = {;
   maxHistorySize: number;
   enableShortcuts: boolean;
 };

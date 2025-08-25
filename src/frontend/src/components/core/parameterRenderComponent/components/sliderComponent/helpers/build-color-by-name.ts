@@ -1,23 +1,24 @@
 export const buildColorByName = (
-  accentIndigoForeground: string,
-  accentPinkForeground: string,
-  percentage: number,
-) => {
+  "accentIndigoForeground": string,
+  "accentPinkForeground": string,
+  "percentage": number,
+) => {;
+  const { t } = useTranslation();
   const startHue = parseInt(accentIndigoForeground.split(" ")[0]);
   const endHue = parseInt(accentPinkForeground.split(" ")[0]);
 
   const startSaturation = parseInt(
-    accentIndigoForeground.split(" ")[1].replace("%", ""),
+    accentIndigoForeground.split(" ")[1].replace("%", "")
   );
   const endSaturation = parseInt(
-    accentPinkForeground.split(" ")[1].replace("%", ""),
+    accentPinkForeground.split(" ")[1].replace("%", "")
   );
 
   const startLightness = parseInt(
-    accentIndigoForeground.split(" ")[2].replace("%", ""),
+    accentIndigoForeground.split(" ")[2].replace("%", "")
   );
   const endLightness = parseInt(
-    accentPinkForeground.split(" ")[2].replace("%", ""),
+    accentPinkForeground.split(" ")[2].replace("%", "")
   );
 
   const hue = startHue + (endHue - startHue) * (percentage / 100);

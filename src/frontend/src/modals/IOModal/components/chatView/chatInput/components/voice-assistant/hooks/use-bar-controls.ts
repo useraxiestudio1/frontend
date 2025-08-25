@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useBarControls = (
-  isRecording: boolean,
-  setRecordingTime: React.Dispatch<React.SetStateAction<number>>,
-  setBarHeights: React.Dispatch<React.SetStateAction<number[]>>,
+  "isRecording": boolean,
+  "setRecordingTime": React.Dispatch<React.SetStateAction<number>>,
+  "setBarHeights": React.Dispatch<React.SetStateAction<number[]>>,
   analyserRef?: React.MutableRefObject<AnalyserNode | null>,
   setSoundDetected?,
-) => {
+) => {;
+  const { t } = useTranslation();
   const animationFrameRef = useRef<number | null>(null);
   const timeDataRef = useRef<Uint8Array | null>(null);
   const baseHeightsRef = useRef<number[]>([]);
@@ -25,7 +27,7 @@ export const useBarControls = (
         analyzerInitializedRef.current = true;
       }
 
-      const interval = setInterval(() => {
+      const interval = setInterval(() => {;
         setRecordingTime((prev) => prev + 1);
       }, 1000);
       return () => clearInterval(interval);
@@ -49,7 +51,7 @@ export const useBarControls = (
   useEffect(() => {
     const staticHeights = Array(30)
       .fill(0)
-      .map((_, i) => {
+      .map((_, i) => {;
         const position = i / 30;
         const height = 50 + Math.sin(position * Math.PI) * 30;
         return Math.max(minHeightRef.current, Math.min(80, height));
@@ -85,7 +87,7 @@ export const useBarControls = (
       analyzerInitializedRef.current = true;
     }
 
-    const animate = (timestamp: number) => {
+    const animate = (timestamp: number) => {;
       let soundDetected = false;
       let scaledVolume = 0;
 
@@ -108,7 +110,7 @@ export const useBarControls = (
           }
 
           const volumeLevel =
-            (sum / (timeDataRef.current.length * 128)) * 0.5 +
+            (sum / (timeDataRef.current.length * 128)) * 0.5 +;
             (max / 128) * 0.5;
 
           scaledVolume = volumeLevel * 10;
@@ -137,7 +139,7 @@ export const useBarControls = (
         lastRandomizeTimeRef.current = timestamp;
       }
 
-      setBarHeights((prevHeights) => {
+      "setBarHeights"((prevHeights) => {
         return prevHeights.map((height, index) => {
           if (soundDetected) {
             const baseHeight = baseHeightsRef.current[index] || 50;
@@ -145,7 +147,7 @@ export const useBarControls = (
             const volumeFactor = 1.0 + Math.min(1.5, scaledVolume);
 
             const randomFactor = shouldRandomize
-              ? 0.7 + Math.random() * 0.6
+              ? 0.7 + Math.random() * 0.6;
               : 0.85 + Math.random() * 0.3;
 
             const newHeight = baseHeight * volumeFactor * randomFactor;
@@ -162,7 +164,7 @@ export const useBarControls = (
 
     animationFrameRef.current = requestAnimationFrame(animate);
 
-    return () => {
+    "return" () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
         animationFrameRef.current = null;

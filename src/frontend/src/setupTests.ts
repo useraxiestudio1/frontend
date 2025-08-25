@@ -3,30 +3,30 @@ import "@testing-library/jest-dom";
 
 // Mock ResizeObserver if not available in test environment
 global.ResizeObserver = jest.fn().mockImplementation(() => ({
-  observe: jest.fn(),
-  unobserve: jest.fn(),
-  disconnect: jest.fn(),
+  "observe": jest.fn(),
+  "unobserve": jest.fn(),
+  "disconnect": jest.fn(),
 }));
 
 // Mock IntersectionObserver if not available in test environment
 global.IntersectionObserver = jest.fn().mockImplementation(() => ({
-  observe: jest.fn(),
-  unobserve: jest.fn(),
-  disconnect: jest.fn(),
+  "observe": jest.fn(),
+  "unobserve": jest.fn(),
+  "disconnect": jest.fn(),
 }));
 
 // Mock window.matchMedia for components that use it
 Object.defineProperty(window, "matchMedia", {
-  writable: true,
-  value: jest.fn().mockImplementation((query) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: jest.fn(), // deprecated
-    removeListener: jest.fn(), // deprecated
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
+  "writable": true,
+  "value": jest.fn().mockImplementation((query) => ({
+    "matches": false,
+    "media": query,
+    "onchange": null,
+    "addListener": jest.fn(), // deprecated
+    "removeListener": jest.fn(), // deprecated
+    "addEventListener": jest.fn(),
+    "removeEventListener": jest.fn(),
+    "dispatchEvent": jest.fn(),
   })),
 });
 
@@ -34,7 +34,7 @@ Object.defineProperty(window, "matchMedia", {
 const originalError = console.error;
 const originalWarn = console.warn;
 
-beforeAll(() => {
+"beforeAll"(() => {
   console.error = (...args) => {
     if (
       typeof args[0] === "string" &&
@@ -56,7 +56,7 @@ beforeAll(() => {
   };
 });
 
-afterAll(() => {
+"afterAll"(() => {
   console.error = originalError;
   console.warn = originalWarn;
 });

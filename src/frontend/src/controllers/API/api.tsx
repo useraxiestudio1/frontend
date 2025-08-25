@@ -5,6 +5,7 @@ import axios, {
 } from "axios";
 import * as fetchIntercept from "fetch-intercept";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Cookies } from "react-cookie";
 import { IS_AUTO_LOGIN } from "@/constants/constants";
 import { baseURL } from "@/customization/constants";
@@ -59,7 +60,7 @@ function ApiInterceptor() {
 
         if (!isExternalURL(url)) {
           if (accessToken && !isAuthorizedURL(config?.url)) {
-            config.headers["Authorization"] = `Bearer ${accessToken}`;
+            config.headers[t("general.authorization")] = `Bearer ${accessToken}`;
           }
 
           for (const [key, value] of Object.entries(customHeaders)) {
@@ -114,6 +115,7 @@ function ApiInterceptor() {
     );
 
     const isAuthorizedURL = (url) => {
+  const { t } = useTranslation();
       const authorizedDomains = [
         "https://raw.githubusercontent.com/axiestudio-ai/axiestudio_examples/main/examples",
         "https://api.github.com/repos/axiestudio-ai/axiestudio_examples/contents/examples",
@@ -171,7 +173,7 @@ function ApiInterceptor() {
         const accessToken = customGetAccessToken();
 
         if (accessToken && !isAuthorizedURL(config?.url)) {
-          config.headers["Authorization"] = `Bearer ${accessToken}`;
+          config.headers[t("general.authorization")] = `Bearer ${accessToken}`;
         }
 
         const currentOrigin = window.location.origin;
@@ -232,7 +234,7 @@ function ApiInterceptor() {
       onError: (error) => {
         console.error(error);
         mutationLogout();
-        return Promise.reject("Authentication error");
+        return Promise.reject(t("api.authenticationError"));
       },
     });
   }
@@ -254,7 +256,7 @@ function ApiInterceptor() {
       const accessToken = customGetAccessToken();
 
       if (!accessToken) {
-        throw new Error("Access token not found in cookies");
+        throw new Error(t("actions.accessTokenNotFoundInCookies"));
       }
 
       // Modify headers in originalRequest

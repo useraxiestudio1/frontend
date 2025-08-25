@@ -1,17 +1,18 @@
+import React from "react";
+import { useContext } from "react";
+import { useState } from "react";
+import { useEffect } from "react";
 import type { SelectionChangedEvent } from "ag-grid-community";
-import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   DEL_KEY_ERROR_ALERT,
   DEL_KEY_ERROR_ALERT_PLURAL,
   DEL_KEY_SUCCESS_ALERT,
-  DEL_KEY_SUCCESS_ALERT_PLURAL,
-} from "@/constants/alerts_constants";
+  DEL_KEY_SUCCESS_ALERT_PLURAL} from "@/constants/alerts_constants";
 import {
   type IApiKeysDataArray,
   useDeleteApiKey,
-  useGetApiKeysQuery,
-} from "@/controllers/API/queries/api-keys";
+  useGetApiKeysQuery} from "@/controllers/API/queries/api-keys";
 import TableComponent from "../../../../components/core/parameterRenderComponent/components/tableComponent";
 import { AuthContext } from "../../../../contexts/authContext";
 import useAlertStore from "../../../../stores/alertStore";
@@ -33,9 +34,8 @@ export default function ApiKeysPage() {
     if (data !== undefined) {
       const updatedKeysList = data["api_keys"].map((apikey) => ({
         ...apikey,
-        name: apikey.name && apikey.name !== "" ? apikey.name : "Untitled",
-        last_used_at: apikey.last_used_at ?? "Never",
-      }));
+        "name": apikey.name && apikey.name !== "" ? apikey.name : "general.untitled",
+        "last_used_at": apikey.last_used_at ?? "general.never"}));
       setKeysList(updatedKeysList);
       setUserId(data["user_id"]);
     }
@@ -58,7 +58,7 @@ export default function ApiKeysPage() {
       mutate(
         { keyId: selectedRows[i] },
         {
-          onSuccess: () => {
+          "onSuccess": () =>{
             resetFilter();
             setSuccessData({
               title:
@@ -67,13 +67,13 @@ export default function ApiKeysPage() {
                   : DEL_KEY_SUCCESS_ALERT_PLURAL,
             });
           },
-          onError: (error) => {
+          "onError": (error) => {
             setErrorData({
               title:
                 selectedRows.length === 1
                   ? DEL_KEY_ERROR_ALERT
                   : DEL_KEY_ERROR_ALERT_PLURAL,
-              list: [error?.response?.data?.detail],
+              "list": [error?.response?.data?.detail],
             });
           },
         },
@@ -84,18 +84,14 @@ export default function ApiKeysPage() {
   const columnDefs = getColumnDefs(t);
 
   return (
-    <div className="flex h-full w-full flex-col justify-between gap-6">
-      <ApiKeyHeaderComponent
+    <div className="flex h-full w-full flex-col justify-between gap-6"><ApiKeyHeaderComponent
         selectedRows={selectedRows}
         fetchApiKeys={getApiKeysQuery}
         userId={userId}
-      />
-
-      <div className="flex h-full w-full flex-col justify-between">
-        <TableComponent
+      /><div className="flex h-full w-full flex-col justify-between"><TableComponent
           key={"apiKeys"}
           onDelete={handleDeleteApi}
-          overlayNoRowsTemplate={t('common.noDataAvailable')}
+          overlayNoRowsTemplate={'common.noDataAvailable'}
           onSelectionChanged={(event: SelectionChangedEvent) => {
             setSelectedRows(event.api.getSelectedRows().map((row) => row.id));
           }}

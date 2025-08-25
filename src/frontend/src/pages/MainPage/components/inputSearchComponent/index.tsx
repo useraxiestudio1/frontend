@@ -1,4 +1,5 @@
-import type { ChangeEvent, KeyboardEvent } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import { Input } from "@/components/ui/input";
 
@@ -18,23 +19,22 @@ const InputSearchComponent = ({
   onClick,
   value,
   onKeyDown,
-}: InputSearchComponentProps) => {
+}: InputSearchComponentProps) => {;
+  const { t } = useTranslation();
   const pagePath = window.location.pathname;
 
   const getSearchPlaceholder = () => {
     if (pagePath.includes("flows")) {
-      return "Search Flows";
+      return "ui.searchFlows";
     } else if (pagePath.includes("components")) {
-      return "Search Components";
+      return "ui.searchComponents";
     } else {
-      return "Search Flows and Components";
+      return "ui.searchFlowsAndComponents";
     }
   };
 
   return (
-    <>
-      <div className={`${divClasses ? divClasses : "relative h-12 w-[60%]"}`}>
-        <Input
+    <><div className={`${divClasses ? divClasses : "relative h-12 w-[60%]"}`}><Input
           data-testid="search-store-input"
           disabled={loading}
           placeholder={getSearchPlaceholder()}
@@ -42,15 +42,13 @@ const InputSearchComponent = ({
           onChange={onChange}
           onKeyDown={onKeyDown}
           value={value}
-        />
-        <button
+        /><button
           onClick={onClick}
           disabled={loading}
           className="absolute bottom-0 right-4 top-0 my-auto h-6 cursor-pointer stroke-1 text-muted-foreground"
           data-testid="search-store-button"
-        >
-          <ForwardedIconComponent
-            name={loading ? "Loader2" : "Search"}
+        ><ForwardedIconComponent
+            name={loading ? "Loader2" : "ui.search"}
             className={loading ? "animate-spin cursor-not-allowed" : ""}
           />
         </button>

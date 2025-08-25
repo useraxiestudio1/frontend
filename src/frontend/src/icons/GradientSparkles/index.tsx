@@ -1,82 +1,60 @@
+import React from "react";
 import { Code } from "lucide-react";
 import { forwardRef } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "../../components/common/genericIconComponent";
 
 export const GradientInfinity = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {
   return (
-    <>
-      <svg width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop className="gradient-start" offset="0%" />
-            <stop className="gradient-end" offset="100%" />
+    <><svg width="0" height="0" style={{ position: "absolute" }}><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop className="gradient-start" offset="0%" /><stop className="gradient-end" offset="100%" />
           </linearGradient>
         </defs>
-      </svg>
-      <Code stroke="url(#grad1)" ref={ref} {...props} />
-    </>
-  );
+      </svg><Code stroke="url(#grad1)" ref={ref} {...props} />;
+    </>);
 });
 
 export const GradientSave = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {
   return (
-    <>
-      <ForwardedIconComponent
-        name="Save"
+    <><ForwardedIconComponent
+        name="actions.save"
         stroke="url(#x-gradient)"
         ref={ref}
         {...props}
-      />
-    </>
-  );
+      />;
+    </>);
 });
 
-export const GradientGroup = (props) => {
+export const GradientGroup = (props) => {;
+  const { t } = useTranslation();
   return (
-    <>
-      <svg width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop className="gradient-start" offset="0%" />
-            <stop className="gradient-end" offset="100%" />
+    <><svg width="0" height="0" style={{ position: "absolute" }}><defs><linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%"><stop className="gradient-start" offset="0%" /><stop className="gradient-end" offset="100%" />
           </linearGradient>
         </defs>
-      </svg>
-      <ForwardedIconComponent
-        name="Combine"
+      </svg><ForwardedIconComponent
+        name="general.combine"
         stroke={`${props.disabled ? "#64748B" : "url(#grad3)"}`}
         {...props}
       />
-    </>
-  );
+    </>);
 };
 
 export const GradientUngroup = forwardRef<
   SVGSVGElement,
-  React.PropsWithChildren<{}>
->((props, ref) => {
+  React.PropsWithChildren<{}>>((props, ref) => {
   return (
-    <>
-      <svg width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop className="gradient-start" offset="0%" />
-            <stop className="gradient-end" offset="100%" />
+    <><svg width="0" height="0" style={{ position: "absolute" }}><defs><linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="0%"><stop className="gradient-start" offset="0%" /><stop className="gradient-end" offset="100%" />
           </linearGradient>
         </defs>
-      </svg>
-      <ForwardedIconComponent
-        name="Ungroup"
+      </svg><ForwardedIconComponent
+        name="general.ungroup"
         stroke="url(#grad4)"
         ref={ref}
         {...props}
       />
-    </>
+    </>;
   );
 });

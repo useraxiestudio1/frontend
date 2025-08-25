@@ -5,7 +5,7 @@ import React from "react";
 import TableNodeComponent from "../../components/core/parameterRenderComponent/components/TableNodeComponent";
 
 // Mock the modal component since it's a complex component
-jest.mock("@/modals/tableModal", () => {
+jest.mock("@/modals/tableModal", () =>{
   return function MockTableModal({
     children,
     open,
@@ -18,18 +18,13 @@ jest.mock("@/modals/tableModal", () => {
   }: any) {
     // Clone children and add onClick handler to open modal
     const childrenWithClick = React.cloneElement(children, {
-      onClick: () => setOpen(true),
+      onClick: () =>setOpen(true),
     });
 
     return (
-      <>
-        {childrenWithClick}
+      <>{childrenWithClick}
         {open && (
-          <div data-testid="table-modal">
-            <div data-testid="modal-title">{tableTitle}</div>
-            <div data-testid="modal-description">{description}</div>
-            <div data-testid="modal-row-count">{rowData?.length || 0} rows</div>
-            <button
+          <div data-testid="table-modal"><div data-testid="modal-title">{tableTitle}</div><div data-testid="modal-description">{description}</div><div data-testid="modal-row-count">{rowData?.length || 0} rows</div><button
               onClick={() => {
                 onSave();
                 setOpen(false);
@@ -37,8 +32,7 @@ jest.mock("@/modals/tableModal", () => {
               data-testid="modal-save"
             >
               Save
-            </button>
-            <button
+            </button><button
               onClick={() => {
                 onCancel();
                 setOpen(false);
@@ -49,18 +43,14 @@ jest.mock("@/modals/tableModal", () => {
             </button>
           </div>
         )}
-      </>
-    );
+      </>);
   };
 });
 
 // Mock the ForwardedIconComponent
 jest.mock("../../components/common/genericIconComponent", () => ({
-  ForwardedIconComponent: ({ name, className }: any) => (
-    <span data-testid={`icon-${name}`} className={className}>
-      {name}
-    </span>
-  ),
+  ForwardedIconComponent: ({ name, className }: any) =>(
+    <span data-testid={`icon-${name}`} className={className}>{name}</span>),
 }));
 
 // Mock the ShadTooltip component
@@ -72,17 +62,14 @@ jest.mock("@/components/common/shadTooltipComponent", () => {
 
 // Mock the Button component
 jest.mock("../../components/ui/button", () => ({
-  Button: ({ children, onClick, disabled, className, ...props }: any) => (
+  Button: ({ children, onClick, disabled, className, ...props }: any) =>(
     <button
       onClick={onClick}
       disabled={disabled}
       className={className}
       data-testid="table-trigger-button"
       {...props}
-    >
-      {children}
-    </button>
-  ),
+    >{children}</button>),
 }));
 
 // Mock the utils functions

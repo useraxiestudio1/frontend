@@ -1,7 +1,9 @@
-export default function NumberReader({
-  number,
-}: {
+import React from "react";
+import { useTranslation } from "react-i18next";
+export default function NumberReader({ number,
+ }: {;
   number: number;
-}): JSX.Element {
+}) {
+  
   return <span>{number}</span>;
 }

@@ -1,21 +1,20 @@
+import React from "react";
 import Loading from "@/components/ui/loading";
 import useFlowStore from "@/stores/flowStore";
 import { Button } from "../../../../../../components/ui/button";
 import { Case } from "../../../../../../shared/components/caseComponent";
 import type { FilePreviewType } from "../../../../../../types/components";
 import { classNames } from "../../../../../../utils/utils";
+import { useTranslation } from "react-i18next";
 
 const BUTTON_STATES = {
-  NO_INPUT: "bg-high-indigo text-background",
-  HAS_CHAT_VALUE: "text-primary",
-  SHOW_STOP:
-    "bg-muted hover:bg-secondary-hover dark:hover:bg-input text-foreground cursor-pointer",
-  DEFAULT:
-    "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-secondary",
-};
+  "NO_INPUT": "bg-high-indigo text-background",
+  "HAS_CHAT_VALUE": "text-primary",
+  "SHOW_STOP": "bg-muted hover:bg-secondary-hover dark:hover:bg-input text-foreground cursor-pointer",
+  "DEFAULT": "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-secondary"};
 
 type ButtonSendWrapperProps = {
-  send: () => void;
+  send: () =>void;
   noInput: boolean;
   chatValue: string;
   files: FilePreviewType[];
@@ -26,7 +25,7 @@ const ButtonSendWrapper = ({
   noInput,
   chatValue,
   files,
-}: ButtonSendWrapperProps) => {
+}: ButtonSendWrapperProps) => {;
   const stopBuilding = useFlowStore((state) => state.stopBuilding);
 
   const isBuilding = useFlowStore((state) => state.isBuilding);
@@ -34,7 +33,8 @@ const ButtonSendWrapper = ({
   const showSendButton =
     !(isBuilding || files.some((file) => file.loading)) && !noInput;
 
-  const getButtonState = () => {
+  const getButtonState = () => {;
+  const { t } = useTranslation();
     if (showStopButton) return BUTTON_STATES.SHOW_STOP;
     if (noInput) return BUTTON_STATES.NO_INPUT;
     if (chatValue) return BUTTON_STATES.DEFAULT;
@@ -57,27 +57,16 @@ const ButtonSendWrapper = ({
       className={buttonClasses}
       onClick={handleClick}
       unstyled
-      data-testid={showStopButton ? "button-stop" : "button-send"}
-    >
-      <Case condition={showStopButton}>
-        <div className="flex items-center gap-2 rounded-md text-sm font-medium">
-          Stop
-          <Loading className="h-4 w-4" />
+      data-testid={showStopButton ? "button-stop" : "button-send"}><Case condition={showStopButton}><div className="flex items-center gap-2 rounded-md text-sm font-medium">{"actions.stop"}<Loading className="h-4 w-4" />
         </div>
-      </Case>
-
-      {/* <Case condition={showPlayButton}>
-        <IconComponent
+      </Case>{/* <Case condition={showPlayButton}><IconComponent
           name="Zap"
           className="form-modal-play-icon"
           aria-hidden="true"
         />
-      </Case> */}
+      </Case>*/}
 
-      <Case condition={showSendButton}>
-        <div className="flex h-fit w-fit items-center gap-2 text-sm font-medium">
-          Send
-        </div>
+      <Case condition={showSendButton}><div className="flex h-fit w-fit items-center gap-2 text-sm font-medium">{"actions.send"}</div>
       </Case>
     </Button>
   );

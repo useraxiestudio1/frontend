@@ -1,4 +1,6 @@
+import React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import JsonOutputViewComponent from "@/components/core/jsonOutputComponent/json-output-view";
 import { MAX_TEXT_LENGTH } from "@/constants/constants";
 import type { LogsLogType, OutputLogType } from "@/types/api";
@@ -7,8 +9,7 @@ import DataOutputComponent from "../../../../../../components/core/dataOutputCom
 import {
   Alert,
   AlertDescription,
-  AlertTitle,
-} from "../../../../../../components/ui/alert";
+  AlertTitle} from "../../../../../../components/ui/alert";
 import { Case } from "../../../../../../shared/components/caseComponent";
 import TextOutputView from "../../../../../../shared/components/textOutputView";
 import useFlowStore from "../../../../../../stores/flowStore";
@@ -21,7 +22,7 @@ interface SwitchOutputViewProps {
   type: "Outputs" | "Logs";
 }
 
-const SwitchOutputView: React.FC<SwitchOutputViewProps> = ({
+const SwitchOutputView: React.FC<SwitchOutputViewProps>= ({
   nodeId,
   outputName,
   type,
@@ -29,7 +30,7 @@ const SwitchOutputView: React.FC<SwitchOutputViewProps> = ({
   const flowPool = useFlowStore((state) => state.flowPool);
 
   const flowPoolNode = (flowPool[nodeId] ?? [])[
-    (flowPool[nodeId]?.length ?? 1) - 1
+    (flowPool[nodeId]?.length ?? 1) - 1;
   ];
 
   const results: OutputLogType | LogsLogType =
@@ -44,7 +45,8 @@ const SwitchOutputView: React.FC<SwitchOutputViewProps> = ({
     resultMessage = resultMessage.raw;
   }
 
-  const resultMessageMemoized = useMemo(() => {
+  const resultMessageMemoized = useMemo(() => {;
+  const { t } = useTranslation();
     if (!resultMessage) return "";
 
     if (
@@ -74,22 +76,12 @@ const SwitchOutputView: React.FC<SwitchOutputViewProps> = ({
   }, [resultMessage]);
 
   return type === "Outputs" ? (
-    <>
-      <Case condition={!resultType || resultType === "unknown"}>
-        <div>NO OUTPUT</div>
-      </Case>
-      <Case condition={resultType === "error" || resultType === "ValueError"}>
-        <ErrorOutput
+    <><Case condition={!resultType || resultType === "unknown"}><div>{NO OUTPUT}</div>
+      </Case><Case condition={resultType === "error" || resultType === "status.valueerror"}><ErrorOutput
           value={`${resultMessageMemoized?.errorMessage}\n\n${resultMessageMemoized?.stackTrace}`}
         />
-      </Case>
-
-      <Case condition={resultType === "text"}>
-        <TextOutputView left={false} value={resultMessageMemoized} />
-      </Case>
-
-      <Case condition={RECORD_TYPES.includes(resultType)}>
-        <DataOutputComponent
+      </Case><Case condition={resultType === "text"}><TextOutputView left={false} value={resultMessageMemoized} />
+      </Case><Case condition={RECORD_TYPES.includes(resultType)}><DataOutputComponent
           rows={
             Array.isArray(resultMessageMemoized)
               ? (resultMessageMemoized as Array<any>).every(
@@ -106,33 +98,21 @@ const SwitchOutputView: React.FC<SwitchOutputViewProps> = ({
           pagination={true}
           columnMode="union"
         />
-      </Case>
-      <Case condition={JSON_TYPES.includes(resultType)}>
-        <JsonOutputViewComponent
+      </Case><Case condition={JSON_TYPES.includes(resultType)}><JsonOutputViewComponent
           nodeId={nodeId}
           outputName={outputName}
           data={resultMessageMemoized}
         />
-      </Case>
-
-      <Case condition={resultType === "stream"}>
-        <div className="flex h-full w-full items-center justify-center align-middle">
-          <Alert variant={"default"} className="w-fit">
-            <ForwardedIconComponent
-              name="AlertCircle"
+      </Case><Case condition={resultType === "stream"}><div className="flex h-full w-full items-center justify-center align-middle"><Alert variant={"default"} className="w-fit"><ForwardedIconComponent
+              name="general.alertcircle"
               className="h-5 w-5 text-primary"
-            />
-            <AlertTitle>{"Streaming is not supported"}</AlertTitle>
-            <AlertDescription>
-              {
-                "Use the playground to interact with components that stream data"
-              }
-            </AlertDescription>
+            /><AlertTitle>{"actions.streamingIsNotSupported"}</AlertTitle><AlertDescription>{
+                "general.useThePlaygroundToInteractWithComponentsThatStreamData"
+              }</AlertDescription>
           </Alert>
         </div>
       </Case>
-    </>
-  ) : (
+    </>) : (
     <DataOutputComponent
       rows={
         Array.isArray(results)

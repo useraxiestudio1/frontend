@@ -1,4 +1,6 @@
+import React from "react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 import { BorderBeam } from "../../../components/ui/border-beams";
 
@@ -16,15 +18,13 @@ export const EnhancedBeamEffect = ({
   primaryColor = "#C661B8",
   secondaryColor = "#61C6B8",
   size = 200,
-}: EnhancedBeamEffectProps) => {
+}: EnhancedBeamEffectProps) =>{
   return (
     <div
       className={cn(
         "relative flex items-center justify-center overflow-hidden rounded-xl",
         className,
-      )}
-    >
-      {children}
+      )}>{children}
 
       {/* Primary beam - larger, slower rotation */}
       <BorderBeam
@@ -36,7 +36,7 @@ export const EnhancedBeamEffect = ({
         anchor={20}
         borderWidth={1.5}
       />
-    </div>
+    </div>;
   );
 };
 

@@ -1,13 +1,13 @@
 import { useStartConversation } from "@/modals/IOModal/components/chatView/chatInput/components/voice-assistant/hooks/use-start-conversation";
 
 export const customUseStartConversation = (
-  flowId: string,
-  wsRef: React.MutableRefObject<WebSocket | null>,
-  setStatus: (status: string) => void,
-  startRecording: () => void,
-  handleWebSocketMessage: (event: MessageEvent) => void,
-  stopRecording: () => void,
-  currentSessionId: string,
+  "flowId": string,
+  "wsRef": React.MutableRefObject<WebSocket | null>,
+  "setStatus": (status: string) => void,
+  "startRecording": () => void,
+  "handleWebSocketMessage": (event: MessageEvent) => void,
+  "stopRecording": () => void,
+  "currentSessionId": string,
 ) => {
   return useStartConversation(
     flowId,
@@ -16,8 +16,7 @@ export const customUseStartConversation = (
     startRecording,
     handleWebSocketMessage,
     stopRecording,
-    currentSessionId,
-  );
+    currentSessionId);
 };
 
 export default customUseStartConversation;

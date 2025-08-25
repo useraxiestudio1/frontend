@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "react-i18next";
 
-export default function EditMessageField({
-  message: initialMessage,
+export default function EditMessageField({ message: initialMessage,
   onEdit,
   onCancel,
-}: {
+ }: {;
   message: string;
-  onEdit: (message: string) => void;
+  "onEdit": (message: string) {
+  const { t } = useTranslation(); =>void;
   onCancel: () => void;
 }) {
   const [message, setMessage] = useState(initialMessage);
@@ -26,23 +28,19 @@ export default function EditMessageField({
   }, []);
 
   return (
-    <div className="flex h-fit w-full flex-col rounded-md bg-muted px-4 py-2">
-      <Textarea
+    <div className="flex h-fit w-full flex-col rounded-md bg-muted px-4 py-2"><Textarea
         ref={textareaRef}
         className="max-h-[400px] w-full resize-none rounded-none border-0 bg-muted shadow-none focus:ring-0"
-        // onBlur={() => {
+        // onBlur={() =>{
         //   if (!isButtonClicked) {
         //     onCancel();
         //   }
         // }}
         value={message}
         autoFocus={true}
-        onChange={(e) => setMessage(e.target.value)}
+        onChange={(e) =>setMessage(e.target.value)}
       />
-      <div className="flex w-full flex-row-reverse justify-between">
-        <div className="flex w-full flex-row-reverse items-center justify-between">
-          <div className="flex min-w-fit flex-row-reverse gap-2">
-            <Button
+      <div className="flex w-full flex-row-reverse justify-between"><div className="flex w-full flex-row-reverse items-center justify-between"><div className="flex min-w-fit flex-row-reverse gap-2"><Button
               data-testid="save-button"
               onMouseDown={() => setIsButtonClicked(true)}
               onClick={() => {
@@ -50,10 +48,7 @@ export default function EditMessageField({
                 setIsButtonClicked(false);
               }}
               className="mt-2 bg-primary text-background hover:bg-primary-hover hover:text-secondary"
-            >
-              Save
-            </Button>
-            <Button
+            >{"actions.save"}</Button><Button
               variant={"secondary"}
               data-testid="cancel-button"
               onMouseDown={() => setIsButtonClicked(true)}
@@ -62,16 +57,12 @@ export default function EditMessageField({
                 setIsButtonClicked(false);
               }}
               className="mt-2 !bg-transparent text-foreground hover:!bg-secondary-hover"
-            >
-              Cancel
-            </Button>
-          </div>
-          <div className="text-mmd font-medium text-muted-foreground word-break-break-word">
+            >{"actions.cancel"}</Button>
+          </div><div className="text-mmd font-medium text-muted-foreground word-break-break-word">
             Editing messages will update the memory but won't restart the
             conversation.
           </div>
-        </div>
-        <div></div>
+        </div><div></div>
       </div>
     </div>
   );

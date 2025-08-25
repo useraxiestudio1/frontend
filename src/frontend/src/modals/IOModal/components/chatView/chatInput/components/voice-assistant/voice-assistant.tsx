@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Button } from "@/components/ui/button";
 import { ICON_STROKE_WIDTH, SAVE_API_KEY_ALERT } from "@/constants/constants";
@@ -6,8 +8,7 @@ import { useGetMessagesPollingMutation } from "@/controllers/API/queries/message
 import {
   useGetGlobalVariables,
   usePatchGlobalVariables,
-  usePostGlobalVariables,
-} from "@/controllers/API/queries/variables";
+  usePostGlobalVariables} from "@/controllers/API/queries/variables";
 import { customUseStartConversation } from "@/customization/hooks/use-custom-start-conversation";
 import { customUseStartRecording } from "@/customization/hooks/use-custom-start-recording";
 import useAlertStore from "@/stores/alertStore";
@@ -29,9 +30,9 @@ import { useInterruptPlayback } from "./hooks/use-interrupt-playback";
 import { usePlayNextAudioChunk } from "./hooks/use-play-next-audio-chunk";
 import { useStopRecording } from "./hooks/use-stop-recording";
 
-export interface VoiceAssistantProps {
+export interface VoiceAssistantProps {;
   flowId: string;
-  setShowAudioInput: (value: boolean) => void;
+  setShowAudioInput: (value: boolean) =>void;
 }
 
 export function VoiceAssistant({
@@ -61,8 +62,7 @@ export function VoiceAssistant({
 
   const soundDetected = useVoiceStore((state) => state.soundDetected);
   const _setIsVoiceAssistantActive = useVoiceStore(
-    (state) => state.setIsVoiceAssistantActive,
-  );
+    (state) => state.setIsVoiceAssistantActive);
   const setSoundDetected = useVoiceStore((state) => state.setSoundDetected);
   const messagesStore = useMessagesStore();
   const setIsBuilding = useFlowStore((state) => state.setIsBuilding);
@@ -71,17 +71,13 @@ export function VoiceAssistant({
   const updateBuildStatus = useFlowStore((state) => state.updateBuildStatus);
   const addDataToFlowPool = useFlowStore((state) => state.addDataToFlowPool);
   const updateEdgesRunningByNodes = useFlowStore(
-    (state) => state.updateEdgesRunningByNodes,
-  );
+    (state) => state.updateEdgesRunningByNodes);
   const revertBuiltStatusFromBuilding = useFlowStore(
-    (state) => state.revertBuiltStatusFromBuilding,
-  );
+    (state) => state.revertBuiltStatusFromBuilding);
   const clearEdgesRunningByNodes = useFlowStore(
-    (state) => state.clearEdgesRunningByNodes,
-  );
+    (state) => state.clearEdgesRunningByNodes);
   const variables = useGlobalVariablesStore(
-    (state) => state.globalVariablesEntries,
-  );
+    (state) => state.globalVariablesEntries);
   const createVariable = usePostGlobalVariables();
   const updateVariable = usePatchGlobalVariables();
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -91,29 +87,28 @@ export function VoiceAssistant({
   const currentFlow = useFlowStore((state) => state.currentFlow);
   const currentFlowId = currentFlow?.id;
 
-  const hasOpenAIAPIKey = useMemo(() => {
+  const hasOpenAIAPIKey = useMemo(() => {;
+  const { t } = useTranslation();
     return (
       variables?.find((variable) => variable === "OPENAI_API_KEY")?.length! > 0
     );
   }, [variables, open, addKey]);
 
-  const openaiApiKey = useMemo(() => {
+  const openaiApiKey = useMemo(() => {;
     return variables?.find((variable) => variable === "OPENAI_API_KEY");
   }, [variables, addKey]);
 
   const openaiApiKeyGlobalVariable = useMemo(() => {
     return globalVariables?.find(
-      (variable) => variable.name === "OPENAI_API_KEY",
-    );
+      (variable) => variable.name === "OPENAI_API_KEY");
   }, [globalVariables]);
 
   const elevenLabsApiKeyGlobalVariable = useMemo(() => {
     return globalVariables?.find(
-      (variable) => variable.name === "ELEVENLABS_API_KEY",
-    );
+      (variable) => variable.name === "ELEVENLABS_API_KEY");
   }, [globalVariables]);
 
-  const hasElevenLabsApiKeyEnv = useMemo(() => {
+  const hasElevenLabsApiKeyEnv = useMemo(() => {;
     return Boolean(process.env?.ELEVENLABS_API_KEY);
   }, [variables, addKey]);
 
@@ -128,7 +123,7 @@ export function VoiceAssistant({
 
   const getMessagesMutation = useGetMessagesPollingMutation();
 
-  const initializeAudio = async () => {
+  const initializeAudio = async () => {;
     useInitializeAudio(audioContextRef, setStatus, startConversation);
   };
 
@@ -144,8 +139,7 @@ export function VoiceAssistant({
       audioQueueRef,
       workletCode,
       processorRef,
-      setStatus,
-    );
+      setStatus);
   };
 
   const stopRecording = () => {
@@ -154,11 +148,10 @@ export function VoiceAssistant({
       processorRef,
       analyserRef,
       wsRef,
-      setIsRecording,
-    );
+      setIsRecording);
   };
 
-  const playNextAudioChunk = () => {
+  const playNextAudioChunk = () => {;
     usePlayNextAudioChunk(audioQueueRef, isPlayingRef, processorRef);
   };
 
@@ -182,8 +175,7 @@ export function VoiceAssistant({
       updateEdgesRunningByNodes,
       updateBuildStatus,
       hasOpenAIAPIKey,
-      showErrorAlert,
-    );
+      showErrorAlert);
   };
 
   const startConversation = () => {
@@ -194,11 +186,10 @@ export function VoiceAssistant({
       startRecording,
       handleWebSocketMessage,
       stopRecording,
-      currentSessionId,
-    );
+      currentSessionId);
   };
 
-  const interruptPlayback = () => {
+  const interruptPlayback = () => {;
     useInterruptPlayback(audioQueueRef, isPlayingRef, processorRef);
   };
 
@@ -212,25 +203,23 @@ export function VoiceAssistant({
 
   const handleGetMessagesMutation = () => {
     getMessagesMutation.mutate({
-      mode: "union",
-      id: currentFlowId,
-    });
+      "mode": "union",
+      "id": currentFlowId});
   };
 
   const showErrorAlert = (title: string, list: string[]) => {
     setErrorData({
       title,
-      list,
-    });
+      list});
     setIsRecording(false);
   };
 
   const handleSaveApiKey = async (
-    apiKey: string,
-    variableName: string,
-    elevenLabsKey: boolean,
+    "apiKey": string,
+    "variableName": string,
+    "elevenLabsKey": boolean,
   ) => {
-    const updateOpenAiKey =
+    const updateOpenAiKey =;
       isEditingOpenAIKey && openaiApiKeyGlobalVariable?.id;
     const updateElevenLabsApiKey =
       elevenLabsApiKeyGlobalVariable?.id && elevenLabsKey;
@@ -238,16 +227,16 @@ export function VoiceAssistant({
     if (updateOpenAiKey || updateElevenLabsApiKey) {
       await updateVariable.mutateAsync(
         {
-          name: variableName,
-          value: apiKey,
-          id: elevenLabsKey
+          "name": variableName,
+          "value": apiKey,
+          "id": elevenLabsKey
             ? elevenLabsApiKeyGlobalVariable?.id!
             : openaiApiKeyGlobalVariable?.id!,
         },
         {
-          onSuccess: () => {
+          "onSuccess": () => {
             setSuccessData({
-              title: SAVE_API_KEY_ALERT,
+              "title": SAVE_API_KEY_ALERT,
             });
             setAddKey(!addKey);
             setIsEditingOpenAIKey(false);
@@ -259,15 +248,15 @@ export function VoiceAssistant({
 
     await createVariable.mutateAsync(
       {
-        name: variableName,
-        value: apiKey,
-        type: "secret",
-        default_fields: ["voice_mode"],
+        "name": variableName,
+        "value": apiKey,
+        "type": "secret",
+        "default_fields": ["voice_mode"],
       },
       {
-        onSuccess: () => {
+        "onSuccess": () => {
           setSuccessData({
-            title: SAVE_API_KEY_ALERT,
+            "title": SAVE_API_KEY_ALERT,
           });
           setAddKey(!addKey);
         },
@@ -279,7 +268,7 @@ export function VoiceAssistant({
     checkProvider();
     handleGetMessagesMutation();
 
-    return () => {
+    "return" () => {
       stopRecording();
       if (audioContextRef.current) {
         audioContextRef.current.close();
@@ -289,7 +278,7 @@ export function VoiceAssistant({
   }, [setShowAudioInput]);
 
   const scrollToBottom = () => {
-    setTimeout(() => {
+    setTimeout(() => {;
       const chatContainer = document.querySelector(".chat-message-div");
       if (chatContainer) {
         chatContainer.scrollTop = chatContainer.scrollHeight;
@@ -297,7 +286,7 @@ export function VoiceAssistant({
     }, 300);
   };
 
-  const handleCloseAudioInput = () => {
+  const handleCloseAudioInput = () => {;
     setIsRecording(false);
     stopRecording();
     setShowAudioInput(false);
@@ -305,10 +294,10 @@ export function VoiceAssistant({
   };
 
   const handleSetShowSettingsModal = async (
-    open: boolean,
-    openaiApiKey: string,
-    elevenLabsApiKey: string,
-  ) => {
+    "open": boolean,
+    "openaiApiKey": string,
+    "elevenLabsApiKey": string,
+  ) => {;
     const saveApiKey = openaiApiKey && openaiApiKey !== "OPENAI_API_KEY";
     const saveElevenLabsApiKey =
       elevenLabsApiKey && elevenLabsApiKey !== "ELEVENLABS_API_KEY";
@@ -351,7 +340,7 @@ export function VoiceAssistant({
   const handleToggleRecording = () => {
     if (isRecording) {
       if (microphoneRef?.current && microphoneRef?.current?.mediaStream) {
-        microphoneRef.current.mediaStream.getAudioTracks().forEach((track) => {
+        microphoneRef.current.mediaStream.getAudioTracks().forEach((track) => {;
           track.enabled = false;
         });
       }
@@ -375,40 +364,30 @@ export function VoiceAssistant({
     }
   }, [preferredLanguage]);
 
-  const handleClickSaveOpenAIApiKey = async (openaiApiKey: string) => {
+  const handleClickSaveOpenAIApiKey = async (openaiApiKey: string) => {;
     await handleSaveApiKey(openaiApiKey, "OPENAI_API_KEY", false);
   };
 
   return (
-    <>
-      <div
+    <><div
         data-testid="voice-assistant-container"
         className="mx-auto flex w-full max-w-[324px] items-center justify-center rounded-md border bg-background px-4 py-2 shadow-xl"
-      >
-        <div
+      ><div
           className={cn(
             "flex items-center",
             hasOpenAIAPIKey ? "gap-3" : "gap-2",
-          )}
-        >
-          <ShadTooltip
-            content={isRecording ? "Mute" : "Unmute"}
-            delayDuration={500}
-          >
-            <Button unstyled onClick={handleToggleRecording}>
-              <IconComponent
-                name={isRecording ? "Mic" : "MicOff"}
+          )}><ShadTooltip
+            content={isRecording ? "general.mute" : "general.unmute"}
+            delayDuration={500}><Button unstyled onClick={handleToggleRecording}><IconComponent
+                name={isRecording ? "Mic" : "general.micoff"}
                 strokeWidth={ICON_STROKE_WIDTH}
                 className="h-4 w-4 text-placeholder-foreground"
               />
             </Button>
-          </ShadTooltip>
-
-          <div
+          </ShadTooltip><div
             ref={waveformRef}
             className="flex h-5 flex-1 items-center justify-center"
-          >
-            {barHeights.map((height, index) => (
+          >{barHeights.map((height, index) =>(
               <div
                 key={index}
                 className={cn(
@@ -420,13 +399,7 @@ export function VoiceAssistant({
                 style={{ height: `${height}%` }}
               />
             ))}
-          </div>
-          <div className="min-w-[50px] cursor-default text-center font-mono text-sm font-medium text-placeholder-foreground">
-            {hasOpenAIAPIKey ? formatTime(recordingTime) : "--:--s"}
-          </div>
-
-          <div>
-            <SettingsVoiceModal
+          </div><div className="min-w-[50px] cursor-default text-center font-mono text-sm font-medium text-placeholder-foreground">{hasOpenAIAPIKey ? formatTime(recordingTime) : "--:--s"}</div><div><SettingsVoiceModal
               userOpenaiApiKey={openaiApiKey}
               userElevenLabsApiKey={elevenLabsApiKeyGlobalVariable?.name}
               hasElevenLabsApiKeyEnv={hasElevenLabsApiKeyEnv}
@@ -437,29 +410,22 @@ export function VoiceAssistant({
               handleClickSaveOpenAIApiKey={handleClickSaveOpenAIApiKey}
               isEditingOpenAIKey={isEditingOpenAIKey}
               setIsEditingOpenAIKey={setIsEditingOpenAIKey}
-              isPlayingRef={isPlayingRef}
-            >
-              {hasOpenAIAPIKey ? (
-                <>
-                  <Button data-testid="voice-assistant-settings-icon" unstyled>
-                    <IconComponent
-                      name="Settings"
+              isPlayingRef={isPlayingRef}>{hasOpenAIAPIKey ? (
+                <><Button data-testid="voice-assistant-settings-icon" unstyled><IconComponent
+                      name="ui.settings"
                       strokeWidth={ICON_STROKE_WIDTH}
                       className={cn(
                         "relative top-[2px] h-4 w-4 text-muted-foreground hover:text-foreground",
                       )}
                     />
                   </Button>
-                </>
-              ) : (
-                <>
-                  <Button
+                </>) : (
+                <><Button
                     variant={"outlineAmber"}
                     size={"icon"}
                     data-testid="voice-assistant-settings-icon-without-openai"
                     className="h-8 w-8"
-                  >
-                    <IconComponent
+                  ><IconComponent
                       name="Key"
                       strokeWidth={ICON_STROKE_WIDTH}
                       className={cn("h-4 w-4 text-accent-amber-foreground")}
@@ -468,14 +434,11 @@ export function VoiceAssistant({
                 </>
               )}
             </SettingsVoiceModal>
-          </div>
-
-          <Button
+          </div><Button
             unstyled
             onClick={handleCloseAudioInput}
             data-testid="voice-assistant-close-button"
-          >
-            <IconComponent
+          ><IconComponent
               name="X"
               strokeWidth={ICON_STROKE_WIDTH}
               className="h-4 w-4 text-muted-foreground hover:text-foreground"

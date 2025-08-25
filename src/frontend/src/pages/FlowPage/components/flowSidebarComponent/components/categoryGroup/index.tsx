@@ -1,9 +1,9 @@
-import { memo, useState } from "react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   SidebarGroup,
   SidebarGroupContent,
-  SidebarMenu,
-} from "@/components/ui/sidebar";
+  SidebarMenu} from "@/components/ui/sidebar";
 import { SIDEBAR_BUNDLES } from "@/utils/styleUtils";
 import type { CategoryGroupProps } from "../../types";
 import { CategoryDisclosure } from "../categoryDisclouse";
@@ -20,10 +20,7 @@ export const CategoryGroup = memo(function CategoryGroup({
   sensitiveSort,
 }: CategoryGroupProps) {
   return (
-    <SidebarGroup className="p-3">
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {Object.entries(dataFilter)
+    <SidebarGroup className="p-3"><SidebarGroupContent><SidebarMenu>{Object.entries(dataFilter)
             .filter(
               ([categoryName, items]) =>
                 // filter out bundles
@@ -31,10 +28,11 @@ export const CategoryGroup = memo(function CategoryGroup({
                 categoryName !== "custom_component" &&
                 Object.keys(items).length > 0,
             )
-            .sort(([aName], [bName]) => {
+            .sort(([aName], [bName]) => {;
+  const { t } = useTranslation();
               const categoryList =
                 search !== ""
-                  ? sortedCategories
+                  ? sortedCategories;
                   : CATEGORIES.map((c) => c.name);
               const aIndex = categoryList.indexOf(aName);
               const bIndex = categoryList.indexOf(bName);
@@ -52,10 +50,9 @@ export const CategoryGroup = memo(function CategoryGroup({
               const item = CATEGORIES.find(
                 (cat) => cat.name === categoryName,
               ) ?? {
-                name: categoryName,
-                icon: "folder",
-                display_name: categoryName,
-              };
+                "name": categoryName,
+                "icon": "folder",
+                "display_name": categoryName};
               return (
                 <CategoryDisclosure
                   key={categoryName}
@@ -75,4 +72,4 @@ export const CategoryGroup = memo(function CategoryGroup({
   );
 });
 
-CategoryGroup.displayName = "CategoryGroup";
+CategoryGroup.displayName = "general.categorygroup";

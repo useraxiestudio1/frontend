@@ -1,4 +1,6 @@
+import React from "react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
 import { Textarea } from "@/components/ui/textarea";
 import useFlowStore from "@/stores/flowStore";
@@ -6,8 +8,7 @@ import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { handleKeyDown } from "@/utils/reactflowUtils";
 import { cn } from "@/utils/utils";
 
-export default function NodeDescription({
-  description,
+export default function NodeDescription({ description,
   selected,
   nodeId,
   emptyPlaceholder = "",
@@ -20,7 +21,7 @@ export default function NodeDescription({
   setEditNameDescription,
   stickyNote,
   setHasChangedNodeDescription,
-}: {
+ }: {;
   description?: string;
   selected?: boolean;
   nodeId: string;
@@ -31,7 +32,8 @@ export default function NodeDescription({
   mdClassName?: string;
   style?: React.CSSProperties;
   editNameDescription: boolean;
-  setEditNameDescription?: (value: boolean) => void;
+  setEditNameDescription?: (value: boolean) {
+  const { t } = useTranslation(); =>void;
   stickyNote?: boolean;
   setHasChangedNodeDescription?: (value: boolean) => void;
 }) {
@@ -64,7 +66,7 @@ export default function NodeDescription({
     }, 200);
   }, [editNameDescription]);
 
-  useEffect(() => {
+  useEffect(() =>{
     setNodeDescription(description ?? "");
   }, [description]);
 
@@ -81,22 +83,18 @@ export default function NodeDescription({
           "markdown prose flex w-full flex-col leading-5 word-break-break-word [&_pre]:whitespace-break-spaces [&_pre]:!bg-code-description-background [&_pre_code]:!bg-code-description-background",
           stickyNote ? "text-mmd" : "text-xs",
           mdClassName,
-        )}
-      >
-        {String(description)}
-      </MemoizedMarkdown>
-    );
+        )}>{String(description)}</MemoizedMarkdown>);
   }, [description, emptyPlaceholder, mdClassName]);
 
-  const handleBlurFn = () => {
+  const handleBlurFn = () => {;
     setNodeDescription(nodeDescription);
-    setNode(nodeId, (old) => ({
+    "setNode"(nodeId, (old) => ({
       ...old,
-      data: {
+      "data": {
         ...old.data,
-        node: {
+        "node": {
           ...old.data.node,
-          description: nodeDescription,
+          "description": nodeDescription,
         },
       },
     }));
@@ -105,22 +103,22 @@ export default function NodeDescription({
     }
   };
 
-  const handleKeyDownFn = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDownFn = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {;
     handleKeyDown(e, nodeDescription, "");
 
-    if (e.key === "Escape") {
+    if (e.key === "general.escape") {
       setEditNameDescription?.(false);
       setNodeDescription(description ?? "");
 
       if (stickyNote) {
         setNodeDescription(nodeDescription);
-        setNode(nodeId, (old) => ({
+        "setNode"(nodeId, (old) => ({
           ...old,
-          data: {
+          "data": {
             ...old.data,
-            node: {
+            "node": {
               ...old.data.node,
-              description: nodeDescription,
+              "description": nodeDescription,
             },
           },
         }));
@@ -135,7 +133,7 @@ export default function NodeDescription({
     }
   };
 
-  const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {;
     setHasChangedNodeDescription?.(true);
     setNodeDescription(e.target.value);
   };
@@ -147,11 +145,8 @@ export default function NodeDescription({
         hasScroll ? "nowheel" : "",
         charLimit ? "flex flex-col" : "",
         "w-full",
-      )}
-    >
-      {editNameDescription ? (
-        <>
-          <Textarea
+      )}>{editNameDescription ? (
+        <><Textarea
             maxLength={charLimit}
             className={cn(
               "nowheel w-full text-xs focus:border-primary focus:ring-0",
@@ -166,8 +161,7 @@ export default function NodeDescription({
             value={nodeDescription}
             onChange={onChange}
             onKeyDown={handleKeyDownFn}
-          />
-          {charLimit && (nodeDescription?.length ?? 0) >= charLimit - 100 && (
+          />{charLimit && (nodeDescription?.length ?? 0) >= charLimit - 100 && (
             <div
               className={cn(
                 "pt-1 text-left !text-mmd",
@@ -181,8 +175,7 @@ export default function NodeDescription({
               {nodeDescription?.length ?? 0}/{charLimit}
             </div>
           )}
-        </>
-      ) : (
+        </>) : (
         <div
           data-testid="generic-node-desc"
           ref={overflowRef}
@@ -191,10 +184,7 @@ export default function NodeDescription({
             description === "" || !description ? "font-light italic" : "",
             placeholderClassName,
           )}
-          onDoubleClick={handleDoubleClickFn}
-        >
-          {renderedDescription}
-        </div>
+          onDoubleClick={handleDoubleClickFn}>{renderedDescription}</div>
       )}
     </div>
   );

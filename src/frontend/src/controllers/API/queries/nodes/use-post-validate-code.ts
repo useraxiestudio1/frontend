@@ -1,9 +1,9 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type {
   APICodeValidateType,
   ResponseErrorDetailAPI,
-  useMutationFunctionType,
-} from "@/types/api";
+  useMutationFunctionType} from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -17,18 +17,17 @@ export const usePostValidateCode: useMutationFunctionType<
   IPostValidateCode,
   APICodeValidateType,
   ResponseErrorDetailAPI
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
   const postValidateCodeFn = async (
-    payload: IPostValidateCode,
+    "payload": IPostValidateCode,
   ): Promise<APICodeValidateType> => {
     const response = await api.post<APICodeValidateType>(
-      getURL("VALIDATE", { 1: "code" }),
+      getURL("general.validate", { 1: "code" }),
       {
-        code: payload.code,
-      },
-    );
+        "code": payload.code,
+      });
 
     return response.data;
   };

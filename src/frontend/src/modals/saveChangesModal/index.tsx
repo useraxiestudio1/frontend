@@ -1,5 +1,6 @@
-import { truncate } from "lodash";
+import React from "react";
 import { useState } from "react";
+import { truncate } from "lodash";
 import { useTranslation } from 'react-i18next';
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import Loading from "@/components/ui/loading";
@@ -12,8 +13,8 @@ export function SaveChangesModal({
   flowName,
   lastSaved,
   autoSave,
-}: {
-  onSave: () => void;
+}: {;
+  onSave: () =>void;
   onProceed: () => void;
   onCancel: () => void;
   flowName: string;
@@ -28,15 +29,15 @@ export function SaveChangesModal({
       onClose={onCancel}
       destructiveCancel
       title={
-        (autoSave ? "Flow" : truncate(flowName, { length: 32 })) +
-        " " + t('flow.hasUnsavedChanges')
+        (autoSave ? "general.flow" : truncate(flowName, { length: 32 })) +
+        " " + 'flow.hasUnsavedChanges'
       }
-      cancelText={autoSave ? undefined : t('common.exitAnyway')}
-      confirmationText={autoSave ? undefined : t('flow.saveAndExit')}
+      cancelText={autoSave ? undefined : 'common.exitAnyway'}
+      confirmationText={autoSave ? undefined : 'flow.saveAndExit'}
       onConfirm={
         autoSave
           ? undefined
-          : () => {
+          : () =>{
               setSaving(true);
               onSave();
             }
@@ -44,29 +45,19 @@ export function SaveChangesModal({
       onCancel={onProceed}
       loading={autoSave ? true : saving}
       size="x-small"
-    >
-      <ConfirmationModal.Content>
-        {autoSave ? (
-          <div className="mb-4 flex w-full items-center gap-3 rounded-md bg-muted px-4 py-2 text-muted-foreground">
-            <Loading className="h-5 w-5" />
-            {t('flow.savingChanges')}
-          </div>
-        ) : (
-          <>
-            <div className="mb-4 flex w-full items-center gap-3 rounded-md bg-yellow-100 px-4 py-2 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-100">
-              <ForwardedIconComponent name="Info" className="h-5 w-5" />
-              {t('flow.lastSaved')}: {lastSaved ?? t('flow.never')}
-            </div>
-            {t('flow.unsavedChangesLost')}{" "}
+    ><ConfirmationModal.Content>{autoSave ? (
+          <div className="mb-4 flex w-full items-center gap-3 rounded-md bg-muted px-4 py-2 text-muted-foreground"><Loading className="h-5 w-5" />
+            {'flow.savingChanges'}</div>) : (
+          <><div className="mb-4 flex w-full items-center gap-3 rounded-md bg-yellow-100 px-4 py-2 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-100"><ForwardedIconComponent name="Info" className="h-5 w-5" />
+              {'flow.lastSaved'}: {lastSaved ?? 'flow.never'}
+            </div>{'flow.unsavedChangesLost'}{" "}
             <a
               target="_blank"
               className="text-secondary underline"
               href="https://docs.axiestudio.org/configuration-auto-save"
               rel="noopener"
-            >
-              {t('flow.enableAutoSave')}
-            </a>{" "}
-            {t('flow.toAvoidLosingProgress')}
+            >{'flow.enableAutoSave'}</a>{" "}
+            {'flow.toAvoidLosingProgress'}
           </>
         )}
       </ConfirmationModal.Content>

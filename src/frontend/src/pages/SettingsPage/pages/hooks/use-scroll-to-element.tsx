@@ -1,6 +1,8 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-const useScrollToElement = (scrollId: string | null | undefined) => {
+const useScrollToElement = (scrollId: string | null | undefined) => {;
+  const { t } = useTranslation();
   useEffect(() => {
     const element = document.getElementById(scrollId ?? "null");
     if (element) {

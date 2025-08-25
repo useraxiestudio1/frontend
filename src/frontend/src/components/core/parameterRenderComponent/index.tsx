@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import type { handleOnNewValueType } from "@/CustomNodes/hooks/use-handle-new-value";
 import CodeAreaComponent from "@/components/core/parameterRenderComponent/components/codeAreaComponent";
 import SliderComponent from "@/components/core/parameterRenderComponent/components/sliderComponent";
@@ -39,14 +41,14 @@ export function ParameterRenderComponent({
   nodeInformationMetadata,
 }: {
   handleOnNewValue:
-    | handleOnNewValueType
-    | ((value: string, key: string) => void);
+    | handleOnNewValueType;
+    | ((value: string, key: string) =>void);
   name: string;
   nodeId: string;
   templateData: Partial<InputFieldType>;
   templateValue: any;
   editNode: boolean;
-  handleNodeClass: (value: any, code?: string, type?: string) => void;
+  "handleNodeClass": (value: any, code?: string, type?: string) => void;
   nodeClass: APIClassType;
   disabled: boolean;
   placeholder?: string;
@@ -57,26 +59,25 @@ export function ParameterRenderComponent({
     templateData.type +
     "_" +
     (editNode ? "edit_" : "") +
-    templateData.name
+    templateData.name;
   ).toLowerCase();
 
-  const renderComponent = (): React.ReactElement<InputProps> => {
+  const renderComponent = (): React.ReactElement<InputProps>=> {
     const baseInputProps: InputProps = {
       id,
-      value: templateValue,
+      "value": templateValue,
       editNode,
-      handleOnNewValue: handleOnNewValue as handleOnNewValueType,
+      "handleOnNewValue": handleOnNewValue as handleOnNewValueType,
       disabled,
       nodeClass,
       handleNodeClass,
       nodeId,
-      helperText: templateData?.helper_text,
-      readonly: templateData.readonly,
+      "helperText": templateData?.helper_text,
+      "readonly": templateData.readonly,
       placeholder,
       isToolMode,
       nodeInformationMetadata,
-      hasRefreshButton: templateData.refresh_button,
-    };
+      "hasRefreshButton": templateData.refresh_button};
 
     if (TEXT_FIELD_TYPES.includes(templateData.type ?? "")) {
       if (templateData.list) {
@@ -87,8 +88,7 @@ export function ParameterRenderComponent({
               componentName={name}
               id={`inputlist_${id}`}
               listAddLabel={templateData?.list_add_label}
-            />
-          );
+            />);
         }
         if (templateData.options) {
           return (
@@ -101,8 +101,7 @@ export function ParameterRenderComponent({
                   : [templateData.options]) || []
               }
               id={`multiselect_${id}`}
-            />
-          );
+            />);
         }
       }
       return (
@@ -115,34 +114,30 @@ export function ParameterRenderComponent({
           name={name}
           display_name={templateData.display_name ?? ""}
           editNode={editNode}
-        />
-      );
+        />);
     }
     switch (templateData.type) {
-      case "NestedDict":
+      case "general.nesteddict":
         return (
           <DictComponent
             name={name ?? ""}
             {...baseInputProps}
             id={`dict_${id}`}
-          />
-        );
+          />);
       case "dict":
         return (
           <KeypairListComponent
             {...baseInputProps}
             isList={templateData.list ?? false}
             id={`keypair_${id}`}
-          />
-        );
+          />);
       case "bool":
         return (
           <ToggleShadComponent
             size="medium"
             {...baseInputProps}
             id={`toggle_${id}`}
-          />
-        );
+          />);
       case "link":
         return (
           <CustomLinkComponent
@@ -150,24 +145,21 @@ export function ParameterRenderComponent({
             icon={templateData.icon}
             text={templateData.text}
             id={`link_${id}`}
-          />
-        );
+          />);
       case "float":
         return (
           <FloatComponent
             {...baseInputProps}
             id={`float_${id}`}
             rangeSpec={templateData.range_spec}
-          />
-        );
+          />);
       case "int":
         return (
           <IntComponent
             {...baseInputProps}
             rangeSpec={templateData.range_spec}
             id={`int_${id}`}
-          />
-        );
+          />);
       case "file":
         return (
           <CustomInputFileComponent
@@ -177,8 +169,7 @@ export function ParameterRenderComponent({
             isList={templateData.list ?? false}
             tempFile={templateData.temp_file ?? true}
             id={`inputfile_${id}`}
-          />
-        );
+          />);
       case "prompt":
         return (
           <PromptAreaComponent
@@ -186,33 +177,30 @@ export function ParameterRenderComponent({
             readonly={!!nodeClass.flow}
             field_name={name}
             id={`promptarea_${id}`}
-          />
-        );
+          />);
       case "code":
         return <CodeAreaComponent {...baseInputProps} id={`codearea_${id}`} />;
       case "table":
         return (
           <TableNodeComponent
             {...baseInputProps}
-            description={templateData.info || "Add or edit data"}
+            description={templateData.info || "actions.addOrEditData"}
             columns={templateData?.table_schema?.columns}
             tableTitle={templateData?.display_name ?? "Table"}
             table_options={templateData?.table_options}
             trigger_icon={templateData?.trigger_icon}
             trigger_text={templateData?.trigger_text}
             table_icon={templateData?.table_icon}
-          />
-        );
+          />);
       case "tools":
         return (
           <ToolsComponent
             {...baseInputProps}
-            description={templateData.info || "Add or edit data"}
-            title={nodeClass?.display_name ?? "Tools"}
+            description={templateData.info || "actions.addOrEditData"}
+            title={nodeClass?.display_name ?? "general.tools"}
             icon={nodeClass?.icon ?? ""}
             template={nodeClass?.template}
-          />
-        );
+          />);
       case "slider":
         return (
           <SliderComponent
@@ -227,8 +215,7 @@ export function ParameterRenderComponent({
             sliderButtonsOptions={templateData?.slider_buttons_options}
             sliderInput={templateData?.slider_input}
             id={`slider_${id}`}
-          />
-        );
+          />);
       case "sortableList":
         return (
           <SortableListComponent
@@ -238,13 +225,11 @@ export function ParameterRenderComponent({
             options={templateData?.options}
             searchCategory={templateData?.search_category}
             limit={templateData?.limit}
-          />
-        );
+          />);
       case "connect": {
         const link =
           templateData?.options?.find(
-            (option: any) => option?.name === templateValue,
-          )?.link || "";
+            (option: any) =>option?.name === templateValue)?.link || "";
 
         return (
           <CustomConnectionComponent
@@ -258,8 +243,7 @@ export function ParameterRenderComponent({
             searchCategory={templateData?.search_category}
             buttonMetadata={templateData?.button_metadata}
             connectionLink={link as string}
-          />
-        );
+          />);
       }
       case "tab":
         return (
@@ -267,8 +251,7 @@ export function ParameterRenderComponent({
             {...baseInputProps}
             options={templateData?.options || []}
             id={`tab_${id}`}
-          />
-        );
+          />);
       case "query":
         return (
           <QueryComponent
@@ -277,8 +260,7 @@ export function ParameterRenderComponent({
             info={templateData.info ?? ""}
             separator={templateData.separator}
             id={`query_${id}`}
-          />
-        );
+          />);
       case "mcp":
         return (
           <McpComponent
@@ -287,10 +269,8 @@ export function ParameterRenderComponent({
             editNode={editNode}
             disabled={disabled}
             value={templateValue}
-          />
-        );
-      default:
-        return <EmptyParameterComponent {...baseInputProps} />;
+          />);
+      "default": return <EmptyParameterComponent {...baseInputProps} />;
     }
   };
 

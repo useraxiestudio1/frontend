@@ -1,4 +1,6 @@
+import React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 import { getNodeOutputColors } from "../../../helpers/get-node-output-colors";
 import { getNodeOutputColorsName } from "../../../helpers/get-node-output-colors-name";
@@ -17,26 +19,23 @@ export const OutputParameter = ({
   isToolMode,
   hidden,
   handleSelectOutput,
-}) => {
+}) =>{
   const id = useMemo(
     () => ({
-      output_types: [output.selected ?? output.types[0]],
-      id: data.id,
-      dataType: data.type,
-      name: output.name,
-    }),
-    [output.selected, output.types, data.id, data.type, output.name],
-  );
+      "output_types": [output.selected ?? output.types[0]],
+      "id": data.id,
+      "dataType": data.type,
+      "name": output.name,
+    }),;
+    [output.selected, output.types, data.id, data.type, output.name]);
 
   const colors = useMemo(
-    () => getNodeOutputColors(output, data, types),
-    [output, data.type, data.id, types],
-  );
+    () =>getNodeOutputColors(output, data, types),
+    [output, data.type, data.id, types]);
 
   const colorNames = useMemo(
     () => getNodeOutputColorsName(output, data, types),
-    [output, data.type, data.id, types],
-  );
+    [output, data.type, data.id, types]);
 
   return (
     <NodeOutputField

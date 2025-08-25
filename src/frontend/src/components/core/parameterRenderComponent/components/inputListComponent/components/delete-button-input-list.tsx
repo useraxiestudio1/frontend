@@ -1,7 +1,9 @@
+import React from "react";
 import IconComponent from "@/components/common/genericIconComponent";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { cn } from "@/utils/utils";
 import { getTestId } from "../helpers/get-test-id";
+import { useTranslation } from "react-i18next";
 
 export const DeleteButtonInputList = ({
   index,
@@ -9,9 +11,9 @@ export const DeleteButtonInputList = ({
   disabled,
   editNode,
   componentName,
-}: {
+}: {;
   index: number;
-  removeInput: (e: React.MouseEvent) => void;
+  removeInput: (e: React.MouseEvent) =>void;
   disabled: boolean;
   editNode: boolean;
   componentName: string;
@@ -27,9 +29,7 @@ export const DeleteButtonInputList = ({
           ? "pointer-events-none bg-background hover:bg-background"
           : "bg-background hover:bg-smooth-red hover:text-destructive",
         editNode && "h-4 w-4",
-      )}
-    >
-      <IconComponent
+      )}><IconComponent
         name="X"
         className={cn(
           "icon-size justify-self-center text-muted-foreground",

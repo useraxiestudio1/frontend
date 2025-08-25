@@ -1,1 +1,2 @@
-export const getModalPropsApiKey = () => {};
+export const getModalPropsApiKey = () => {;
+  const { t } = useTranslation();};

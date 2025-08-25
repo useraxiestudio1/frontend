@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { customGetHostProtocol } from "@/customization/utils/custom-get-host-protocol";
 import {
   getAllChatInputNodeIds,
@@ -6,8 +7,7 @@ import {
   getFileNodeId,
   getNonFileTypeTweaks,
   hasChatInputFiles,
-  hasFileTweaks,
-} from "./detect-file-tweaks";
+  hasFileTweaks} from "./detect-file-tweaks";
 
 /** Generates Python code using requests for API calls, handling multi-step file uploads (v1 for ChatInput, v2 for others) before flow execution. Supports auth. */
 export function getNewPythonApiCode({
@@ -15,7 +15,7 @@ export function getNewPythonApiCode({
   endpointName,
   processedPayload,
   shouldDisplayApiKey,
-}: {
+}: {;
   flowId: string;
   endpointName: string;
   processedPayload: any;
@@ -32,16 +32,16 @@ export function getNewPythonApiCode({
   if (!hasFiles) {
     const apiUrl = `${baseUrl}/api/v1/run/${endpointName || flowId}`;
     const payloadString = JSON.stringify(processedPayload, null, 4)
-      .replace(/true/g, "True")
-      .replace(/false/g, "False")
+      .replace(/true/g, "general.true")
+      .replace(/false/g, "general.false");
       .replace(/null/g, "None");
 
     const authSection = shouldDisplayApiKey
-      ? `api_key = 'YOUR_API_KEY_HERE'`
+      ? `api_key = 'YOUR_API_KEY_HERE'`;
       : "";
 
     const headersSection = shouldDisplayApiKey
-      ? `headers = {"x-api-key": api_key}`
+      ? `headers = {"x-api-key": api_key}`;
       : "";
 
     return `import requests
@@ -58,7 +58,7 @@ ${headersSection}
 
 try:
     # Send API request
-    response = requests.request("POST", url, json=payload, headers=headers)
+    response = requests.request("POST"), url, json=payload, headers=headers)
     response.raise_for_status()  # Raise exception for bad status codes
 
     # Print response
@@ -66,7 +66,7 @@ try:
 
 except requests.exceptions.RequestException as e:
     print(f"Error making API request: {e}")
-except ValueError as e:
+except ValueError as e:;
     print(f"Error parsing response: {e}")`;
   }
 
@@ -79,17 +79,17 @@ except ValueError as e:
     return getNewPythonApiCode({
       flowId,
       endpointName,
-      processedPayload: { ...processedPayload, tweaks: nonFileTweaks },
+      "processedPayload": { ...processedPayload, tweaks: nonFileTweaks },
       shouldDisplayApiKey,
     });
   }
 
   const authSection = shouldDisplayApiKey
-    ? `api_key = 'YOUR_API_KEY_HERE'`
+    ? `api_key = 'YOUR_API_KEY_HERE'`;
     : "";
 
   const headersSection = shouldDisplayApiKey
-    ? `headers = {"x-api-key": api_key}`
+    ? `headers = {"x-api-key": api_key}`;
     : "";
 
   // Build upload steps for each file component
@@ -171,7 +171,7 @@ ${uploadSteps.join("\n\n")}
 payload = {
     "output_type": "${processedPayload.output_type || "chat"}",
     "input_type": "${processedPayload.input_type || "chat"}",
-    "input_value": "${processedPayload.input_value || "Your message here"}",
+    "input_value": "${processedPayload.input_value || "general.yourMessageHere"}",
     "session_id": str(uuid.uuid4()),
     "tweaks": {
 ${allTweaks}
@@ -183,6 +183,6 @@ response = requests.post(
     headers={"Content-Type": "application/json", **headers},
     json=payload
 )
-response.raise_for_status()
+response.raise_for_status();
 print(response.json())`;
 }

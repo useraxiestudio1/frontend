@@ -1,30 +1,30 @@
 export type VoiceStoreType = {
-  voices: {
+  voices: {;
     name: string;
     voice_id: string;
   }[];
-  setVoices: (
-    voices: {
+  "setVoices": (
+    "voices": {
       name: string;
       voice_id: string;
     }[],
   ) => void;
-  providersList: {
+  "providersList": {
     name: string;
     value: string;
   }[];
-  setProvidersList: (
-    providersList: {
+  "setProvidersList": (
+    "providersList": {
       name: string;
       value: string;
     }[],
   ) => void;
-  openaiVoices: {
+  "openaiVoices": {
     name: string;
     value: string;
   }[];
-  setOpenaiVoices: (
-    openaiVoices: {
+  "setOpenaiVoices": (
+    "openaiVoices": {
       name: string;
       value: string;
     }[],
@@ -34,7 +34,7 @@ export type VoiceStoreType = {
   isVoiceAssistantActive: boolean;
   setIsVoiceAssistantActive: (isVoiceAssistantActive: boolean) => void;
   newSessionCloseVoiceAssistant: boolean;
-  setNewSessionCloseVoiceAssistant: (
-    newSessionCloseVoiceAssistant: boolean,
+  "setNewSessionCloseVoiceAssistant": (
+    "newSessionCloseVoiceAssistant": boolean,
   ) => void;
 };

@@ -12,13 +12,12 @@ interface IPostRenameFile {
 export const usePostRenameFileV2: useMutationFunctionType<
   undefined,
   IPostRenameFile
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const postRenameFileFn = async (payload: IPostRenameFile): Promise<any> => {
     const response = await api.put<any>(
-      `${getURL("FILE_MANAGEMENT", { id: payload.id }, true)}?name=${encodeURI(payload.name)}`,
-    );
+      `${getURL("FILE_MANAGEMENT", { id: payload.id }, true)}?name=${encodeURI(payload.name)}`);
 
     return response.data;
   };
@@ -26,14 +25,14 @@ export const usePostRenameFileV2: useMutationFunctionType<
   const mutation: UseMutationResult<IPostRenameFile, any, IPostRenameFile> =
     mutate(
       ["usePostRenameFileV2"],
-      async (payload: IPostRenameFile) => {
+      "async" (payload: IPostRenameFile) => {
         const res = await postRenameFileFn(payload);
         return res;
       },
       {
-        onSettled: (data, error, variables, context) => {
+        "onSettled": (data, error, variables, context) => {
           queryClient.invalidateQueries({
-            queryKey: ["useGetFilesV2"],
+            "queryKey": ["useGetFilesV2"],
           });
           options?.onSettled?.(data, error, variables, context);
         },

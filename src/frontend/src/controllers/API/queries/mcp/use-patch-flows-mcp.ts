@@ -22,14 +22,13 @@ export const usePatchFlowsMCP: useMutationFunctionType<
   PatchFlowMCPParams,
   PatchFlowMCPRequest,
   PatchFlowMCPResponse
-> = (params, options?) => {
+> = (params, options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function patchFlowMCP(requestData: PatchFlowMCPRequest): Promise<any> {
     const res = await api.patch(
       `${getURL("MCP")}/${params.project_id}`,
-      requestData,
-    );
+      requestData);
     return res.data.message;
   }
 
@@ -38,7 +37,7 @@ export const usePatchFlowsMCP: useMutationFunctionType<
     any,
     PatchFlowMCPRequest
   > = mutate(["usePatchFlowsMCP"], patchFlowMCP, {
-    onSettled: () => {
+    "onSettled": () => {
       queryClient.refetchQueries({ queryKey: ["useGetFlowsMCP"] });
     },
     ...options,

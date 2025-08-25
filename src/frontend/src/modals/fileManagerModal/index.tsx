@@ -1,5 +1,7 @@
+import React from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useAlertStore from "@/stores/alertStore";
 import type { FileType } from "@/types/file_management";
 import { ForwardedIconComponent } from "../../components/common/genericIconComponent";
@@ -7,19 +9,19 @@ import BaseModal from "../baseModal";
 import DragFilesComponent from "./components/dragFilesComponent";
 import RecentFilesComponent from "./components/recentFilesComponent";
 
-export default function FileManagerModal({
-  children,
+export default function FileManagerModal({ children,
   handleSubmit,
   selectedFiles,
   disabled,
   files,
   types,
   isList,
-}: {
+ }: {;
   children?: ReactNode;
   selectedFiles?: string[];
   open?: boolean;
-  handleSubmit: (files: string[]) => void;
+  "handleSubmit": (files: string[]) {
+  const { t } = useTranslation(); =>void;
   setOpen?: (open: boolean) => void;
   disabled?: boolean;
   files: FileType[];
@@ -34,7 +36,7 @@ export default function FileManagerModal({
 
   useEffect(() => {
     queryClient.refetchQueries({
-      queryKey: ["useGetFilesV2"],
+      "queryKey": ["useGetFilesV2"],
     });
   }, [internalOpen]);
 
@@ -48,49 +50,34 @@ export default function FileManagerModal({
 
   const handleUpload = (filesPaths: string[]) => {
     setInternalSelectedFiles(
-      isList ? [...internalSelectedFiles, ...filesPaths] : [filesPaths[0]],
-    );
+      isList ? [...internalSelectedFiles, ...filesPaths] : [filesPaths[0]]);
   };
 
   return (
-    <>
-      <BaseModal
+    <><BaseModal
         size="smaller-h-full"
         open={!disabled && internalOpen}
         setOpen={internalSetOpen}
-        onSubmit={() => {
+        onSubmit={() =>{
           if (internalSelectedFiles.length === 0) {
             setErrorData({
-              title: "Please select at least one file",
+              "title": "general.pleaseSelectAtLeastOneFile",
             });
             return;
           }
           handleSubmit(internalSelectedFiles);
           internalSetOpen(false);
         }}
-      >
-        <BaseModal.Trigger asChild>
-          {children ? children : <></>}
-        </BaseModal.Trigger>
-        <BaseModal.Header description={null}>
-          <span className="flex items-center gap-2 font-medium">
-            <div className="rounded-md bg-muted p-1.5">
-              <ForwardedIconComponent name="File" className="h-5 w-5" />
+      ><BaseModal.Trigger asChild>{children ? children : <></>}</BaseModal.Trigger><BaseModal.Header description={null}><span className="flex items-center gap-2 font-medium"><div className="rounded-md bg-muted p-1.5"><ForwardedIconComponent name="File" className="h-5 w-5" />
             </div>
             My Files
           </span>
-        </BaseModal.Header>
-        <BaseModal.Content overflowHidden>
-          <div className="flex flex-col gap-4 overflow-hidden">
-            <div className="flex shrink-0 flex-col">
-              <DragFilesComponent
+        </BaseModal.Header><BaseModal.Content overflowHidden><div className="flex flex-col gap-4 overflow-hidden"><div className="flex shrink-0 flex-col"><DragFilesComponent
                 onUpload={handleUpload}
                 types={types}
                 isList={isList ?? false}
               />
-            </div>
-            <div className="flex flex-1 flex-col overflow-hidden">
-              <RecentFilesComponent
+            </div><div className="flex flex-1 flex-col overflow-hidden"><RecentFilesComponent
                 files={files}
                 selectedFiles={internalSelectedFiles}
                 setSelectedFiles={setInternalSelectedFiles}
@@ -99,12 +86,10 @@ export default function FileManagerModal({
               />
             </div>
           </div>
-        </BaseModal.Content>
-
-        <BaseModal.Footer
+        </BaseModal.Content><BaseModal.Footer
           submit={{
-            label: `Select files`,
-            dataTestId: "select-files-modal-button",
+            "label": "general.selectFiles",
+            "dataTestId": "select-files-modal-button",
           }}
         ></BaseModal.Footer>
       </BaseModal>

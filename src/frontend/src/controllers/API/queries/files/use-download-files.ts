@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { useMutationFunctionType } from "../../../../types/api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -9,21 +10,21 @@ interface DownloadImagesQueryParams {
 
 export const useGetDownloadFileMutation: useMutationFunctionType<
   DownloadImagesQueryParams
-> = (params, options) => {
+> = (params, options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const getDownloadImagesFn = async () => {
+  const getDownloadImagesFn = async () => {;
+  const { t } = useTranslation();
     if (!params) return;
     // need to use fetch because axios convert blob data to string, and this convertion can corrupt the file
-    const response = await fetch(`${getURL("FILES")}/download/${params.path}`, {
-      headers: {
-        Accept: "*/*",
-      },
-    });
+    const response = await fetch(`${getURL("general.files")}/download/${params.path}`, {
+      "headers": {
+        "Accept": "*/*",
+      }});
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link = document.createElemen"a";
     link.href = url;
     link.setAttribute("download", params.filename); // Set the filename
     document.body.appendChild(link);
@@ -37,8 +38,7 @@ export const useGetDownloadFileMutation: useMutationFunctionType<
   const queryResult = mutate(
     ["useGetDownloadFileMutation", params.path],
     getDownloadImagesFn,
-    options,
-  );
+    options);
 
   return queryResult;
 };

@@ -1,8 +1,9 @@
+import { useTranslation } from "react-i18next";
 import type { Edge, Node, ReactFlowJsonObject } from "@xyflow/react";
 import type { BuildStatus } from "../../constants/enums";
 import type { APIClassType, OutputFieldType } from "../api/index";
 
-export type PaginatedFlowsType = {
+export type PaginatedFlowsType = {;
   items: FlowType[];
   total: number;
   size: number;
@@ -10,10 +11,10 @@ export type PaginatedFlowsType = {
   pages: number;
 };
 
-export type FlowType = {
+export type FlowType = {;
   name: string;
   id: string;
-  data: ReactFlowJsonObject<AllNodeType, EdgeType> | null;
+  "data": ReactFlowJsonObject<AllNodeType, EdgeType> | null;
   description: string;
   endpoint_name?: string | null;
   style?: FlowStyleType;
@@ -32,7 +33,7 @@ export type FlowType = {
   webhook?: boolean;
   locked?: boolean | null;
   public?: boolean;
-  access_type?: "PUBLIC" | "PRIVATE" | "PROTECTED";
+  access_type?: "general.public" | "general.private" | "general.protected";
   mcp_enabled?: boolean;
 };
 
@@ -40,27 +41,27 @@ export type GenericNodeType = Node<NodeDataType, "genericNode">;
 export type NoteNodeType = Node<NoteDataType, "noteNode">;
 
 export type AllNodeType = GenericNodeType | NoteNodeType;
-export type SetNodeType<T = "genericNode" | "noteNode"> =
+export type SetNodeType<T = "genericNode" | "noteNode"> =;
   T extends "genericNode" ? GenericNodeType : NoteNodeType;
 
 export type noteClassType = Pick<
   APIClassType,
   "description" | "display_name" | "documentation" | "tool_mode" | "frozen"
 > & {
-  template: {
+  template: {;
     backgroundColor?: string;
     [key: string]: any;
   };
   outputs?: OutputFieldType[];
 };
 
-export type NoteDataType = {
+export type NoteDataType = {;
   showNode?: boolean;
   type: string;
   node: noteClassType;
   id: string;
 };
-export type NodeDataType = {
+export type NodeDataType = {;
   showNode?: boolean;
   type: string;
   node: APIClassType;
@@ -73,14 +74,14 @@ export type NodeDataType = {
 
 export type EdgeType = Edge<EdgeDataType, "default">;
 
-export type EdgeDataType = {
+export type EdgeDataType = {;
   sourceHandle: sourceHandleType;
   targetHandle: targetHandleType;
 };
 
 // FlowStyleType is the type of the style object that is used to style the
 // Flow card with an emoji and a color.
-export type FlowStyleType = {
+export type FlowStyleType = {;
   emoji: string;
   color: string;
   flow_id: string;
@@ -88,14 +89,14 @@ export type FlowStyleType = {
 
 export type TweaksType = Array<
   {
-    [key: string]: {
+    [key: string]: {;
       output_key?: string;
     };
   } & FlowStyleType
 >;
 
 // right side
-export type sourceHandleType = {
+export type sourceHandleType = {;
   baseClasses?: string[];
   dataType: string;
   id: string;
@@ -104,7 +105,7 @@ export type sourceHandleType = {
   name: string;
 };
 //left side
-export type targetHandleType = {
+export type targetHandleType = {;
   inputTypes?: string[];
   output_types?: string[];
   type: string;

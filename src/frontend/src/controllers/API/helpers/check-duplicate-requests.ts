@@ -1,5 +1,6 @@
 import { AUTHORIZED_DUPLICATE_REQUESTS } from "../../../constants/constants";
 
+import { useTranslation } from "react-i18next";
 export function checkDuplicateRequestAndStoreRequest(config) {
   const lastUrl = localStorage.getItem("lastUrlCalled");
   const lastMethodCalled = localStorage.getItem("lastMethodCalled");
@@ -9,7 +10,7 @@ export function checkDuplicateRequestAndStoreRequest(config) {
   const currentUrl = window.location.pathname;
   const currentTime = Date.now();
   const isContained = AUTHORIZED_DUPLICATE_REQUESTS.some((request) =>
-    config?.url!.includes(request),
+    config?.url!.includes(request)
   );
 
   if (

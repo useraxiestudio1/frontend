@@ -1,4 +1,6 @@
-import { memo, useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import ListSelectionComponent from "@/CustomNodes/GenericNode/components/ListSelectionComponent";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
@@ -11,7 +13,7 @@ import { cn } from "@/utils/utils";
 import type { InputProps } from "../../types";
 import HelperTextComponent from "../helperTextComponent";
 
-export type ConnectionComponentProps = {
+export type ConnectionComponentProps = {;
   tooltip?: string;
   name: string;
   helperText?: string;
@@ -41,10 +43,9 @@ const ConnectionComponent = ({
     handleNodeClass,
     nodeClass,
     nodeId,
-    placeholder,
-  } = baseInputProps;
+    placeholder} = baseInputProps;
 
-  const setErrorData = useAlertStore((state) => state.setErrorData);
+  const setErrorData = useAlertStore((state) =>state.setErrorData);
 
   const [isAuthenticated, setIsAuthenticated] = useState(
     connectionLink === "validated",
@@ -58,15 +59,14 @@ const ConnectionComponent = ({
   const pollingTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const postTemplateValue = usePostTemplateValue({
-    parameterId: name,
-    nodeId: nodeId,
-    node: nodeClass,
-  });
+    "parameterId": name,
+    "nodeId": nodeId,
+    "node": nodeClass});
 
   // Initialize selected item from value on component mount
   useEffect(() => {
     const selectedOption = value
-      ? options.find((option) => option.name === value)
+      ? options.find((option) => option.name === value);
       : null;
     setSelectedItem([
       selectedOption
@@ -94,7 +94,8 @@ const ConnectionComponent = ({
   }, [connectionLink]);
 
   // Handles the connection button click to open connection in new tab and start polling
-  const handleConnectionButtonClick = () => {
+  const handleConnectionButtonClick = () => {;
+  const { t } = useTranslation();
     if (selectedItem?.length === 0) return;
 
     customOpenNewTab(link);
@@ -103,7 +104,7 @@ const ConnectionComponent = ({
   };
 
   // Initiates polling to check connection status periodically
-  const startPolling = () => {
+  const startPolling = () => {;
     if (!selectedItem[0]?.name) return;
 
     setLink("loading");
@@ -143,7 +144,7 @@ const ConnectionComponent = ({
   };
 
   // Cleans up polling timers to prevent memory leaks
-  const stopPolling = (resetLink = false) => {
+  const stopPolling = (resetLink = false) => {;
     setIsPolling(false);
     if (resetLink) {
       setLink(connectionLink || "");
@@ -154,7 +155,7 @@ const ConnectionComponent = ({
   };
 
   // Updates selected item and triggers parent component update
-  const handleSelection = (item: any) => {
+  const handleSelection = (item: any) => {;
     setIsAuthenticated(false);
     setSelectedItem([{ name: item.name }]);
     setLink(item.link === "validated" ? "validated" : "loading");
@@ -165,38 +166,28 @@ const ConnectionComponent = ({
   };
 
   // Dialog control handlers
-  const handleOpenListSelectionDialog = () => setOpen(true);
+  const handleOpenListSelectionDialog = () =>setOpen(true);
   const handleCloseListSelectionDialog = () => setOpen(false);
 
   // Render component
   return (
-    <div className="flex w-full flex-col gap-2">
-      <div className="flex w-full flex-row items-center gap-2">
-        <Button
+    <div className="flex w-full flex-col gap-2"><div className="flex w-full flex-row items-center gap-2"><Button
           variant="primary"
           size="xs"
           role="combobox"
           onClick={handleOpenListSelectionDialog}
           className="dropdown-component-outline input-edit-node w-full py-2"
-        >
-          <div className={cn("flex w-full items-center justify-start text-sm")}>
-            {selectedItem[0]?.icon && (
+        ><div className={cn("flex w-full items-center justify-start text-sm")}>{selectedItem[0]?.icon && (
               <ForwardedIconComponent
                 name={selectedItem[0]?.icon}
                 className="h-5 w-5"
-              />
-            )}
-            <span className="ml-2 truncate">
-              {selectedItem[0]?.name || placeholder}
-            </span>
-            <ForwardedIconComponent
+              />)}
+            <span className="ml-2 truncate">{selectedItem[0]?.name || placeholder}</span><ForwardedIconComponent
               name="ChevronsUpDown"
               className="ml-auto h-5 w-5"
             />
           </div>
-        </Button>
-
-        {!isAuthenticated && (
+        </Button>{!isAuthenticated && (
           <Button
             size="icon"
             variant="ghost"
@@ -206,9 +197,7 @@ const ConnectionComponent = ({
               "h-9 w-10 rounded-md border disabled:opacity-50",
               buttonMetadata.variant && `border-${buttonMetadata.variant}`,
             )}
-            onClick={link === "error" ? undefined : handleConnectionButtonClick}
-          >
-            <ForwardedIconComponent
+            onClick={link === "error" ? undefined : handleConnectionButtonClick}><ForwardedIconComponent
               name={
                 link === "error"
                   ? "triangle-alert"
@@ -221,14 +210,11 @@ const ConnectionComponent = ({
             />
           </Button>
         )}
-      </div>
-
-      {helperText && (
+      </div>{helperText && (
         <HelperTextComponent
           helperText={helperText}
           helperMetadata={helperMetadata}
-        />
-      )}
+        />)}
 
       <ListSelectionComponent
         open={open}

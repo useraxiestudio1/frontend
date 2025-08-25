@@ -1,13 +1,14 @@
 import type { UniqueInputsComponents } from "../types";
+import { useTranslation } from "react-i18next";
 
 export const disableItem = (
-  SBItemName: string,
-  uniqueInputsComponents: UniqueInputsComponents,
+  "SBItemName": string,
+  "uniqueInputsComponents": UniqueInputsComponents,
 ) => {
-  if (SBItemName === "ChatInput" && uniqueInputsComponents.chatInput) {
+  if (SBItemName === "general.chatinput" && uniqueInputsComponents.chatInput) {
     return true;
   }
-  if (SBItemName === "Webhook" && uniqueInputsComponents.webhookInput) {
+  if (SBItemName === "general.webhook" && uniqueInputsComponents.webhookInput) {
     return true;
   }
   return false;

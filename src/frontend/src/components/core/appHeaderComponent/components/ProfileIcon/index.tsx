@@ -1,4 +1,6 @@
+import React from "react";
 import { useContext } from "react";
+import { useTranslation } from "react-i18next";
 import { AuthContext } from "@/contexts/authContext";
 import { BASE_URL_API } from "@/customization/config-constants";
 
@@ -6,7 +8,7 @@ export function ProfileIcon() {
   const { userData } = useContext(AuthContext);
 
   const profileImageUrl = `${BASE_URL_API}files/profile_pictures/${
-    userData?.profile_image ?? "Space/046-rocket.svg"
+    userData?.profile_image ?? "Space/046-rocket.svg";
   }`;
 
   return (

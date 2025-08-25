@@ -1,3 +1,4 @@
+import React from "react";
 import type { CustomCellRendererProps } from "ag-grid-react";
 import { uniqueId } from "lodash";
 import NumberReader from "@/components/common/numberReader";
@@ -7,18 +8,19 @@ import DateReader from "@/components/core/dateReaderComponent";
 import { Badge } from "@/components/ui/badge";
 import { cn, isTimeStampString } from "@/utils/utils";
 import ToggleShadComponent from "../../../toggleShadComponent";
+import { useTranslation } from "react-i18next";
 
 interface CustomCellRender extends CustomCellRendererProps {
   formatter?: "json" | "text" | "boolean" | "number" | "undefined" | "null";
 }
 
-export default function TableAutoCellRender({
-  value,
+export default function TableAutoCellRender({ value,
   setValue,
   colDef,
   formatter,
   api,
-}: CustomCellRender) {
+ }: CustomCellRender) {
+  
   function getCellType() {
     let format: string = formatter ? formatter : typeof value;
     //convert text to string to bind to the string reader
@@ -31,8 +33,7 @@ export default function TableAutoCellRender({
           <ObjectRender
             setValue={colDef?.onCellValueChanged ? setValue : undefined}
             object={value}
-          />
-        );
+          />);
 
       case "string":
         if (isTimeStampString(value)) {
@@ -44,21 +45,13 @@ export default function TableAutoCellRender({
             <Badge
               variant="successStatic"
               size="sq"
-              className={cn("h-[18px] w-full justify-center")}
-            >
-              {value}
-            </Badge>
-          );
+              className={cn("h-[18px] w-full justify-center")}>{value}</Badge>);
         } else if (value === "failure") {
           return (
             <Badge
               variant="errorStatic"
               size="sq"
-              className={cn("h-[18px] w-full justify-center")}
-            >
-              {value}
-            </Badge>
-          );
+              className={cn("h-[18px] w-full justify-center")}>{value}</Badge>);
         } else {
           return (
             <StringReader
@@ -68,8 +61,7 @@ export default function TableAutoCellRender({
               }
               setValue={setValue!}
               string={value}
-            />
-          );
+            />);
         }
       case "number":
         return <NumberReader number={value} />;
@@ -87,30 +79,24 @@ export default function TableAutoCellRender({
           !!api.getGridOption("onCellValueChanged") ? (
           <ToggleShadComponent
             value={value}
-            handleOnNewValue={(data) => {
+            handleOnNewValue={(data) =>{
               setValue?.(data.value);
             }}
             editNode={true}
             id={"toggle" + colDef?.colId + uniqueId()}
             disabled={false}
-          />
-        ) : (
+          />) : (
           <Badge
             variant={value ? "successStatic" : "errorStatic"}
             size="sq"
             className="h-[18px]"
-          >
-            {String(value).toLowerCase()}
-          </Badge>
-        );
+          >{String(value).toLowerCase()}</Badge>);
       default:
         return String(value);
     }
   }
 
   return (
-    <div className="group flex h-full w-full items-center truncate text-align-last-left">
-      {getCellType()}
-    </div>
+    <div className="group flex h-full w-full items-center truncate text-align-last-left">{getCellType()}</div>
   );
 }

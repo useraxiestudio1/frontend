@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useState } from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useHotkeys } from "react-hotkeys-hook";
 import { getSpecificClassFromBuildStatus } from "@/CustomNodes/helpers/get-class-from-build-status";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
@@ -28,8 +31,7 @@ import { normalizeTimeString } from "./utils/format-run-time";
 const POLLING_TIMEOUT = 21000;
 const POLLING_INTERVAL = 3000;
 
-export default function NodeStatus({
-  nodeId,
+export default function NodeStatus({ nodeId,
   display_name,
   selected,
   setBorderColor,
@@ -42,11 +44,12 @@ export default function NodeStatus({
   isUserEdited,
   isBreakingChange,
   getValidationStatus,
-}: {
+ }: {;
   nodeId: string;
   display_name: string;
   selected?: boolean;
-  setBorderColor: (color: string) => void;
+  "setBorderColor": (color: string) {
+  const { t } = useTranslation(); =>void;
   frozen?: boolean;
   showNode: boolean;
   data: NodeDataType;
@@ -58,7 +61,7 @@ export default function NodeStatus({
   getValidationStatus: (data) => VertexBuildTypeAPI | null;
 }) {
   const nodeId_ = data.node?.flow?.data
-    ? (findLastNode(data.node?.flow.data!)?.id ?? nodeId)
+    ? (findLastNode(data.node?.flow.data!)?.id ?? nodeId);
     : nodeId;
   const [validationString, setValidationString] = useState<string>("");
   const [validationStatus, setValidationStatus] =
@@ -66,8 +69,7 @@ export default function NodeStatus({
   const [isPolling, setIsPolling] = useState(false);
 
   const nodeAuth = Object.values(data.node?.template ?? {}).find(
-    (value) => value.type === "auth",
-  );
+    (value) =>value.type === "auth");
 
   const connectionLink = nodeAuth?.value;
   const isAuthenticated = nodeAuth?.value === "validated";
@@ -76,7 +78,7 @@ export default function NodeStatus({
   const pollingTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const conditionSuccess =
-    buildStatus === BuildStatus.BUILT ||
+    buildStatus === BuildStatus.BUILT ||;
     (buildStatus !== BuildStatus.TO_BUILD && validationStatus?.valid);
 
   const conditionError = buildStatus === BuildStatus.ERROR;
@@ -86,8 +88,7 @@ export default function NodeStatus({
     conditionSuccess || conditionError || conditionInactive;
 
   const lastRunTime = useFlowStore(
-    (state) => state.flowBuildStatus[nodeId_]?.timestamp,
-  );
+    (state) => state.flowBuildStatus[nodeId_]?.timestamp);
   const iconStatus = useIconStatus(buildStatus);
   const buildFlow = useFlowStore((state) => state.buildFlow);
   const isBuilding = useFlowStore((state) => state.isBuilding);
@@ -97,13 +98,12 @@ export default function NodeStatus({
   const setErrorData = useAlertStore((state) => state.setErrorData);
 
   const postTemplateValue = usePostTemplateValue({
-    parameterId: nodeAuth?.name ?? "auth",
-    nodeId: nodeId,
-    node: data.node,
-  });
+    "parameterId": nodeAuth?.name ?? "auth",
+    "nodeId": nodeId,
+    "node": data.node});
 
   // Start polling when connection is initiated
-  const startPolling = () => {
+  const startPolling = () => {;
     customOpenNewTab(connectionLink);
     stopPolling();
 
@@ -115,9 +115,9 @@ export default function NodeStatus({
         data.id,
         data.node,
         (newNode) => {
-          setNode(nodeId, (old) => ({
+          "setNode"(nodeId, (old) => ({
             ...old,
-            data: { ...old.data, node: newNode },
+            "data": { ...old.data, node: newNode },
           }));
         },
         postTemplateValue,
@@ -139,16 +139,16 @@ export default function NodeStatus({
     }
   }, [isAuthenticated]);
 
-  const handleDisconnect = () => {
+  const handleDisconnect = () => {;
     setIsPolling(true);
     mutateTemplate(
       "disconnect",
       data.id,
       data.node,
       (newNode) => {
-        setNode(nodeId, (old) => ({
+        "setNode"(nodeId, (old) => ({
           ...old,
-          data: { ...old.data, node: newNode },
+          "data": { ...old.data, node: newNode },
         }));
       },
       postTemplateValue,
@@ -161,7 +161,7 @@ export default function NodeStatus({
     );
   };
 
-  const stopPolling = () => {
+  const stopPolling = () => {;
     setIsPolling(false);
 
     if (pollingInterval.current) clearInterval(pollingInterval.current);
@@ -172,8 +172,8 @@ export default function NodeStatus({
     if (buildStatus === BuildStatus.BUILDING || isBuilding || !selected) return;
     setValidationStatus(null);
     buildFlow({
-      stopNodeId: nodeId,
-      eventDelivery: eventDeliveryConfig,
+      "stopNodeId": nodeId,
+      "eventDelivery": eventDeliveryConfig,
     });
   }
 
@@ -191,26 +191,25 @@ export default function NodeStatus({
   const getBaseBorderClass = (selected) => {
     const className =
       selected && !isBuilding
-        ? " border ring-[0.75px] ring-muted-foreground border-muted-foreground hover:shadow-node"
+        ? " border ring-[0.75px] ring-muted-foreground border-muted-foreground hover:shadow-node";
         : "border ring-[0.5px] hover:shadow-node ring-border";
     const frozenClass = selected ? "border-ring-frozen" : "border-frozen";
     const updateClass =
       isOutdated && !isUserEdited && !dismissAll && isBreakingChange
-        ? "border-warning"
+        ? "border-warning";
         : "";
     return cn(frozen ? frozenClass : className, updateClass);
   };
 
   const getNodeBorderClassName = (
-    selected: boolean | undefined,
-    buildStatus: BuildStatus | undefined,
-    validationStatus: VertexBuildTypeAPI | null,
+    "selected": boolean | undefined,
+    "buildStatus": BuildStatus | undefined,
+    "validationStatus": VertexBuildTypeAPI | null,
   ) => {
     const specificClassFromBuildStatus = getSpecificClassFromBuildStatus(
       buildStatus,
       validationStatus,
-      isBuilding,
-    );
+      isBuilding);
 
     const baseBorderClass = getBaseBorderClass(selected);
     const names = classNames(baseBorderClass, specificClassFromBuildStatus);
@@ -239,11 +238,11 @@ export default function NodeStatus({
         (old) => {
           return {
             ...old,
-            data: {
+            "data": {
               ...old.data,
-              node: {
+              "node": {
                 ...old.data.node,
-                lf_version: version,
+                "lf_version": version,
               },
             },
           };
@@ -264,8 +263,8 @@ export default function NodeStatus({
     }
     if (buildStatus === BuildStatus.BUILDING || isBuilding) return;
     buildFlow({
-      stopNodeId: nodeId,
-      eventDelivery: eventDeliveryConfig,
+      "stopNodeId": nodeId,
+      "eventDelivery": eventDeliveryConfig,
     });
     track("Flow Build - Clicked", { stopNodeId: nodeId });
   };
@@ -273,25 +272,25 @@ export default function NodeStatus({
   const iconName =
     BuildStatus.BUILDING === buildStatus
       ? isHovered
-        ? "Square"
-        : "Loader2"
-      : "Play";
+        ? "general.square"
+        : "Loader2";
+      : "general.play";
 
   const iconClasses = cn(
     "h-3.5 w-3.5 transition-all group-hover/node:opacity-100",
     isHovered ? "text-foreground" : "text-muted-foreground",
     BuildStatus.BUILDING === buildStatus &&
-      (isHovered ? "text-status-red" : "animate-spin"),
+      (isHovered ? "text-status-red" : "animate-spin")
   );
 
   const getTooltipContent = () => {
     if (BuildStatus.BUILDING === buildStatus && isHovered) {
-      return "Stop build";
+      return "general.stopBuild";
     }
-    return "Run component";
+    return "general.runComponent";
   };
 
-  const handleClickConnect = () => {
+  const handleClickConnect = () => {;
     if (connectionLink === "error") return;
     if (isAuthenticated) {
       handleDisconnect();
@@ -301,13 +300,13 @@ export default function NodeStatus({
   };
 
   const getConnectionButtonClasses: (
-    connectionLink: string,
-    isAuthenticated: boolean,
-    isPolling: boolean,
+    "connectionLink": string,
+    "isAuthenticated": boolean,
+    "isPolling": boolean,
   ) => string = (
-    connectionLink: string,
-    isAuthenticated: boolean,
-    isPolling: boolean,
+    "connectionLink": string,
+    "isAuthenticated": boolean,
+    "isPolling": boolean,
   ): string => {
     return cn(
       "nodrag button-run-bg group relative h-4 w-4 p-0.5 rounded-sm border border-accent-amber-foreground transition-colors hover:bg-accent-amber",
@@ -321,13 +320,13 @@ export default function NodeStatus({
   };
 
   const getConnectionIconClasses: (
-    connectionLink: string,
-    isAuthenticated: boolean,
-    isPolling: boolean,
+    "connectionLink": string,
+    "isAuthenticated": boolean,
+    "isPolling": boolean,
   ) => string = (
-    connectionLink: string,
-    isAuthenticated: boolean,
-    isPolling: boolean,
+    "connectionLink": string,
+    "isAuthenticated": boolean,
+    "isPolling": boolean,
   ): string => {
     return cn(
       "transition-opacity h-2.5 w-2.5",
@@ -352,10 +351,8 @@ export default function NodeStatus({
   };
 
   return (
-    <div className="flex shrink-0 items-center gap-2">
-      {(showNodeStatus || nodeAuth) && (
-        <div className="flex items-center gap-2 self-center">
-          {showNodeStatus && (
+    <div className="flex shrink-0 items-center gap-2">{(showNodeStatus || nodeAuth) && (
+        <div className="flex items-center gap-2 self-center">{showNodeStatus && (
             <ShadTooltip
               styleClasses={cn(
                 "border rounded-xl",
@@ -369,30 +366,20 @@ export default function NodeStatus({
                   validationStatus={validationStatus}
                   validationString={validationString}
                   lastRunTime={lastRunTime}
-                />
-              }
+                />}
               side="bottom"
             >
-              <div className="cursor-help">
-                {conditionSuccess && validationStatus?.data?.duration ? (
-                  <div className="flex rounded-sm px-1 font-mono text-xs text-accent-emerald-foreground transition-colors hover:bg-accent-emerald">
-                    <span>
-                      {normalizeTimeString(validationStatus?.data?.duration)}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex items-center self-center">
-                    {iconStatus}
-                  </div>
+              <div className="cursor-help">{conditionSuccess && validationStatus?.data?.duration ? (
+                  <div className="flex rounded-sm px-1 font-mono text-xs text-accent-emerald-foreground transition-colors hover:bg-accent-emerald"><span>
+                      {normalizeTimeString(validationStatus?.data?.duration)}</span>
+                  </div>) : (
+                  <div className="flex items-center self-center">{iconStatus}</div>
                 )}
               </div>
-            </ShadTooltip>
-          )}
+            </ShadTooltip>)}
 
           {nodeAuth && showNode && (
-            <ShadTooltip content={nodeAuth.auth_tooltip || "Connect"}>
-              <div>
-                <Button
+            <ShadTooltip content={nodeAuth.auth_tooltip || "general.connect"}><div><Button
                   unstyled
                   disabled={connectionLink === "" || connectionLink === "error"}
                   className={getConnectionButtonClasses(
@@ -401,16 +388,13 @@ export default function NodeStatus({
                     isPolling,
                   )}
                   onClick={handleClickConnect}
-                  data-testid={getDataTestId()}
-                >
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <IconComponent
+                  data-testid={getDataTestId()}><div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><IconComponent
                       name={
                         isPolling
                           ? "Loader2"
                           : isAuthenticated
                             ? "Link"
-                            : "AlertTriangle"
+                            : "general.alerttriangle"
                       }
                       className={getConnectionIconClasses(
                         connectionLink,
@@ -419,10 +403,8 @@ export default function NodeStatus({
                       )}
                       strokeWidth={ICON_STROKE_WIDTH}
                     />
-                  </div>
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <IconComponent
-                      name={"Unlink"}
+                  </div><div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><IconComponent
+                      name={"general.unlink"}
                       className={cn(
                         "h-2.5 w-2.5 text-accent-amber-foreground opacity-0 transition-opacity",
                         isAuthenticated && !isPolling
@@ -436,19 +418,14 @@ export default function NodeStatus({
               </div>
             </ShadTooltip>
           )}
-        </div>
-      )}
+        </div>)}
       {showNode && (
-        <ShadTooltip content={getTooltipContent()}>
-          <div
-            onMouseEnter={() => setIsHovered(true)}
+        <ShadTooltip content={getTooltipContent()}><div
+            onMouseEnter={() =>setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onClick={handleClickRun}
             className="-m-0.5"
-          >
-            <Button unstyled className="nodrag button-run-bg group">
-              <div data-testid={`button_run_` + display_name.toLowerCase()}>
-                <IconComponent
+          ><Button unstyled className="nodrag button-run-bg group"><div data-testid={`button_run_` + display_name.toLowerCase()}><IconComponent
                   name={iconName}
                   className={iconClasses}
                   strokeWidth={ICON_STROKE_WIDTH}

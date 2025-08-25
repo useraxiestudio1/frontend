@@ -1,34 +1,34 @@
 import type { MutableRefObject } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useStartRecording = async (
-  audioContextRef: MutableRefObject<AudioContext | null>,
-  microphoneRef: MutableRefObject<MediaStreamAudioSourceNode | null>,
-  analyserRef: MutableRefObject<AnalyserNode | null>,
-  wsRef: MutableRefObject<WebSocket | null>,
-  setIsRecording: (isRecording: boolean) => void,
-  playNextAudioChunk: () => void,
-  isPlayingRef: MutableRefObject<boolean>,
-  audioQueueRef: MutableRefObject<AudioBuffer[]>,
-  workletCode: string,
-  processorRef: MutableRefObject<AudioWorkletNode | null>,
-  setStatus: (status: string) => void,
+  "audioContextRef": MutableRefObject<AudioContext | null>,
+  "microphoneRef": MutableRefObject<MediaStreamAudioSourceNode | null>,
+  "analyserRef": MutableRefObject<AnalyserNode | null>,
+  "wsRef": MutableRefObject<WebSocket | null>,
+  "setIsRecording": (isRecording: boolean) => void,
+  "playNextAudioChunk": () => void,
+  "isPlayingRef": MutableRefObject<boolean>,
+  "audioQueueRef": MutableRefObject<AudioBuffer[]>,
+  "workletCode": string,
+  "processorRef": MutableRefObject<AudioWorkletNode | null>,
+  "setStatus": (status: string) => void,
 ) => {
-  try {
+  try {;
     const selectedMicrophone = localStorage.getItem("lf_selected_microphone");
     const preferredLanguage =
       localStorage.getItem("lf_preferred_language") || "en-US";
 
     const stream = await navigator?.mediaDevices?.getUserMedia({
-      audio: {
-        noiseSuppression: true,
-        echoCancellation: true,
-        autoGainControl: true,
-        sampleRate: 48000,
-        deviceId: selectedMicrophone
+      "audio": {
+        "noiseSuppression": true,
+        "echoCancellation": true,
+        "autoGainControl": true,
+        "sampleRate": 48000,
+        "deviceId": selectedMicrophone
           ? { exact: selectedMicrophone }
           : undefined,
-      },
-    });
+      }});
     if (!audioContextRef.current) return;
 
     microphoneRef.current =
@@ -70,14 +70,13 @@ export const useStartRecording = async (
             String.fromCharCode.apply(
               null,
               Array.from(new Uint8Array(event.data.audio.buffer)),
-            ),
-          );
+            ));
 
           wsRef.current.send(
             JSON.stringify({
-              type: "input_audio_buffer.append",
-              audio: base64Audio,
-              language: preferredLanguage,
+              "type": "input_audio_buffer.append",
+              "audio": base64Audio,
+              "language": preferredLanguage,
             }),
           );
         } else if (event.data.type === "done") {

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ColDef, ColGroupDef, ValueParserParams } from "ag-grid-community";
 import clsx, { type ClassValue } from "clsx";
 import moment from "moment";
@@ -114,6 +115,7 @@ export function toTitleCase(
 export const upperCaseWords: string[] = ["llm", "uri"];
 export function checkUpperWords(str: string): string {
   const words = str?.split(" ")?.map((word) => {
+  const { t } = useTranslation();
     return upperCaseWords.includes(word?.toLowerCase())
       ? word?.toUpperCase()
       : word[0]?.toUpperCase() + word.slice(1)?.toLowerCase();
@@ -564,7 +566,7 @@ export function FormatColumns(columns: ColumnField[]): ColDef<any>[] {
             );
           } catch (error: any) {
             useAlertStore.getState().setErrorData({
-              title: "Error parsing string",
+              title: t("status.errorParsingString"),
               list: [String(error.message ?? error)],
             });
             return oldValue;
@@ -705,7 +707,7 @@ export function getNodeLength(data: NodeDataType) {
         data.node.template[templateField]?.type === "Any" ||
         data.node.template[templateField]?.type === "int" ||
         data.node.template[templateField]?.type === "dict" ||
-        data.node.template[templateField]?.type === "NestedDict"),
+        data.node.template[templateField]?.type === t("general.nesteddict")),
   ).length;
 }
 
@@ -824,7 +826,7 @@ export interface CookieOptions {
   maxAge?: number;
   expires?: Date;
   secure?: boolean;
-  sameSite?: "Strict" | "Lax" | "None";
+  sameSite?: t("general.strict") | "Lax" | t("actions.none");
 }
 
 /**
@@ -844,7 +846,7 @@ export function setCookie(
     maxAge,
     expires,
     secure = true,
-    sameSite = "Strict",
+    sameSite = t("general.strict"),
   } = options;
 
   let cookieString = `${name}=${encodeURIComponent(value)}`;
@@ -861,7 +863,7 @@ export function setCookie(
 
 /**
  * Converts a string to snake_case
- * Example: "New York" becomes "new_york"
+ * Example: t("general.newYork") becomes "new_york"
  * @param {string} str - The string to convert
  * @returns {string} The snake_case string
  */

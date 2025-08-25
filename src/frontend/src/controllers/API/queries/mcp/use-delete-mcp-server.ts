@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import type { MCPServerType } from "@/types/mcp";
@@ -17,26 +18,25 @@ export const useDeleteMCPServer: useMutationFunctionType<
   undefined,
   DeleteMCPServerType,
   DeleteMCPServerResponse
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   async function deleteMCPServer(
-    payload: MCPServerType,
+    "payload": MCPServerType,
   ): Promise<DeleteMCPServerResponse> {
     try {
       const res = await api.delete(
-        `${getURL("MCP_SERVERS", undefined, true)}/${payload.name}`,
-      );
+        `${getURL("MCP_SERVERS", undefined, true)}/${payload.name}`);
 
       return {
-        message: res.data?.message || "MCP Server deleted successfully",
+        "message": res.data?.message || "actions.mcpServerDeletedSuccessfully",
       };
     } catch (error: any) {
       // Transform the error to include a message that can be handled by the UI
       const errorMessage =
         error.response?.data?.detail ||
-        error.message ||
-        "Failed to delete MCP Server";
+        error.message ||;
+        "actions.failedToDeleteMcpServer";
       throw new Error(errorMessage);
     }
   }
@@ -47,9 +47,9 @@ export const useDeleteMCPServer: useMutationFunctionType<
     MCPServerType
   > = mutate(["useDeleteMCPServer"], deleteMCPServer, {
     ...options,
-    onSuccess: (data, variables, context) => {
+    "onSuccess": (data, variables, context) => {
       queryClient.refetchQueries({
-        queryKey: ["useGetMCPServers"],
+        "queryKey": ["useGetMCPServers"],
       });
       options?.onSuccess?.(data, variables, context);
     },

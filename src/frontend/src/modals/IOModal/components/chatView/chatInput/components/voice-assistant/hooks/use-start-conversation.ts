@@ -1,14 +1,15 @@
+import { useTranslation } from "react-i18next";
 import { getLocalStorage } from "@/utils/local-storage-util";
 
 export const useStartConversation = (
-  flowId: string,
-  wsRef: React.MutableRefObject<WebSocket | null>,
-  setStatus: (status: string) => void,
-  startRecording: () => void,
-  handleWebSocketMessage: (event: MessageEvent) => void,
-  stopRecording: () => void,
-  currentSessionId: string,
-) => {
+  "flowId": string,
+  "wsRef": React.MutableRefObject<WebSocket | null>,
+  "setStatus": (status: string) => void,
+  "startRecording": () => void,
+  "handleWebSocketMessage": (event: MessageEvent) => void,
+  "stopRecording": () => void,
+  "currentSessionId": string,
+) => {;
   const currentHost = window.location.hostname;
   const currentPort = window.location.port;
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
@@ -25,20 +26,19 @@ export const useStartConversation = (
     }
 
     const audioSettings = JSON.parse(
-      getLocalStorage("lf_audio_settings_playground") || "{}",
-    );
+      getLocalStorage("lf_audio_settings_playground") || "{}");
     const _audioLanguage =
       getLocalStorage("lf_audio_language_playground") || "en-US";
 
     wsRef.current = new WebSocket(url);
 
     wsRef.current.onopen = () => {
-      setStatus("Connected");
+      setStatus("general.connected");
       if (wsRef.current?.readyState === WebSocket.OPEN) {
         wsRef.current.send(
           JSON.stringify({
-            type: "axiestudio.elevenlabs.config",
-            enabled: audioSettings.provider === "elevenlabs",
+            "type": "axiestudio.elevenlabs.config",
+            "enabled": audioSettings.provider === "elevenlabs",
             voice_id:
               audioSettings.provider === "elevenlabs"
                 ? audioSettings.voice
@@ -50,9 +50,9 @@ export const useStartConversation = (
         if (audioSettings.provider !== "elevenlabs") {
           wsRef.current.send(
             JSON.stringify({
-              type: "voice.settings",
-              voice: audioSettings.voice || "echo",
-              provider: audioSettings.provider || "openai",
+              "type": "voice.settings",
+              "voice": audioSettings.voice || "echo",
+              "provider": audioSettings.provider || "openai",
             }),
           );
         }
@@ -75,12 +75,12 @@ export const useStartConversation = (
 
     wsRef.current.onerror = (error) => {
       console.error("WebSocket Error:", error);
-      setStatus("Connection error");
+      setStatus("status.connectionError");
       stopRecording();
     };
   } catch (error) {
     console.error("Failed to create WebSocket:", error);
-    setStatus("Connection failed");
+    setStatus("general.connectionFailed");
     stopRecording();
   }
 };

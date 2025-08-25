@@ -1,4 +1,6 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { ICON_STROKE_WIDTH } from "@/constants/constants";
 import { ENABLE_MCP_COMPOSER } from "@/customization/feature-flags";
@@ -10,8 +12,7 @@ import { Button } from "../../../../ui/button";
 import { Skeleton } from "../../../../ui/skeleton";
 import type { InputProps, ToolsComponentType } from "../../types";
 
-export default function ToolsComponent({
-  description,
+export default function ToolsComponent({ description,
   value,
   editNode = false,
   id = "",
@@ -23,23 +24,22 @@ export default function ToolsComponent({
   icon,
   disabled = false,
   template,
-}: InputProps<any[] | undefined, ToolsComponentType>): JSX.Element {
+ }: InputProps<any[] | undefined, ToolsComponentType>) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const actions = value
     ?.filter((action) => action.status === true)
     .map((action) => {
       return {
-        name: action.name,
-        tags: action.tags,
-        description: action.description,
-      };
+        "name": action.name,
+        "tags": action.tags,
+        "description": action.description};
     });
 
   const visibleActionsQt = isAction ? 20 : 4;
 
   const visibleActions = actions?.slice(0, visibleActionsQt) || [];
   const remainingCount = actions
-    ? Math.max(0, actions.length - visibleActionsQt)
+    ? Math.max(0, actions.length - visibleActionsQt);
     : 0;
 
   return (
@@ -47,9 +47,7 @@ export default function ToolsComponent({
       className={cn(
         "flex w-full items-center",
         disabled && "cursor-not-allowed",
-      )}
-    >
-      <ToolsModal
+      )}><ToolsModal
         open={isModalOpen}
         placeholder={placeholder || ""}
         setOpen={setIsModalOpen}
@@ -59,12 +57,9 @@ export default function ToolsComponent({
         handleOnNewValue={handleOnNewValue}
         title={title}
         icon={icon}
-      />
-      <div
+      /><div
         className="relative flex items-center w-full gap-3"
-        data-testid={"div-" + id}
-      >
-        {(visibleActions.length > 0 || isAction) && (
+        data-testid={"div-" + id}>{(visibleActions.length >0 || isAction) && (
           <Button
             variant={
               ENABLE_MCP_COMPOSER && button_description ? "outline" : "ghost"
@@ -72,13 +67,11 @@ export default function ToolsComponent({
             disabled={!value || disabled}
             size="sm"
             data-testid="button_open_actions"
-            onClick={() => setIsModalOpen(true)}
+            onClick={() =>setIsModalOpen(true)}
             className={cn(
               "absolute -top-8 right-0 !text-mmd font-normal group-hover:text-primary",
               !button_description ? "text-muted-foreground" : "",
-            )}
-          >
-            <ForwardedIconComponent
+            )}><ForwardedIconComponent
               name={
                 ENABLE_MCP_COMPOSER && button_description
                   ? "wrench"
@@ -86,50 +79,35 @@ export default function ToolsComponent({
               }
               className="icon-size"
               strokeWidth={ICON_STROKE_WIDTH}
-            />
-            {button_description}
-          </Button>
-        )}
+            />{button_description}</Button>)}
 
         {!value ? (
-          <div className="flex w-full flex-wrap gap-1 overflow-hidden py-1.5">
-            {[...Array(4)].map((_, index) => (
+          <div className="flex w-full flex-wrap gap-1 overflow-hidden py-1.5">{[...Array(4)].map((_, index) =>(
               <Skeleton key={index} className="h-6 w-20 rounded-full" />
             ))}
-          </div>
-        ) : visibleActions.length > 0 ? (
-          <div className="flex w-full flex-wrap gap-1 overflow-hidden py-1.5">
-            {visibleActions.map((action, index) => (
+          </div>) : visibleActions.length > 0 ? (
+          <div className="flex w-full flex-wrap gap-1 overflow-hidden py-1.5">{visibleActions.map((action, index) =>(
               <Badge
                 key={index}
                 variant="secondaryStatic"
                 size="sq"
                 className="truncate font-normal"
                 data-testid={testIdCase(`tool_${action.name}`)}
-              >
-                <span className="truncate text-xxs font-medium">
-                  {action.name.toUpperCase()}
-                </span>
-              </Badge>
-            ))}
-            {remainingCount > 0 && (
+              ><span className="truncate text-xxs font-medium">{action.name.toUpperCase()}</span>
+              </Badge>))}
+            {remainingCount >0 && (
               <span className="ml-1 self-center text-xs font-normal text-muted-foreground">
                 +{remainingCount} more
               </span>
             )}
-          </div>
-        ) : (
+          </div>) : (
           visibleActions.length === 0 &&
           isAction && (
-            <div className="mt-2 flex w-full flex-col items-center gap-2 rounded-md border border-dashed p-8">
-              <span className="text-sm text-muted-foreground">
+            <div className="mt-2 flex w-full flex-col items-center gap-2 rounded-md border border-dashed p-8"><span className="text-sm text-muted-foreground">
                 No actions added to this server
-              </span>
-              <Button size={"sm"} onClick={() => setIsModalOpen(true)}>
-                <span>Add actions</span>
+              </span><Button size={"sm"} onClick={() =>{setIsModalOpen(true)}>}<span>{Add actions}</span>
               </Button>
-            </div>
-          )
+            </div>)
         )}
 
         {visibleActions.length === 0 && !isAction && value && (
@@ -140,14 +118,10 @@ export default function ToolsComponent({
               "w-full " +
               (disabled ? "pointer-events-none cursor-not-allowed" : "")
             }
-            onClick={() => setIsModalOpen(true)}
-          >
-            <span>
-              {placeholder ||
+            onClick={() =>{setIsModalOpen(true)}>}<span>{placeholder ||
                 (value.length === 0
-                  ? "No actions available"
-                  : "Select actions")}
-            </span>
+                  ? "general.noActionsAvailable"
+                  : "general.selectActions")}</span>
           </Button>
         )}
       </div>

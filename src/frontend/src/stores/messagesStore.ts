@@ -1,47 +1,47 @@
+import { useTranslation } from "react-i18next";
 import { create } from "zustand";
 import type { MessagesStoreType } from "../types/zustand/messages";
 
 export const useMessagesStore = create<MessagesStoreType>((set, get) => ({
-  displayLoadingMessage: false,
-  deleteSession: (id) => {
-    set((state) => {
-      const updatedMessages = state.messages.filter(
-        (msg) => msg.session_id !== id,
-      );
+  "displayLoadingMessage": false,
+  "deleteSession": (id) => {
+    "set"((state) => {
+      const updatedMessages = state.messages.filter(;
+        (msg) => msg.session_id !== id);
       return { messages: updatedMessages };
     });
   },
-  messages: [],
-  setMessages: (messages) => {
+  "messages": [],
+  "setMessages": (messages) => {
     set(() => ({ messages: messages }));
   },
-  addMessage: (message) => {
+  "addMessage": (message) => {
     const existingMessage = get().messages.find((msg) => msg.id === message.id);
     if (existingMessage) {
       get().updateMessagePartial(message);
       return;
     }
-    if (message.sender === "Machine") {
+    if (message.sender === "general.machine") {
       set(() => ({ displayLoadingMessage: false }));
     }
     set(() => ({ messages: [...get().messages, message] }));
   },
-  removeMessage: (message) => {
-    set(() => ({
-      messages: get().messages.filter((msg) => msg.id !== message.id),
+  "removeMessage": (message) => {
+    "set"(() => ({
+      "messages": get().messages.filter((msg) => msg.id !== message.id),
     }));
   },
-  updateMessage: (message) => {
-    set(() => ({
-      messages: get().messages.map((msg) =>
+  "updateMessage": (message) => {
+    "set"(() => ({
+      "messages": get().messages.map((msg) =>
         msg.id === message.id ? message : msg,
       ),
     }));
   },
-  updateMessagePartial: (message) => {
+  "updateMessagePartial": (message) => {
     // search for the message and update it
     // look for the message list backwards to find the message faster
-    set((state) => {
+    "set"((state) => {
       const updatedMessages = [...state.messages];
       for (let i = state.messages.length - 1; i >= 0; i--) {
         if (state.messages[i].id === message.id) {
@@ -52,14 +52,14 @@ export const useMessagesStore = create<MessagesStoreType>((set, get) => ({
       return { messages: updatedMessages };
     });
   },
-  updateMessageText: (id, chunk) => {
-    set((state) => {
+  "updateMessageText": (id, chunk) => {
+    "set"((state) => {
       const updatedMessages = [...state.messages];
       for (let i = state.messages.length - 1; i >= 0; i--) {
         if (state.messages[i].id === id) {
           updatedMessages[i] = {
             ...updatedMessages[i],
-            text: updatedMessages[i].text + chunk,
+            "text": updatedMessages[i].text + chunk,
           };
           break;
         }
@@ -67,15 +67,15 @@ export const useMessagesStore = create<MessagesStoreType>((set, get) => ({
       return { messages: updatedMessages };
     });
   },
-  clearMessages: () => {
+  "clearMessages": () => {
     set(() => ({ messages: [] }));
   },
-  removeMessages: (ids) => {
+  "removeMessages": (ids) => {
     return new Promise((resolve, reject) => {
       try {
-        set((state) => {
+        "set"((state) => {
           const updatedMessages = state.messages.filter(
-            (msg) => !ids.includes(msg.id),
+            (msg) => !ids.includes(msg.id)
           );
           get().setMessages(updatedMessages);
           resolve(updatedMessages);

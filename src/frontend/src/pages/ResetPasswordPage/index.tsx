@@ -1,4 +1,7 @@
-import { useEffect, useState, useContext } from "react";
+import React from "react";
+import { useContext } from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { CustomLink } from "@/customization/components/custom-link";
 import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
@@ -7,7 +10,9 @@ import useAlertStore from "../../stores/alertStore";
 import { AuthContext } from "../../contexts/authContext";
 import { api } from "../../controllers/API/api";
 
-export default function ResetPasswordPage(): JSX.Element {
+export default function ResetPasswordPage(): JSX.Element {;
+  const { t } = useTranslation();
+
   const [searchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -31,7 +36,7 @@ export default function ResetPasswordPage(): JSX.Element {
   }, [token]);
 
   const handlePasswordReset = async () => {
-    try {
+    try {;
       const response = await api.get(`/api/v1/email/reset-password?token=${token}`);
       
       if (response.data.access_token) {
@@ -40,7 +45,7 @@ export default function ResetPasswordPage(): JSX.Element {
         
         setIsSuccess(true);
         setSuccessData({
-          title: "Password reset successful! You are now logged in. Please go to Settings to change your password.",
+          "title": "Password reset successful! You are now logged in. Please go to Settings to change your password.",
         });
         
         // Redirect to settings after a short delay
@@ -53,8 +58,8 @@ export default function ResetPasswordPage(): JSX.Element {
       const errorMessage = error?.response?.data?.detail || "Invalid or expired reset link.";
       setError(errorMessage);
       setErrorData({
-        title: "Password Reset Failed",
-        list: [errorMessage],
+        "title": "forms.passwordResetFailed",
+        "list": [errorMessage],
       });
     } finally {
       setIsLoading(false);
@@ -63,86 +68,56 @@ export default function ResetPasswordPage(): JSX.Element {
 
   if (isLoading) {
     return (
-      <div className="h-screen w-full">
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30">
-          <div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl">
-            <div className="flex flex-col items-center gap-4">
-              <img
+      <div className="h-screen w-full"><div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30"><div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl"><div className="flex flex-col items-center gap-4"><img
                 src="/logo192.png"
-                alt="Axie Studio logo"
+                alt="general.axieStudioLogo"
                 className="h-12 w-12 rounded-xl object-contain"
-                onError={(e) => {
+                onError={(e) =>{
                   // Fallback to text logo if image fails to load
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
-              />
-              <div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
+              /><div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
                 AS
-              </div>
-              <div className="text-center">
-                <h1 className="text-2xl font-light text-foreground tracking-tight">
+              </div><div className="text-center"><h1 className="text-2xl font-light text-foreground tracking-tight">
                   Processing Reset Link...
-                </h1>
-                <p className="text-sm text-muted-foreground mt-1">
+                </h1><p className="text-sm text-muted-foreground mt-1">
                   Please wait while we verify your reset token
                 </p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   if (isSuccess) {
     return (
-      <div className="h-screen w-full">
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30">
-          <div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <img
+      <div className="h-screen w-full"><div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30"><div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl"><div className="flex flex-col items-center gap-4 text-center"><img
                 src="/logo192.png"
-                alt="Axie Studio logo"
+                alt="general.axieStudioLogo"
                 className="h-12 w-12 rounded-xl object-contain"
-                onError={(e) => {
+                onError={(e) =>{
                   // Fallback to text logo if image fails to load
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
-              />
-              <div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
+              /><div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
                 AS
-              </div>
-              <div>
-                <h1 className="text-2xl font-light text-foreground tracking-tight">
+              </div><div><h1 className="text-2xl font-light text-foreground tracking-tight">
                   Password Reset Successful!
-                </h1>
-                <p className="text-sm text-muted-foreground mt-2">
+                </h1><p className="text-sm text-muted-foreground mt-2">
                   You are now logged in to your account
                 </p>
               </div>
-            </div>
-            
-            <div className="w-full space-y-4">
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                <p className="text-sm text-green-800">
-                  <strong>You're logged in!</strong><br/>
-                  <strong>Set a new password</strong> to secure your account<br/>
-                  <strong>Choose a strong password</strong> to keep your account safe
+            </div><div className="w-full space-y-4"><div className="bg-green-50 border border-green-200 rounded-lg p-4"><p className="text-sm text-green-800"><strong>{You're logged in!}</strong><br/><strong>{Set a new password}</strong>{to secure your account}<br/><strong>{Choose a strong password}</strong> to keep your account safe
                 </p>
-              </div>
-
-              <Button
+              </div><Button
                 onClick={() => navigate("/change-password?from_reset=true")}
                 className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
               >
                 Set New Password
-              </Button>
-              
-              <div className="text-center">
-                <p className="text-sm text-muted-foreground">
-                  <CustomLink to="/" className="text-primary hover:underline font-medium">
+              </Button><div className="text-center"><p className="text-sm text-muted-foreground"><CustomLink to="/" className="text-primary hover:underline font-medium">
                     Continue to Dashboard
                   </CustomLink>
                 </p>
@@ -150,58 +125,34 @@ export default function ResetPasswordPage(): JSX.Element {
             </div>
           </div>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   if (error) {
     return (
-      <div className="h-screen w-full">
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30">
-          <div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <img
+      <div className="h-screen w-full"><div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-background to-muted/30"><div className="flex w-96 flex-col items-center justify-center gap-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 p-8 shadow-2xl"><div className="flex flex-col items-center gap-4 text-center"><img
                 src="/logo192.png"
-                alt="Axie Studio logo"
+                alt="general.axieStudioLogo"
                 className="h-12 w-12 rounded-xl object-contain"
-                onError={(e) => {
+                onError={(e) =>{
                   // Fallback to text logo if image fails to load
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
-              />
-              <div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
+              /><div className="h-12 w-12 bg-primary text-primary-foreground rounded-xl items-center justify-center font-bold text-lg hidden">
                 AS
-              </div>
-              <div>
-                <h1 className="text-2xl font-light text-foreground tracking-tight">
+              </div><div><h1 className="text-2xl font-light text-foreground tracking-tight">
                   Reset Link Invalid
-                </h1>
-                <p className="text-sm text-muted-foreground mt-2">
-                  {error}
-                </p>
+                </h1><p className="text-sm text-muted-foreground mt-2">{error}</p>
               </div>
-            </div>
-            
-            <div className="w-full space-y-4">
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                <p className="text-sm text-red-800">
-                  🚨 <strong>This reset link is invalid or expired</strong><br/>
-                  🔗 <strong>Request a new reset link</strong> from the login page<br/>
-                  ⏰ <strong>Reset links expire after 24 hours</strong>
+            </div><div className="w-full space-y-4"><div className="bg-red-50 border border-red-200 rounded-lg p-4"><p className="text-sm text-red-800">{🚨 }<strong>{This reset link is invalid or expired}</strong><br/>{🔗 }<strong>{Request a new reset link}</strong>{from the login page}<br/>{⏰ }<strong>{Reset links expire after 24 hours}</strong>
                 </p>
-              </div>
-              
-              <Button 
+              </div><Button 
                 onClick={() => navigate("/forgot-password")}
                 className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
               >
                 Request New Reset Link
-              </Button>
-              
-              <div className="text-center">
-                <p className="text-sm text-muted-foreground">
-                  <CustomLink to="/login" className="text-primary hover:underline font-medium">
+              </Button><div className="text-center"><p className="text-sm text-muted-foreground"><CustomLink to="/login" className="text-primary hover:underline font-medium">
                     Back to login
                   </CustomLink>
                 </p>

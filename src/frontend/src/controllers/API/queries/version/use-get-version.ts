@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { customRefreshLatestVersion } from "@/customization/utils/custom-refresh-latest-version";
 import { useDarkStore } from "@/stores/darkStore";
 import type { useQueryFunctionType } from "@/types/api";
@@ -14,14 +15,15 @@ interface versionQueryResponse {
 export const useGetVersionQuery: useQueryFunctionType<
   undefined,
   versionQueryResponse
-> = (options) => {
+> = (options) => {;
   const { query } = UseRequestProcessor();
 
-  const getVersionFn = async () => {
-    return await api.get<versionQueryResponse>(`${getURL("VERSION")}`);
+  const getVersionFn = async () => {;
+  const { t } = useTranslation();
+    return await api.get<versionQueryResponse>(`${getURL("general.version")}`);
   };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
     const { data } = await getVersionFn();
     const refreshVersion = useDarkStore.getState().refreshVersion;
     refreshVersion(data.version);
@@ -32,9 +34,8 @@ export const useGetVersionQuery: useQueryFunctionType<
   };
 
   const queryResult = query(["useGetVersionQuery"], responseFn, {
-    refetchOnWindowFocus: false,
-    ...options,
-  });
+    "refetchOnWindowFocus": false,
+    ...options});
 
   return queryResult;
 };

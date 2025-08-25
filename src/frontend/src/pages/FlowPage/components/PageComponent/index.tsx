@@ -1,3 +1,4 @@
+import React from "react";
 import {
   type Connection,
   type Edge,
@@ -5,8 +6,7 @@ import {
   type OnSelectionChangeParams,
   ReactFlow,
   reconnectEdge,
-  type SelectionDragHandler,
-} from "@xyflow/react";
+  type SelectionDragHandler} from "@xyflow/react";
 import { AnimatePresence } from "framer-motion";
 import _, { cloneDeep } from "lodash";
 import {
@@ -15,9 +15,9 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useState,
-} from "react";
+  useState} from "react";
 import { useHotkeys } from "react-hotkeys-hook";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { DefaultEdge } from "@/CustomEdges";
 import NoteNode from "@/CustomNodes/NoteNode";
@@ -25,8 +25,7 @@ import FlowToolbar from "@/components/core/flowToolbarComponent";
 import {
   COLOR_OPTIONS,
   NOTE_NODE_MIN_HEIGHT,
-  NOTE_NODE_MIN_WIDTH,
-} from "@/constants/constants";
+  NOTE_NODE_MIN_WIDTH} from "@/constants/constants";
 import { useGetBuildsQuery } from "@/controllers/API/queries/_builds";
 import CustomLoader from "@/customization/components/custom-loader";
 import { track } from "@/customization/utils/analytics";
@@ -40,8 +39,7 @@ import {
   INVALID_SELECTION_ERROR_ALERT,
   UPLOAD_ALERT_LIST,
   UPLOAD_ERROR_ALERT,
-  WRONG_FILE_ERROR_ALERT,
-} from "../../../../constants/alerts_constants";
+  WRONG_FILE_ERROR_ALERT} from "../../../../constants/alerts_constants";
 import useAlertStore from "../../../../stores/alertStore";
 import useFlowStore from "../../../../stores/flowStore";
 import useFlowsManagerStore from "../../../../stores/flowsManagerStore";
@@ -51,8 +49,7 @@ import type { APIClassType } from "../../../../types/api";
 import type {
   AllNodeType,
   EdgeType,
-  NoteNodeType,
-} from "../../../../types/flow";
+  NoteNodeType} from "../../../../types/flow";
 import {
   generateFlow,
   generateNodeFromFlow,
@@ -60,8 +57,7 @@ import {
   isValidConnection,
   scapeJSONParse,
   updateIds,
-  validateSelection,
-} from "../../../../utils/reactflowUtils";
+  validateSelection} from "../../../../utils/reactflowUtils";
 import ConnectionLineComponent from "../ConnectionLineComponent";
 import FlowBuildingComponent from "../flowBuildingComponent";
 import SelectionMenu from "../SelectionMenuComponent";
@@ -70,46 +66,40 @@ import HelperLines from "./components/helper-lines";
 import {
   getHelperLines,
   getSnapPosition,
-  HelperLinesState,
-} from "./helpers/helper-lines";
+  HelperLinesState} from "./helpers/helper-lines";
 import {
   MemoizedBackground,
   MemoizedCanvasControls,
   MemoizedLogCanvasControls,
-  MemoizedSidebarTrigger,
-} from "./MemoizedComponents";
+  MemoizedSidebarTrigger} from "./MemoizedComponents";
 import getRandomName from "./utils/get-random-name";
 import isWrappedWithClass from "./utils/is-wrapped-with-class";
 
 const nodeTypes = {
-  genericNode: GenericNode,
-  noteNode: NoteNode,
-};
+  "genericNode": GenericNode,
+  "noteNode": NoteNode};
 
 const edgeTypes = {
-  default: DefaultEdge,
-};
+  "default": DefaultEdge};
 
-export default function Page({
-  view,
+export default function Page({ view,
   setIsLoading,
-}: {
+ }: {;
   view?: boolean;
-  setIsLoading: (isLoading: boolean) => void;
+  "setIsLoading": (isLoading: boolean) {
+  const { t } = useTranslation(); =>void;
 }): JSX.Element {
   const uploadFlow = useUploadFlow();
   const autoSaveFlow = useAutoSaveFlow();
-  const types = useTypesStore((state) => state.types);
+  const types = useTypesStore((state) =>state.types);
   const templates = useTypesStore((state) => state.templates);
   const setFilterEdge = useFlowStore((state) => state.setFilterEdge);
   const reactFlowWrapper = useRef<HTMLDivElement>(null);
   const setPositionDictionary = useFlowStore(
-    (state) => state.setPositionDictionary,
-  );
+    (state) => state.setPositionDictionary);
   const reactFlowInstance = useFlowStore((state) => state.reactFlowInstance);
   const setReactFlowInstance = useFlowStore(
-    (state) => state.setReactFlowInstance,
-  );
+    (state) => state.setReactFlowInstance);
   const nodes = useFlowStore((state) => state.nodes);
   const edges = useFlowStore((state) => state.edges);
   const isEmptyFlow = useRef(nodes.length === 0);
@@ -124,11 +114,9 @@ export default function Page({
   const takeSnapshot = useFlowsManagerStore((state) => state.takeSnapshot);
   const paste = useFlowStore((state) => state.paste);
   const lastCopiedSelection = useFlowStore(
-    (state) => state.lastCopiedSelection,
-  );
+    (state) => state.lastCopiedSelection);
   const setLastCopiedSelection = useFlowStore(
-    (state) => state.setLastCopiedSelection,
-  );
+    (state) => state.setLastCopiedSelection);
   const onConnect = useFlowStore((state) => state.onConnect);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const updateCurrentFlow = useFlowStore((state) => state.updateCurrentFlow);
@@ -136,8 +124,7 @@ export default function Page({
   const edgeUpdateSuccessful = useRef(true);
 
   const isLocked = useFlowStore(
-    useShallow((state) => state.currentFlow?.locked),
-  );
+    useShallow((state) => state.currentFlow?.locked));
 
   const position = useRef({ x: 0, y: 0 });
   const [lastSelection, setLastSelection] =
@@ -159,7 +146,7 @@ export default function Page({
   const shadowBoxHeight = NOTE_NODE_MIN_HEIGHT * (zoomLevel || 1);
   const shadowBoxBackgroundColor = COLOR_OPTIONS[Object.keys(COLOR_OPTIONS)[0]];
 
-  const handleGroupNode = useCallback(() => {
+  const handleGroupNode = useCallback(() => {;
     takeSnapshot();
     const edgesState = useFlowStore.getState().edges;
     if (validateSelection(lastSelection!, edgesState).length === 0) {
@@ -187,20 +174,20 @@ export default function Page({
       ]);
     } else {
       setErrorData({
-        title: INVALID_SELECTION_ERROR_ALERT,
-        list: validateSelection(lastSelection!, edgesState),
+        "title": INVALID_SELECTION_ERROR_ALERT,
+        "list": validateSelection(lastSelection!, edgesState),
       });
     }
   }, [lastSelection, setNodes, setErrorData, takeSnapshot]);
 
   useEffect(() => {
-    const handleMouseMove = (event) => {
+    const handleMouseMove = (event) => {;
       position.current = { x: event.clientX, y: event.clientY };
     };
 
     document.addEventListener("mousemove", handleMouseMove);
 
-    return () => {
+    "return" () => {
       document.removeEventListener("mousemove", handleMouseMove);
     };
   }, [lastCopiedSelection, lastSelection, takeSnapshot, selectionMenuVisible]);
@@ -253,8 +240,8 @@ export default function Page({
       paste(
         { nodes: selectedNode, edges: [] },
         {
-          x: position.current.x,
-          y: position.current.y,
+          "x": position.current.x,
+          "y": position.current.y,
         },
       );
     }
@@ -262,7 +249,7 @@ export default function Page({
 
   function handleCopy(e: KeyboardEvent) {
     const multipleSelection = lastSelection?.nodes
-      ? lastSelection?.nodes.length > 0
+      ? lastSelection?.nodes.length > 0;
       : false;
     const hasTextSelection =
       (window.getSelection()?.toString().length ?? 0) > 0;
@@ -300,8 +287,8 @@ export default function Page({
       ) {
         takeSnapshot();
         paste(lastCopiedSelection, {
-          x: position.current.x,
-          y: position.current.y,
+          "x": position.current.x,
+          "y": position.current.y,
         });
       }
     }
@@ -313,11 +300,11 @@ export default function Page({
       (e as unknown as Event).stopImmediatePropagation();
       takeSnapshot();
       if (lastSelection.edges?.length) {
-        track("Component Connection Deleted");
+        track("actions.componentConnectionDeleted");
       }
       if (lastSelection.nodes?.length) {
         lastSelection.nodes.forEach((n) => {
-          track("Component Deleted", { componentType: n.data.type });
+          track("actions.componentDeleted", { componentType: n.data.type });
         });
       }
       deleteNode(lastSelection.nodes.map((node) => node.id));
@@ -356,10 +343,10 @@ export default function Page({
   useHotkeys("delete", handleDelete);
 
   const onConnectMod = useCallback(
-    (params: Connection) => {
+    (params: Connection) => {;
       takeSnapshot();
       onConnect(params);
-      track("New Component Connection Added");
+      track("general.newComponentConnectionAdded");
     },
     [takeSnapshot, onConnect],
   );
@@ -429,8 +416,7 @@ export default function Page({
           if (draggedNode && change.position) {
             const updatedNode = {
               ...draggedNode,
-              position: change.position,
-            };
+              "position": change.position};
 
             const snapPosition = getSnapPosition(updatedNode, nodes);
 
@@ -443,7 +429,7 @@ export default function Page({
               ) {
                 return {
                   ...change,
-                  position: snapPosition,
+                  "position": snapPosition,
                 };
               }
             } else {
@@ -451,7 +437,7 @@ export default function Page({
               // Force snap to ensure it stays where it should
               return {
                 ...change,
-                position: snapPosition,
+                "position": snapPosition,
               };
             }
           }
@@ -468,9 +454,9 @@ export default function Page({
     takeSnapshot();
   }, [takeSnapshot]);
 
-  const onDragOver = useCallback((event: React.DragEvent) => {
+  const onDragOver = useCallback((event: React.DragEvent) => {;
     event.preventDefault();
-    if (event.dataTransfer.types.some((types) => isSupportedNodeTypes(types))) {
+    "if" (event.dataTransfer.types.some((types) => isSupportedNodeTypes(types))) {
       event.dataTransfer.dropEffect = "move";
     } else {
       event.dataTransfer.dropEffect = "copy";
@@ -478,18 +464,18 @@ export default function Page({
   }, []);
 
   const onDrop = useCallback(
-    (event: React.DragEvent) => {
+    (event: React.DragEvent) => {;
       event.preventDefault();
       const grabbingElement =
         document.getElementsByClassName("cursor-grabbing");
       if (grabbingElement.length > 0) {
         document.body.removeChild(grabbingElement[0]);
       }
-      if (event.dataTransfer.types.some((type) => isSupportedNodeTypes(type))) {
+      "if" (event.dataTransfer.types.some((type) => isSupportedNodeTypes(type))) {
         takeSnapshot();
 
         const datakey = event.dataTransfer.types.find((type) =>
-          isSupportedNodeTypes(type),
+          isSupportedNodeTypes(type)
         );
 
         // Extract the data from the drag event and parse it as a JSON object
@@ -498,35 +484,34 @@ export default function Page({
         );
 
         addComponent(data.node!, data.type, {
-          x: event.clientX,
-          y: event.clientY,
+          "x": event.clientX,
+          "y": event.clientY,
         });
-      } else if (event.dataTransfer.types.some((types) => types === "Files")) {
+      } else if (event.dataTransfer.types.some((types) => types === "general.files")) {
         takeSnapshot();
         const position = {
-          x: event.clientX,
-          y: event.clientY,
-        };
+          "x": event.clientX,
+          "y": event.clientY};
         uploadFlow({
-          files: Array.from(event.dataTransfer.files!),
-          position: position,
+          "files": Array.from(event.dataTransfer.files!),
+          "position": position,
         }).catch((error) => {
           setErrorData({
-            title: UPLOAD_ERROR_ALERT,
-            list: [(error as Error).message],
+            "title": UPLOAD_ERROR_ALERT,
+            "list": [(error as Error).message],
           });
         });
       } else {
         setErrorData({
-          title: WRONG_FILE_ERROR_ALERT,
-          list: [UPLOAD_ALERT_LIST],
+          "title": WRONG_FILE_ERROR_ALERT,
+          "list": [UPLOAD_ALERT_LIST],
         });
       }
     },
     [takeSnapshot, addComponent],
   );
 
-  const onEdgeUpdateStart = useCallback(() => {
+  const onEdgeUpdateStart = useCallback(() => {;
     edgeUpdateSuccessful.current = false;
   }, []);
 
@@ -535,8 +520,8 @@ export default function Page({
       if (isValidConnection(newConnection, nodes, edges)) {
         edgeUpdateSuccessful.current = true;
         oldEdge.data = {
-          targetHandle: scapeJSONParse(newConnection.targetHandle!),
-          sourceHandle: scapeJSONParse(newConnection.sourceHandle!),
+          "targetHandle": scapeJSONParse(newConnection.targetHandle!),
+          "sourceHandle": scapeJSONParse(newConnection.sourceHandle!),
         };
         setEdges((els) => reconnectEdge(oldEdge, newConnection, els));
       }
@@ -553,10 +538,10 @@ export default function Page({
 
   const [selectionEnded, setSelectionEnded] = useState(true);
 
-  const onSelectionEnd = useCallback(() => {
+  const onSelectionEnd = useCallback(() => {;
     setSelectionEnded(true);
   }, []);
-  const onSelectionStart = useCallback((event: MouseEvent) => {
+  const onSelectionStart = useCallback((event: MouseEvent) => {;
     event.preventDefault();
     setSelectionEnded(false);
   }, []);
@@ -571,14 +556,14 @@ export default function Page({
   }, [selectionEnded, lastSelection]);
 
   const onSelectionChange = useCallback(
-    (flow: OnSelectionChangeParams): void => {
+    (flow: OnSelectionChangeParams): void => {;
       setLastSelection(flow);
     },
     [],
   );
 
   const onPaneClick = useCallback(
-    (event: React.MouseEvent) => {
+    (event: React.MouseEvent) => {;
       setFilterEdge([]);
       if (isAddingNote) {
         const shadowBox = document.getElementById("shadow-box");
@@ -586,27 +571,25 @@ export default function Page({
           shadowBox.style.display = "none";
         }
         const position = reactFlowInstance?.screenToFlowPosition({
-          x: event.clientX - shadowBoxWidth / 2,
-          y: event.clientY - shadowBoxHeight / 2,
-        });
+          "x": event.clientX - shadowBoxWidth / 2,
+          "y": event.clientY - shadowBoxHeight / 2});
         const data = {
-          node: {
-            description: "",
-            display_name: "",
-            documentation: "",
-            template: {},
+          "node": {
+            "description": "",
+            "display_name": "",
+            "documentation": "",
+            "template": {},
           },
-          type: "note",
-        };
+          "type": "note"};
         const newId = getNodeId(data.type);
 
         const newNode: NoteNodeType = {
-          id: newId,
-          type: "noteNode",
-          position: position || { x: 0, y: 0 },
-          data: {
+          "id": newId,
+          "type": "noteNode",
+          "position": position || { x: 0, y: 0 },
+          "data": {
             ...data,
-            id: newId,
+            "id": newId,
           },
         };
         setNodes((nds) => nds.concat(newNode));
@@ -643,7 +626,7 @@ export default function Page({
 
     document.addEventListener("mousemove", handleGlobalMouseMove);
 
-    return () => {
+    "return" () => {
       document.removeEventListener("mousemove", handleGlobalMouseMove);
     };
   }, [isAddingNote, shadowBoxWidth, shadowBoxHeight]);
@@ -653,35 +636,25 @@ export default function Page({
   const MIN_ZOOM = 0.2;
   const MAX_ZOOM = 8;
   const fitViewOptions = {
-    minZoom: MIN_ZOOM,
-    maxZoom: MAX_ZOOM,
-  };
+    "minZoom": MIN_ZOOM,
+    "maxZoom": MAX_ZOOM};
 
   return (
-    <div className="h-full w-full bg-canvas" ref={reactFlowWrapper}>
-      {showCanvas ? (
-        <div id="react-flow-id" className="h-full w-full bg-canvas">
-          {!view && (
-            <>
-              <MemoizedLogCanvasControls />
-              <MemoizedCanvasControls
+    <div className="h-full w-full bg-canvas" ref={reactFlowWrapper}>{showCanvas ? (
+        <div id="react-flow-id" className="h-full w-full bg-canvas">{!view && (
+            <><MemoizedLogCanvasControls /><MemoizedCanvasControls
                 setIsAddingNote={setIsAddingNote}
                 position={position.current}
                 shadowBoxWidth={shadowBoxWidth}
                 shadowBoxHeight={shadowBoxHeight}
-              />
-              <FlowToolbar />
-            </>
-          )}
-          <MemoizedSidebarTrigger />
-          <SelectionMenu
+              /><FlowToolbar />
+            </>)}
+          <MemoizedSidebarTrigger /><SelectionMenu
             lastSelection={lastSelection}
             isVisible={selectionMenuVisible}
             nodes={lastSelection?.nodes}
             onClick={handleGroupNode}
-          />
-          <ReactFlow<AllNodeType, EdgeType>
-            nodes={nodes}
+          /><ReactFlow<AllNodeType, EdgeType>nodes={nodes}
             edges={edges}
             onNodesChange={onNodesChangeWithHelperLines}
             onEdgesChange={onEdgesChange}
@@ -717,30 +690,22 @@ export default function Page({
             panActivationKeyCode={""}
             proOptions={{ hideAttribution: true }}
             onPaneClick={onPaneClick}
-            onEdgeClick={handleEdgeClick}
-          >
-            <FlowBuildingComponent />
-            <UpdateAllComponents />
-            <MemoizedBackground />
-            {helperLineEnabled && <HelperLines helperLines={helperLines} />}
-          </ReactFlow>
-          <div
+            onEdgeClick={handleEdgeClick}><FlowBuildingComponent /><UpdateAllComponents /><MemoizedBackground />{helperLineEnabled && <HelperLines helperLines={helperLines} />}
+          </ReactFlow><div
             id="shadow-box"
             style={{
-              position: "absolute",
-              width: `${shadowBoxWidth}px`,
-              height: `${shadowBoxHeight}px`,
-              backgroundColor: `${shadowBoxBackgroundColor}`,
-              opacity: 0.7,
-              pointerEvents: "none",
+              "position": "absolute",
+              "width": `${shadowBoxWidth}px`,
+              "height": `${shadowBoxHeight}px`,
+              "backgroundColor": `${shadowBoxBackgroundColor}`,
+              "opacity": 0.7,
+              "pointerEvents": "none",
               // Prevent shadow-box from showing unexpectedly during initial renders
-              display: "none",
+              "display": "none",
             }}
           ></div>
-        </div>
-      ) : (
-        <div className="flex h-full w-full items-center justify-center">
-          <CustomLoader remSize={30} />
+        </div>) : (
+        <div className="flex h-full w-full items-center justify-center"><CustomLoader remSize={30} />
         </div>
       )}
     </div>

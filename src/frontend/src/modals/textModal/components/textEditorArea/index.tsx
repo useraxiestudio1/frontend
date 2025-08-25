@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { Textarea } from "../../../../components/ui/textarea";
 
 const TextEditorArea = ({
@@ -6,11 +8,11 @@ const TextEditorArea = ({
   resizable = true,
   onChange,
   readonly,
-}: {
+}: {;
   left: boolean | undefined;
   resizable?: boolean;
   value: any;
-  onChange?: (string) => void;
+  onChange?: (string) =>void;
   readonly: boolean;
 }) => {
   if (typeof value === "object" && Object.keys(value).includes("text")) {
@@ -22,7 +24,7 @@ const TextEditorArea = ({
       className={`w-full custom-scroll ${left ? "min-h-32" : "h-full"} ${
         resizable ? "resize-y" : "resize-none"
       }`}
-      placeholder={"Empty"}
+      placeholder={"general.empty"}
       // update to real value on flowPool
       value={value}
       onChange={(e) => {

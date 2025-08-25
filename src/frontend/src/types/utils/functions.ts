@@ -1,4 +1,4 @@
-export type getCodesObjProps = {
+export type getCodesObjProps = {;
   runCurlCode: string;
   webhookCurlCode: string;
   pythonApiCode: string;
@@ -17,7 +17,7 @@ export enum FormatterType {
   boolean = "boolean",
 }
 
-export interface ColumnField {
+export interface ColumnField {;
   name: string;
   display_name: string;
   sortable: boolean;

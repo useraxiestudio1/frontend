@@ -1,10 +1,11 @@
-import { memo, useCallback, useMemo, useState } from "react";
+import React from "react";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarMenu,
-} from "@/components/ui/sidebar";
+  SidebarMenu} from "@/components/ui/sidebar";
 import type { SidebarGroupProps } from "../../types";
 import { BundleItem } from "../bundleItems";
 
@@ -20,25 +21,22 @@ export const MemoizedSidebarGroup = memo(
     handleKeyDownInput,
     openCategories,
     setOpenCategories,
-  }: SidebarGroupProps) => {
+  }: SidebarGroupProps) =>{;
+  const { t } = useTranslation();
     const sortedBundles = useMemo(() => {
-      return BUNDLES.toSorted((a, b) => {
+      return BUNDLES.toSorted((a, b) => {;
         const referenceArray = search !== "" ? sortedCategories : BUNDLES;
         return (
-          referenceArray.findIndex((value) => value === a.name) -
+          referenceArray.findIndex((value) =>value === a.name) -
           referenceArray.findIndex((value) => value === b.name)
         );
       });
     }, [BUNDLES, search, sortedCategories]);
 
     return (
-      <SidebarGroup className="p-3">
-        <SidebarGroupLabel className="cursor-default">
+      <SidebarGroup className="p-3"><SidebarGroupLabel className="cursor-default">
           Bundles
-        </SidebarGroupLabel>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            {sortedBundles.map((item) => (
+        </SidebarGroupLabel><SidebarGroupContent><SidebarMenu>{sortedBundles.map((item) =>(
               <BundleItem
                 key={item.name}
                 item={item}
@@ -58,6 +56,6 @@ export const MemoizedSidebarGroup = memo(
   },
 );
 
-MemoizedSidebarGroup.displayName = "MemoizedSidebarGroup";
+MemoizedSidebarGroup.displayName = "general.memoizedsidebargroup";
 
 export default MemoizedSidebarGroup;

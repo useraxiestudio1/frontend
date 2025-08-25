@@ -13,14 +13,13 @@ type getFlowsMCPResponse = MCPProjectResponseType;
 export const useGetFlowsMCP: useQueryFunctionType<
   IGetFlowsMCP,
   getFlowsMCPResponse
-> = (params, options) => {
+> = (params, options) => {;
   const { query } = UseRequestProcessor();
 
   const responseFn = async () => {
     try {
       const { data } = await api.get<getFlowsMCPResponse>(
-        `${getURL("MCP")}/${params.projectId}?mcp_enabled=false`,
-      );
+        `${getURL("MCP")}/${params.projectId}?mcp_enabled=false`);
       return data;
     } catch (error) {
       console.error(error);
@@ -29,8 +28,7 @@ export const useGetFlowsMCP: useQueryFunctionType<
   };
 
   const queryResult = query(["useGetFlowsMCP", params.projectId], responseFn, {
-    ...options,
-  });
+    ...options});
 
   return queryResult;
 };

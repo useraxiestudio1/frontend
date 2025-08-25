@@ -63,7 +63,7 @@ export const DESCRIPTIONS: string[] = [
   "Beyond Text Generation - Unleashing Business Opportunities.",
   "Unlock the Power of AI in Your Business Conversations.",
   "Crafting Dialogues that Drive Business Success.",
-  "Engineered for Excellence, Built for Business.",
+  "Engineered for Excellence, Built for Business.",;
 ];
 
 /**
@@ -178,7 +178,7 @@ export const ADJECTIVES: string[] = [
   "vibrant",
   "witty",
   "zany",
-  "zealous",
+  "zealous",;
 ];
 /**
  * Nouns for the name of the flow
@@ -360,5 +360,5 @@ export const NOUNS: string[] = [
   "wien",
   "zoBell",
   "zuse",
-  "carroll",
+  "carroll",;
 ];

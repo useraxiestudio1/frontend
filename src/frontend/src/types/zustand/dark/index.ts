@@ -1,4 +1,4 @@
-export type DarkStoreType = {
+export type DarkStoreType = {;
   dark: boolean;
   stars: number;
   version: string;

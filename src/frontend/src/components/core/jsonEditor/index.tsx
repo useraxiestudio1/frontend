@@ -1,19 +1,20 @@
+import React from "react";
 import { jsonquery } from "@jsonquerylang/jsonquery";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   type Content,
   createJSONEditor,
   type MenuItem,
   type Mode,
-  type JsonEditor as VanillaJsonEditor,
-} from "vanilla-jsoneditor";
+  type JsonEditor as VanillaJsonEditor} from "vanilla-jsoneditor";
 import useAlertStore from "../../../stores/alertStore";
 import { cn } from "../../../utils/utils";
 import { useMenuCustomization } from "./useMenuCustomization";
 
 interface JsonEditorProps {
   data?: Content;
-  onChange?: (data: Content) => void;
+  onChange?: (data: Content) =>void;
   readOnly?: boolean;
   options?: any;
   jsonRef?: React.MutableRefObject<VanillaJsonEditor | null>;
@@ -37,7 +38,7 @@ const JsonEditor = ({
   setFilter,
   allowFilter = false,
   initialFilter,
-}: JsonEditorProps) => {
+}: JsonEditorProps) => {;
   const containerRef = useRef<HTMLDivElement>(null);
   const jsonEditorRef = useRef<VanillaJsonEditor | null>(null);
   const setErrorData = useAlertStore((state) => state.setErrorData);
@@ -63,11 +64,12 @@ const JsonEditor = ({
     return (
       result !== null &&
       (Array.isArray(result) ||
-        (typeof result === "object" && !Array.isArray(result)))
+        (typeof result === "object" && !Array.isArray(result)));
     );
   };
 
-  const applyFilter = (filtered: { json: any }, query: string) => {
+  const applyFilter = (filtered: { json: any }, query: string) => {;
+  const { t } = useTranslation();
     onChange?.(filtered);
     setFilter?.(query.trim());
     setShowSuccess(true);
@@ -76,7 +78,7 @@ const JsonEditor = ({
     }, 5000);
   };
 
-  const handleTransform = (isInitial = false) => {
+  const handleTransform = (isInitial = false) => {;
     if (!newRef.current) return;
 
     // If query is empty, act as reset
@@ -89,7 +91,7 @@ const JsonEditor = ({
       // Always start with original data for transformation
       const json =
         "json" in originalData
-          ? originalData.json
+          ? originalData.json;
           : JSON.parse(originalData.text!);
 
       // Try JSONQuery first
@@ -112,17 +114,17 @@ const JsonEditor = ({
               return;
             } catch (_jsonError) {
               setErrorData({
-                title: "Invalid Result",
-                list: [
-                  "The filtered result contains values that cannot be serialized to JSON",
+                "title": "general.invalidResult",
+                "list": [
+                  "ui.theFilteredResultContainsValuesThatCannotBeSerializedToJson",
                 ],
               });
               return;
             }
           } else {
             setErrorData({
-              title: "Invalid Result",
-              list: [
+              "title": "general.invalidResult",
+              "list": [
                 "The filtered result must be a JSON object or array, not a primitive value",
               ],
             });
@@ -145,8 +147,8 @@ const JsonEditor = ({
       for (const key of path) {
         if (result === undefined || result === null) {
           setErrorData({
-            title: "Invalid Path",
-            list: [`Path '${transformQuery}' led to undefined or null value`],
+            "title": "general.invalidPath",
+            "list": [`Path '${transformQuery}' led to undefined or null value`],
           });
           return;
         }
@@ -157,8 +159,8 @@ const JsonEditor = ({
             const index = parseInt(indexMatch[1]);
             if (index >= result.length) {
               setErrorData({
-                title: "Invalid Array Index",
-                list: [
+                "title": "general.invalidArrayIndex",
+                "list": [
                   `Index ${index} is out of bounds for array of length ${result.length}`,
                 ],
               });
@@ -172,8 +174,8 @@ const JsonEditor = ({
             .map((item) => {
               if (!(key in item)) {
                 setErrorData({
-                  title: "Invalid Property",
-                  list: [`Property '${key}' does not exist in array items`],
+                  "title": "general.invalidProperty",
+                  "list": [`Property '${key}' does not exist in array items`],
                 });
                 return undefined;
               }
@@ -183,8 +185,8 @@ const JsonEditor = ({
         } else {
           if (!(key in result)) {
             setErrorData({
-              title: "Invalid Property",
-              list: [`Property '${key}' does not exist in object`],
+              "title": "general.invalidProperty",
+              "list": [`Property '${key}' does not exist in object`],
             });
             return;
           }
@@ -210,36 +212,36 @@ const JsonEditor = ({
             return;
           } catch (_jsonError) {
             setErrorData({
-              title: "Invalid Result",
-              list: [
-                "The filtered result contains values that cannot be serialized to JSON",
+              "title": "general.invalidResult",
+              "list": [
+                "ui.theFilteredResultContainsValuesThatCannotBeSerializedToJson",
               ],
             });
           }
         } else {
           setErrorData({
-            title: "Invalid Result",
-            list: [
+            "title": "general.invalidResult",
+            "list": [
               "The filtered result must be a JSON object or array, not a primitive value",
             ],
           });
         }
       } else {
         setErrorData({
-          title: "Invalid Result",
-          list: ["Transform resulted in undefined value"],
+          "title": "general.invalidResult",
+          "list": ["general.transformResultedInUndefinedValue"],
         });
       }
     } catch (error) {
       console.error("Error applying transform:", error);
       setErrorData({
-        title: "Transform Error",
-        list: [(error as Error).message],
+        "title": "status.transformError",
+        "list": [(error as Error).message],
       });
     }
   };
 
-  const handleReset = () => {
+  const handleReset = () => {;
     if (!newRef.current) return;
     newRef.current.set(originalData);
     onChange?.(originalData);
@@ -250,18 +252,18 @@ const JsonEditor = ({
   };
 
   const _handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "general.enter") {
       e.preventDefault();
       handleTransform();
     }
   };
 
   const getFilteredContent = (
-    sourceJson: any,
-    query: string,
+    "sourceJson": any,
+    "query": string,
   ): { json: any } | undefined => {
     // Try JSONQuery first
-    try {
+    try {;
       const result = jsonquery(sourceJson, query);
       if (result !== undefined && isValidResult(result)) {
         try {
@@ -342,19 +344,19 @@ const JsonEditor = ({
     let editorInstance: VanillaJsonEditor | null = null;
 
     const editor = createJSONEditor({
-      target: containerRef.current,
-      props: {
+      "target": containerRef.current,
+      "props": {
         ...options,
-        navigationBar: false,
-        mode: "text",
-        content: initialContent,
+        "navigationBar": false,
+        "mode": "text",
+        "content": initialContent,
         readOnly,
-        onChange: (content) => {
+        onChange: (content) => {;
           onChange?.(content);
         },
-        onRenderMenu: (
-          items: MenuItem[],
-          context: { mode: Mode; modal: boolean; readOnly: boolean },
+        "onRenderMenu": (
+          "items": MenuItem[],
+          "context": { mode: Mode; modal: boolean; readOnly: boolean },
         ) => {
           // Use a getter function that will return the editor when called
           return customizeMenu(items, context, () => editorInstance);
@@ -370,7 +372,7 @@ const JsonEditor = ({
     newRef.current = editor;
     setOriginalData(data);
 
-    return () => {
+    "return" () => {
       if (newRef.current) {
         newRef.current.destroy();
       }
@@ -378,34 +380,27 @@ const JsonEditor = ({
   }, []);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      {/* {allowFilter && (
-        <div className="mb-2 flex shrink-0 gap-2">
-          <Input
-            placeholder="Enter path (e.g. users[0].name) or JSONQuery (e.g. .users | filter(.age > 25))"
+    <div className="flex min-h-0 flex-1 flex-col">{/* {allowFilter && (
+        <div className="mb-2 flex shrink-0 gap-2"><Input
+            placeholder="Enter path (e.g. users[0].name) or JSONQuery (e.g. .users | filter(.age >25))"
             value={transformQuery}
             onChange={handleInputChange}
             onKeyDown={handleKeyDown}
             className="font-mono text-sm"
-          />
-          <Button
-            onClick={() => handleTransform()}
+          /><Button
+            onClick={() =>handleTransform()}
             variant="primary"
             size="sm"
             className={cn(
               "min-w-[60px] whitespace-nowrap",
               showSuccess && "!bg-green-500 hover:!bg-green-600",
-            )}
-          >
-            {showSuccess ? (
+            )}>{showSuccess ? (
               <Check className="h-4 w-4" />
             ) : isFiltered ? (
-              "Apply"
+              "general.apply"
             ) : (
-              "Filter"
-            )}
-          </Button>
-          <Button
+              "ui.filter"
+            )}</Button><Button
             onClick={handleReset}
             variant="outline"
             size="sm"
@@ -413,10 +408,8 @@ const JsonEditor = ({
           >
             Clear
           </Button>
-        </div>
-      )} */}
-      <div className="relative h-full min-h-0 flex-1">
-        <div ref={containerRef} className={cn("!h-full w-full", className)} />
+        </div>)} */}
+      <div className="relative h-full min-h-0 flex-1"><div ref={containerRef} className={cn("!h-full w-full", className)} />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseQueryResult } from "@tanstack/react-query";
 import useAuthStore from "@/stores/authStore";
 import { useGlobalVariablesStore } from "@/stores/globalVariablesStore/globalVariables";
@@ -11,24 +12,22 @@ import { UseRequestProcessor } from "../../services/request-processor";
 export const useGetGlobalVariables: useQueryFunctionType<
   undefined,
   GlobalVariable[]
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { query } = UseRequestProcessor();
 
   const setGlobalVariablesEntries = useGlobalVariablesStore(
-    (state) => state.setGlobalVariablesEntries,
-  );
+    (state) => state.setGlobalVariablesEntries);
   const setUnavailableFields = useGlobalVariablesStore(
-    (state) => state.setUnavailableFields,
-  );
+    (state) => state.setUnavailableFields);
   const setGlobalVariablesEntities = useGlobalVariablesStore(
-    (state) => state.setGlobalVariablesEntities,
-  );
+    (state) => state.setGlobalVariablesEntities);
 
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  const getGlobalVariablesFn = async (): Promise<GlobalVariable[]> => {
+  const getGlobalVariablesFn = async (): Promise<GlobalVariable[]> => {;
     if (!isAuthenticated) return [];
-    const res = await api.get(`${getURL("VARIABLES")}/`);
+    const res = await api.get(`${getURL("variables.variables")}/`);
     setGlobalVariablesEntries(res.data.map((entry) => entry.name));
     setUnavailableFields(getUnavailableFields(res.data));
     setGlobalVariablesEntities(res.data);
@@ -39,7 +38,7 @@ export const useGetGlobalVariables: useQueryFunctionType<
     ["useGetGlobalVariables"],
     getGlobalVariablesFn,
     {
-      refetchOnWindowFocus: false,
+      "refetchOnWindowFocus": false,
       ...options,
     },
   );

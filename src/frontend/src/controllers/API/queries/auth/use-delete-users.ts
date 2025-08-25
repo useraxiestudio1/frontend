@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -11,11 +12,11 @@ interface DeleteUserParams {
 export const useDeleteUsers: useMutationFunctionType<
   undefined,
   DeleteUserParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
-  const deleteMessage = async ({ user_id }: DeleteUserParams): Promise<any> => {
-    const res = await api.delete(`${getURL("USERS")}/${user_id}`);
+  const deleteMessage = async ({ user_id }: DeleteUserParams): Promise<any> => {;
+    const res = await api.delete(`${getURL("general.users")}/${user_id}`);
     return res.data;
   };
 

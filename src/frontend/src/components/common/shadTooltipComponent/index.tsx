@@ -1,5 +1,6 @@
-import type React from "react";
-import { forwardRef, memo, useMemo } from "react";
+import React from "react";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import type { ShadToolTipType } from "../../../types/components";
 import { cn } from "../../../utils/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip";
@@ -12,7 +13,7 @@ const BASE_TOOLTIP_CLASSES =
 const MemoizedTooltipContent = memo(
   forwardRef<
     HTMLDivElement,
-    {
+    {;
       className?: string;
       side?: ShadToolTipType["side"];
       avoidCollisions?: boolean;
@@ -27,13 +28,10 @@ const MemoizedTooltipContent = memo(
       avoidCollisions={props.avoidCollisions}
       align={props.align}
       sticky="always"
-    >
-      {props.children}
-    </TooltipContent>
-  )),
+    >{props.children}</TooltipContent>)),
 );
 
-MemoizedTooltipContent.displayName = "MemoizedTooltipContent";
+MemoizedTooltipContent.displayName = "general.memoizedtooltipcontent";
 
 // Memoize the main tooltip component
 const ShadTooltip = memo(
@@ -61,32 +59,25 @@ const ShadTooltip = memo(
       // Memoize className concatenation
       const tooltipClassName = useMemo(
         () => cn(BASE_TOOLTIP_CLASSES, styleClasses),
-        [styleClasses],
-      );
+        [styleClasses]);
 
       // Memoize tooltip props
       const tooltipProps = useMemo(
         () => ({
-          defaultOpen: !children,
+          "defaultOpen": !children,
           open,
-          onOpenChange: setOpen,
+          "onOpenChange": setOpen,
           delayDuration,
         }),
-        [children, open, setOpen, delayDuration],
-      );
+        [children, open, setOpen, delayDuration]);
 
       return (
-        <Tooltip {...tooltipProps}>
-          <TooltipTrigger asChild={asChild}>{children}</TooltipTrigger>
-          <MemoizedTooltipContent
+        <Tooltip {...tooltipProps}><TooltipTrigger asChild={asChild}>{children}</TooltipTrigger><MemoizedTooltipContent
             ref={ref}
             className={tooltipClassName}
             side={side}
             avoidCollisions={avoidCollisions}
-            align={align}
-          >
-            {content}
-          </MemoizedTooltipContent>
+            align={align}>{content}</MemoizedTooltipContent>
         </Tooltip>
       );
     },
@@ -94,5 +85,5 @@ const ShadTooltip = memo(
 );
 
 // Add display name for dev tools
-ShadTooltip.displayName = "ShadTooltip";
+ShadTooltip.displayName = "general.shadtooltip";
 export default ShadTooltip;

@@ -1,7 +1,10 @@
+import React from "react";
 import LoadingComponent from "@/components/common/loadingComponent";
 import { cn } from "@/utils/utils";
+import { useTranslation } from "react-i18next";
 
-export function LoadingPage({ overlay = false }: { overlay?: boolean }) {
+export function LoadingPage({
+  const { t } = useTranslation(); overlay = false }: { overlay?: boolean }) {
   return (
     <div
       className={cn(

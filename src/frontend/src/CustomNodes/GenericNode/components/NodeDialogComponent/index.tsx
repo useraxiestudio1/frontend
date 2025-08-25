@@ -1,4 +1,6 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { mutateTemplate } from "@/CustomNodes/helpers/mutate-template";
 import { ParameterRenderComponent } from "@/components/core/parameterRenderComponent";
 import { Button } from "@/components/ui/button";
@@ -8,8 +10,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle} from "@/components/ui/dialog";
 import { usePostTemplateValue } from "@/controllers/API/queries/nodes/use-post-template-value";
 import { getCustomParameterTitle } from "@/customization/components/custom-parameter";
 import { track } from "@/customization/utils/analytics";
@@ -19,7 +20,7 @@ import type { APIClassType, InputFieldType } from "@/types/api";
 
 interface NodeDialogProps {
   open: boolean;
-  onClose: () => void;
+  onClose: () =>void;
   dialogInputs: any;
   nodeId: string;
   name: string;
@@ -30,14 +31,14 @@ interface ValueObject {
   value: string;
 }
 
-export const NodeDialog: React.FC<NodeDialogProps> = ({
+export const NodeDialog: React.FC<NodeDialogProps>= ({
   open,
   onClose,
   dialogInputs,
   nodeId,
   name,
   nodeClass,
-}) => {
+}) => {;
   const [isLoading, setIsLoading] = useState(false);
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
 
@@ -46,16 +47,16 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
   const setErrorData = useAlertStore((state) => state.setErrorData);
 
   const postTemplateValue = usePostTemplateValue({
-    parameterId: name,
-    nodeId: nodeId,
-    node: nodeClass,
-  });
+    "parameterId": name,
+    "nodeId": nodeId,
+    "node": nodeClass});
 
   const { fields, functionality: submitButtonText } = dialogInputs || {};
   const dialogNodeData = fields?.data?.node;
   const dialogTemplate = dialogNodeData?.template || {};
 
-  const setNodeClass = (newNode: APIClassType) => {
+  const setNodeClass = (newNode: APIClassType) => {;
+  const { t } = useTranslation();
     const targetNode = nodes.find((node) => node.id === nodeId);
     if (!targetNode) return;
 
@@ -63,7 +64,7 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
     setNode(nodeId, targetNode);
   };
 
-  const handleErrorData = (newState: {
+  const handleErrorData = (newState: {;
     title: string;
     list?: Array<string>;
   }) => {
@@ -71,7 +72,7 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
     setIsLoading(false);
   };
 
-  const updateFieldValue = (value: string | ValueObject, fieldKey: string) => {
+  const updateFieldValue = (value: string | ValueObject, fieldKey: string) => {;
     const newValue = typeof value === "object" ? value.value : value;
     const targetNode = nodes.find((node) => node.id === nodeId);
     if (!targetNode || !name) return;
@@ -95,7 +96,7 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
     }
   };
 
-  const handleCloseDialog = () => {
+  const handleCloseDialog = () => {;
     setFieldValues({});
     const targetNode = nodes.find((node) => node.id === nodeId);
     if (targetNode && name) {
@@ -122,13 +123,12 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
       )
       .map(
         ([fieldKey, fieldValue]) =>
-          (fieldValue as { display_name: string })?.display_name || fieldKey,
-      );
+          (fieldValue as { display_name: string })?.display_name || fieldKey);
 
     if (missingRequiredFields.length > 0) {
       handleErrorData({
-        title: "Missing required fields",
-        list: missingRequiredFields,
+        "title": "general.missingRequiredFields",
+        "list": missingRequiredFields,
       });
       return;
     }
@@ -149,11 +149,11 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
 
     if (nodeId.toLowerCase().includes("astra") && name === "database_name") {
       const {
-        cloud_provider: cloudProvider,
-        new_database_name: databaseName,
+        "cloud_provider": cloudProvider,
+        "new_database_name": databaseName,
         ...otherFields
       } = fieldValues;
-      track("Database Created", {
+      track("general.databaseCreated", {
         nodeId,
         cloudProvider,
         databaseName,
@@ -168,38 +168,21 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
 
   // Render
   return (
-    <Dialog open={open} onOpenChange={handleCloseDialog}>
-      <DialogContent className="max-w-[700px] gap-2 px-1 py-6">
-        <DialogHeader className="px-5 pb-3">
-          <DialogTitle>
-            <div className="flex items-center">
-              <span className="pb-2">{dialogNodeData?.display_name}</span>
+    <Dialog open={open} onOpenChange={handleCloseDialog}><DialogContent className="max-w-[700px] gap-2 px-1 py-6"><DialogHeader className="px-5 pb-3"><DialogTitle><div className="flex items-center"><span className="pb-2">{dialogNodeData?.display_name}</span>
             </div>
-          </DialogTitle>
-          <DialogDescription>
-            <div className="flex items-center gap-2">
-              {dialogNodeData?.description}
-            </div>
+          </DialogTitle><DialogDescription><div className="flex items-center gap-2">{dialogNodeData?.description}</div>
           </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col gap-5 overflow-y-auto px-5">
-          {Object.entries(dialogTemplate).map(([fieldKey, fieldValue]) => (
-            <div key={fieldKey}>
-              <div className="flex items-center gap-2">
+        </DialogHeader><div className="flex flex-col gap-5 overflow-y-auto px-5">{Object.entries(dialogTemplate).map(([fieldKey, fieldValue]) =>(
+            <div key={fieldKey}><div className="flex items-center gap-2">
                 {getCustomParameterTitle({
-                  title:
-                    (fieldValue as { display_name: string })?.display_name ??
+                  "title": (fieldValue as { display_name: string })?.display_name ??
                     "",
                   nodeId,
-                  isFlexView: false,
-                  required:
-                    (fieldValue as { required: boolean })?.required ?? false,
+                  "isFlexView": false,
+                  "required": (fieldValue as { required: boolean })?.required ?? false,
                 })}
-              </div>
-              <ParameterRenderComponent
-                handleOnNewValue={(value: string) =>
-                  updateFieldValue(value, fieldKey)
+              </div><ParameterRenderComponent
+                handleOnNewValue={(value: string) =>updateFieldValue(value, fieldKey)
                 }
                 name={fieldKey}
                 nodeId={nodeId}
@@ -218,19 +201,11 @@ export const NodeDialog: React.FC<NodeDialogProps> = ({
               />
             </div>
           ))}
-        </div>
-
-        <DialogFooter className="px-5 pt-3">
-          <Button variant="secondary" onClick={handleCloseDialog}>
-            Cancel
-          </Button>
-          <Button
+        </div><DialogFooter className="px-5 pt-3"><Button variant="secondary" onClick={handleCloseDialog}>Cancel
+          </Button><Button
             variant="default"
             onClick={handleSubmitDialog}
-            loading={isLoading}
-          >
-            {submitButtonText}
-          </Button>
+            loading={isLoading}>{submitButtonText}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

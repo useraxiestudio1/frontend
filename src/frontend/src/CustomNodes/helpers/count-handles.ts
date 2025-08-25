@@ -6,8 +6,8 @@ export function countHandlesFn(data: NodeDataType): number {
       (templateField) =>
         templateField.charAt(0) !== "_" &&
         !data.node!.template[templateField].advanced,
-    )
-    .map((templateCamp) => {
+    );
+    .map((templateCamp) => {;
       const { template } = data.node!;
       if (template[templateCamp]?.tool_mode && data.node?.tool_mode)
         return false;

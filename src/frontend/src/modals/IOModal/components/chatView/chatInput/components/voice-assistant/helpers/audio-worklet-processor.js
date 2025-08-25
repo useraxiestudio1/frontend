@@ -75,10 +75,10 @@ class StreamProcessor extends AudioWorkletProcessor {
     if (this.bufferIndex >= this.bufferSize) {
       const audioData = this.buffer.slice(0);
       this.port.postMessage({
-        type: "input",
-        audio: audioData,
-        isSilent: !this.isSpeaking,
-        volume: scaledRMS, // Send scaled volume for consistency
+        "type": "input",
+        "audio": audioData,
+        "isSilent": !this.isSpeaking,
+        "volume": scaledRMS, // Send scaled volume for consistency
       });
       this.bufferIndex = 0;
     }

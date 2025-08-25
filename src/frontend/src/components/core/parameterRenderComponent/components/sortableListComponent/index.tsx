@@ -1,4 +1,6 @@
+import React from "react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ReactSortable } from "react-sortablejs";
 import ListSelectionComponent from "@/CustomNodes/GenericNode/components/ListSelectionComponent";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
@@ -24,42 +26,30 @@ const SortableListItem = memo(
     index,
     onRemove,
     limit = 1,
-  }: {
+  }: {;
     data: any;
     index: number;
-    onRemove: () => void;
+    onRemove: () =>void;
     limit?: number;
   }) => (
     <li
       className={cn(
         "inline-flex h-12 w-full items-center gap-2 text-sm font-medium",
         limit === 1 ? "h-6 rounded-md bg-muted" : "group cursor-grab",
-      )}
-    >
-      {limit !== 1 && (
+      )}>{limit !== 1 && (
         <ForwardedIconComponent
-          name="GridHorizontal"
+          name="general.gridhorizontal"
           className="h-5 w-5 text-muted-foreground"
-        />
-      )}
-
-      <div className="flex w-full items-center gap-x-2">
-        {limit !== 1 && (
+        />)}<div className="flex w-full items-center gap-x-2">{limit !== 1 && (
           <div className="flex h-5 w-5 items-center justify-center rounded-full bg-border text-center text-mmd text-primary">
-            {index + 1}
-          </div>
-        )}
+            {index + 1}</div>)}
 
         <span
           className={cn(
             "truncate text-xxs font-medium text-muted-foreground",
             limit === 1 ? "max-w-56 pl-2" : "max-w-48",
-          )}
-        >
-          {data.name}
-        </span>
-      </div>
-      <Button
+          )}>{data.name}</span>
+      </div><Button
         size="icon"
         variant={"ghost"}
         className={cn(
@@ -68,12 +58,9 @@ const SortableListItem = memo(
             ? "group pr-1 opacity-100 hover:text-foreground"
             : "hover:text-destructive group-hover:opacity-100",
         )}
-        onClick={onRemove}
-      >
-        <ForwardedIconComponent name="x" className={cn("h-6 w-6")} />
+        onClick={onRemove}><ForwardedIconComponent name="x" className={cn("h-6 w-6")} />
       </Button>
-    </li>
-  ),
+    </li>),
 );
 
 const SortableListComponent = ({
@@ -86,7 +73,7 @@ const SortableListComponent = ({
   searchCategory = [],
   limit,
   ...baseInputProps
-}: InputProps<any, SortableListComponentProps>) => {
+}: InputProps<any, SortableListComponentProps>) => {;
   const { placeholder, handleOnNewValue, value } = baseInputProps;
   const [open, setOpen] = useState(false);
 
@@ -94,7 +81,7 @@ const SortableListComponent = ({
   const listData = useMemo(() => (Array.isArray(value) ? value : []), [value]);
 
   const createRemoveHandler = useCallback(
-    (index: number) => () => {
+    (index: number) => () => {;
       const newList = listData.filter((_, i) => i !== index);
       handleOnNewValue({ value: newList });
     },
@@ -102,13 +89,14 @@ const SortableListComponent = ({
   );
 
   const setListDataHandler = useCallback(
-    (newList: any[]) => {
+    (newList: any[]) => {;
       handleOnNewValue({ value: newList });
     },
     [handleOnNewValue],
   );
 
-  const handleCloseListSelectionDialog = useCallback(() => {
+  const handleCloseListSelectionDialog = useCallback(() => {;
+  const { t } = useTranslation();
     setOpen(false);
   }, []);
 
@@ -132,9 +120,7 @@ const SortableListComponent = ({
   }, [helperText, open]);
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="flex w-full flex-row gap-2">
-        {!(limit === 1 && listData.length === 1) && (
+    <div className="flex w-full flex-col"><div className="flex w-full flex-row gap-2">{!(limit === 1 && listData.length === 1) && (
           <Button
             variant="default"
             size="xs"
@@ -145,27 +131,18 @@ const SortableListComponent = ({
               editNode ? "py-1" : "py-2",
             )}
             data-testid="button_open_list_selection"
-          >
-            <div
+          ><div
               className={cn(
                 "flex items-center",
                 editNode ? "text-xs" : "text-sm",
-              )}
-            >
-              {placeholder}
-            </div>
+              )}>{placeholder}</div>
           </Button>
         )}
-      </div>
-
-      {listData.length > 0 && (
-        <div className="flex w-full flex-col">
-          <ReactSortable
+      </div>{listData.length >0 && (
+        <div className="flex w-full flex-col"><ReactSortable
             list={listData}
             setList={setListDataHandler}
-            className={"flex w-full flex-col"}
-          >
-            {listData.map((data, index) => (
+            className={"flex w-full flex-col"}>{listData.map((data, index) =>(
               <SortableListItem
                 key={`${data?.name || "item"}-${index}`}
                 data={data}
@@ -175,17 +152,14 @@ const SortableListComponent = ({
               />
             ))}
           </ReactSortable>
-        </div>
-      )}
+        </div>)}
 
       {helperText && showHelperText && (
-        <div className="pt-2">
-          <HelperTextComponent
+        <div className="pt-2"><HelperTextComponent
             helperText={helperText}
             helperMetadata={helperMetadata}
           />
-        </div>
-      )}
+        </div>)}
 
       <ListSelectionComponent
         open={open}

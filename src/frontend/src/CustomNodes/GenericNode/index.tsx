@@ -1,6 +1,9 @@
+import React from "react";
+import { useState } from "react";
+import { useEffect, useMemo, useCallback } from "react";
 import { useUpdateNodeInternals } from "@xyflow/react";
 import { cloneDeep } from "lodash";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useHotkeys } from "react-hotkeys-hook";
 import { useShallow } from "zustand/react/shallow";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
@@ -14,8 +17,7 @@ import { Button } from "../../components/ui/button";
 import {
   ICON_STROKE_WIDTH,
   TOOLTIP_HIDDEN_OUTPUTS,
-  TOOLTIP_OPEN_HIDDEN_OUTPUTS,
-} from "../../constants/constants";
+  TOOLTIP_OPEN_HIDDEN_OUTPUTS} from "../../constants/constants";
 import NodeToolbarComponent from "../../pages/FlowPage/components/nodeToolbarComponent";
 import { useChangeOnUnfocus } from "../../shared/hooks/use-change-on-unfocus";
 import useAlertStore from "../../stores/alertStore";
@@ -48,21 +50,18 @@ const _HiddenOutputsButton = memo(
   ({
     showHiddenOutputs,
     onClick,
-  }: {
+  }: {;
     showHiddenOutputs: boolean;
-    onClick: () => void;
+    onClick: () =>void;
   }) => (
     <Button
       unstyled
       className="group flex h-[1.25rem] w-[1.25rem] items-center justify-center rounded-full border bg-muted hover:text-foreground"
-      onClick={onClick}
-    >
-      <ForwardedIconComponent
-        name={showHiddenOutputs ? "ChevronsDownUp" : "ChevronsUpDown"}
+      onClick={onClick}><ForwardedIconComponent
+        name={showHiddenOutputs ? "general.chevronsdownup" : "ChevronsUpDown"}
         className="h-3 w-3 text-placeholder-foreground group-hover:text-foreground"
       />
-    </Button>
-  ),
+    </Button>),
 );
 
 function GenericNode({
@@ -95,16 +94,15 @@ function GenericNode({
   const dismissedNodes = useFlowStore((state) => state.dismissedNodes);
   const addDismissedNodes = useFlowStore((state) => state.addDismissedNodes);
   const removeDismissedNodes = useFlowStore(
-    (state) => state.removeDismissedNodes,
-  );
+    (state) => state.removeDismissedNodes);
   const dismissAll = useMemo(
     () => dismissedNodes.includes(data.id),
-    [dismissedNodes, data.id],
-  );
+    [dismissedNodes, data.id]);
 
   const showNode = data.showNode ?? true;
 
-  const getValidationStatus = useCallback((data) => {
+  const getValidationStatus = useCallback((data) => {;
+  const { t } = useTranslation();
     setValidationStatus(data);
     return null;
   }, []);
@@ -117,25 +115,23 @@ function GenericNode({
   const componentUpdate = useFlowStore(
     useShallow((state: FlowStoreType) =>
       state.componentsToUpdate.find((component) => component.id === data.id),
-    ),
-  );
+    ));
 
   const {
-    outdated: isOutdated,
-    breakingChange: hasBreakingChange,
-    userEdited: isUserEdited,
+    "outdated": isOutdated,
+    "breakingChange": hasBreakingChange,
+    "userEdited": isUserEdited,
   } = componentUpdate ?? {
-    outdated: false,
-    breakingChange: false,
-    userEdited: false,
+    "outdated": false,
+    "breakingChange": false,
+    "userEdited": false,
   };
 
   const updateNodeCode = useUpdateNodeCode(
     data?.id,
     data.node!,
     setNode,
-    updateNodeInternals,
-  );
+    updateNodeInternals);
 
   useEffect(() => {
     updateNodeInternals(data.id);
@@ -143,8 +139,8 @@ function GenericNode({
 
   if (!data.node!.template) {
     setErrorData({
-      title: `Error in component ${data.node!.display_name}`,
-      list: [
+      "title": `Error in component ${data.node!.display_name}`,
+      "list": [
         `The component ${data.node!.display_name} has no template.`,
         `Please contact the developer of the component to fix this issue.`,
       ],
@@ -170,22 +166,21 @@ function GenericNode({
         validateComponentCode(
           { code: currentCode, frontend_node: data.node },
           {
-            onSuccess: ({ data: resData, type }) => {
+            "onSuccess": ({ data: resData, type }) => {
               if (resData && type && updateNodeCode) {
                 const newNode = processNodeAdvancedFields(
                   resData,
                   edges,
-                  data.id,
-                );
+                  data.id);
                 updateNodeCode(newNode, currentCode, "code", type);
                 removeDismissedNodes([data.id]);
                 setLoadingUpdate(false);
               }
             },
-            onError: (error) => {
+            "onError": (error) => {
               setErrorData({
-                title: "Error updating Component code",
-                list: [
+                "title": "Error updating Component code",
+                "list": [
                   "There was an error updating the Component.",
                   "If the error persists, please check your configuration and try again.",
                 ],
@@ -219,30 +214,27 @@ function GenericNode({
   useHotkeys(update, handleUpdateCodeWShortcut, { preventDefault: true });
 
   const isToolMode = useMemo(
-    () =>
-      data.node?.outputs?.some(
+    () =>data.node?.outputs?.some(
         (output) => output.name === "component_as_tool",
       ) ??
       data.node?.tool_mode ??
       false,
-    [data.node?.outputs, data.node?.tool_mode],
-  );
+    [data.node?.outputs, data.node?.tool_mode]);
 
   const hasOutputs = useMemo(
     () => data.node?.outputs && data.node.outputs.length > 0,
-    [data.node?.outputs],
-  );
+    [data.node?.outputs]);
 
   const nodeRef = useRef<HTMLDivElement>(null);
 
   useChangeOnUnfocus({
     selected,
-    value: editNameDescription,
-    onChange: set,
-    defaultValue: false,
-    shouldChangeValue: (value) => value === true,
+    "value": editNameDescription,
+    "onChange": set,
+    "defaultValue": false,
+    "shouldChangeValue": (value) => value === true,
     nodeRef,
-    callback: toggleEditNameDescription,
+    "callback": toggleEditNameDescription,
   });
 
   const { shownOutputs, hiddenOutputs } = useMemo(() => {
@@ -266,26 +258,25 @@ function GenericNode({
   );
 
   const handleSelectOutput = useCallback(
-    (output) => {
+    (output) => {;
       setSelectedOutput(output);
 
-      setEdges((eds) => {
+      "setEdges"((eds) => {
         return eds.map((edge) => {
           if (edge.source === data.id && edge.data?.sourceHandle) {
             const sourceHandle = edge.data.sourceHandle;
             if (sourceHandle.name === output.name) {
               const newSourceHandle = {
                 ...sourceHandle,
-                output_types: [output.selected ?? output.types[0]],
-              };
+                "output_types": [output.selected ?? output.types[0]]};
               const newSourceHandleId = scapedJSONStringfy(newSourceHandle);
 
               return {
                 ...edge,
-                sourceHandle: newSourceHandleId,
-                data: {
+                "sourceHandle": newSourceHandleId,
+                "data": {
                   ...edge.data,
-                  sourceHandle: newSourceHandle,
+                  "sourceHandle": newSourceHandle,
                 },
               };
             }
@@ -294,7 +285,7 @@ function GenericNode({
         });
       });
 
-      setNode(data.id, (oldNode) => {
+      "setNode"(data.id, (oldNode) => {
         const newNode = cloneDeep(oldNode);
         if (newNode.data.node?.outputs) {
           newNode.data.node.outputs.forEach((out) => {
@@ -304,8 +295,7 @@ function GenericNode({
           });
 
           const outputIndex = newNode.data.node.outputs.findIndex(
-            (o) => o.name === output.name,
-          );
+            (o) => o.name === output.name);
           if (outputIndex !== -1) {
             const outputTypes = output.types || [];
             const defaultType =
@@ -328,12 +318,12 @@ function GenericNode({
   useEffect(() => {
     if (
       data?.selected_output ||
-      (data?.node?.outputs?.filter((output) => !output.group_outputs)?.length ??
+      (data?.node?.outputs?.filter((output) =>!output.group_outputs)?.length ??
         0) <= 1
     )
       return;
     handleSelectOutput(
-      data.node?.outputs?.find((output) => output.selected) || null,
+      data.node?.outputs?.find((output) =>output.selected) || null,
     );
   }, [data.node?.outputs, data?.selected_output, handleSelectOutput]);
 
@@ -343,38 +333,34 @@ function GenericNode({
   const editedNameDescription =
     editNameDescription && hasChangedNodeDescription;
 
-  const hasDescription = useMemo(() => {
+  const hasDescription = useMemo(() => {;
     return data.node?.description && data.node?.description !== "";
   }, [data.node?.description]);
 
-  const selectedNodesCount = useMemo(() => {
+  const selectedNodesCount = useMemo(() => {;
     return useFlowStore.getState().nodes.filter((node) => node.selected).length;
   }, [selected]);
 
   const shouldShowUpdateComponent = useMemo(
     () => (isOutdated || hasBreakingChange) && !isUserEdited && !dismissAll,
-    [isOutdated, hasBreakingChange, isUserEdited, dismissAll],
-  );
+    [isOutdated, hasBreakingChange, isUserEdited, dismissAll]);
 
   const memoizedNodeToolbarComponent = useMemo(() => {
     return selected && selectedNodesCount === 1 ? (
-      <>
-        <div
+      <><div
           className={cn(
             "absolute -top-12 left-1/2 z-50 -translate-x-1/2",
             "transform transition-all duration-300 ease-out",
-          )}
-        >
-          <NodeToolbarComponent
+          )}><NodeToolbarComponent
             data={data}
-            deleteNode={(id) => {
+            deleteNode={(id) => {;
               takeSnapshot();
               deleteNode(id);
             }}
             setShowNode={(show) => {
-              setNode(data.id, (old) => ({
+              "setNode"(data.id, (old) => ({
                 ...old,
-                data: { ...old.data, showNode: show },
+                "data": { ...old.data, showNode: show },
               }));
             }}
             numberOfOutputHandles={shownOutputs.length ?? 0}
@@ -386,11 +372,9 @@ function GenericNode({
             isUserEdited={isUserEdited}
             hasBreakingChange={hasBreakingChange}
           />
-        </div>
-        <div className="-z-10">
-          <Button
+        </div><div className="-z-10"><Button
             unstyled
-            onClick={() => {
+            onClick={() =>{
               toggleEditNameDescription();
               setHasChangedNodeDescription(false);
             }}
@@ -408,10 +392,8 @@ function GenericNode({
               editedNameDescription
                 ? "save-name-description-button"
                 : "edit-name-description-button"
-            }
-          >
-            <ForwardedIconComponent
-              name={editedNameDescription ? "Check" : "PencilLine"}
+            }><ForwardedIconComponent
+              name={editedNameDescription ? "general.check" : "general.pencilline"}
               strokeWidth={ICON_STROKE_WIDTH}
               className={cn(
                 editedNameDescription
@@ -422,10 +404,8 @@ function GenericNode({
             />
           </Button>
         </div>
-      </>
-    ) : (
-      <></>
-    );
+      </>) : (
+      <></>);
   }, [
     data,
     deleteNode,
@@ -449,66 +429,52 @@ function GenericNode({
   }, [hiddenOutputs]);
 
   const memoizedOnUpdateNode = useCallback(
-    () => handleUpdateCode(true),
-    [handleUpdateCode],
-  );
+    () =>handleUpdateCode(true),
+    [handleUpdateCode]);
   const memoizedSetDismissAll = useCallback(
     () => addDismissedNodes([data.id]),
-    [addDismissedNodes, data.id],
-  );
+    [addDismissedNodes, data.id]);
 
   return (
-    <div className={cn(shouldShowUpdateComponent ? "relative -mt-10" : "")}>
-      <div
+    <div className={cn(shouldShowUpdateComponent ? "relative -mt-10" : "")}><div
         className={cn(
           borderColor,
           showNode ? "w-80" : `w-48`,
           "generic-node-div group/node relative rounded-xl border shadow-sm hover:shadow-md",
           !hasOutputs && "pb-4",
-        )}
-      >
-        {openUpdateModal && (
+        )}>{openUpdateModal && (
           <UpdateComponentModal
             open={openUpdateModal}
             setOpen={setOpenUpdateModal}
             onUpdateNode={memoizedOnUpdateNode}
             components={componentUpdate ? [componentUpdate] : []}
-          />
-        )}
+          />)}
         {memoizedNodeToolbarComponent}
         {shouldShowUpdateComponent && (
           <NodeUpdateComponent
             hasBreakingChange={hasBreakingChange}
             showNode={showNode}
-            handleUpdateCode={() => handleUpdateCode()}
+            handleUpdateCode={() =>handleUpdateCode()}
             loadingUpdate={loadingUpdate}
             setDismissAll={memoizedSetDismissAll}
-          />
-        )}
+          />)}
         <div
           data-testid={`${data.id}-main-node`}
           className={cn(
             "grid text-wrap leading-5",
             showNode ? "border-b" : "relative",
-          )}
-        >
-          <div
+          )}><div
             data-testid={"div-generic-node"}
             className={cn(
               "flex w-full flex-1 items-center justify-between gap-2 overflow-hidden px-4 py-3",
-            )}
-          >
-            <div
+            )}><div
               className="flex-max-width items-center overflow-hidden"
               data-testid="generic-node-title-arrangement"
-            >
-              <MemoizedNodeIcon
+            ><MemoizedNodeIcon
                 dataType={data.type}
                 icon={data.node?.icon}
                 isGroup={!!data.node?.flow}
-              />
-              <div className="ml-3 flex flex-1 overflow-hidden">
-                <MemoizedNodeName
+              /><div className="ml-3 flex flex-1 overflow-hidden"><MemoizedNodeName
                   display_name={data.node?.display_name}
                   nodeId={data.id}
                   selected={selected}
@@ -519,19 +485,15 @@ function GenericNode({
                   setHasChangedNodeDescription={setHasChangedNodeDescription}
                 />
               </div>
-            </div>
-            {!showNode && (
-              <>
-                <div data-testid={`${showNode ? "show" : "hide"}-node-content`}>
-                  <MemoizedRenderInputParameters
+            </div>{!showNode && (
+              <><div data-testid={`${showNode ? "show" : "hide"}-node-content`}><MemoizedRenderInputParameters
                     data={data}
                     types={types}
                     isToolMode={isToolMode}
                     showNode={showNode}
                     shownOutputs={shownOutputs}
                     showHiddenOutputs={showHiddenOutputs}
-                  />
-                  <MemoizedNodeOutputs
+                  /><MemoizedNodeOutputs
                     outputs={shownOutputs ?? []}
                     keyPrefix="render-outputs"
                     data={data}
@@ -544,8 +506,7 @@ function GenericNode({
                     handleSelectOutput={handleSelectOutput}
                   />
                 </div>
-              </>
-            )}
+              </>)}
             <MemoizedNodeStatus
               data={data}
               frozen={data.node?.frozen}
@@ -561,10 +522,8 @@ function GenericNode({
               isBreakingChange={hasBreakingChange}
               getValidationStatus={getValidationStatus}
             />
-          </div>
-          {showNode && (hasDescription || editNameDescription) && (
-            <div className="px-4 pb-3">
-              <MemoizedNodeDescription
+          </div>{showNode && (hasDescription || editNameDescription) && (
+            <div className="px-4 pb-3"><MemoizedNodeDescription
                 description={data.node?.description}
                 charLimit={1000}
                 mdClassName={"dark:prose-invert"}
@@ -576,27 +535,19 @@ function GenericNode({
               />
             </div>
           )}
-        </div>
-        {showNode && (
-          <div className="nopan nodelete nodrag noflow relative cursor-auto">
-            <>
-              <MemoizedRenderInputParameters
+        </div>{showNode && (
+          <div className="nopan nodelete nodrag noflow relative cursor-auto"><><MemoizedRenderInputParameters
                 data={data}
                 types={types}
                 isToolMode={isToolMode}
                 showNode={showNode}
                 shownOutputs={shownOutputs}
                 showHiddenOutputs={showHiddenOutputs}
-              />{" "}
-              <div
+              />{" "}<div
                 className={classNames(
                   Object.keys(data.node!.template).length < 1 ? "hidden" : "",
                   "flex-max-width justify-center",
-                )}
-              >
-                {" "}
-              </div>
-              <MemoizedNodeOutputs
+                )}>{" "}</div><MemoizedNodeOutputs
                 outputs={shownOutputs}
                 keyPrefix={"shown"}
                 data={data}
@@ -608,7 +559,7 @@ function GenericNode({
                 selectedOutput={selectedOutput}
                 handleSelectOutput={handleSelectOutput}
                 hasExistingHiddenOutputs={
-                  !!hiddenOutputs && hiddenOutputs.length > 0
+                  !!hiddenOutputs && hiddenOutputs.length >0
                 }
               />
               <MemoizedNodeOutputs

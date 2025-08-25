@@ -1,11 +1,12 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import IconComponent from "@/components/common/genericIconComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import {
   Select,
   SelectContent,
   SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select-custom";
+  SelectTrigger} from "@/components/ui/select-custom";
 import { DEFAULT_FOLDER } from "@/constants/constants";
 import type { FolderType } from "@/pages/MainPage/entities";
 import { cn } from "@/utils/utils";
@@ -19,19 +20,17 @@ export const SelectOptions = ({
   handleDownloadFolder,
   handleSelectFolderToRename,
   checkPathName,
-}: {
+}: {;
   item: FolderType;
   index: number;
-  handleDeleteFolder: ((folder: FolderType) => void) | undefined;
+  handleDeleteFolder: ((folder: FolderType) =>void) | undefined;
   handleDownloadFolder: (folderId: string) => void;
   handleSelectFolderToRename: (folder: FolderType) => void;
   checkPathName: (folderId: string) => boolean;
 }) => {
   return (
-    <div>
-      <Select
-        onValueChange={(value) =>
-          handleSelectChange(
+    <div><Select
+        onValueChange={(value) =>handleSelectChange(
             value,
             item,
             handleDeleteFolder,
@@ -41,49 +40,38 @@ export const SelectOptions = ({
         }
         value=""
       >
-        <ShadTooltip content="Options" side="right" styleClasses="z-50">
-          <SelectTrigger
+        <ShadTooltip content="general.options" side="right" styleClasses="z-50"><SelectTrigger
             className="w-fit"
             id={`options-trigger-${item.name}`}
             data-testid="more-options-button"
-          >
-            <IconComponent
-              name={"MoreHorizontal"}
+          ><IconComponent
+              name={"general.morehorizontal"}
               className={cn(
                 `w-4 stroke-[1.5] px-0 text-muted-foreground group-hover/menu-button:block group-hover/menu-button:text-foreground`,
                 checkPathName(item.id!) ? "block" : "hidden",
               )}
             />
           </SelectTrigger>
-        </ShadTooltip>
-        <SelectContent align="end" alignOffset={-16} position="popper">
-          {item.name !== DEFAULT_FOLDER && (
+        </ShadTooltip><SelectContent align="end" alignOffset={-16} position="popper">{item.name !== DEFAULT_FOLDER && (
             <SelectItem
               id="rename-button"
               value="rename"
               data-testid="btn-rename-project"
               className="text-xs"
-            >
-              <FolderSelectItem name="Rename" iconName="SquarePen" />
-            </SelectItem>
-          )}
-          <SelectItem
+            ><FolderSelectItem name="forms.rename" iconName="general.squarepen" />
+            </SelectItem>)}<SelectItem
             value="download"
             data-testid="btn-download-project"
             className="text-xs"
-          >
-            <FolderSelectItem name="Download" iconName="Download" />
-          </SelectItem>
-          {index > 0 && (
+          ><FolderSelectItem name="Download" iconName="Download" />
+          </SelectItem>{index >0 && (
             <SelectItem
               value="delete"
               data-testid="btn-delete-project"
               className="text-xs"
-            >
-              <FolderSelectItem name="Delete" iconName="Trash2" />
+            ><FolderSelectItem name="actions.delete" iconName="Trash2" />
             </SelectItem>
-          )}
-        </SelectContent>
+          )}</SelectContent>
       </Select>
     </div>
   );

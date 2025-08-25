@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -11,27 +12,26 @@ interface IPostAddUploadFlowToFolder {
 export const usePostUploadFlowToFolder: useMutationFunctionType<
   undefined,
   IPostAddUploadFlowToFolder
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { mutate, queryClient } = UseRequestProcessor();
 
   const uploadFlowToFolderFn = async (
-    payload: IPostAddUploadFlowToFolder,
+    "payload": IPostAddUploadFlowToFolder,
   ): Promise<void> => {
     const res = await api.post(
-      `${getURL("FLOWS")}/upload/?folder_id=${encodeURIComponent(payload.folderId)}`,
-      payload.flows,
-    );
+      `${getURL("general.flows")}/upload/?folder_id=${encodeURIComponent(payload.folderId)}`,
+      payload.flows);
     return res.data;
   };
 
   const mutation = mutate(["usePostUploadFlowToFolder"], uploadFlowToFolderFn, {
     ...options,
-    onSettled: (res) => {
+    "onSettled": (res) => {
       queryClient.refetchQueries({
-        queryKey: ["useGetFolders"],
-      });
+        "queryKey": ["useGetFolders"]});
       queryClient.refetchQueries({
-        queryKey: ["useGetFolder"],
+        "queryKey": ["useGetFolder"],
       });
     },
   });

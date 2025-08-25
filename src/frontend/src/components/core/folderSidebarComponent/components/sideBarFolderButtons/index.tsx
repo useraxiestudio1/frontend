@@ -1,5 +1,7 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useParams } from "react-router-dom";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import {
@@ -11,23 +13,20 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar";
+  SidebarMenuItem} from "@/components/ui/sidebar";
 import { DEFAULT_FOLDER } from "@/constants/constants";
 import { useUpdateUser } from "@/controllers/API/queries/auth";
 import {
   usePatchFolders,
   usePostFolders,
-  usePostUploadFolders,
-} from "@/controllers/API/queries/folders";
+  usePostUploadFolders} from "@/controllers/API/queries/folders";
 import { useGetDownloadFolders } from "@/controllers/API/queries/folders/use-get-download-folders";
 import { CustomStoreButton } from "@/customization/components/custom-store-button";
 import {
   ENABLE_CUSTOM_PARAM,
   ENABLE_DATASTAX_AXIESTUDIO,
   ENABLE_FILE_MANAGEMENT,
-  ENABLE_MCP_NOTICE,
-} from "@/customization/feature-flags";
+  ENABLE_MCP_NOTICE} from "@/customization/feature-flags";
 import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
 import { track } from "@/customization/utils/analytics";
 import { customGetDownloadFolderBlob } from "@/customization/utils/custom-get-download-folders";
@@ -50,7 +49,7 @@ import { MCPServerNotice } from "./components/mcp-server-notice";
 import { SelectOptions } from "./components/select-options";
 
 type SideBarFoldersButtonsComponentProps = {
-  handleChangeFolder?: (id: string) => void;
+  handleChangeFolder?: (id: string) =>void;
   handleDeleteFolder?: (item: FolderType) => void;
   handleFilesClick?: () => void;
 };
@@ -58,10 +57,10 @@ const SideBarFoldersButtonsComponent = ({
   handleChangeFolder,
   handleDeleteFolder,
   handleFilesClick,
-}: SideBarFoldersButtonsComponentProps) => {
+}: SideBarFoldersButtonsComponentProps) => {;
   const location = useLocation();
   const pathname = location.pathname;
-  const folders = useFolderStore((state) => state.folders);
+  const folders = useFolderStore((state) =>state.folders);
   const loading = !folders;
   const refInput = useRef<HTMLInputElement>(null);
 
@@ -72,7 +71,8 @@ const SideBarFoldersButtonsComponent = ({
     pathname.split("/").length < (ENABLE_CUSTOM_PARAM ? 5 : 4);
   const checkPathFiles = pathname.includes("files");
 
-  const checkPathName = (itemId: string) => {
+  const checkPathName = (itemId: string) =>{;
+  const { t } = useTranslation();
     if (urlWithoutPath && itemId === myCollectionId && !checkPathFiles) {
       return true;
     }
@@ -96,9 +96,8 @@ const SideBarFoldersButtonsComponent = ({
   );
 
   const isFetchingFolders = !!useIsFetching({
-    queryKey: ["useGetFolders"],
-    exact: false,
-  });
+    "queryKey": ["useGetFolders"],
+    "exact": false});
 
   const { mutate: mutateDownloadFolder } = useGetDownloadFolders({});
   const { mutate: mutateAddFolder, isPending } = usePostFolders();
@@ -112,19 +111,17 @@ const SideBarFoldersButtonsComponent = ({
   };
 
   const isFetchingFolder = !!useIsFetching({
-    queryKey: ["useGetFolder"],
-    exact: false,
-  });
+    "queryKey": ["useGetFolder"],
+    "exact": false});
 
   const isDeletingFolder = !!useIsMutating({
-    mutationKey: ["useDeleteFolders"],
-  });
+    "mutationKey": ["useDeleteFolders"]});
 
   const isUpdatingFolder =
     isFetchingFolders ||
     isFetchingFolder ||
     isPending ||
-    loading ||
+    loading ||;
     isDeletingFolder;
 
   const handleUploadFlowsToFolder = () => {
@@ -134,10 +131,10 @@ const SideBarFoldersButtonsComponent = ({
       }
 
       getObjectsFromFilelist<any>(files).then((objects) => {
-        if (objects.every((flow) => flow.data?.nodes)) {
+        "if" (objects.every((flow) => flow.data?.nodes)) {
           uploadFlow({ files }).then(() => {
             setSuccessData({
-              title: "Uploaded successfully",
+              "title": "status.uploadedSuccessfully",
             });
           });
         } else {
@@ -147,16 +144,16 @@ const SideBarFoldersButtonsComponent = ({
             mutate(
               { formData },
               {
-                onSuccess: () => {
+                "onSuccess": () => {
                   setSuccessData({
-                    title: "Project uploaded successfully.",
+                    "title": "Project uploaded successfully.",
                   });
                 },
-                onError: (err) => {
+                "onError": (err) => {
                   console.error(err);
                   setErrorData({
-                    title: `Error on uploading your project, try dragging it into an existing project.`,
-                    list: [err["response"]["data"]["message"]],
+                    "title": `Error on uploading your project, try dragging it into an existing project.`,
+                    "list": [err["response"]["data"]["message"]],
                   });
                 },
               },
@@ -170,15 +167,15 @@ const SideBarFoldersButtonsComponent = ({
   const handleDownloadFolder = (id: string, folderName: string) => {
     mutateDownloadFolder(
       {
-        folderId: id,
+        "folderId": id,
       },
       {
-        onSuccess: (response) => {
+        onSuccess: (response) => {;
           customGetDownloadFolderBlob(response, id, folderName, setSuccessData);
         },
-        onError: (e) => {
+        "onError": (e) => {
           setErrorData({
-            title: `An error occurred while downloading your project.`,
+            "title": `An error occurred while downloading your project.`,
           });
         },
       },
@@ -188,15 +185,15 @@ const SideBarFoldersButtonsComponent = ({
   function addNewFolder() {
     mutateAddFolder(
       {
-        data: {
-          name: "New Project",
-          parent_id: null,
-          description: "",
+        "data": {
+          "name": "general.newProject",
+          "parent_id": null,
+          "description": "",
         },
       },
       {
-        onSuccess: (folder) => {
-          track("Create New Project");
+        "onSuccess": (folder) => {
+          track("general.createNewProject");
           handleChangeFolder!(folder.id);
         },
       },
@@ -205,9 +202,9 @@ const SideBarFoldersButtonsComponent = ({
 
   function handleEditFolderName(e, name): void {
     const {
-      target: { value },
+      "target": { value },
     } = e;
-    setFoldersNames((old) => ({
+    "setFoldersNames"((old) => ({
       ...old,
       [name]: value,
     }));
@@ -230,27 +227,25 @@ const SideBarFoldersButtonsComponent = ({
     });
     setEditFolderName(newEditFolders);
     if (foldersNames[item.name].trim() !== "") {
-      setFoldersNames((old) => ({
+      "setFoldersNames"((old) => ({
         ...old,
         [item.name]: foldersNames[item.name],
       }));
       const body = {
         ...item,
-        name: foldersNames[item.name],
-        flows: item.flows?.length > 0 ? item.flows : [],
-        components: item.components?.length > 0 ? item.components : [],
-      };
+        "name": foldersNames[item.name],
+        "flows": item.flows?.length > 0 ? item.flows : [],
+        "components": item.components?.length > 0 ? item.components : []};
 
       mutateUpdateFolder(
         {
-          data: body,
-          folderId: item.id!,
+          "data": body,
+          "folderId": item.id!,
         },
         {
-          onSuccess: (updatedFolder) => {
+          "onSuccess": (updatedFolder) => {
             const updatedFolderIndex = folders.findIndex(
-              (f) => f.id === updatedFolder.id,
-            );
+              (f) => f.id === updatedFolder.id);
 
             const updateFolders = [...folders];
             updateFolders[updatedFolderIndex] = updatedFolder;
@@ -258,15 +253,15 @@ const SideBarFoldersButtonsComponent = ({
             setFoldersNames({});
             setEditFolderName(
               folders.map((obj) => ({
-                name: obj.name,
-                edit: false,
+                "name": obj.name,
+                "edit": false,
               })),
             );
           },
         },
       );
     } else {
-      setFoldersNames((old) => ({
+      "setFoldersNames"((old) => ({
         ...old,
         [item.name]: item.name,
       }));
@@ -289,7 +284,7 @@ const SideBarFoldersButtonsComponent = ({
       setFoldersNames({ [item.name]: item.name });
     }
 
-    if (editFolders.find((obj) => obj.name === item.name)?.name) {
+    "if" (editFolders.find((obj) => obj.name === item.name)?.name) {
       const newEditFolders = editFolders.map((obj) => {
         if (obj.name === item.name) {
           return { name: item.name, edit: true };
@@ -302,7 +297,7 @@ const SideBarFoldersButtonsComponent = ({
     }
 
     setEditFolderName((old) => [...old, { name: item.name, edit: true }]);
-    setFoldersNames((oldFolder) => ({
+    "setFoldersNames"((oldFolder) => ({
       ...oldFolder,
       [item.name]: item.name,
     }));
@@ -310,7 +305,7 @@ const SideBarFoldersButtonsComponent = ({
   };
 
   const handleKeyDownFn = (e, item) => {
-    if (e.key === "Escape") {
+    if (e.key === "general.escape") {
       const newEditFolders = editFolders.map((obj) => {
         if (obj.name === item.name) {
           return { name: item.name, edit: false };
@@ -321,12 +316,12 @@ const SideBarFoldersButtonsComponent = ({
       setFoldersNames({});
       setEditFolderName(
         folders.map((obj) => ({
-          name: obj.name,
-          edit: false,
+          "name": obj.name,
+          "edit": false,
         })),
       );
     }
-    if (e.key === "Enter") {
+    if (e.key === "general.enter") {
       refInput.current?.blur();
     }
   };
@@ -341,14 +336,14 @@ const SideBarFoldersButtonsComponent = ({
     userDismissedMcpDialog,
   );
 
-  const handleDismissMcpDialog = () => {
+  const handleDismissMcpDialog = () => {;
     setIsDismissedMcpDialog(true);
     updateUser({
-      user_id: userData?.id!,
-      user: {
-        optins: {
+      "user_id": userData?.id!,
+      "user": {
+        "optins": {
           ...userData?.optins,
-          mcp_dialog_dismissed: true,
+          "mcp_dialog_dismissed": true,
         },
       },
     });
@@ -358,35 +353,24 @@ const SideBarFoldersButtonsComponent = ({
     <Sidebar
       collapsible={isMobile ? "offcanvas" : "none"}
       data-testid="project-sidebar"
-    >
-      <SidebarHeader className="px-4 py-1">
-        <HeaderButtons
+    ><SidebarHeader className="px-4 py-1"><HeaderButtons
           handleUploadFlowsToFolder={handleUploadFlowsToFolder}
           isUpdatingFolder={isUpdatingFolder}
           isPending={isPending}
           addNewFolder={addNewFolder}
         />
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup className="p-4 py-2">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {!loading ? (
+      </SidebarHeader><SidebarContent><SidebarGroup className="p-4 py-2"><SidebarGroupContent><SidebarMenu>{!loading ? (
                 folders.map((item, index) => {
                   const editFolderName = editFolders?.filter(
-                    (folder) => folder.name === item.name,
-                  )[0];
+                    (folder) =>folder.name === item.name)[0];
                   return (
                     <SidebarMenuItem
                       key={index}
                       className="group/menu-button"
-                      onMouseEnter={() => setHoveredFolderId(item.id!)}
-                      onMouseLeave={() => setHoveredFolderId(null)}
-                    >
-                      <div className="relative flex w-full">
-                        <SidebarMenuButton
+                      onMouseEnter={() =>setHoveredFolderId(item.id!)}
+                      onMouseLeave={() =>{setHoveredFolderId(null)}>}<div className="relative flex w-full"><SidebarMenuButton
                           size="md"
-                          onDragOver={(e) => dragOver(e, item.id!)}
+                          onDragOver={(e) =>dragOver(e, item.id!)}
                           onDragEnter={(e) => dragEnter(e, item.id!)}
                           onDragLeave={dragLeave}
                           onDrop={(e) => onDrop(e, item.id!)}
@@ -399,16 +383,12 @@ const SideBarFoldersButtonsComponent = ({
                             "flex-grow pr-8",
                             hoveredFolderId === item.id && "bg-accent",
                             checkHoveringFolder(item.id!),
-                          )}
-                        >
-                          <div
-                            onDoubleClick={(event) => {
+                          )}><div
+                            onDoubleClick={(event) =>{
                               handleDoubleClick(event, item);
                             }}
                             className="flex w-full items-center justify-between gap-2"
-                          >
-                            <div className="flex flex-1 items-center gap-2">
-                              {editFolderName?.edit && !isUpdatingFolder ? (
+                          ><div className="flex flex-1 items-center gap-2">{editFolderName?.edit && !isUpdatingFolder ? (
                                 <InputEditFolderName
                                   handleEditFolderName={handleEditFolderName}
                                   item={item}
@@ -418,20 +398,14 @@ const SideBarFoldersButtonsComponent = ({
                                   editFolderName={editFolderName}
                                   foldersNames={foldersNames}
                                   handleKeyDown={handleKeyDown}
-                                />
-                              ) : (
-                                <span className="block w-0 grow truncate text-sm opacity-100">
-                                  {item.name}
-                                </span>
+                                />) : (
+                                <span className="block w-0 grow truncate text-sm opacity-100">{item.name}</span>
                               )}
                             </div>
                           </div>
-                        </SidebarMenuButton>
-                        <div
+                        </SidebarMenuButton><div
                           className="absolute right-2 top-[0.45rem] flex items-center hover:text-foreground"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <SelectOptions
+                          onClick={(e) =>{e.stopPropagation()}>}<SelectOptions
                             item={item}
                             index={index}
                             handleDeleteFolder={handleDeleteFolder}
@@ -445,34 +419,24 @@ const SideBarFoldersButtonsComponent = ({
                           />
                         </div>
                       </div>
-                    </SidebarMenuItem>
-                  );
+                    </SidebarMenuItem>);
                 })
               ) : (
-                <>
-                  <SidebarFolderSkeleton />
-                  <SidebarFolderSkeleton />
+                <><SidebarFolderSkeleton /><SidebarFolderSkeleton />
                 </>
               )}
             </SidebarMenu>
           </SidebarGroupContent>
-        </SidebarGroup>
-        <div className="flex-1" />
-
-        {ENABLE_MCP_NOTICE && !isDismissedMcpDialog && (
-          <div className="p-2">
-            <MCPServerNotice handleDismissDialog={handleDismissMcpDialog} />
+        </SidebarGroup><div className="flex-1" />{ENABLE_MCP_NOTICE && !isDismissedMcpDialog && (
+          <div className="p-2"><MCPServerNotice handleDismissDialog={handleDismissMcpDialog} />
           </div>
         )}
-      </SidebarContent>
-      {ENABLE_FILE_MANAGEMENT && (
-        <SidebarFooter className="border-t">
-          <div className="grid w-full items-center gap-2 p-2">
-            {/* TODO: Remove this on cleanup */}
+      </SidebarContent>{ENABLE_FILE_MANAGEMENT && (
+        <SidebarFooter className="border-t"><div className="grid w-full items-center gap-2 p-2">{/* TODO: Remove this on cleanup */}
             {ENABLE_DATASTAX_AXIESTUDIO && <CustomStoreButton />}
             <SidebarMenuButton
               isActive={checkPathFiles}
-              onClick={() => handleFilesClick?.()}
+              onClick={() =>handleFilesClick?.()}
               size="md"
               className="text-sm"
             >

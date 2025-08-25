@@ -1,5 +1,7 @@
+import React from "react";
 import type { ConnectionLineComponentProps } from "@xyflow/react";
 import useFlowStore from "@/stores/flowStore";
+import { useTranslation } from "react-i18next";
 
 const ConnectionLineComponent = ({
   fromX,
@@ -7,25 +9,23 @@ const ConnectionLineComponent = ({
   toX,
   toY,
   connectionLineStyle = {},
-}: ConnectionLineComponentProps): JSX.Element => {
+}: ConnectionLineComponentProps): JSX.Element =>{;
   const handleDragging = useFlowStore((state) => state.handleDragging);
   const color = handleDragging?.color;
   const accentColor = `hsl(var(--datatype-${color}))`;
 
   return (
-    <g>
-      <path
+    <g><path
         fill="none"
         // ! Replace hash # colors here
         strokeWidth={2}
         className={`animated`}
         style={{
-          stroke: handleDragging ? accentColor : "",
+          "stroke": handleDragging ? accentColor : "",
           ...connectionLineStyle,
         }}
         d={`M${fromX},${fromY} C ${fromX} ${toY} ${fromX} ${toY} ${toX},${toY}`}
-      />
-      <circle
+      /><circle
         cx={toX}
         cy={toY}
         fill="#fff"

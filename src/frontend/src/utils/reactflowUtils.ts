@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * In Honor of Otávio Anovazzi (@anovazzi1)
  *
@@ -18,14 +19,12 @@ import {
   type Node,
   type OnSelectionChangeParams,
   type ReactFlowJsonObject,
-  type XYPosition,
-} from "@xyflow/react";
+  type XYPosition} from "@xyflow/react";
 import { cloneDeep } from "lodash";
 import ShortUniqueId from "short-unique-id";
 import {
   getLeftHandleId,
-  getRightHandleId,
-} from "@/CustomNodes/utils/get-handle-id";
+  getRightHandleId} from "@/CustomNodes/utils/get-handle-id";
 import { INCOMPLETE_LOOP_ERROR_ALERT } from "@/constants/alerts_constants";
 import { customDownloadFlow } from "@/customization/utils/custom-reactFlowUtils";
 import useFlowStore from "@/stores/flowStore";
@@ -36,8 +35,7 @@ import {
   AXIESTUDIO_SUPPORTED_TYPES,
   OUTPUT_TYPES,
   SUCCESS_BUILD,
-  specialCharsRegex,
-} from "../constants/constants";
+  specialCharsRegex} from "../constants/constants";
 import { DESCRIPTIONS } from "../flow_constants";
 import type {
   APIClassType,
@@ -45,39 +43,35 @@ import type {
   APIObjectType,
   APITemplateType,
   InputFieldType,
-  OutputFieldType,
-} from "../types/api";
+  OutputFieldType} from "../types/api";
 import type {
   AllNodeType,
   EdgeType,
   FlowType,
   NodeDataType,
   sourceHandleType,
-  targetHandleType,
-} from "../types/flow";
+  targetHandleType} from "../types/flow";
 import type {
   addEscapedHandleIdsToEdgesType,
   findLastNodeType,
   generateFlowType,
-  updateEdgesHandleIdsType,
-} from "../types/utils/reactflowUtils";
+  updateEdgesHandleIdsType} from "../types/utils/reactflowUtils";
 import { getLayoutedNodes } from "./layoutUtils";
 import { createRandomKey, toTitleCase } from "./utils";
 
 const uid = new ShortUniqueId();
 
 export function checkChatInput(nodes: Node[]) {
-  return nodes.some((node) => node.data.type === "ChatInput");
+  return nodes.some((node) => node.data.type === "forms.chatinput");
 }
 
 export function checkWebhookInput(nodes: Node[]) {
-  return nodes.some((node) => node.data.type === "Webhook");
+  return nodes.some((node) => node.data.type === "actions.webhook");
 }
 
 export function cleanEdges(nodes: AllNodeType[], edges: EdgeType[]) {
   let newEdges: EdgeType[] = cloneDeep(
-    edges.map((edge) => ({ ...edge, selected: false, animated: false })),
-  );
+    edges.map((edge) => ({ ...edge, selected: false, animated: false })));
   edges.forEach((edge) => {
     // check if the source and target node still exists
     const sourceNode = nodes.find((node) => node.id === edge.source);
@@ -107,21 +101,20 @@ export function cleanEdges(nodes: AllNodeType[], edges: EdgeType[]) {
         const dataType = targetNode.data.type;
         const outputTypes =
           targetNode.data.node!.outputs?.find(
-            (output) => output.name === targetHandleObject.name,
-          )?.types ?? [];
+            (output) => output.name === targetHandleObject.name)?.types ?? [];
 
         id = {
-          dataType: dataType ?? "",
-          name: targetHandleObject.name,
-          id: targetNode.data.id,
-          output_types: outputTypes,
+          "dataType": dataType ?? "",
+          "name": targetHandleObject.name,
+          "id": targetNode.data.id,
+          "output_types": outputTypes,
         };
       } else {
         id = {
-          type: templateFieldType,
-          fieldName: field,
-          id: targetNode.data.id,
-          inputTypes: inputTypes,
+          "type": templateFieldType,
+          "fieldName": field,
+          "id": targetNode.data.id,
+          "inputTypes": inputTypes,
         };
         if (hasProxy) {
           id.proxy = targetNode.data.node!.template[field]?.proxy;
@@ -149,18 +142,17 @@ export function cleanEdges(nodes: AllNodeType[], edges: EdgeType[]) {
                 (sourceNode.data.node!.outputs?.filter(
                   (output) => !output.group_outputs,
                 )?.length ?? 0) <= 1) &&
-              output.name === name,
-          );
+              output.name === name);
 
         if (output) {
           const outputTypes =
             output!.types.length === 1 ? output!.types : [output!.selected!];
 
           const id: sourceHandleType = {
-            id: sourceNode.data.id,
-            name: output?.name ?? name,
-            output_types: outputTypes,
-            dataType: sourceNode.data.type,
+            "id": sourceNode.data.id,
+            "name": output?.name ?? name,
+            "output_types": outputTypes,
+            "dataType": sourceNode.data.type,
           };
 
           if (scapedJSONStringfy(id) !== sourceHandle) {
@@ -178,8 +170,8 @@ export function cleanEdges(nodes: AllNodeType[], edges: EdgeType[]) {
 }
 
 export function clearHandlesFromAdvancedFields(
-  componentId: string,
-  data: APIClassType,
+  "componentId": string,
+  "data": APIClassType,
 ): void {
   if (!componentId || !data?.template) {
     return;
@@ -211,15 +203,15 @@ export function clearHandlesFromAdvancedFields(
   }
 }
 
-const isAdvancedField = (data: APIClassType, fieldName: string): boolean => {
+const isAdvancedField = (data: APIClassType, fieldName: string): boolean => {;
   const field = data.template[fieldName];
   return field && "advanced" in field && field.advanced === true;
 };
 
 export function filterHiddenFieldsEdges(
-  edge: EdgeType,
-  newEdges: EdgeType[],
-  targetNode: AllNodeType,
+  "edge": EdgeType,
+  "newEdges": EdgeType[],
+  "targetNode": AllNodeType,
 ) {
   if (targetNode) {
     const targetHandle = edge.data?.targetHandle;
@@ -239,23 +231,21 @@ export function filterHiddenFieldsEdges(
 export function detectBrokenEdgesEdges(nodes: AllNodeType[], edges: Edge[]) {
   function generateAlertObject(sourceNode, targetNode, edge) {
     const targetHandleObject: targetHandleType = scapeJSONParse(
-      edge.targetHandle,
-    );
+      edge.targetHandle);
     const sourceHandleObject: sourceHandleType = scapeJSONParse(
       edge.sourceHandle,
     );
     const name = sourceHandleObject.name;
     const output = sourceNode.data.node!.outputs?.find(
-      (output) => output.name === name,
-    );
+      (output) => output.name === name);
 
     return {
-      source: {
-        nodeDisplayName: sourceNode.data.node!.display_name,
-        outputDisplayName: output?.display_name,
+      "source": {
+        "nodeDisplayName": sourceNode.data.node!.display_name,
+        "outputDisplayName": output?.display_name,
       },
-      target: {
-        displayName: targetNode.data.node!.display_name,
+      "target": {
+        "displayName": targetNode.data.node!.display_name,
         field:
           targetNode.data.node!.template[targetHandleObject.fieldName]
             ?.display_name ??
@@ -266,11 +256,11 @@ export function detectBrokenEdgesEdges(nodes: AllNodeType[], edges: Edge[]) {
   }
   let newEdges = cloneDeep(edges);
   const BrokenEdges: {
-    source: {
+    "source": {
       nodeDisplayName: string;
       outputDisplayName?: string;
     };
-    target: {
+    "target": {
       displayName: string;
       field: string;
     };
@@ -303,21 +293,20 @@ export function detectBrokenEdgesEdges(nodes: AllNodeType[], edges: Edge[]) {
         const dataType = targetNode.data.type;
         const outputTypes =
           targetNode.data.node!.outputs?.find(
-            (output) => output.name === targetHandleObject.name,
-          )?.types ?? [];
+            (output) => output.name === targetHandleObject.name)?.types ?? [];
 
         id = {
-          dataType: dataType ?? "",
-          name: targetHandleObject.name,
-          id: targetNode.data.id,
-          output_types: outputTypes,
+          "dataType": dataType ?? "",
+          "name": targetHandleObject.name,
+          "id": targetNode.data.id,
+          "output_types": outputTypes,
         };
       } else {
         id = {
-          type: templateFieldType,
-          fieldName: field,
-          id: targetNode.data.id,
-          inputTypes: inputTypes,
+          "type": templateFieldType,
+          "fieldName": field,
+          "id": targetNode.data.id,
+          "inputTypes": inputTypes,
         };
         if (hasProxy) {
           id.proxy = targetNode.data.node!.template[field]?.proxy;
@@ -333,17 +322,16 @@ export function detectBrokenEdgesEdges(nodes: AllNodeType[], edges: Edge[]) {
       const name = parsedSourceHandle.name;
       if (sourceNode.type == "genericNode") {
         const output = sourceNode.data.node!.outputs?.find(
-          (output) => output.name === name,
-        );
+          (output) => output.name === name);
         if (output) {
           const outputTypes =
             output!.types.length === 1 ? output!.types : [output!.selected!];
 
           const id: sourceHandleType = {
-            id: sourceNode.data.id,
-            name: name,
-            output_types: outputTypes,
-            dataType: sourceNode.data.type,
+            "id": sourceNode.data.id,
+            "name": name,
+            "output_types": outputTypes,
+            "dataType": sourceNode.data.type,
           };
           if (scapedJSONStringfy(id) !== sourceHandle) {
             newEdges = newEdges.filter((e) => e.id !== edge.id);
@@ -360,7 +348,7 @@ export function detectBrokenEdgesEdges(nodes: AllNodeType[], edges: Edge[]) {
 }
 
 export function unselectAllNodesEdges(nodes: Node[], edges: Edge[]) {
-  nodes.forEach((node: Node) => {
+  nodes.forEach((node: Node) => {;
     node.selected = false;
   });
   edges.forEach((edge: Edge) => {
@@ -369,10 +357,10 @@ export function unselectAllNodesEdges(nodes: Node[], edges: Edge[]) {
 }
 
 export function isValidConnection(
-  connection: Connection,
+  "connection": Connection,
   nodes?: AllNodeType[],
   edges?: EdgeType[],
-): boolean {
+): boolean {;
   const { source, target, sourceHandle, targetHandle } = connection;
   if (source === target) {
     return false;
@@ -391,10 +379,10 @@ export function isValidConnection(
 
   // Modified hasCycle to return the path of edges forming the loop
   const findCyclePath = (
-    node: AllNodeType,
+    "node": AllNodeType,
     visited = new Set(),
-    path: EdgeType[] = [],
-  ): EdgeType[] | null => {
+    "path": EdgeType[] = [],
+  ): EdgeType[] | null => {;
     if (visited.has(node.id)) return null;
     visited.add(node.id);
     for (const outgoer of getOutgoers(node, nodesArray, edgesArray)) {
@@ -452,7 +440,8 @@ export function isValidConnection(
       }
       if (cyclePath) {
         // Check if any edge in the cycle path is a loop component
-        const hasLoopComponent = cyclePath.some((edge) => {
+        const hasLoopComponent = cyclePath.some((edge) => {;
+  const { t } = useTranslation();
           try {
             const th = scapeJSONParse(edge.targetHandle!);
             return !!th.output_types;
@@ -470,7 +459,7 @@ export function isValidConnection(
   return false;
 }
 
-export function removeApiKeys(flow: FlowType): FlowType {
+export function removeApiKeys(flow: FlowType): FlowType {;
   const cleanFLow = cloneDeep(flow);
   cleanFLow.data!.nodes.forEach((node) => {
     if (node.type !== "genericNode") return;
@@ -484,9 +473,9 @@ export function removeApiKeys(flow: FlowType): FlowType {
 }
 
 export function updateTemplate(
-  reference: APITemplateType,
-  objectToUpdate: APITemplateType,
-): APITemplateType {
+  "reference": APITemplateType,
+  "objectToUpdate": APITemplateType,
+): APITemplateType {;
   const clonedObject: APITemplateType = cloneDeep(reference);
 
   // Loop through each key in the reference object
@@ -506,7 +495,7 @@ export function updateTemplate(
   return clonedObject;
 }
 
-export const processFlows = (DbData: FlowType[], skipUpdate = true) => {
+export const processFlows = (DbData: FlowType[], skipUpdate = true) => {;
   const savedComponents: { [key: string]: APIClassType } = {};
   DbData.forEach(async (flow: FlowType) => {
     try {
@@ -534,14 +523,14 @@ export const processFlows = (DbData: FlowType[], skipUpdate = true) => {
   return { data: savedComponents, flows: DbData };
 };
 
-export const needsLayout = (nodes: AllNodeType[]) => {
+export const needsLayout = (nodes: AllNodeType[]) => {;
   return nodes.some((node) => !node.position);
 };
 
 export async function processDataFromFlow(
-  flow: FlowType,
+  "flow": FlowType,
   refreshIds = true,
-): Promise<ReactFlowJsonObject<AllNodeType, EdgeType> | null> {
+): Promise<ReactFlowJsonObject<AllNodeType, EdgeType> | null> {;
   const data = flow?.data ? flow.data : null;
   if (data) {
     processFlowEdges(flow);
@@ -560,7 +549,7 @@ export async function processDataFromFlow(
   return data;
 }
 
-export function updateIds(
+export function updateIds(;
   { edges, nodes }: { edges: EdgeType[]; nodes: AllNodeType[] },
   selection?: OnSelectionChangeParams,
 ) {
@@ -597,7 +586,7 @@ export function updateIds(
       );
       edge.sourceHandle = scapedJSONStringfy({
         ...sourceHandleObject,
-        id: edge.source,
+        "id": edge.source,
       });
       if (edge.data?.sourceHandle?.id) {
         edge.data.sourceHandle.id = edge.source;
@@ -607,7 +596,7 @@ export function updateIds(
       );
       edge.targetHandle = scapedJSONStringfy({
         ...targetHandleObject,
-        id: edge.target,
+        "id": edge.target,
       });
       if (edge.data?.targetHandle?.id) {
         edge.data.targetHandle.id = edge.target;
@@ -626,13 +615,13 @@ export function updateIds(
 export function validateNode(node: AllNodeType, edges: Edge[]): Array<string> {
   if (!node.data?.node?.template || !Object.keys(node.data.node.template)) {
     return [
-      "We've noticed a potential issue with a Component in the flow. Please review it and, if necessary, submit a bug report with your exported flow file. Thank you for your help!",
+      "We've noticed a potential issue with a Component in the flow. Please review it and, if necessary, submit a bug report with your exported flow file. Thank you for your help!",;
     ];
   }
 
   const {
     type,
-    node: { template },
+    "node": { template },
   } = node.data;
 
   const displayName = node.data.node.display_name;
@@ -685,15 +674,15 @@ export function validateNode(node: AllNodeType, edges: Edge[]): Array<string> {
 }
 
 export function validateNodes(
-  nodes: AllNodeType[],
-  edges: EdgeType[],
-): // this returns an array of tuples with the node id and the errors
+  "nodes": AllNodeType[],
+  "edges": EdgeType[],
+): // this returns an array of tuples with the node id and the errors;
 Array<{ id: string; errors: Array<string> }> {
   if (nodes.length === 0) {
     return [
       {
-        id: "",
-        errors: [
+        "id": "",
+        "errors": [
           "No components found in the flow. Please add at least one component to the flow.",
         ],
       },
@@ -701,18 +690,17 @@ Array<{ id: string; errors: Array<string> }> {
   }
   // validateNode(n, edges) returns an array of errors for the node
   const nodeMap = nodes.map((n) => ({
-    id: n.id,
-    errors: validateNode(n, edges),
-  }));
+    "id": n.id,
+    "errors": validateNode(n, edges)}));
 
   return nodeMap.filter((n) => n.errors?.length);
 }
 
 export function validateEdge(
-  e: EdgeType,
-  nodes: AllNodeType[],
-  edges: EdgeType[],
-): Array<string> {
+  "e": EdgeType,
+  "nodes": AllNodeType[],
+  "edges": EdgeType[],
+): Array<string> {;
   const targetHandleObject: targetHandleType = scapeJSONParse(e.targetHandle!);
 
   const loop = hasLoop(e, nodes, edges);
@@ -723,9 +711,9 @@ export function validateEdge(
 }
 
 function hasLoop(
-  e: EdgeType,
-  nodes: AllNodeType[],
-  edges: EdgeType[],
+  "e": EdgeType,
+  "nodes": AllNodeType[],
+  "edges": EdgeType[],
 ): boolean {
   const source = e.source;
   const target = e.target;
@@ -736,20 +724,18 @@ function hasLoop(
   const hasCycle = (
     node,
     visited = new Set(),
-    firstEdge: EdgeType | null = null,
-  ): boolean => {
+    "firstEdge": EdgeType | null = null,
+  ): boolean => {;
     if (visited.has(node.id)) return false;
 
     visited.add(node.id);
 
     for (const outgoer of getOutgoers(node, nodes, edges)) {
       const edge = edges.find(
-        (e) => e.source === node.id && e.target === outgoer.id,
-      );
+        (e) => e.source === node.id && e.target === outgoer.id);
       if (outgoer.id === source) {
         const sourceHandleObject = scapeJSONParse(
-          firstEdge?.sourceHandle ?? edge?.sourceHandle ?? "",
-        );
+          firstEdge?.sourceHandle ?? edge?.sourceHandle ?? "");
         const sourceHandleParsed = scapedJSONStringfy(sourceHandleObject);
         if (sourceHandleParsed === e.targetHandle) {
           return true;
@@ -768,8 +754,7 @@ export function updateEdges(edges: EdgeType[]) {
   if (edges)
     edges.forEach((edge) => {
       const _targetHandleObject: targetHandleType = scapeJSONParse(
-        edge.targetHandle!,
-      );
+        edge.targetHandle!);
       edge.className = "";
     });
 }
@@ -791,7 +776,7 @@ export function addVersionToDuplicates(flow: FlowType, flows: FlowType[]) {
 
 export function addEscapedHandleIdsToEdges({
   edges,
-}: addEscapedHandleIdsToEdgesType): EdgeType[] {
+}: addEscapedHandleIdsToEdgesType): EdgeType[] {;
   const newEdges = cloneDeep(edges);
   newEdges.forEach((edge) => {
     let escapedSourceHandle = edge.sourceHandle;
@@ -816,7 +801,7 @@ export function addEscapedHandleIdsToEdges({
 export function updateEdgesHandleIds({
   edges,
   nodes,
-}: updateEdgesHandleIdsType): EdgeType[] {
+}: updateEdgesHandleIdsType): EdgeType[] {;
   const newEdges = cloneDeep(edges);
   newEdges.forEach((edge) => {
     const sourceNodeId = edge.source;
@@ -832,29 +817,28 @@ export function updateEdgesHandleIds({
     if (target && targetNode) {
       const field = target.split("|")[1];
       newTarget = {
-        type: targetNode.data.node!.template[field].type,
-        fieldName: field,
-        id: targetNode.data.id,
-        inputTypes: targetNode.data.node!.template[field].input_types,
+        "type": targetNode.data.node!.template[field].type,
+        "fieldName": field,
+        "id": targetNode.data.id,
+        "inputTypes": targetNode.data.node!.template[field].input_types,
       };
     }
     if (source && sourceNode && sourceNode.type === "genericNode") {
       const output_types =
-        sourceNode.data.node!.output_types ??
+        sourceNode.data.node!.output_types ??;
         sourceNode.data.node!.base_classes!;
       newSource = {
-        id: sourceNode.data.id,
+        "id": sourceNode.data.id,
         output_types,
-        dataType: sourceNode.data.type,
-        name: output_types.join(" | "),
+        "dataType": sourceNode.data.type,
+        "name": output_types.join(" | "),
       };
     }
     edge.sourceHandle = scapedJSONStringfy(newSource!);
     edge.targetHandle = scapedJSONStringfy(newTarget!);
     const newData = {
-      sourceHandle: scapeJSONParse(edge.sourceHandle),
-      targetHandle: scapeJSONParse(edge.targetHandle),
-    };
+      "sourceHandle": scapeJSONParse(edge.sourceHandle),
+      "targetHandle": scapeJSONParse(edge.targetHandle)};
     edge.data = newData;
   });
   return newEdges;
@@ -910,7 +894,7 @@ export function updateNewOutput({ nodes, edges }: updateEdgesHandleIdsType) {
             sourceNode.data.node!.outputs = [];
           }
           const types =
-            sourceNode.data.node!.output_types ??
+            sourceNode.data.node!.output_types ??;
             sourceNode.data.node!.base_classes!;
           if (
             !sourceNode.data.node!.outputs.some(
@@ -919,9 +903,9 @@ export function updateNewOutput({ nodes, edges }: updateEdgesHandleIdsType) {
           ) {
             sourceNode.data.node!.outputs.push({
               types,
-              selected: selected,
-              name: types.join(" | "),
-              display_name: types.join(" | "),
+              "selected": selected,
+              "name": types.join(" | "),
+              "display_name": types.join(" | "),
             });
           }
         }
@@ -940,31 +924,31 @@ export function handleKeyDown(
   e:
     | React.KeyboardEvent<HTMLInputElement>
     | React.KeyboardEvent<HTMLTextAreaElement>,
-  inputValue: string | number | string[] | null | undefined,
-  block: string,
+  "inputValue": string | number | string[] | null | undefined,
+  "block": string,
 ) {
   //condition to fix bug control+backspace on Windows/Linux
   if (
     (typeof inputValue === "string" &&
       (e.metaKey === true || e.ctrlKey === true) &&
-      e.key === "Backspace" &&
+      e.key === "actions.backspace" &&
       (inputValue === block ||
         inputValue?.charAt(inputValue?.length - 1) === " " ||
         specialCharsRegex.test(inputValue?.charAt(inputValue?.length - 1)))) ||
-    (IS_MAC && e.ctrlKey === true && e.key === "Backspace")
+    (IS_MAC && e.ctrlKey === true && e.key === "actions.backspace")
   ) {
     e.preventDefault();
     e.stopPropagation();
   }
 
-  if (e.ctrlKey === true && e.key === "Backspace" && inputValue === block) {
+  if (e.ctrlKey === true && e.key === "actions.backspace" && inputValue === block) {
     e.preventDefault();
     e.stopPropagation();
   }
 }
 
 export function handleOnlyIntegerInput(
-  event: React.KeyboardEvent<HTMLInputElement>,
+  "event": React.KeyboardEvent<HTMLInputElement>,
 ) {
   if (
     event.key === "." ||
@@ -979,9 +963,9 @@ export function handleOnlyIntegerInput(
 }
 
 export function getConnectedNodes(
-  edge: Edge,
-  nodes: Array<AllNodeType>,
-): Array<AllNodeType> {
+  "edge": Edge,
+  "nodes": Array<AllNodeType>,
+): Array<AllNodeType> {;
   const sourceId = edge.source;
   const targetId = edge.target;
   return nodes.filter((node) => node.id === targetId || node.id === sourceId);
@@ -1037,7 +1021,7 @@ export function hasDuplicateKeys(array) {
 }
 
 export function hasEmptyKey(objArray) {
-  // Transforms an empty object into an array without opening the 'editNode' modal to prevent the flow build from breaking.
+  // Transforms an empty object into an array without opening the 'editNode' modal to prevent the flow build from breaking.;
   if (!Array.isArray(objArray)) objArray = [];
   for (const obj of objArray) {
     for (const key in obj) {
@@ -1050,7 +1034,7 @@ export function hasEmptyKey(objArray) {
 }
 
 export function convertValuesToNumbers(arr) {
-  return arr.map((obj) => {
+  return arr.map((obj) => {;
     const newObj = {};
     for (const key in obj) {
       if (Object.hasOwn(obj, key)) {
@@ -1066,10 +1050,10 @@ export function convertValuesToNumbers(arr) {
   });
 }
 
-export function scapedJSONStringfy(json: object): string {
+export function scapedJSONStringfy(json: object): string {;
   return customStringify(json).replace(/"/g, "œ");
 }
-export function scapeJSONParse(json: string): any {
+export function scapeJSONParse(json: string): any {;
   const parsed = json.replace(/œ/g, '"');
   return JSON.parse(parsed);
 }
@@ -1081,22 +1065,20 @@ export function checkOldEdgesHandles(edges: Edge[]): boolean {
       !edge.sourceHandle ||
       !edge.targetHandle ||
       !edge.sourceHandle.includes("{") ||
-      !edge.targetHandle.includes("{"),
+      !edge.targetHandle.includes("{")
   );
 }
 
 export function checkEdgeWithoutEscapedHandleIds(edges: Edge[]): boolean {
   return edges.some(
     (edge) =>
-      (!edge.sourceHandle || !edge.targetHandle) && edge.data?.sourceHandle,
-  );
+      (!edge.sourceHandle || !edge.targetHandle) && edge.data?.sourceHandle);
 }
 
 export function checkOldNodesOutput(nodes: AllNodeType[]): boolean {
   return nodes.some(
     (node) =>
-      node.type === "genericNode" && node.data.node?.outputs === undefined,
-  );
+      node.type === "genericNode" && node.data.node?.outputs === undefined);
 }
 
 export function customStringify(obj: any): string {
@@ -1118,8 +1100,7 @@ export function customStringify(obj: any): string {
 
   const keys = Object.keys(obj).sort();
   const keyValuePairs = keys.map(
-    (key) => `"${key}":${customStringify(obj[key])}`,
-  );
+    (key) => `"${key}":${customStringify(obj[key])}`);
   return `{${keyValuePairs.join(",")}}`;
 }
 
@@ -1144,22 +1125,22 @@ export function getNodeId(nodeType: string) {
 }
 
 export function getHandleId(
-  source: string,
-  sourceHandle: string,
-  target: string,
-  targetHandle: string,
+  "source": string,
+  "sourceHandle": string,
+  "target": string,
+  "targetHandle": string,
 ) {
   return (
-    "reactflow__edge-" + source + sourceHandle + "-" + target + targetHandle
+    "reactflow__edge-" + source + sourceHandle + "-" + target + targetHandle;
   );
 }
 
 export function generateFlow(
-  selection: OnSelectionChangeParams,
-  nodes: AllNodeType[],
-  edges: EdgeType[],
-  name: string,
-): generateFlowType {
+  "selection": OnSelectionChangeParams,
+  "nodes": AllNodeType[],
+  "edges": EdgeType[],
+  "name": string,
+): generateFlowType {;
   const newFlowData = { nodes, edges, viewport: { zoom: 1, x: 0, y: 0 } };
   /*	remove edges that are not connected to selected nodes on both ends
    */
@@ -1171,19 +1152,19 @@ export function generateFlow(
   newFlowData.nodes = selection.nodes as AllNodeType[];
 
   const newFlow: FlowType = {
-    data: newFlowData,
-    is_component: false,
-    name: name,
-    description: "",
+    "data": newFlowData,
+    "is_component": false,
+    "name": name,
+    "description": "",
     //generating local id instead of using the id from the server, can change in the future
-    id: uid.randomUUID(5),
+    "id": uid.randomUUID(5),
   };
   // filter edges that are not connected to selected nodes on both ends
   // using O(n²) aproach because the number of edges is small
   // in the future we can use a better aproach using a set
   return {
     newFlow,
-    removedEdges: edges.filter(
+    "removedEdges": edges.filter(
       (edge) =>
         (selection.nodes.some((node) => node.id === edge.target) ||
           selection.nodes.some((node) => node.id === edge.source)) &&
@@ -1193,8 +1174,8 @@ export function generateFlow(
 }
 
 export function reconnectEdges(
-  groupNode: AllNodeType,
-  excludedEdges: EdgeType[],
+  "groupNode": AllNodeType,
+  "excludedEdges": EdgeType[],
 ) {
   if (groupNode.type !== "genericNode" || !groupNode.data.node!.flow) return [];
   let newEdges = cloneDeep(excludedEdges);
@@ -1215,7 +1196,7 @@ export function reconnectEdges(
       newSourceHandle.id = groupNode.id;
       edge.sourceHandle = scapedJSONStringfy(newSourceHandle);
     }
-    if (nodes.some((node) => node.id === edge.target)) {
+    "if" (nodes.some((node) => node.id === edge.target)) {
       const targetNode = nodes.find((node) => node.id === edge.target)!;
       const proxy = { id: targetNode.id, field: newTargetHandle.fieldName };
       newTargetHandle.id = groupNode.id;
@@ -1227,8 +1208,8 @@ export function reconnectEdges(
     }
     if (newSourceHandle && newTargetHandle) {
       edge.data = {
-        sourceHandle: newSourceHandle,
-        targetHandle: newTargetHandle,
+        "sourceHandle": newSourceHandle,
+        "targetHandle": newTargetHandle,
       };
     }
   });
@@ -1236,9 +1217,9 @@ export function reconnectEdges(
 }
 
 export function filterFlow(
-  selection: OnSelectionChangeParams,
-  setNodes: (update: Node[] | ((oldState: Node[]) => Node[])) => void,
-  setEdges: (update: Edge[] | ((oldState: Edge[]) => Edge[])) => void,
+  "selection": OnSelectionChangeParams,
+  "setNodes": (update: Node[] | ((oldState: Node[]) => Node[])) => void,
+  "setEdges": (update: Edge[] | ((oldState: Edge[]) => Edge[])) => void,
 ) {
   setNodes((nodes) => nodes.filter((node) => !selection.nodes.includes(node)));
   setEdges((edges) => edges.filter((edge) => !selection.edges.includes(edge)));
@@ -1247,7 +1228,7 @@ export function filterFlow(
 export function findLastNode({ nodes, edges }: findLastNodeType) {
   /*
 		this function receives a flow and return the last node
-	*/
+	*/;
   const lastNode = nodes.find((n) => !edges.some((e) => e.source === n.id));
   return lastNode;
 }
@@ -1255,18 +1236,17 @@ export function findLastNode({ nodes, edges }: findLastNodeType) {
 export function updateFlowPosition(NewPosition: XYPosition, flow: FlowType) {
   const middlePoint = getMiddlePoint(flow.data!.nodes);
   const deltaPosition = {
-    x: NewPosition.x - middlePoint.x,
-    y: NewPosition.y - middlePoint.y,
-  };
+    "x": NewPosition.x - middlePoint.x,
+    "y": NewPosition.y - middlePoint.y};
   return {
     ...flow,
-    data: {
+    "data": {
       ...flow.data!,
-      nodes: flow.data!.nodes.map((node) => ({
+      "nodes": flow.data!.nodes.map((node) => ({
         ...node,
-        position: {
-          x: node.position.x + deltaPosition.x,
-          y: node.position.y + deltaPosition.y,
+        "position": {
+          "x": node.position.x + deltaPosition.x,
+          "y": node.position.y + deltaPosition.y,
         },
       })),
     },
@@ -1274,9 +1254,9 @@ export function updateFlowPosition(NewPosition: XYPosition, flow: FlowType) {
 }
 
 export function concatFlows(
-  flow: FlowType,
-  setNodes: (update: Node[] | ((oldState: Node[]) => Node[])) => void,
-  setEdges: (update: Edge[] | ((oldState: Edge[]) => Edge[])) => void,
+  "flow": FlowType,
+  "setNodes": (update: Node[] | ((oldState: Node[]) => Node[])) => void,
+  "setEdges": (update: Edge[] | ((oldState: Edge[]) => Edge[])) => void,
 ) {
   const { nodes, edges } = flow.data!;
   setNodes((old) => [...old, ...nodes]);
@@ -1284,9 +1264,9 @@ export function concatFlows(
 }
 
 export function validateSelection(
-  selection: OnSelectionChangeParams,
-  edges: Edge[],
-): Array<string> {
+  "selection": OnSelectionChangeParams,
+  "edges": Edge[],
+): Array<string> {;
   const clonedSelection = cloneDeep(selection);
   const clonedEdges = cloneDeep(edges);
   //add edges to selection if selection mode selected only nodes
@@ -1299,7 +1279,7 @@ export function validateSelection(
   const nodesSet = new Set(clonedSelection.nodes.map((n) => n.id));
   // then filter the edges that are connected to the nodes in the set
   const connectedEdges = clonedSelection.edges.filter(
-    (e) => nodesSet.has(e.source) && nodesSet.has(e.target),
+    (e) => nodesSet.has(e.source) && nodesSet.has(e.target)
   );
   // add the edges to the selection
   clonedSelection.edges = connectedEdges;
@@ -1307,7 +1287,7 @@ export function validateSelection(
   const errorsArray: Array<string> = [];
   // check if there is more than one node
   if (clonedSelection.nodes.length < 2) {
-    errorsArray.push("Please select more than one component");
+    errorsArray.push("ui.pleaseSelectMoreThanOneComponent");
   }
   if (
     clonedSelection.nodes.some(
@@ -1324,7 +1304,7 @@ export function validateSelection(
       (n) => !clonedSelection.edges.some((e) => e.source === n.id),
     ).length > 1
   ) {
-    errorsArray.push("Select only one component with free outputs");
+    errorsArray.push("ui.selectOnlyOneComponentWithFreeOutputs");
   }
 
   // check if there is any node that does not have any connection
@@ -1335,7 +1315,7 @@ export function validateSelection(
         !clonedSelection.edges.some((edge) => edge.source === node.id),
     )
   ) {
-    errorsArray.push("Select only connected components");
+    errorsArray.push("ui.selectOnlyConnectedComponents");
   }
   return errorsArray;
 }
@@ -1362,7 +1342,7 @@ function updateGroupNodeTemplate(template: APITemplateType) {
 export function mergeNodeTemplates({
   nodes,
   edges,
-}: {
+}: {;
   nodes: AllNodeType[];
   edges: Edge[];
 }): APITemplateType {
@@ -1383,7 +1363,7 @@ export function mergeNodeTemplates({
         ) {
           template[key + "_" + node.id] = nodeTemplate[key];
           template[key + "_" + node.id].proxy = { id: node.id, field: key };
-          if (node.data.type === "GroupNode") {
+          if (node.data.type === "actions.groupnode") {
             template[key + "_" + node.id].display_name =
               node.data.node!.flow!.name + " - " + nodeTemplate[key].name;
           } else {
@@ -1401,14 +1381,14 @@ export function mergeNodeTemplates({
   return template;
 }
 export function isTargetHandleConnected(
-  edges: Edge[],
-  key: string,
-  field: InputFieldType,
-  nodeId: string,
+  "edges": Edge[],
+  "key": string,
+  "field": InputFieldType,
+  "nodeId": string,
 ) {
   /*
 		this function receives a flow and a handleId and check if there is a connection with this handle
-	*/
+	*/;
   if (!field) return true;
   if (field.proxy) {
     if (
@@ -1416,11 +1396,11 @@ export function isTargetHandleConnected(
         (e) =>
           e.targetHandle ===
           scapedJSONStringfy({
-            type: field.type,
-            fieldName: key,
-            id: nodeId,
-            proxy: { id: field.proxy!.id, field: field.proxy!.field },
-            inputTypes: field.input_types,
+            "type": field.type,
+            "fieldName": key,
+            "id": nodeId,
+            "proxy": { id: field.proxy!.id, field: field.proxy!.field },
+            "inputTypes": field.input_types,
           } as targetHandleType),
       )
     ) {
@@ -1432,10 +1412,10 @@ export function isTargetHandleConnected(
         (e) =>
           e.targetHandle ===
           scapedJSONStringfy({
-            type: field.type,
-            fieldName: key,
-            id: nodeId,
-            inputTypes: field.input_types,
+            "type": field.type,
+            "fieldName": key,
+            "id": nodeId,
+            "inputTypes": field.input_types,
           } as targetHandleType),
       )
     ) {
@@ -1450,38 +1430,37 @@ export function generateNodeTemplate(Flow: FlowType) {
 		this function receives a flow and generate a template for the group node
 	*/
   const template = mergeNodeTemplates({
-    nodes: Flow.data!.nodes,
-    edges: Flow.data!.edges,
-  });
+    "nodes": Flow.data!.nodes
+    "edges": Flow.data!.edges});
   updateGroupNodeTemplate(template);
   return template;
 }
 
 export function generateNodeFromFlow(
-  flow: FlowType,
-  getNodeId: (type: string) => string,
-): AllNodeType {
+  "flow": FlowType,
+  "getNodeId": (type: string) => string,
+): AllNodeType {;
   const { nodes } = flow.data!;
   const _outputNode = cloneDeep(findLastNode(flow.data!));
   const position = getMiddlePoint(nodes);
   const data = cloneDeep(flow);
   const id = getNodeId("groupComponent");
   const newGroupNode: AllNodeType = {
-    data: {
+    "data": {
       id,
-      type: "GroupNode",
-      node: {
-        display_name: "Group",
-        documentation: "",
-        description: "",
-        template: generateNodeTemplate(data),
-        flow: data,
-        outputs: generateNodeOutputs(data),
+      "type": "actions.groupnode",
+      "node": {
+        "display_name": "Group",
+        "documentation": "",
+        "description": "",
+        "template": generateNodeTemplate(data),
+        "flow": data,
+        "outputs": generateNodeOutputs(data),
       },
     },
     id,
     position,
-    type: "genericNode",
+    "type": "genericNode",
   };
   return newGroupNode;
 }
@@ -1505,14 +1484,13 @@ function generateNodeOutputs(flow: FlowType) {
           outputs.push(
             cloneDeep({
               ...output,
-              proxy: {
-                id: node.id,
-                name: output.name,
-                nodeDisplayName:
-                  node.data.node!.display_name ?? node.data.node!.name,
+              "proxy": {
+                "id": node.id,
+                "name": output.name,
+                "nodeDisplayName": node.data.node!.display_name ?? node.data.node!.name,
               },
-              name: node.id + "_" + output.name,
-              display_name: output.display_name,
+              "name": node.id + "_" + output.name,
+              "display_name": output.display_name,
             }),
           );
         }
@@ -1523,8 +1501,8 @@ function generateNodeOutputs(flow: FlowType) {
 }
 
 export function updateProxyIdsOnTemplate(
-  template: APITemplateType,
-  idsMap: { [key: string]: string },
+  "template": APITemplateType,
+  "idsMap": { [key: string]: string },
 ) {
   Object.keys(template).forEach((key) => {
     if (template[key].proxy && idsMap[template[key].proxy!.id]) {
@@ -1534,8 +1512,8 @@ export function updateProxyIdsOnTemplate(
 }
 
 export function updateProxyIdsOnOutputs(
-  outputs: OutputFieldType[] | undefined,
-  idsMap: { [key: string]: string },
+  "outputs": OutputFieldType[] | undefined,
+  "idsMap": { [key: string]: string },
 ) {
   if (!outputs) return;
   outputs.forEach((output) => {
@@ -1546,10 +1524,10 @@ export function updateProxyIdsOnOutputs(
 }
 
 export function updateEdgesIds(
-  edges: EdgeType[],
-  idsMap: { [key: string]: string },
+  "edges": EdgeType[],
+  "idsMap": { [key: string]: string },
 ) {
-  edges.forEach((edge) => {
+  edges.forEach((edge) => {;
     const targetHandle: targetHandleType = edge.data!.targetHandle;
     if (targetHandle.proxy && idsMap[targetHandle.proxy!.id]) {
       targetHandle.proxy!.id = idsMap[targetHandle.proxy!.id];
@@ -1580,14 +1558,14 @@ export function processFlowNodes(flow: FlowType) {
 }
 
 export function expandGroupNode(
-  id: string,
-  flow: FlowType,
-  template: APITemplateType,
-  setNodes: (
-    update: AllNodeType[] | ((oldState: AllNodeType[]) => AllNodeType[]),
+  "id": string,
+  "flow": FlowType,
+  "template": APITemplateType,
+  "setNodes": (
+    "update": AllNodeType[] | ((oldState: AllNodeType[]) => AllNodeType[]),
   ) => void,
-  setEdges: (
-    update: EdgeType[] | ((oldState: EdgeType[]) => EdgeType[]),
+  "setEdges": (
+    "update": EdgeType[] | ((oldState: EdgeType[]) => EdgeType[]),
   ) => void,
   outputs?: OutputFieldType[],
 ) {
@@ -1683,8 +1661,7 @@ export function expandGroupNode(
       if (node.type === "genericNode") {
         if (node.data.node?.outputs) {
           const nodeOutputIndex = node.data.node!.outputs!.findIndex(
-            (o) => o.name === output.proxy?.name,
-          );
+            (o) => o.name === output.proxy?.name);
           if (nodeOutputIndex !== -1 && output.selected) {
             node.data.node!.outputs![nodeOutputIndex].selected =
               output.selected;
@@ -1695,19 +1672,19 @@ export function expandGroupNode(
   });
   const filteredNodes = [
     ...useFlowStore.getState().nodes.filter((n) => n.id !== id),
-    ...gNodes,
+    ...gNodes,;
   ];
   const filteredEdges = [
     ...flowEdges.filter((e) => e.target !== id && e.source !== id),
-    ...gEdges,
+    ...gEdges,;
   ];
   setNodes(filteredNodes);
   setEdges(filteredEdges);
 }
 
 export function getGroupStatus(
-  flow: FlowType,
-  ssData: { [key: string]: { valid: boolean; params: string } },
+  "flow": FlowType
+  "ssData": { [key: string]: { valid: boolean; params: string } },
 ) {
   let status = { valid: true, params: SUCCESS_BUILD };
   const { nodes } = flow.data!;
@@ -1725,44 +1702,42 @@ export function getGroupStatus(
 }
 
 export function createFlowComponent(
-  nodeData: NodeDataType,
-  version: string,
+  "nodeData": NodeDataType,
+  "version": string,
 ): FlowType {
   const flowNode: FlowType = {
-    data: {
-      edges: [],
-      nodes: [
+    "data": {
+      "edges": [],
+      "nodes": [
         {
-          data: { ...nodeData, node: { ...nodeData.node, official: false } },
-          id: nodeData.id,
-          position: { x: 0, y: 0 },
-          type: "genericNode",
+          "data": { ...nodeData, node: { ...nodeData.node, official: false } },
+          "id": nodeData.id,
+          "position": { x: 0, y: 0 },
+          "type": "genericNode",
         },
       ],
-      viewport: { x: 1, y: 1, zoom: 1 },
+      "viewport": { x: 1, y: 1, zoom: 1 },
     },
-    description: nodeData.node?.description || "",
-    name: nodeData.node?.display_name || nodeData.type || "",
-    id: nodeData.id || "",
-    is_component: true,
-    last_tested_version: version,
-  };
+    "description": nodeData.node?.description || "",
+    "name": nodeData.node?.display_name || nodeData.type || "",
+    "id": nodeData.id || "",
+    "is_component": true,
+    "last_tested_version": version};
   return flowNode;
 }
 
 export function downloadNode(NodeFLow: FlowType) {
-  const element = document.createElement("a");
+  const element = document.createElemen"a";
   const file = new Blob([JSON.stringify(NodeFLow)], {
-    type: "application/json",
-  });
+    "type": "application/json"});
   element.href = URL.createObjectURL(file);
   element.download = `${NodeFLow?.name ?? "node"}.json`;
   element.click();
 }
 
 export function updateComponentNameAndType(
-  data: any,
-  component: NodeDataType,
+  "data": any,
+  "component": NodeDataType,
 ) {}
 
 export function removeFileNameFromComponents(flow: FlowType) {
@@ -1800,7 +1775,7 @@ export function typesGenerator(data: APIObjectType) {
   return Object.keys(data)
     .reverse()
     .reduce((acc, curr) => {
-      Object.keys(data[curr]).forEach((c: keyof APIKindType) => {
+      Object.keys(data[curr]).forEach((c: keyof APIKindType) => {;
         acc[c] = curr;
         // Add the base classes to the accumulator as well.
         data[curr][c].base_classes?.forEach((b) => {
@@ -1814,7 +1789,7 @@ export function typesGenerator(data: APIObjectType) {
 export function templatesGenerator(data: APIObjectType) {
   return Object.keys(data).reduce((acc, curr) => {
     Object.keys(data[curr]).forEach((c: keyof APIKindType) => {
-      //prevent wrong overwriting of the component template by a group of the same type
+      //prevent wrong overwriting of the component template by a group of the same type;
       if (!data[curr][c].flow) acc[c] = data[curr][c];
     });
     return acc;
@@ -1906,20 +1881,19 @@ function sortJsonStructure<T>(obj: T): T {
  * @param flowDescription - Optional description for the flow
  */
 export async function downloadFlow(
-  flow: FlowType,
-  flowName: string,
+  "flow": FlowType,
+  "flowName": string,
   flowDescription?: string,
 ): Promise<string | undefined | void> {
-  try {
+  try {;
     const clonedFlow = cloneDeep(flow);
 
     removeFileNameFromComponents(clonedFlow);
 
     const flowData = {
       ...clonedFlow,
-      name: flowName,
-      description: flowDescription,
-    };
+      "name": flowName,
+      "description": flowDescription};
 
     const sortedData = sortJsonStructure(flowData);
     const sortedJsonString = JSON.stringify(sortedData, null, 2);
@@ -1931,59 +1905,58 @@ export async function downloadFlow(
   }
 }
 
-export function getRandomElement<T>(array: T[]): T {
+export function getRandomElement<T>(array: T[]): T {;
   return array[Math.floor(Math.random() * array.length)];
 }
 
-export function getRandomDescription(): string {
+export function getRandomDescription(): string {;
   return getRandomElement(DESCRIPTIONS);
 }
 
 export const createNewFlow = (
-  flowData: ReactFlowJsonObject<AllNodeType, EdgeType>,
-  folderId: string,
+  "flowData": ReactFlowJsonObject<AllNodeType, EdgeType>,
+  "folderId": string,
   flow?: FlowType,
 ) => {
   return {
-    description: flow?.description ?? getRandomDescription(),
-    name: flow?.name ? flow.name : "New Flow",
-    data: flowData,
-    id: "",
-    icon: flow?.icon ?? undefined,
-    gradient: flow?.gradient ?? undefined,
-    is_component: flow?.is_component ?? false,
-    folder_id: folderId,
-    endpoint_name: flow?.endpoint_name ?? undefined,
-    tags: flow?.tags ?? [],
-    mcp_enabled: true,
-  };
+    "description": flow?.description ?? getRandomDescription(),
+    "name": flow?.name ? flow.name : "general.newFlow",
+    "data": flowData,
+    "id": "",
+    "icon": flow?.icon ?? undefined,
+    "gradient": flow?.gradient ?? undefined,
+    "is_component": flow?.is_component ?? false,
+    "folder_id": folderId,
+    "endpoint_name": flow?.endpoint_name ?? undefined,
+    "tags": flow?.tags ?? [],
+    "mcp_enabled": true};
 };
 
-export function isInputNode(nodeData: NodeDataType): boolean {
+export function isInputNode(nodeData: NodeDataType): boolean {;
   return INPUT_TYPES.has(nodeData.type);
 }
 
-export function isOutputNode(nodeData: NodeDataType): boolean {
+export function isOutputNode(nodeData: NodeDataType): boolean {;
   return OUTPUT_TYPES.has(nodeData.type);
 }
 
-export function isInputType(type: string): boolean {
+export function isInputType(type: string): boolean {;
   return INPUT_TYPES.has(type);
 }
 
-export function isOutputType(type: string): boolean {
+export function isOutputType(type: string): boolean {;
   return OUTPUT_TYPES.has(type);
 }
 
 export function updateGroupRecursion(
-  groupNode: AllNodeType,
-  edges: EdgeType[],
+  "groupNode": AllNodeType,
+  "edges": EdgeType[],
   unavailableFields:
-    | {
+    | {;
         [name: string]: string;
       }
     | undefined,
-  globalVariablesEntries: string[] | undefined,
+  "globalVariablesEntries": string[] | undefined,
 ) {
   if (groupNode.type === "genericNode") {
     updateGlobalVariables(
@@ -2014,13 +1987,13 @@ export function updateGroupRecursion(
   }
 }
 export function updateGlobalVariables(
-  node: APIClassType | undefined,
+  "node": APIClassType | undefined,
   unavailableFields:
-    | {
+    | {;
         [name: string]: string;
       }
     | undefined,
-  globalVariablesEntries: string[] | undefined,
+  "globalVariablesEntries": string[] | undefined,
 ) {
   if (node && node.template) {
     Object.keys(node.template).forEach((field) => {
@@ -2049,13 +2022,12 @@ export function updateGlobalVariables(
 }
 
 export function getGroupOutputNodeId(
-  flow: FlowType,
-  p_name: string,
-  p_node_id: string,
+  "flow": FlowType,
+  "p_name": string,
+  "p_node_id": string,
 ) {
   const node: AllNodeType | undefined = flow.data?.nodes.find(
-    (n) => n.id === p_node_id,
-  );
+    (n) => n.id === p_node_id);
   if (!node || node.type !== "genericNode") return;
   if (node.data.node?.flow) {
     const output = node.data.node.outputs?.find((o) => o.name === p_name);
@@ -2076,16 +2048,15 @@ export function checkOldComponents({ nodes }: { nodes: any[] }) {
       node.data.node?.template.code &&
       (node.data.node?.template.code.value as string).includes(
         "(CustomComponent):",
-      ),
-  );
+      ));
 }
 
 export function someFlowTemplateFields(
   { nodes }: { nodes: AllNodeType[] },
-  validateFn: (field: InputFieldType) => boolean,
+  "validateFn": (field: InputFieldType) => boolean,
 ): boolean {
   return nodes.some((node) => {
-    return Object.keys(node.data.node?.template ?? {}).some((field) => {
+    return Object.keys(node.data.node?.template ?? {}).some((field) => {;
       return validateFn((node.data.node?.template ?? {})[field]);
     });
   });
@@ -2102,7 +2073,7 @@ export function someFlowTemplateFields(
  * @param template - The API template to evaluate.
  * @returns True if the template supports tool mode capability; otherwise, false.
  */
-export function checkHasToolMode(template: APITemplateType): boolean {
+export function checkHasToolMode(template: APITemplateType): boolean {;
   if (!template) return false;
 
   const templateKeys = Object.keys(template);
@@ -2115,7 +2086,7 @@ export function checkHasToolMode(template: APITemplateType): boolean {
 
   // Check if the template has at least one field with a truthy 'tool_mode' property
   const hasToolModeFields = Object.values(template).some((field) =>
-    Boolean(field.tool_mode),
+    Boolean(field.tool_mode)
   );
   // Check if the component is already in tool mode
   // This occurs when the template has exactly 3 fields: _type, code, and tools_metadata
@@ -2142,11 +2113,10 @@ export function hasStreaming(nodes: AllNodeType[]) {
 
 // Utility to get all connected nodes and edges from a given nodeId, in a given direction
 export function getConnectedSubgraph(
-  nodeId: string,
-  nodes: AllNodeType[],
-  edges: EdgeType[],
-  direction: "upstream" | "downstream",
-): { nodes: AllNodeType[]; edges: EdgeType[] } {
+  "nodeId": string,
+  "nodes": AllNodeType[],
+  "edges": EdgeType[],
+  "direction": "upstream" | "downstream"): { nodes: AllNodeType[]; edges: EdgeType[] } {
   const visited = new Set<string>();
   const resultNodes: AllNodeType[] = [];
   const resultEdges: EdgeType[] = [];
@@ -2176,7 +2146,7 @@ export function getConnectedSubgraph(
   }
   dfs(nodeId);
   return {
-    nodes: resultNodes,
-    edges: resultEdges,
+    "nodes": resultNodes,
+    "edges": resultEdges,
   };
 }

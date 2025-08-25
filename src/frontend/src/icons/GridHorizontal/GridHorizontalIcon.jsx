@@ -1,4 +1,7 @@
-const SVGGridHorizontalIcon = (props) => {
+import React from "react";
+import { useTranslation } from "react-i18next";
+const SVGGridHorizontalIcon = (props) =>{;
+  const { t } = useTranslation();
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,13 +13,7 @@ const SVGGridHorizontalIcon = (props) => {
       stroke-linejoin="round"
       class="lucide lucide-grip-horizontal"
       {...props}
-    >
-      <circle cx="12" cy="9" r="1" />
-      <circle cx="19" cy="9" r="1" />
-      <circle cx="5" cy="9" r="1" />
-      <circle cx="12" cy="15" r="1" />
-      <circle cx="19" cy="15" r="1" />
-      <circle cx="5" cy="15" r="1" />
+    ><circle cx="12" cy="9" r="1" /><circle cx="19" cy="9" r="1" /><circle cx="5" cy="9" r="1" /><circle cx="12" cy="15" r="1" /><circle cx="19" cy="15" r="1" /><circle cx="5" cy="15" r="1" />
     </svg>
   );
 };

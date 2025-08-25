@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import useFlowStore from "@/stores/flowStore";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
@@ -15,10 +16,11 @@ interface UpdateMessageParams {
 export const useUpdateMessage: useMutationFunctionType<
   undefined,
   UpdateMessageParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
-  const updateMessageApi = async (data: UpdateMessageParams) => {
+  const updateMessageApi = async (data: UpdateMessageParams) => {;
+  const { t } = useTranslation();
     const isPlayground = useFlowStore.getState().playgroundPage;
     const flowId = useFlowsManagerStore.getState().currentFlowId;
     const message = data.message;
@@ -28,18 +30,16 @@ export const useUpdateMessage: useMutationFunctionType<
     if (isPlayground && flowId) {
       const messages = JSON.parse(sessionStorage.getItem(flowId) || "");
       const messageIndex = messages.findIndex(
-        (m: Message) => m.id === message.id,
-      );
+        (m: Message) => m.id === message.id);
       messages[messageIndex] = message;
       sessionStorage.setItem(flowId, JSON.stringify(messages));
       return {
-        data: message,
+        "data": message,
       };
     } else {
       const result = await api.put(
-        `${getURL("MESSAGES")}/${message.id}`,
-        message,
-      );
+        `${getURL("general.messages")}/${message.id}`,
+        message);
       return result.data;
     }
   };
@@ -49,13 +49,13 @@ export const useUpdateMessage: useMutationFunctionType<
     updateMessageApi,
     {
       ...options,
-      onSettled: (_, __, params, ___) => {
+      "onSettled": (_, __, params, ___) => {
         const flowId = useFlowsManagerStore.getState().currentFlowId;
         //@ts-ignore
         if (params?.refetch && flowId) {
           queryClient.refetchQueries({
-            queryKey: ["useGetMessagesQuery", { id: flowId }],
-            exact: true,
+            "queryKey": ["useGetMessagesQuery", { id: flowId }],
+            "exact": true,
           });
         }
       },

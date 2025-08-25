@@ -1,29 +1,30 @@
+import { useTranslation } from "react-i18next";
 import { keepPreviousData } from "@tanstack/react-query";
 import type { useQueryFunctionType } from "../../../../types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
 
-export interface ProfilePicturesQueryResponse extends Record<string, string[]> {
+export interface ProfilePicturesQueryResponse extends Record<string, string[]> {;
   files: string[];
 }
 
 export const useGetProfilePicturesQuery: useQueryFunctionType<
   undefined,
   ProfilePicturesQueryResponse
-> = () => {
+> = () => {;
   const { query } = UseRequestProcessor();
 
   const getProfilePicturesFn =
     async (): Promise<ProfilePicturesQueryResponse> => {
       const response = await api.get<ProfilePicturesQueryResponse>(
-        `${getURL("FILES")}/profile_pictures/list`,
-      );
+        `${getURL("general.files")}/profile_pictures/list`);
 
       return response.data;
     };
 
-  const responseFn = async () => {
+  const responseFn = async () => {;
+  const { t } = useTranslation();
     const data = await getProfilePicturesFn();
 
     const profilePictures = {};
@@ -42,8 +43,7 @@ export const useGetProfilePicturesQuery: useQueryFunctionType<
   };
 
   const queryResult = query(["useGetProfilePicturesQuery"], responseFn, {
-    placeholderData: keepPreviousData,
-  });
+    "placeholderData": keepPreviousData});
 
   return queryResult;
 };

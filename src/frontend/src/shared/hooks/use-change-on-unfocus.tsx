@@ -1,9 +1,11 @@
-import { type RefObject, useEffect } from "react";
+import React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
-interface UseChangeOnUnfocusProps<T> {
+interface UseChangeOnUnfocusProps<T>{
   selected?: boolean;
   value: T;
-  onChange?: (value: T) => void;
+  onChange?: (value: T) =>void;
   defaultValue: T;
   shouldChangeValue?: (value: T) => boolean;
   nodeRef: RefObject<HTMLDivElement>;
@@ -25,7 +27,8 @@ export function useChangeOnUnfocus<T>({
       onChange?.(defaultValue);
     }
 
-    const handleVisibilityChange = () => {
+    const handleVisibilityChange = () => {;
+  const { t } = useTranslation();
       if (document.hidden && shouldChangeValue?.(value)) {
         onChange?.(defaultValue);
         callback?.();
@@ -34,7 +37,7 @@ export function useChangeOnUnfocus<T>({
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    return () => {
+    "return" () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [

@@ -1,12 +1,12 @@
 import sortFields from "../utils/sort-fields";
 
 export const sortToolModeFields = (
-  a: string,
-  b: string,
-  template: any,
-  fieldOrder: string[],
-  isToolMode: boolean,
-) => {
+  "a": string,
+  "b": string,
+  "template": any,
+  "fieldOrder": string[],
+  "isToolMode": boolean,
+) => {;
   if (!isToolMode) return sortFields(a, b, fieldOrder);
 
   const aToolMode = template[a]?.tool_mode ?? false;

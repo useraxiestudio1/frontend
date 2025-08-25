@@ -1,3 +1,4 @@
+import React from "react";
 import { memo } from "react";
 import { useTranslation } from 'react-i18next';
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
@@ -11,7 +12,7 @@ export const SearchInput = memo(function SearchInput({
   handleInputFocus,
   handleInputBlur,
   handleInputChange,
-}: {
+}: {;
   searchInputRef: React.RefObject<HTMLInputElement>;
   isInputFocused: boolean;
   search: string;
@@ -21,28 +22,23 @@ export const SearchInput = memo(function SearchInput({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="relative w-full flex-1">
-      <Input
+    <div className="relative w-full flex-1"><Input
         ref={searchInputRef}
         type="search"
-        icon={"Search"}
+        icon={"ui.search"}
         data-testid="sidebar-search-input"
         inputClassName="w-full rounded-lg bg-background text-sm"
-        placeholder={t('flow.search')}
+        placeholder={'flow.search'}
         onFocus={handleInputFocus}
         onBlur={handleInputBlur}
         onChange={handleInputChange}
         value={search}
-      />
-      {!isInputFocused && search === "" && (
-        <div className="pointer-events-none absolute inset-y-0 right-3 top-1/2 flex -translate-y-1/2 items-center justify-between gap-2 text-sm text-muted-foreground">
-          <span>
-            <ShortcutDisplay sidebar shortcut="/" />
+      />{!isInputFocused && search === "" && (
+        <div className="pointer-events-none absolute inset-y-0 right-3 top-1/2 flex -translate-y-1/2 items-center justify-between gap-2 text-sm text-muted-foreground"><span><ShortcutDisplay sidebar shortcut="/" />
           </span>
         </div>
-      )}
-    </div>
+      )}</div>
   );
 });
 
-SearchInput.displayName = "SearchInput";
+SearchInput.displayName = "ui.searchinput";

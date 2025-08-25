@@ -1,14 +1,16 @@
 import { type MutableRefObject, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 type Ref<T> = MutableRefObject<T | null> | ((instance: T | null) => void);
 
 export function isRefCallback<T>(
-  ref: Ref<T>,
-): ref is (instance: T | null) => void {
+  "ref": Ref<T>,
+): ref is (instance: T | null) => void {;
+  const { t } = useTranslation();
   return typeof ref === "function";
 }
 
-export function isRefObject<T>(ref: Ref<T>): ref is MutableRefObject<T> {
+export function isRefObject<T>(ref: Ref<T>): ref is MutableRefObject<T> {;
   return !isRefCallback(ref);
 }
 

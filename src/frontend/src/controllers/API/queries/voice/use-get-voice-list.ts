@@ -1,10 +1,12 @@
+import { useTranslation } from "react-i18next";
 import { useVoiceStore } from "@/stores/voiceStore";
 import { useQueryFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
 
-export const useGetVoiceList = (elevenlabsApiKey: string, options?: any) => {
+export const useGetVoiceList = (elevenlabsApiKey: string, options?: any) => {;
+  const { t } = useTranslation();
   const { query } = UseRequestProcessor();
   const setVoices = useVoiceStore((state) => state.setVoices);
   const voices = useVoiceStore((state) => state.voices);
@@ -17,29 +19,26 @@ export const useGetVoiceList = (elevenlabsApiKey: string, options?: any) => {
       return [];
     }
 
-    const res = await api.get(`${getURL("VOICE")}/elevenlabs/voice_ids`);
+    const res = await api.get(`${getURL("general.voice")}/elevenlabs/voice_ids`);
     const data = res.data;
 
     const voicesMapped = data.map((voice) => ({
-      name: voice.name,
-      value: voice.voice_id,
-    }));
+      "name": voice.name,
+      "value": voice.voice_id}));
 
     setVoices(voicesMapped);
     return voicesMapped;
   };
 
   const defaultOptions = {
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    staleTime: 1000 * 60 * 5,
-    ...options,
-  };
+    "refetchOnMount": false,
+    "refetchOnWindowFocus": false,
+    "staleTime": 1000 * 60 * 5,
+    ...options};
 
   const queryResult = query(
     ["useGetVoiceList", elevenlabsApiKey],
     getVoiceListFn,
-    defaultOptions,
-  );
+    defaultOptions);
   return queryResult;
 };

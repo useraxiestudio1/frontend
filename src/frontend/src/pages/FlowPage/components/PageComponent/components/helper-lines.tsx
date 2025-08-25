@@ -1,11 +1,14 @@
+import React from "react";
 import { useViewport } from "@xyflow/react";
 import { HelperLinesState } from "../helpers/helper-lines";
+import { useTranslation } from "react-i18next";
 
 interface HelperLinesProps {
   helperLines: HelperLinesState;
 }
 
 export default function HelperLines({ helperLines }: HelperLinesProps) {
+  const { t } = useTranslation();
   const { x: viewportX, y: viewportY, zoom } = useViewport();
 
   if (!helperLines.horizontal && !helperLines.vertical) {
@@ -13,16 +16,14 @@ export default function HelperLines({ helperLines }: HelperLinesProps) {
   }
 
   return (
-    <svg className="helper-lines">
-      {helperLines.horizontal && (
+    <svg className="helper-lines">{helperLines.horizontal && (
         <line
           x1={0}
           y1={helperLines.horizontal.position * zoom + viewportY}
           x2="100%"
           y2={helperLines.horizontal.position * zoom + viewportY}
           className="helper-line horizontal"
-        />
-      )}
+        />)}
       {helperLines.vertical && (
         <line
           x1={helperLines.vertical.position * zoom + viewportX}

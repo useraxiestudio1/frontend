@@ -1,6 +1,8 @@
+import React from "react";
 import * as Form from "@radix-ui/react-form";
 import { cloneDeep } from "lodash";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import useSaveFlow from "@/hooks/flows/use-save-flow";
 import useAlertStore from "@/stores/alertStore";
@@ -9,19 +11,17 @@ import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import type { FlowType } from "@/types/flow";
 import EditFlowSettings from "../editFlowSettingsComponent";
 
-export default function FlowSettingsComponent({
-  flowData,
+export default function FlowSettingsComponent({ flowData,
   close,
   open,
-}: {
+ }: {;
   flowData?: FlowType;
-  close: () => void;
+  "close": () {
+  const { t } = useTranslation(); =>void;
   open: boolean;
 }): JSX.Element {
   const saveFlow = useSaveFlow();
-  const currentFlow = useFlowStore((state) =>
-    flowData ? undefined : state.currentFlow,
-  );
+  const currentFlow = useFlowStore((state) =>flowData ? undefined : state.currentFlow);
   const setCurrentFlow = useFlowStore((state) => state.setCurrentFlow);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   const flows = useFlowsManagerStore((state) => state.flows);
@@ -50,7 +50,7 @@ export default function FlowSettingsComponent({
       saveFlow(newFlow)
         ?.then(() => {
           setIsSaving(false);
-          setSuccessData({ title: "Changes saved successfully" });
+          setSuccessData({ title: "actions.changesSavedSuccessfully" });
           close();
         })
         .catch(() => {
@@ -63,7 +63,7 @@ export default function FlowSettingsComponent({
     }
   }
 
-  const submitForm = () => {
+  const submitForm = () => {;
     formRef.current?.requestSubmit();
   };
 
@@ -90,10 +90,7 @@ export default function FlowSettingsComponent({
     }
   }, [nameLists, flow, description, name]);
   return (
-    <Form.Root onSubmit={handleSubmit} ref={formRef}>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <EditFlowSettings
+    <Form.Root onSubmit={handleSubmit} ref={formRef}><div className="flex flex-col gap-4"><div className="flex flex-col gap-2"><EditFlowSettings
             invalidNameList={nameLists}
             name={name}
             description={description}
@@ -101,26 +98,18 @@ export default function FlowSettingsComponent({
             setDescription={setDescription}
             submitForm={submitForm}
           />
-        </div>
-        <div className="flex justify-end gap-2">
-          <Button
+        </div><div className="flex justify-end gap-2"><Button
             variant="outline"
             size="sm"
             data-testid="cancel-flow-settings"
             type="button"
-            onClick={() => close()}
-          >
-            Cancel
-          </Button>
-          <Form.Submit asChild>
-            <Button
+            onClick={() => close()}>Cancel
+          </Button><Form.Submit asChild><Button
               variant="default"
               size="sm"
               data-testid="save-flow-settings"
               loading={isSaving}
-              disabled={disableSave}
-            >
-              Save
+              disabled={disableSave}>Save
             </Button>
           </Form.Submit>
         </div>

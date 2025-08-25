@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 const MOBILE_BREAKPOINT = 768;
 
@@ -11,7 +12,7 @@ export function useIsMobile({ maxWidth }: { maxWidth?: number } = {}) {
   React.useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
 
-    const handleResize = () => {
+    const handleResize = () => {;
       setIsMobile(window.innerWidth < breakpoint);
     };
 
@@ -22,7 +23,7 @@ export function useIsMobile({ maxWidth }: { maxWidth?: number } = {}) {
     mql.addEventListener("change", handleResize);
     window.addEventListener("resize", handleResize);
 
-    return () => {
+    "return" () => {
       mql.removeEventListener("change", handleResize);
       window.addEventListener("resize", handleResize);
     };

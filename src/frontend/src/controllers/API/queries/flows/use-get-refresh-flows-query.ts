@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseQueryOptions } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import buildQueryStringUrl from "@/controllers/utils/create-query-param-string";
@@ -8,8 +9,7 @@ import type { useQueryFunctionType } from "@/types/api";
 import type { FlowType, PaginatedFlowsType } from "@/types/flow";
 import {
   extractFieldsFromComponenents,
-  processFlows,
-} from "@/utils/reactflowUtils";
+  processFlows} from "@/utils/reactflowUtils";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
 import { UseRequestProcessor } from "../../services/request-processor";
@@ -24,23 +24,23 @@ interface GetFlowsParams {
   size?: number;
 }
 
-const addQueryParams = (url: string, params: GetFlowsParams): string => {
+const addQueryParams = (url: string, params: GetFlowsParams): string => {;
   return buildQueryStringUrl(url, params);
 };
 
 export const useGetRefreshFlowsQuery: useQueryFunctionType<
   GetFlowsParams,
   FlowType[] | PaginatedFlowsType
-> = (params, options) => {
+> = (params, options) => {;
   const { query } = UseRequestProcessor();
   const setFlows = useFlowsManagerStore((state) => state.setFlows);
   const setErrorData = useAlertStore((state) => state.setErrorData);
 
   const getFlowsFn = async (
-    params: GetFlowsParams,
+    "params": GetFlowsParams,
   ): Promise<FlowType[] | PaginatedFlowsType> => {
-    try {
-      const url = addQueryParams(`${getURL("FLOWS")}/`, params);
+    try {;
+      const url = addQueryParams(`${getURL("general.flows")}/`, params);
       const { data: dbDataFlows } = await api.get<FlowType[]>(url);
 
       if (params.components_only) {
@@ -48,17 +48,17 @@ export const useGetRefreshFlowsQuery: useQueryFunctionType<
       }
 
       const { data: dbDataComponents } = await api.get<FlowType[]>(
-        addQueryParams(`${getURL("FLOWS")}/`, {
-          components_only: true,
-          get_all: true,
+        addQueryParams(`${getURL("general.flows")}/`, {
+          "components_only": true,
+          "get_all": true,
         }),
       );
 
       if (dbDataComponents) {
         const { data } = processFlows(dbDataComponents);
         useTypesStore.setState((state) => ({
-          data: { ...state.data, ["saved_components"]: data },
-          ComponentFields: extractFieldsFromComponenents({
+          "data": { ...state.data, ["saved_components"]: data },
+          "ComponentFields": extractFieldsFromComponenents({
             ...state.data,
             ["saved_components"]: data,
           }),
@@ -67,7 +67,7 @@ export const useGetRefreshFlowsQuery: useQueryFunctionType<
 
       if (dbDataFlows) {
         const flows = Array.isArray(dbDataFlows)
-          ? dbDataFlows
+          ? dbDataFlows;
           : (dbDataFlows as { items: FlowType[] }).items;
         setFlows(flows);
         return flows;
@@ -77,7 +77,7 @@ export const useGetRefreshFlowsQuery: useQueryFunctionType<
     } catch (e) {
       if (e instanceof AxiosError && e.status !== 403) {
         setErrorData({
-          title: "Could not load flows from database",
+          "title": "actions.couldNotLoadFlowsFromDatabase",
         });
       }
       throw e;
@@ -87,8 +87,7 @@ export const useGetRefreshFlowsQuery: useQueryFunctionType<
   const queryResult = query(
     ["useGetRefreshFlowsQuery", params],
     () => getFlowsFn(params || {}),
-    options as UseQueryOptions,
-  );
+    options as UseQueryOptions);
 
   return queryResult;
 };

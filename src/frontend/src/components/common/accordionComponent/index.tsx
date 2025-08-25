@@ -1,28 +1,29 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+  AccordionTrigger} from "@/components/ui/accordion";
 import type { AccordionComponentType } from "@/types/components";
 import { cn } from "@/utils/utils";
 
-export default function AccordionComponent({
-  trigger,
+export default function AccordionComponent({ trigger,
   children,
   disabled,
   open = [],
   keyValue,
   sideBar,
-}: AccordionComponentType): JSX.Element {
+ }: AccordionComponentType) {
+  
   const [value, setValue] = useState(
-    open.length === 0 ? "" : getOpenAccordion(),
+    open.length === 0 ? "" : getOpenAccordion()
   );
 
   function getOpenAccordion(): string {
     let value = "";
-    open.forEach((el) => {
+    open.forEach((el) =>{
       if (el == keyValue) {
         value = keyValue;
       }
@@ -37,15 +38,12 @@ export default function AccordionComponent({
   }
 
   return (
-    <>
-      <Accordion
+    <><Accordion
         type="single"
         className="w-full"
         value={value}
-        onValueChange={!disabled ? setValue : () => {}}
-      >
-        <AccordionItem value={keyValue!} className="border-b">
-          <AccordionTrigger
+        onValueChange={!disabled ? setValue : () =>{}}
+      ><AccordionItem value={keyValue!} className="border-b"><AccordionTrigger
             onClick={() => {
               handleClick();
             }}
@@ -53,12 +51,7 @@ export default function AccordionComponent({
             className={cn(
               sideBar ? "w-full bg-muted px-[0.75rem] py-[0.5rem]" : "ml-3",
               disabled ? "cursor-not-allowed" : "cursor-pointer",
-            )}
-          >
-            {trigger}
-          </AccordionTrigger>
-          <AccordionContent>
-            <div className="AccordionContent flex flex-col">{children}</div>
+            )}>{trigger}</AccordionTrigger><AccordionContent><div className="AccordionContent flex flex-col">{children}</div>
           </AccordionContent>
         </AccordionItem>
       </Accordion>

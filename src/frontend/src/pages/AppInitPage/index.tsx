@@ -1,4 +1,6 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import { useGetAutoLogin } from "@/controllers/API/queries/auth";
 import { useGetConfig } from "@/controllers/API/queries/config/use-get-config";
@@ -15,9 +17,9 @@ import { LoadingPage } from "../LoadingPage";
 import { IS_AUTO_LOGIN } from "@/constants/constants";
 
 export function AppInitPage() {
-  const refreshStars = useDarkStore((state) => state.refreshStars);
+  const refreshStars = useDarkStore((state) =>state.refreshStars);
   const refreshDiscordCount = useDarkStore(
-    (state) => state.refreshDiscordCount,
+    (state) => state.refreshDiscordCount
   );
   const isLoading = useFlowsManagerStore((state) => state.isLoading);
 
@@ -46,14 +48,11 @@ export function AppInitPage() {
 
   return (
     //need parent component with width and height
-    <>
-      {isLoaded ? (
+    <>{isLoaded ? (
         (isLoading || !isFetched || !isExamplesFetched) && (
-          <LoadingPage overlay />
-        )
+          <LoadingPage overlay />)
       ) : (
-        <CustomLoadingPage />
-      )}
+        <CustomLoadingPage />)}
       {isFetched && isExamplesFetched && <Outlet />}
     </>
   );

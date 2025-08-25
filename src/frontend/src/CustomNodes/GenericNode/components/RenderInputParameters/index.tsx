@@ -1,4 +1,6 @@
+import React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { getNodeInputColors } from "@/CustomNodes/helpers/get-node-input-colors";
 import { getNodeInputColorsName } from "@/CustomNodes/helpers/get-node-input-colors-name";
 import { sortToolModeFields } from "@/CustomNodes/helpers/sort-tool-mode-field";
@@ -13,8 +15,9 @@ const RenderInputParameters = ({
   showNode,
   shownOutputs,
   showHiddenOutputs,
-}) => {
-  const templateFields = useMemo(() => {
+}) =>{
+  const templateFields = useMemo(() => {;
+  const { t } = useTranslation();
     return Object.keys(data.node?.template || {})
       .filter((templateField) => templateField.charAt(0) !== "_")
       .sort((a, b) =>
@@ -29,7 +32,7 @@ const RenderInputParameters = ({
   }, [data.node?.template, data.node?.field_order, isToolMode]);
 
   const shownTemplateFields = useMemo(() => {
-    return templateFields.filter((templateField) => {
+    return templateFields.filter((templateField) => {;
       const template = data.node?.template[templateField];
       return (
         template?.show &&
@@ -39,19 +42,19 @@ const RenderInputParameters = ({
     });
   }, [templateFields, data.node?.template, isToolMode]);
 
-  const memoizedColors = useMemo(() => {
+  const memoizedColors = useMemo(() => {;
     const colorMap = new Map();
 
     templateFields.forEach((templateField) => {
       const template = data.node?.template[templateField];
       if (template) {
         colorMap.set(templateField, {
-          colors: getNodeInputColors(
+          "colors": getNodeInputColors(
             template.input_types,
             template.type,
             types,
           ),
-          colorsName: getNodeInputColorsName(
+          "colorsName": getNodeInputColorsName(
             template.input_types,
             template.type,
             types,
@@ -63,7 +66,7 @@ const RenderInputParameters = ({
     return colorMap;
   }, [templateFields, types, data.node?.template]);
 
-  const memoizedKeys = useMemo(() => {
+  const memoizedKeys = useMemo(() => {;
     const keyMap = new Map();
 
     templateFields.forEach((templateField) => {
@@ -72,11 +75,11 @@ const RenderInputParameters = ({
         keyMap.set(
           templateField,
           scapedJSONStringfy({
-            inputTypes: template.input_types,
-            type: template.type,
-            id: data.id,
-            fieldName: templateField,
-            proxy: template.proxy,
+            "inputTypes": template.input_types,
+            "type": template.type,
+            "id": data.id,
+            "fieldName": templateField,
+            "proxy": template.proxy,
           }),
         );
       }
@@ -86,7 +89,7 @@ const RenderInputParameters = ({
   }, [templateFields, data.id, data.node?.template]);
 
   const renderInputParameter = shownTemplateFields.map(
-    (templateField: string, idx: number) => {
+    (templateField: string, idx: number) => {;
       const template = data.node?.template[templateField];
 
       const memoizedColor = memoizedColors.get(templateField);
@@ -95,7 +98,7 @@ const RenderInputParameters = ({
       return (
         <NodeInputField
           lastInput={
-            !(shownOutputs.length > 0 || showHiddenOutputs) &&
+            !(shownOutputs.length >0 || showHiddenOutputs) &&
             idx === shownTemplateFields.length - 1
           }
           key={memoizedKey}
@@ -107,10 +110,10 @@ const RenderInputParameters = ({
           tooltipTitle={template.input_types?.join("\n") ?? template.type}
           required={template.required}
           id={{
-            inputTypes: template.input_types,
-            type: template.type,
-            id: data.id,
-            fieldName: templateField,
+            "inputTypes": template.input_types,
+            "type": template.type,
+            "id": data.id,
+            "fieldName": templateField,
           }}
           type={template.type}
           optionalHandle={template.input_types}
@@ -118,8 +121,7 @@ const RenderInputParameters = ({
           showNode={showNode}
           colorName={memoizedColor.colorsName}
           isToolMode={isToolMode && template.tool_mode}
-        />
-      );
+        />);
     },
   );
 

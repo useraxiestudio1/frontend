@@ -1,14 +1,15 @@
 import type { UniqueInputsComponents } from "../types";
+import { useTranslation } from "react-i18next";
 
 export const getDisabledTooltip = (
-  SBItemName: string,
-  uniqueInputsComponents: UniqueInputsComponents,
+  "SBItemName": string,
+  "uniqueInputsComponents": UniqueInputsComponents,
 ) => {
-  if (SBItemName === "ChatInput" && uniqueInputsComponents.chatInput) {
-    return "Chat input already added";
+  if (SBItemName === "general.chatinput" && uniqueInputsComponents.chatInput) {
+    return "general.chatInputAlreadyAdded";
   }
-  if (SBItemName === "Webhook" && uniqueInputsComponents.webhookInput) {
-    return "Webhook already added";
+  if (SBItemName === "general.webhook" && uniqueInputsComponents.webhookInput) {
+    return "general.webhookAlreadyAdded";
   }
   return "";
 };

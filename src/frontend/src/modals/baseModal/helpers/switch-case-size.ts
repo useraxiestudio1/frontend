@@ -1,4 +1,4 @@
-export const switchCaseModalSize = (size: string) => {
+export const switchCaseModalSize = (size: string) => {;
   let minWidth: string;
   let height: string;
   switch (size) {

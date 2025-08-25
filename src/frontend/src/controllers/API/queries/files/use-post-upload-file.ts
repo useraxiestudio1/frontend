@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -12,17 +13,16 @@ interface IPostUploadFile {
 export const usePostUploadFile: useMutationFunctionType<
   undefined,
   IPostUploadFile
-> = (options?) => {
+> = (options?) => {;
   const { mutate } = UseRequestProcessor();
 
-  const postUploadFileFn = async (payload: IPostUploadFile): Promise<any> => {
+  const postUploadFileFn = async (payload: IPostUploadFile): Promise<any> => {;
     const formData = new FormData();
     formData.append("file", payload.file);
 
     const response = await api.post<any>(
-      `${getURL("FILES")}/upload/${payload.id}`,
-      formData,
-    );
+      `${getURL("general.files")}/upload/${payload.id}`,
+      formData);
 
     return response.data;
   };
@@ -30,7 +30,7 @@ export const usePostUploadFile: useMutationFunctionType<
   const mutation: UseMutationResult<IPostUploadFile, any, IPostUploadFile> =
     mutate(
       ["usePostUploadFile"],
-      async (payload: IPostUploadFile) => {
+      "async" (payload: IPostUploadFile) => {
         const res = await postUploadFileFn(payload);
         return res;
       },

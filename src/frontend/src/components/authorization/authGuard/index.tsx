@@ -1,14 +1,17 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   IS_AUTO_LOGIN,
   AXIESTUDIO_ACCESS_TOKEN_EXPIRE_SECONDS,
-  AXIESTUDIO_ACCESS_TOKEN_EXPIRE_SECONDS_ENV,
-} from "@/constants/constants";
+  AXIESTUDIO_ACCESS_TOKEN_EXPIRE_SECONDS_ENV} from "@/constants/constants";
 import { useRefreshAccessToken } from "@/controllers/API/queries/auth";
 import { CustomNavigate } from "@/customization/components/custom-navigate";
 import useAuthStore from "@/stores/authStore";
 
-export const ProtectedRoute = ({ children }) => {
+export const ProtectedRoute = ({ children }) =>{;
+  const { t } = useTranslation();
+
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const { mutate: mutateRefresh } = useRefreshAccessToken();
   const autoLogin = useAuthStore((state) => state.autoLogin);
@@ -25,10 +28,10 @@ export const ProtectedRoute = ({ children }) => {
     const automaticRefreshTime = AXIESTUDIO_ACCESS_TOKEN_EXPIRE_SECONDS;
 
     const accessTokenTimer = isNaN(envRefreshTime)
-      ? automaticRefreshTime
+      ? automaticRefreshTime;
       : envRefreshTime;
 
-    const intervalFunction = () => {
+    const intervalFunction = () => {;
       mutateRefresh();
     };
 

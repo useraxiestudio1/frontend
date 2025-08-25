@@ -1,311 +1,311 @@
+import { useTranslation } from "react-i18next";
 // Export the lazy loading mapping for icons
 export const lazyIconsMapping = {
-  AIML: () => import("@/icons/AIML").then((mod) => ({ default: mod.AIMLIcon })),
-  AgentQL: () =>
+  "AIML": () => import("@/icons/AIML").then((mod) => ({ default: mod.AIMLIcon })),
+  "AgentQL": () =>
     import("@/icons/AgentQL").then((mod) => ({ default: mod.AgentQLIcon })),
-  Airbyte: () =>
+  "Airbyte": () =>
     import("@/icons/Airbyte").then((mod) => ({ default: mod.AirbyteIcon })),
-  Anthropic: () =>
+  "Anthropic": () =>
     import("@/icons/Anthropic").then((mod) => ({ default: mod.AnthropicIcon })),
-  Apify: () =>
+  "Apify": () =>
     import("@/icons/Apify").then((mod) => ({ default: mod.ApifyIcon })),
-  ApifyWhite: () =>
+  "ApifyWhite": () =>
     import("@/icons/Apify").then((mod) => ({ default: mod.ApifyWhiteIcon })),
-  ArXiv: () =>
+  "ArXiv": () =>
     import("@/icons/ArXiv").then((mod) => ({ default: mod.ArXivIcon })),
-  Arize: () =>
+  "Arize": () =>
     import("@/icons/Arize").then((mod) => ({ default: mod.ArizeIcon })),
-  AssemblyAI: () =>
+  "AssemblyAI": () =>
     import("@/icons/AssemblyAI").then((mod) => ({
-      default: mod.AssemblyAIIcon,
+      "default": mod.AssemblyAIIcon,
     })),
-  AstraDB: () =>
+  "AstraDB": () =>
     import("@/icons/AstraDB").then((mod) => ({ default: mod.AstraDBIcon })),
-  Athena: () =>
+  "Athena": () =>
     import("@/icons/athena").then((mod) => ({ default: mod.AthenaIcon })),
-  AWS: () => import("@/icons/AWS").then((mod) => ({ default: mod.AWSIcon })),
-  AWSInverted: () =>
+  "AWS": () => import("@/icons/AWS").then((mod) => ({ default: mod.AWSIcon })),
+  "AWSInverted": () =>
     import("@/icons/AWSInverted").then((mod) => ({
-      default: mod.AWSInvertedIcon,
+      "default": mod.AWSInvertedIcon,
     })),
-  Azure: () =>
+  "Azure": () =>
     import("@/icons/Azure").then((mod) => ({ default: mod.AzureIcon })),
-  Bing: () => import("@/icons/Bing").then((mod) => ({ default: mod.BingIcon })),
-  BotMessageSquareIcon: () =>
+  "Bing": () => import("@/icons/Bing").then((mod) => ({ default: mod.BingIcon })),
+  "BotMessageSquareIcon": () =>
     import("@/icons/BotMessageSquare").then((mod) => ({
-      default: mod.BotMessageSquareIcon,
+      "default": mod.BotMessageSquareIcon,
     })),
-  BWPython: () =>
+  "BWPython": () =>
     import("@/icons/BW python").then((mod) => ({ default: mod.BWPythonIcon })),
-  Cassandra: () =>
+  "Cassandra": () =>
     import("@/icons/Cassandra").then((mod) => ({ default: mod.CassandraIcon })),
-  Chroma: () =>
+  "Chroma": () =>
     import("@/icons/ChromaIcon").then((mod) => ({ default: mod.ChromaIcon })),
-  Cleanlab: () =>
+  "Cleanlab": () =>
     import("@/icons/Cleanlab").then((mod) => ({ default: mod.CleanlabIcon })),
-  Clickhouse: () =>
+  "Clickhouse": () =>
     import("@/icons/Clickhouse").then((mod) => ({
-      default: mod.ClickhouseIcon,
+      "default": mod.ClickhouseIcon,
     })),
-  Cloudflare: () =>
+  "Cloudflare": () =>
     import("@/icons/Cloudflare").then((mod) => ({
-      default: mod.CloudflareIcon,
+      "default": mod.CloudflareIcon,
     })),
-  Cohere: () =>
+  "Cohere": () =>
     import("@/icons/Cohere").then((mod) => ({ default: mod.CohereIcon })),
-  Composio: () =>
+  "Composio": () =>
     import("@/icons/Composio").then((mod) => ({ default: mod.ComposioIcon })),
-  Confluence: () =>
+  "Confluence": () =>
     import("@/icons/Confluence").then((mod) => ({
-      default: mod.ConfluenceIcon,
+      "default": mod.ConfluenceIcon,
     })),
-  Couchbase: () =>
+  "Couchbase": () =>
     import("@/icons/Couchbase").then((mod) => ({ default: mod.CouchbaseIcon })),
-  Claude: () =>
+  "Claude": () =>
     import("@/icons/Claude").then((mod) => ({ default: mod.ClaudeIcon })),
-  CrewAI: () =>
+  "CrewAI": () =>
     import("@/icons/CrewAI").then((mod) => ({ default: mod.CrewAiIcon })),
-  Cursor: () =>
+  "Cursor": () =>
     import("@/icons/Cursor").then((mod) => ({ default: mod.CursorIcon })),
-  DeepSeek: () =>
+  "DeepSeek": () =>
     import("@/icons/DeepSeek").then((mod) => ({ default: mod.DeepSeekIcon })),
-  Docling: () =>
+  "Docling": () =>
     import("@/icons/Docling").then((mod) => ({ default: mod.DoclingIcon })),
-  Dropbox: () =>
+  "Dropbox": () =>
     import("@/icons/Dropbox").then((mod) => ({ default: mod.DropboxIcon })),
-  DuckDuckGo: () =>
+  "DuckDuckGo": () =>
     import("@/icons/DuckDuckGo").then((mod) => ({
-      default: mod.DuckDuckGoIcon,
+      "default": mod.DuckDuckGoIcon,
     })),
-  ElasticsearchStore: () =>
+  "ElasticsearchStore": () =>
     import("@/icons/ElasticsearchStore").then((mod) => ({
-      default: mod.ElasticsearchIcon,
+      "default": mod.ElasticsearchIcon,
     })),
-  Evernote: () =>
+  "Evernote": () =>
     import("@/icons/Evernote").then((mod) => ({ default: mod.EvernoteIcon })),
-  Exa: () => import("@/icons/Exa").then((mod) => ({ default: mod.ExaIcon })),
-  FacebookMessenger: () =>
+  "Exa": () => import("@/icons/Exa").then((mod) => ({ default: mod.ExaIcon })),
+  "FacebookMessenger": () =>
     import("@/icons/FacebookMessenger").then((mod) => ({
-      default: mod.FBIcon,
+      "default": mod.FBIcon,
     })),
-  Firecrawl: () =>
+  "Firecrawl": () =>
     import("@/icons/Firecrawl").then((mod) => ({ default: mod.FirecrawlIcon })),
-  FreezeAll: () =>
+  "FreezeAll": () =>
     import("@/icons/freezeAll").then((mod) => ({ default: mod.freezeAllIcon })),
-  GitBook: () =>
+  "GitBook": () =>
     import("@/icons/GitBook").then((mod) => ({ default: mod.GitBookIcon })),
-  GitLoader: () =>
+  "GitLoader": () =>
     import("@/icons/GitLoader").then((mod) => ({ default: mod.GitLoaderIcon })),
-  Glean: () =>
+  "Glean": () =>
     import("@/icons/Glean").then((mod) => ({ default: mod.GleanIcon })),
-  GlobeOk: () =>
+  "GlobeOk": () =>
     import("@/icons/globe-ok").then((mod) => ({ default: mod.GlobeOkIcon })),
-  Google: () =>
+  "Google": () =>
     import("@/icons/Google").then((mod) => ({ default: mod.GoogleIcon })),
-  GoogleDrive: () =>
+  "GoogleDrive": () =>
     import("@/icons/GoogleDrive").then((mod) => ({
-      default: mod.GoogleDriveIcon,
+      "default": mod.GoogleDriveIcon,
     })),
-  GoogleGenerativeAI: () =>
+  "GoogleGenerativeAI": () =>
     import("@/icons/GoogleGenerativeAI").then((mod) => ({
-      default: mod.GoogleGenerativeAIIcon,
+      "default": mod.GoogleGenerativeAIIcon,
     })),
-  Gmail: () =>
+  "Gmail": () =>
     import("@/icons/gmail").then((mod) => ({ default: mod.GmailIcon })),
-  Outlook: () =>
+  "Outlook": () =>
     import("@/icons/outlook").then((mod) => ({ default: mod.OutlookIcon })),
-  Googlecalendar: () =>
+  "Googlecalendar": () =>
     import("@/icons/googlecalendar").then((mod) => ({
-      default: mod.GooglecalendarIcon,
+      "default": mod.GooglecalendarIcon,
     })),
-  GradientInfinity: () =>
+  "GradientInfinity": () =>
     import("@/icons/GradientSparkles").then((mod) => ({
-      default: mod.GradientInfinity,
+      "default": mod.GradientInfinity,
     })),
-  GradientUngroup: () =>
+  "GradientUngroup": () =>
     import("@/icons/GradientSparkles").then((mod) => ({
-      default: mod.GradientUngroup,
+      "default": mod.GradientUngroup,
     })),
-  GradientSave: () =>
+  "GradientSave": () =>
     import("@/icons/GradientSparkles").then((mod) => ({
-      default: mod.GradientSave,
+      "default": mod.GradientSave,
     })),
-  GridHorizontal: () =>
+  "GridHorizontal": () =>
     import("@/icons/GridHorizontal").then((mod) => ({
-      default: mod.GridHorizontalIcon,
+      "default": mod.GridHorizontalIcon,
     })),
-  Groq: () => import("@/icons/Groq").then((mod) => ({ default: mod.GroqIcon })),
-  HackerNews: () =>
+  "Groq": () => import("@/icons/Groq").then((mod) => ({ default: mod.GroqIcon })),
+  "HackerNews": () =>
     import("@/icons/hackerNews").then((mod) => ({
-      default: mod.HackerNewsIcon,
+      "default": mod.HackerNewsIcon,
     })),
-  HCD: () => import("@/icons/HCD").then((mod) => ({ default: mod.HCDIcon })),
-  HomeAssistant: () =>
+  "HCD": () => import("@/icons/HCD").then((mod) => ({ default: mod.HCDIcon })),
+  "HomeAssistant": () =>
     import("@/icons/HomeAssistant").then((mod) => ({
-      default: mod.HomeAssistantIcon,
+      "default": mod.HomeAssistantIcon,
     })),
-  HuggingFace: () =>
+  "HuggingFace": () =>
     import("@/icons/HuggingFace").then((mod) => ({
-      default: mod.HuggingFaceIcon,
+      "default": mod.HuggingFaceIcon,
     })),
-  Icosa: () =>
+  "Icosa": () =>
     import("@/icons/Icosa").then((mod) => ({ default: mod.IcosaIcon })),
-  IFixIt: () =>
+  "IFixIt": () =>
     import("@/icons/IFixIt").then((mod) => ({ default: mod.IFixIcon })),
-  javascript: () =>
+  "javascript": () =>
     import("@/icons/JSicon").then((mod) => ({ default: mod.JSIcon })),
-  JigsawStack: () =>
+  "JigsawStack": () =>
     import("@/icons/JigsawStack").then((mod) => ({
-      default: mod.JigsawStackIcon,
+      "default": mod.JigsawStackIcon,
     })),
-  LangChain: () =>
+  "LangChain": () =>
     import("@/icons/LangChain").then((mod) => ({ default: mod.LangChainIcon })),
-  Langwatch: () =>
+  "Langwatch": () =>
     import("@/icons/Langwatch").then((mod) => ({ default: mod.LangwatchIcon })),
-  LMStudio: () =>
+  "LMStudio": () =>
     import("@/icons/LMStudio").then((mod) => ({ default: mod.LMStudioIcon })),
-  Maritalk: () =>
+  "Maritalk": () =>
     import("@/icons/Maritalk").then((mod) => ({ default: mod.MaritalkIcon })),
-  Mcp: () => import("@/icons/MCP").then((mod) => ({ default: mod.McpIcon })),
-  Mem0: () => import("@/icons/Mem0").then((mod) => ({ default: mod.Mem0 })),
-  Meta: () => import("@/icons/Meta").then((mod) => ({ default: mod.MetaIcon })),
-  Midjourney: () =>
+  "Mcp": () => import("@/icons/MCP").then((mod) => ({ default: mod.McpIcon })),
+  "Mem0": () => import("@/icons/Mem0").then((mod) => ({ default: mod.Mem0 })),
+  "Meta": () => import("@/icons/Meta").then((mod) => ({ default: mod.MetaIcon })),
+  "Midjourney": () =>
     import("@/icons/Midjorney").then((mod) => ({
-      default: mod.MidjourneyIcon,
+      "default": mod.MidjourneyIcon,
     })),
-  Milvus: () =>
+  "Milvus": () =>
     import("@/icons/Milvus").then((mod) => ({ default: mod.MilvusIcon })),
-  Mistral: () =>
+  "Mistral": () =>
     import("@/icons/mistral").then((mod) => ({ default: mod.MistralIcon })),
-  MongoDB: () =>
+  "MongoDB": () =>
     import("@/icons/MongoDB").then((mod) => ({ default: mod.MongoDBIcon })),
-  Needle: () =>
+  "Needle": () =>
     import("@/icons/Needle").then((mod) => ({ default: mod.NeedleIcon })),
-  NotDiamond: () =>
+  "NotDiamond": () =>
     import("@/icons/NotDiamond").then((mod) => ({
-      default: mod.NotDiamondIcon,
+      "default": mod.NotDiamondIcon,
     })),
-  Notion: () =>
+  "Notion": () =>
     import("@/icons/Notion").then((mod) => ({ default: mod.NotionIcon })),
-  Novita: () =>
+  "Novita": () =>
     import("@/icons/Novita").then((mod) => ({ default: mod.NovitaIcon })),
-  NVIDIA: () =>
+  "NVIDIA": () =>
     import("@/icons/Nvidia").then((mod) => ({ default: mod.NvidiaIcon })),
-  Olivya: () =>
+  "Olivya": () =>
     import("@/icons/Olivya").then((mod) => ({ default: mod.OlivyaIcon })),
-  Ollama: () =>
+  "Ollama": () =>
     import("@/icons/Ollama").then((mod) => ({ default: mod.OllamaIcon })),
-  OpenAI: () =>
+  "OpenAI": () =>
     import("@/icons/OpenAi").then((mod) => ({ default: mod.OpenAiIcon })),
-  OpenRouter: () =>
+  "OpenRouter": () =>
     import("@/icons/OpenRouter").then((mod) => ({
-      default: mod.OpenRouterIcon,
+      "default": mod.OpenRouterIcon,
     })),
-  OpenSearch: () =>
+  "OpenSearch": () =>
     import("@/icons/OpenSearch").then((mod) => ({ default: mod.OpenSearch })),
-  Perplexity: () =>
+  "Perplexity": () =>
     import("@/icons/Perplexity").then((mod) => ({
-      default: mod.PerplexityIcon,
+      "default": mod.PerplexityIcon,
     })),
-  Pinecone: () =>
+  "Pinecone": () =>
     import("@/icons/Pinecone").then((mod) => ({ default: mod.PineconeIcon })),
-  Postgres: () =>
+  "Postgres": () =>
     import("@/icons/Postgres").then((mod) => ({ default: mod.PostgresIcon })),
-  Python: () =>
+  "Python": () =>
     import("@/icons/Python").then((mod) => ({ default: mod.PythonIcon })),
-  QDrant: () =>
+  "QDrant": () =>
     import("@/icons/QDrant").then((mod) => ({ default: mod.QDrantIcon })),
-  QianFanChat: () =>
+  "QianFanChat": () =>
     import("@/icons/QianFanChat").then((mod) => ({
-      default: mod.QianFanChatIcon,
+      "default": mod.QianFanChatIcon,
     })),
-  Redis: () =>
+  "Redis": () =>
     import("@/icons/Redis").then((mod) => ({ default: mod.RedisIcon })),
-  SambaNova: () =>
+  "SambaNova": () =>
     import("@/icons/SambaNova").then((mod) => ({ default: mod.SambaNovaIcon })),
-  ScrapeGraph: () =>
+  "ScrapeGraph": () =>
     import("@/icons/ScrapeGraphAI").then((mod) => ({
-      default: mod.ScrapeGraph,
+      "default": mod.ScrapeGraph,
     })),
-  SearchAPI: () =>
+  "SearchAPI": () =>
     import("@/icons/SearchAPI").then((mod) => ({ default: mod.SearchAPIIcon })),
-  SearchLexical: () =>
+  "SearchLexical": () =>
     import("@/icons/SearchLexical").then((mod) => ({
-      default: mod.SearchLexicalIcon,
+      "default": mod.SearchLexicalIcon,
     })),
-  SearchHybrid: () =>
+  "SearchHybrid": () =>
     import("@/icons/SearchHybrid").then((mod) => ({
-      default: mod.SearchHybridIcon,
+      "default": mod.SearchHybridIcon,
     })),
-  SearchVector: () =>
+  "SearchVector": () =>
     import("@/icons/SearchVector").then((mod) => ({
-      default: mod.SearchVectorIcon,
+      "default": mod.SearchVectorIcon,
     })),
-  Searx: () =>
+  "Searx": () =>
     import("@/icons/Searx").then((mod) => ({ default: mod.SearxIcon })),
-  SerpSearch: () =>
+  "SerpSearch": () =>
     import("@/icons/SerpSearch").then((mod) => ({
-      default: mod.SerpSearchIcon,
+      "default": mod.SerpSearchIcon,
     })),
-  Serper: () =>
+  "Serper": () =>
     import("@/icons/Serper").then((mod) => ({ default: mod.SerperIcon })),
-  Share: () =>
+  "Share": () =>
     import("@/icons/Share").then((mod) => ({ default: mod.ShareIcon })),
-  Share2: () =>
+  "Share2": () =>
     import("@/icons/Share2").then((mod) => ({ default: mod.Share2Icon })),
-  Slack: () =>
+  "Slack": () =>
     import("@/icons/Slack/SlackIcon").then((mod) => ({ default: mod.default })),
-  Spider: () =>
+  "Spider": () =>
     import("@/icons/Spider").then((mod) => ({ default: mod.SpiderIcon })),
-  Streamlit: () =>
+  "Streamlit": () =>
     import("@/icons/Streamlit").then((mod) => ({ default: mod.Streamlit })),
-  Supabase: () =>
+  "Supabase": () =>
     import("@/icons/supabase").then((mod) => ({ default: mod.SupabaseIcon })),
-  Tavily: () =>
+  "Tavily": () =>
     import("@/icons/Tavily").then((mod) => ({ default: mod.TavilyIcon })),
-  ThumbDownCustom: () =>
+  "ThumbDownCustom": () =>
     import("@/icons/thumbs").then((mod) => ({
-      default: mod.ThumbDownIconCustom,
+      "default": mod.ThumbDownIconCustom,
     })),
-  ThumbUpCustom: () =>
+  "ThumbUpCustom": () =>
     import("@/icons/thumbs").then((mod) => ({
-      default: mod.ThumbUpIconCustom,
+      "default": mod.ThumbUpIconCustom,
     })),
-  TwelveLabs: () =>
+  "TwelveLabs": () =>
     import("@/icons/TwelveLabs").then((mod) => ({
-      default: mod.TwelveLabsIcon,
+      "default": mod.TwelveLabsIcon,
     })),
-  TwitterX: () =>
+  "TwitterX": () =>
     import("@/icons/Twitter X").then((mod) => ({
-      default: mod.TwitterXIcon,
+      "default": mod.TwitterXIcon,
     })),
-  Unstructured: () =>
+  "Unstructured": () =>
     import("@/icons/Unstructured").then((mod) => ({
-      default: mod.UnstructuredIcon,
+      "default": mod.UnstructuredIcon,
     })),
-  Upstash: () =>
+  "Upstash": () =>
     import("@/icons/Upstash").then((mod) => ({ default: mod.UpstashSvgIcon })),
-  Vectara: () =>
+  "Vectara": () =>
     import("@/icons/VectaraIcon").then((mod) => ({ default: mod.VectaraIcon })),
-  VertexAI: () =>
+  "VertexAI": () =>
     import("@/icons/VertexAI").then((mod) => ({ default: mod.VertexAIIcon })),
-  WatsonxAI: () =>
+  "WatsonxAI": () =>
     import("@/icons/IBMWatsonx").then((mod) => ({
-      default: mod.WatsonxAiIcon,
+      "default": mod.WatsonxAiIcon,
     })),
-  Weaviate: () =>
+  "Weaviate": () =>
     import("@/icons/Weaviate").then((mod) => ({ default: mod.WeaviateIcon })),
-  Wikipedia: () =>
+  "Wikipedia": () =>
     import("@/icons/Wikipedia/Wikipedia").then((mod) => ({
-      default: mod.default,
+      "default": mod.default,
     })),
-  Windsurf: () =>
+  "Windsurf": () =>
     import("@/icons/Windsurf").then((mod) => ({ default: mod.WindsurfIcon })),
-  Wolfram: () =>
+  "Wolfram": () =>
     import("@/icons/Wolfram/Wolfram").then((mod) => ({ default: mod.default })),
-  xAI: () => import("@/icons/xAI").then((mod) => ({ default: mod.XAIIcon })),
-  YouTube: () =>
+  "xAI": () => import("@/icons/xAI").then((mod) => ({ default: mod.XAIIcon })),
+  "YouTube": () =>
     import("@/icons/Youtube").then((mod) => ({ default: mod.YouTubeSvgIcon })),
-  ZepMemory: () =>
-    import("@/icons/ZepMemory").then((mod) => ({ default: mod.ZepMemoryIcon })),
-};
+  "ZepMemory": () =>
+    import("@/icons/ZepMemory").then((mod) => ({ default: mod.ZepMemoryIcon }))};

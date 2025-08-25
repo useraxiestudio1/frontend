@@ -6,12 +6,11 @@ export function normalizeTimeString(input) {
   // Different patterns to match
   const patterns = {
     // 1.15 seconds or 1.15seconds
-    seconds: /^(\d*\.?\d+)seconds?$/,
+    "seconds": /^(\d*\.?\d+)seconds?$/,
     // 14ms or 14 ms
-    milliseconds: /^(\d+)ms$/,
+    "milliseconds": /^(\d+)ms$/,
     // 1minute, 1.21 seconds or similar variations
-    minuteSeconds: /^(\d+)minutes?,(\d*\.?\d+)seconds?$/,
-  };
+    "minuteSeconds": /^(\d+)minutes?,(\d*\.?\d+)seconds?$/};
 
   // Check for seconds
   if (patterns.seconds.test(cleanInput)) {

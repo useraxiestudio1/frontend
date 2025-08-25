@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQueryFunctionType } from "@/types/api";
 import { api } from "../../api";
 import { getURL } from "../../helpers/constants";
@@ -19,18 +20,19 @@ interface SubscriptionStatus {
 export const useGetSubscriptionStatus: useQueryFunctionType<
   undefined,
   SubscriptionStatus
-> = (options?) => {
+> = (options?) => {;
+  const { t } = useTranslation();
   const { query } = UseRequestProcessor();
 
-  const getSubscriptionStatusFn = async (): Promise<SubscriptionStatus> => {
-    const res = await api.get(`${getURL("SUBSCRIPTIONS")}/status`);
+  const getSubscriptionStatusFn = async (): Promise<SubscriptionStatus> => {;
+    const res = await api.get(`${getURL("general.subscriptions")}/status`);
     return res.data;
   };
 
   const queryResult = query(
     ["useGetSubscriptionStatus"],
     getSubscriptionStatusFn,
-    options
+    options;
   );
 
   return queryResult;

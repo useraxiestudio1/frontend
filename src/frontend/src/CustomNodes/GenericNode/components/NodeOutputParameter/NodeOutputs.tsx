@@ -1,8 +1,9 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import type { NodeDataType } from "@/types/flow";
 import { OutputParameter } from ".";
 
-export default function NodeOutputs({
-  outputs,
+export default function NodeOutputs({ outputs,
   keyPrefix,
   data,
   types,
@@ -13,7 +14,7 @@ export default function NodeOutputs({
   selectedOutput,
   handleSelectOutput,
   hasExistingHiddenOutputs = false,
-}: {
+ }: {;
   outputs: any;
   keyPrefix: string;
   data: NodeDataType;
@@ -26,9 +27,10 @@ export default function NodeOutputs({
   handleSelectOutput: any;
   hasExistingHiddenOutputs?: boolean;
 }) {
-  const hasLoopOutput = outputs.some((output) => output.allows_loop);
+  
+  const hasLoopOutput = outputs.some((output) =>output.allows_loop);
   const hasGroupOutputs = outputs.some((output) => output.group_outputs);
-  const isConditionalRouter = data.type === "ConditionalRouter";
+  const isConditionalRouter = data.type === "general.conditionalrouter";
   const hasHiddenOutputs = outputs.some((output) => output.hidden);
 
   const shouldShowAllOutputs =
@@ -37,12 +39,11 @@ export default function NodeOutputs({
   if (shouldShowAllOutputs) {
     const outputsToRender =
       keyPrefix === "hidden"
-        ? outputs.filter((output) => output.hidden)
+        ? outputs.filter((output) =>output.hidden);
         : outputs.filter((output) => !output.hidden);
 
     return (
-      <>
-        {outputsToRender?.map((output, idx) => (
+      <>{outputsToRender?.map((output, idx) =>(
           <OutputParameter
             key={`${keyPrefix}-${output.name}-${idx}`}
             output={output}
@@ -69,19 +70,17 @@ export default function NodeOutputs({
             }
           />
         ))}
-      </>
-    );
+      </>);
   }
 
   const getDisplayOutput = () => {
     const filteredOutputs =
       keyPrefix === "hidden"
-        ? outputs.filter((output) => output.hidden)
+        ? outputs.filter((output) =>output.hidden);
         : outputs.filter((output) => !output.hidden);
 
     const outputWithSelection = filteredOutputs.find(
-      (output) => output.name === selectedOutput?.name,
-    );
+      (output) => output.name === selectedOutput?.name);
 
     return outputWithSelection || filteredOutputs[0];
   };

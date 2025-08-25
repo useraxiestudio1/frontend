@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { UseMutationResult } from "@tanstack/react-query";
 import type { useMutationFunctionType } from "@/types/api";
 import { api } from "../../api";
@@ -11,15 +12,14 @@ interface DeleteSessionParams {
 export const useDeleteSession: useMutationFunctionType<
   undefined,
   DeleteSessionParams
-> = (options?) => {
+> = (options?) => {;
   const { mutate, queryClient } = UseRequestProcessor();
 
   const deleteSession = async ({
     sessionId,
   }: DeleteSessionParams): Promise<any> => {
     const response = await api.delete(
-      `${getURL("MESSAGES")}/session/${sessionId}`,
-    );
+      `${getURL("general.messages")}/session/${sessionId}`);
     return response.data;
   };
 
@@ -29,9 +29,9 @@ export const useDeleteSession: useMutationFunctionType<
     DeleteSessionParams
   > = mutate(["useDeleteSession"], deleteSession, {
     ...options,
-    onSettled: (data, error, variables, context) => {
+    "onSettled": (data, error, variables, context) => {
       queryClient.invalidateQueries({
-        queryKey: ["useGetSessionsFromFlowQuery"],
+        "queryKey": ["useGetSessionsFromFlowQuery"],
       });
       options?.onSettled?.(data, error, variables, context);
     },

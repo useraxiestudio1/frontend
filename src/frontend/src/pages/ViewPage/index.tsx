@@ -1,11 +1,15 @@
+import React from "react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
 import useFlowsManagerStore from "../../stores/flowsManagerStore";
 import Page from "../FlowPage/components/PageComponent";
 
 export default function ViewPage() {
-  const setCurrentFlow = useFlowsManagerStore((state) => state.setCurrentFlow);
+  const { t } = useTranslation();
+
+  const setCurrentFlow = useFlowsManagerStore((state) =>state.setCurrentFlow);
 
   const { id } = useParams();
   const navigate = useCustomNavigate();
@@ -31,8 +35,7 @@ export default function ViewPage() {
   }, [id, flows]);
 
   return (
-    <div className="flow-page-positioning">
-      <Page view />
+    <div className="flow-page-positioning"><Page view />
     </div>
   );
 }

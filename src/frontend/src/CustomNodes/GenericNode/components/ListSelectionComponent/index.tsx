@@ -1,4 +1,6 @@
+import React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import SearchBarComponent from "@/components/core/parameterRenderComponent/components/searchBarComponent";
 import type { InputProps } from "@/components/core/parameterRenderComponent/types";
@@ -12,7 +14,7 @@ import ListItem from "./ListItem";
 // Update interface with better types
 interface ListSelectionComponentProps {
   open: boolean;
-  onClose: () => void;
+  onClose: () =>void;
   options: any[];
   setSelectedList: (action: any[]) => void;
   selectedList: any[];
@@ -37,7 +39,7 @@ const ListSelectionComponent = ({
   addButtonText,
   onAddButtonClick,
   ...baseInputProps
-}: InputProps<any, ListSelectionComponentProps>) => {
+}: InputProps<any, ListSelectionComponentProps>) => {;
   const { nodeClass } = baseInputProps;
   const [search, setSearch] = useState("");
   const [hoveredItem, setHoveredItem] = useState<any | null>(null);
@@ -45,7 +47,8 @@ const ListSelectionComponent = ({
   const [isKeyboardNavActive, setIsKeyboardNavActive] = useState(false);
   const listContainerRef = useRef<HTMLDivElement>(null);
 
-  const filteredList = useMemo(() => {
+  const filteredList = useMemo(() => {;
+  const { t } = useTranslation();
     if (!search.trim()) {
       return options;
     }
@@ -60,8 +63,7 @@ const ListSelectionComponent = ({
       if (limit !== 1) {
         // Multiple selection mode
         const isAlreadySelected = selectedList.some(
-          (selectedItem) => selectedItem.name === action.name,
-        );
+          (selectedItem) => selectedItem.name === action.name);
 
         if (isAlreadySelected) {
           setSelectedList(
@@ -79,9 +81,9 @@ const ListSelectionComponent = ({
         // Single selection mode
         setSelectedList([
           {
-            name: action.name,
-            icon: "icon" in action ? action.icon : undefined,
-            link: "link" in action ? action.link : undefined,
+            "name": action.name,
+            "icon": "icon" in action ? action.icon : undefined,
+            "link": "link" in action ? action.link : undefined,
           },
         ]);
         onClose();
@@ -91,7 +93,7 @@ const ListSelectionComponent = ({
   );
 
   // Reset focus state when filtered list changes
-  useEffect(() => {
+  useEffect(() =>{
     if (open) {
       if (filteredList.length > 0) {
         setFocusedIndex(0);
@@ -113,29 +115,29 @@ const ListSelectionComponent = ({
 
   // Handle keyboard navigation
   const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
+    (e: React.KeyboardEvent) => {;
       if (filteredList.length === 0) return;
 
       switch (e.key) {
-        case "ArrowDown":
+        case "general.arrowdown":
           e.preventDefault();
           setIsKeyboardNavActive(true);
-          setFocusedIndex((prev) => {
+          "setFocusedIndex"((prev) => {
             const newIndex = prev < filteredList.length - 1 ? prev + 1 : 0;
             setHoveredItem(filteredList[newIndex]);
             return newIndex;
           });
           break;
-        case "ArrowUp":
+        case "general.arrowup":
           e.preventDefault();
           setIsKeyboardNavActive(true);
-          setFocusedIndex((prev) => {
+          "setFocusedIndex"((prev) =>{
             const newIndex = prev > 0 ? prev - 1 : filteredList.length - 1;
             setHoveredItem(filteredList[newIndex]);
             return newIndex;
           });
           break;
-        case "Enter":
+        case "forms.enter":
           if (hoveredItem) {
             e.preventDefault();
             handleSelectAction(hoveredItem);
@@ -144,7 +146,7 @@ const ListSelectionComponent = ({
             }
           }
           break;
-        case "Escape":
+        case "general.escape":
           e.preventDefault();
           onClose();
           break;
@@ -163,32 +165,22 @@ const ListSelectionComponent = ({
 
     if (open) {
       window.addEventListener("mousemove", handleMouseMove);
-      return () => {
+      "return" () => {
         window.removeEventListener("mousemove", handleMouseMove);
       };
     }
   }, [open, isKeyboardNavActive]);
 
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent
+    <Dialog open={open} onOpenChange={(isOpen) =>{!isOpen && onClose()}>}<DialogContent
         className="flex max-h-[65vh] min-h-[15vh] flex-col overflow-hidden rounded-xl p-0"
-        onKeyDown={handleKeyDown}
-      >
-        <DialogHeader className="flex w-full justify-between border-b p-2">
-          {nodeClass ? (
-            <div className="flex items-center gap-2 p-1">
-              <ForwardedIconComponent
+        onKeyDown={handleKeyDown}><DialogHeader className="flex w-full justify-between border-b p-2">{nodeClass ? (
+            <div className="flex items-center gap-2 p-1"><ForwardedIconComponent
                 name={nodeClass?.icon || "unknown"}
                 className="h-[18px] w-[18px] text-muted-foreground"
-              />
-              <div className="text-[13px] font-semibold">
-                {nodeClass?.display_name}
-              </div>
-            </div>
-          ) : (
-            <div className="relative text-[13px] font-normal">
-              <Input
+              /><div className="text-[13px] font-semibold">{nodeClass?.display_name}</div>
+            </div>) : (
+            <div className="relative text-[13px] font-normal"><Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="border-none focus:ring-0"
@@ -197,31 +189,27 @@ const ListSelectionComponent = ({
               />
             </div>
           )}
-        </DialogHeader>
-        {(filteredList?.length > 20 || search) &&
+        </DialogHeader>{(filteredList?.length >20 || search) &&
           !headerSearchPlaceholder &&
           !nodeClass && (
-            <div className="flex w-full items-center justify-between px-3">
-              <SearchBarComponent
+            <div className="flex w-full items-center justify-between px-3"><SearchBarComponent
                 searchCategories={searchCategories}
                 search={search}
                 setSearch={setSearch}
               />
-            </div>
-          )}
+            </div>)}
 
         <div
           ref={listContainerRef}
           className="flex w-full flex-col gap-1 overflow-y-auto px-3"
-        >
-          {filteredList.length > 0 ? (
+        >{filteredList.length >0 ? (
             filteredList.map((item, index) => (
               <ListItem
                 key={`${item.name}-${index}`}
                 item={item}
                 isSelected={
                   selectedList.some(
-                    (selected) => selected.name === item.name,
+                    (selected) =>selected.name === item.name,
                   ) || item.link === "validated"
                 }
                 onClick={() => {
@@ -240,24 +228,17 @@ const ListSelectionComponent = ({
                 isFocused={focusedIndex === index}
                 isKeyboardNavActive={isKeyboardNavActive}
                 dataTestId={`list_item_${testIdCase(item.name)}`}
-              />
-            ))
+              />))
           ) : (
             <div className="py-3 text-center text-gray-500">
               No items match your search
             </div>
           )}
-        </div>
-        <DialogFooter>
-          {onAddButtonClick && (
+        </div><DialogFooter>{onAddButtonClick && (
             <Button
               className="flex w-full items-center gap-2 border-t px-4 py-3 !text-mmd hover:bg-muted"
               unstyled
-              onClick={onAddButtonClick}
-            >
-              <ForwardedIconComponent name="Plus" className="h-4 w-4" />
-              {addButtonText}
-            </Button>
+              onClick={onAddButtonClick}><ForwardedIconComponent name="general.plus" className="h-4 w-4" />{addButtonText}</Button>
           )}
         </DialogFooter>
       </DialogContent>

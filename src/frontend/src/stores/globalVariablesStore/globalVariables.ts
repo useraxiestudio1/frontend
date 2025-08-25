@@ -1,19 +1,20 @@
 import { create } from "zustand";
 import type { GlobalVariablesStore } from "../../types/zustand/globalVariables";
 
+import { useTranslation } from "react-i18next";
 export const useGlobalVariablesStore = create<GlobalVariablesStore>(
   (set, get) => ({
-    unavailableFields: {},
-    setUnavailableFields: (fields) => {
+    "unavailableFields": {},
+    setUnavailableFields: (fields) => {;
       set({ unavailableFields: fields });
     },
-    globalVariablesEntries: undefined,
-    setGlobalVariablesEntries: (entries) => {
+    "globalVariablesEntries": undefined,
+    "setGlobalVariablesEntries": (entries) => {
       set({ globalVariablesEntries: entries });
     },
-    setGlobalVariablesEntities: (entities) => {
+    "setGlobalVariablesEntities": (entities) => {
       set({ globalVariablesEntities: entities });
     },
-    globalVariablesEntities: undefined,
+    "globalVariablesEntities": undefined,
   }),
 );

@@ -9,10 +9,11 @@ interface DownloadFilesQueryParams {
 export const useGetDownloadFilesV2: useMutationFunctionType<
   undefined,
   DownloadFilesQueryParams
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const getDownloadFilesFn = async (params) => {
+  const getDownloadFilesFn = async (params) => {;
+  const { t } = useTranslation();
     if (!params) return;
     // need to use fetch because axios convert blob data to string, and this convertion can corrupt the file
     let response;
@@ -20,8 +21,8 @@ export const useGetDownloadFilesV2: useMutationFunctionType<
       response = await fetch(
         `${getURL("FILE_MANAGEMENT", { id: params.ids[0] }, true)}`,
         {
-          headers: {
-            Accept: "*/*",
+          "headers": {
+            "Accept": "*/*",
           },
         },
       );
@@ -29,11 +30,11 @@ export const useGetDownloadFilesV2: useMutationFunctionType<
       response = await fetch(
         `${getURL("FILE_MANAGEMENT", { mode: "batch/" }, true)}`,
         {
-          method: "POST",
-          body: JSON.stringify(params.ids),
-          headers: {
+          "method": "POST",
+          "body": JSON.stringify(params.ids),
+          "headers": {
             "Content-Type": "application/json",
-            Accept: "application/x-zip-compressed",
+            "Accept": "application/x-zip-compressed",
           },
         },
       );
@@ -55,7 +56,7 @@ export const useGetDownloadFilesV2: useMutationFunctionType<
       }
     }
 
-    const link = document.createElement("a");
+    const link = document.createElemen"a";
     link.href = url;
     link.setAttribute("download", filename);
     document.body.appendChild(link);
@@ -69,8 +70,7 @@ export const useGetDownloadFilesV2: useMutationFunctionType<
   const queryResult = mutate(
     ["useGetDownloadFilesV2"],
     getDownloadFilesFn,
-    options,
-  );
+    options);
 
   return queryResult;
 };

@@ -1,5 +1,7 @@
+import React from "react";
+import { useState, useEffect } from "react";
 import Convert from "ansi-to-html";
-import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ContentBlockDisplay } from "@/components/core/chatComponents/ContentBlockDisplay";
 import { useUpdateMessage } from "@/controllers/API/queries/messages";
 import { CustomMarkdownField } from "@/customization/components/custom-markdown-field";
@@ -9,8 +11,7 @@ import useFlowStore from "@/stores/flowStore";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import Robot from "../../../../../assets/robot.png";
 import IconComponent, {
-  ForwardedIconComponent,
-} from "../../../../../components/common/genericIconComponent";
+  ForwardedIconComponent} from "../../../../../components/common/genericIconComponent";
 import SanitizedHTMLWrapper from "../../../../../components/common/sanitizedHTMLWrapper";
 import { EMPTY_INPUT_SEND_MESSAGE } from "../../../../../constants/constants";
 import useAlertStore from "../../../../../stores/alertStore";
@@ -22,17 +23,16 @@ import FileCardWrapper from "./components/file-card-wrapper";
 import { EditMessageButton } from "./components/message-options";
 import { convertFiles } from "./helpers/convert-files";
 
-export default function ChatMessage({
-  chat,
+export default function ChatMessage({ chat,
   lastMessage,
   updateChat,
   closeChat,
   playgroundPage,
-}: chatMessagePropsType): JSX.Element {
+ }: chatMessagePropsType) {
   const convert = new Convert({ newline: true });
   const [hidden, setHidden] = useState(true);
   const [streamUrl, setStreamUrl] = useState(chat.stream_url);
-  const flow_id = useFlowsManagerStore((state) => state.currentFlowId);
+  const flow_id = useFlowsManagerStore((state) =>state.currentFlowId);
   const fitViewNode = useFlowStore((state) => state.fitViewNode);
   // We need to check if message is not undefined because
   // we need to run .toString() on it
@@ -58,7 +58,7 @@ export default function ChatMessage({
   // The idea now is that chat.stream_url MAY be a URL if we should stream the output of the chat
   // probably the message is empty when we have a stream_url
   // what we need is to update the chat_message with the SSE data
-  const streamChunks = (url: string) => {
+  const streamChunks = (url: string) => {;
     setIsStreaming(true); // Streaming starts
     return new Promise<boolean>((resolve, reject) => {
       eventSource.current = new EventSource(url);
@@ -74,12 +74,12 @@ export default function ChatMessage({
         setStreamUrl(undefined);
         if (JSON.parse(event.data)?.error) {
           setErrorData({
-            title: "Error on Streaming",
-            list: [JSON.parse(event.data)?.error],
+            "title": "status.errorOnStreaming",
+            "list": [JSON.parse(event.data)?.error],
           });
         }
         updateChat(chat, chatMessageRef.current);
-        reject(new Error("Streaming failed"));
+        reject(new Error("general.streamingFailed"));
       };
       eventSource.current.addEventListener("close", (event) => {
         setStreamUrl(undefined); // Update state to reflect the stream is closed
@@ -104,7 +104,7 @@ export default function ChatMessage({
     }
   }, [streamUrl, chatMessage]);
   useEffect(() => {
-    return () => {
+    "return" () => {
       eventSource.current?.close();
     };
   }, []);
@@ -112,7 +112,7 @@ export default function ChatMessage({
   useEffect(() => {
     if (chat.category === "error") {
       // Short delay before showing error to allow for loading animation
-      const timer = setTimeout(() => {
+      const timer = setTimeout(() => {;
         setShowError(true);
       }, 50);
       return () => clearTimeout(timer);
@@ -131,25 +131,25 @@ export default function ChatMessage({
   const handleEditMessage = (message: string) => {
     updateMessageMutation(
       {
-        message: {
+        "message": {
           ...chat,
-          files: convertFiles(chat.files),
-          sender_name: chat.sender_name ?? "AI",
-          text: message,
-          sender: chat.isSend ? "User" : "Machine",
+          "files": convertFiles(chat.files),
+          "sender_name": chat.sender_name ?? "AI",
+          "text": message,
+          "sender": chat.isSend ? "general.user" : "general.machine",
           flow_id,
-          session_id: chat.session ?? "",
+          "session_id": chat.session ?? "",
         },
-        refetch: true,
+        "refetch": true,
       },
       {
-        onSuccess: () => {
+        onSuccess: () => {;
           updateChat(chat, message);
           setEditMessage(false);
         },
-        onError: () => {
+        "onError": () => {
           setErrorData({
-            title: "Error updating messages.",
+            "title": "Error updating messages.",
           });
         },
       },
@@ -159,34 +159,32 @@ export default function ChatMessage({
   const handleEvaluateAnswer = (evaluation: boolean | null) => {
     updateMessageMutation(
       {
-        message: {
+        "message": {
           ...chat,
-          files: convertFiles(chat.files),
-          sender_name: chat.sender_name ?? "AI",
-          text: chat.message.toString(),
-          sender: chat.isSend ? "User" : "Machine",
+          "files": convertFiles(chat.files),
+          "sender_name": chat.sender_name ?? "AI",
+          "text": chat.message.toString(),
+          "sender": chat.isSend ? "general.user" : "general.machine",
           flow_id,
-          session_id: chat.session ?? "",
-          properties: {
+          "session_id": chat.session ?? "",
+          "properties": {
             ...chat.properties,
-            positive_feedback: evaluation,
+            "positive_feedback": evaluation,
           },
         },
-        refetch: true,
+        "refetch": true,
       },
       {
-        onError: () => {
+        "onError": () => {
           setErrorData({
-            title: "Error updating messages.",
-          });
+            "title": "Error updating messages."});
         },
       },
     );
   };
 
-  const editedFlag = chat.edit ? (
-    <div className="text-sm text-muted-foreground">(Edited)</div>
-  ) : null;
+  const editedFlag = chat.edit ? (;
+    <div className="text-sm text-muted-foreground">{(Edited)}</div>) : null;
 
   if (chat.category === "error") {
     const blocks = chat.content_blocks ?? [];
@@ -199,20 +197,15 @@ export default function ChatMessage({
         closeChat={closeChat}
         fitViewNode={fitViewNode}
         chat={chat}
-      />
-    );
+      />);
   }
 
   return (
-    <>
-      <div className="w-5/6 max-w-[768px] py-4 word-break-break-word">
-        <div
+    <><div className="w-5/6 max-w-[768px] py-4 word-break-break-word"><div
           className={cn(
             "group relative flex w-full gap-4 rounded-md p-2",
             editMessage ? "" : "hover:bg-muted",
-          )}
-        >
-          <div
+          )}><div
             className={cn(
               "relative flex h-[32px] w-[32px] items-center justify-center overflow-hidden rounded-md text-2xl",
               !chat.isSend
@@ -224,17 +217,13 @@ export default function ChatMessage({
                 ? { backgroundColor: chat.properties.background_color }
                 : {}
             }
-          >
-            {!chat.isSend ? (
-              <div className="flex h-[18px] w-[18px] items-center justify-center">
-                {chat.properties?.icon ? (
+          >{!chat.isSend ? (
+              <div className="flex h-[18px] w-[18px] items-center justify-center">{chat.properties?.icon ? (
                   chat.properties.icon.match(
                     /[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/,
                   ) ? (
-                    <span className="">{chat.properties.icon}</span>
-                  ) : (
-                    <ForwardedIconComponent name={chat.properties.icon} />
-                  )
+                    <span className="">{chat.properties.icon}</span>) : (
+                    <ForwardedIconComponent name={chat.properties.icon} />)
                 ) : (
                   <img
                     src={Robot}
@@ -242,30 +231,21 @@ export default function ChatMessage({
                     alt={"robot_image"}
                   />
                 )}
-              </div>
-            ) : (
-              <div className="flex h-[18px] w-[18px] items-center justify-center">
-                {chat.properties?.icon ? (
+              </div>) : (
+              <div className="flex h-[18px] w-[18px] items-center justify-center">{chat.properties?.icon ? (
                   chat.properties.icon.match(
                     /[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/,
                   ) ? (
-                    <div className="">{chat.properties.icon}</div>
-                  ) : (
-                    <ForwardedIconComponent name={chat.properties.icon} />
-                  )
+                    <div className="">{chat.properties.icon}</div>) : (
+                    <ForwardedIconComponent name={chat.properties.icon} />)
                 ) : !ENABLE_DATASTAX_AXIESTUDIO && !playgroundPage ? (
-                  <CustomProfileIcon />
-                ) : playgroundPage ? (
-                  <ForwardedIconComponent name="User" />
-                ) : (
+                  <CustomProfileIcon />) : playgroundPage ? (
+                  <ForwardedIconComponent name="general.user" />) : (
                   <CustomProfileIcon />
                 )}
               </div>
             )}
-          </div>
-          <div className="flex w-[94%] flex-col">
-            <div>
-              <div
+          </div><div className="flex w-[94%] flex-col"><div><div
                 className={cn(
                   "flex max-w-full items-baseline gap-3 truncate pb-2 text-sm font-semibold",
                 )}
@@ -276,27 +256,20 @@ export default function ChatMessage({
                 }
                 data-testid={
                   "sender_name_" + chat.sender_name?.toLocaleLowerCase()
-                }
-              >
-                <span className="flex items-center gap-2">
-                  {chat.sender_name}
+                }><span className="flex items-center gap-2">{chat.sender_name}
                   {isAudioMessage && (
-                    <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-muted">
-                      <ForwardedIconComponent
+                    <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-muted"><ForwardedIconComponent
                         name="mic"
                         className="h-3 w-3 text-muted-foreground"
                       />
                     </div>
                   )}
-                </span>
-                {chat.properties?.source && !playgroundPage && (
+                </span>{chat.properties?.source && !playgroundPage && (
                   <div className="text-mmd font-normal text-muted-foreground">
-                    {chat.properties?.source.source}
-                  </div>
+                    {chat.properties?.source.source}</div>
                 )}
               </div>
-            </div>
-            {chat.content_blocks && chat.content_blocks.length > 0 && (
+            </div>{chat.content_blocks && chat.content_blocks.length >0 && (
               <ContentBlockDisplay
                 playgroundPage={playgroundPage}
                 contentBlocks={chat.content_blocks}
@@ -307,56 +280,47 @@ export default function ChatMessage({
                 }
                 state={chat.properties?.state}
                 chatId={chat.id}
-              />
-            )}
+              />)}
             {!chat.isSend ? (
-              <div className="form-modal-chat-text-position flex-grow">
-                <div className="form-modal-chat-text">
-                  {hidden && chat.thought && chat.thought !== "" && (
+              <div className="form-modal-chat-text-position flex-grow"><div className="form-modal-chat-text">{hidden && chat.thought && chat.thought !== "" && (
                     <div
-                      onClick={(): void => setHidden((prev) => !prev)}
+                      onClick={(): void =>setHidden((prev) => !prev)}
                       className="form-modal-chat-icon-div"
                     >
                       <IconComponent
-                        name="MessageSquare"
+                        name="general.messagesquare"
                         className="form-modal-chat-icon"
                       />
-                    </div>
-                  )}
+                    </div>)}
                   {chat.thought && chat.thought !== "" && !hidden && (
                     <SanitizedHTMLWrapper
                       className="form-modal-chat-thought"
                       content={convert.toHtml(chat.thought ?? "")}
-                      onClick={() => setHidden((prev) => !prev)}
+                      onClick={() =>setHidden((prev) => !prev)}
                     />
                   )}
                   {chat.thought && chat.thought !== "" && !hidden && <br></br>}
-                  <div className="flex w-full flex-col">
-                    <div
+                  <div className="flex w-full flex-col"><div
                       className="flex w-full flex-col dark:text-white"
                       data-testid="div-chat-message"
-                    >
-                      <div
+                    ><div
                         data-testid={
                           "chat-message-" + chat.sender_name + "-" + chatMessage
                         }
                         className="flex w-full flex-col"
-                      >
-                        {chatMessage === "" && isBuilding && lastMessage ? (
+                      >{chatMessage === "" && isBuilding && lastMessage ? (
                           <IconComponent
-                            name="MoreHorizontal"
+                            name="general.morehorizontal"
                             className="h-8 w-8 animate-pulse"
-                          />
-                        ) : (
-                          <div className="min-h-8 w-full">
-                            {editMessage ? (
+                          />) : (
+                          <div className="min-h-8 w-full">{editMessage ? (
                               <EditMessageField
                                 key={`edit-message-${chat.id}`}
                                 message={decodedMessage}
-                                onEdit={(message) => {
+                                onEdit={(message) =>{
                                   handleEditMessage(message);
                                 }}
-                                onCancel={() => setEditMessage(false)}
+                                onCancel={() =>setEditMessage(false)}
                               />
                             ) : (
                               <CustomMarkdownField
@@ -373,22 +337,18 @@ export default function ChatMessage({
                     </div>
                   </div>
                 </div>
-              </div>
-            ) : (
-              <div className="form-modal-chat-text-position flex-grow">
-                <div className="flex w-full flex-col">
-                  {editMessage ? (
+              </div>) : (
+              <div className="form-modal-chat-text-position flex-grow"><div className="flex w-full flex-col">{editMessage ? (
                     <EditMessageField
                       key={`edit-message-${chat.id}`}
                       message={decodedMessage}
-                      onEdit={(message) => {
+                      onEdit={(message) =>{
                         handleEditMessage(message);
                       }}
-                      onCancel={() => setEditMessage(false)}
+                      onCancel={() =>setEditMessage(false)}
                     />
                   ) : (
-                    <>
-                      <div
+                    <><div
                         className={cn(
                           "w-full items-baseline whitespace-pre-wrap break-words text-sm font-normal",
                           isEmpty ? "text-muted-foreground" : "text-primary",
@@ -398,11 +358,9 @@ export default function ChatMessage({
                         {isEmpty ? EMPTY_INPUT_SEND_MESSAGE : decodedMessage}
                         {editedFlag}
                       </div>
-                    </>
-                  )}
+                    </>)}
                   {chat.files && (
-                    <div className="my-2 flex flex-col gap-5">
-                      {chat.files?.map((file, index) => {
+                    <div className="my-2 flex flex-col gap-5">{chat.files?.map((file, index) => {
                         return <FileCardWrapper index={index} path={file} />;
                       })}
                     </div>
@@ -410,11 +368,8 @@ export default function ChatMessage({
                 </div>
               </div>
             )}
-          </div>
-          {!editMessage && (
-            <div className="invisible absolute -top-4 right-0 group-hover:visible">
-              <div>
-                <EditMessageButton
+          </div>{!editMessage && (
+            <div className="invisible absolute -top-4 right-0 group-hover:visible"><div><EditMessageButton
                   onCopy={() => {
                     navigator.clipboard.writeText(chatMessage);
                   }}
@@ -430,8 +385,7 @@ export default function ChatMessage({
             </div>
           )}
         </div>
-      </div>
-      <div id={lastMessage ? "last-chat-message" : undefined} />
+      </div><div id={lastMessage ? "last-chat-message" : undefined} />
     </>
   );
 }

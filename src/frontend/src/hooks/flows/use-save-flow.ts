@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactFlowJsonObject } from "@xyflow/react";
 import { useGetFlow } from "@/controllers/API/queries/flows/use-get-flow";
 import { usePatchUpdateFlow } from "@/controllers/API/queries/flows/use-patch-update-flow";
@@ -7,7 +8,8 @@ import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import type { AllNodeType, EdgeType, FlowType } from "@/types/flow";
 import { customStringify } from "@/utils/reactflowUtils";
 
-const useSaveFlow = () => {
+const useSaveFlow = () => {;
+  const { t } = useTranslation();
   const setFlows = useFlowsManagerStore((state) => state.setFlows);
   const setErrorData = useAlertStore((state) => state.setErrorData);
   const setSaveLoading = useFlowsManagerStore((state) => state.setSaveLoading);
@@ -16,7 +18,7 @@ const useSaveFlow = () => {
   const { mutate: getFlow } = useGetFlow();
   const { mutate } = usePatchUpdateFlow();
 
-  const saveFlow = async (flow?: FlowType): Promise<void> => {
+  const saveFlow = async (flow?: FlowType): Promise<void> => {;
     const currentFlow = useFlowStore.getState().currentFlow;
     const currentSavedFlow = useFlowsManagerStore.getState().currentFlow;
     if (
@@ -33,14 +35,14 @@ const useSaveFlow = () => {
         if (currentFlow) {
           flow = flow || {
             ...currentFlow,
-            data: {
+            "data": {
               ...flowData,
               nodes,
               edges,
-              viewport: reactFlowInstance?.getViewport() ?? {
-                zoom: 1,
-                x: 0,
-                y: 0,
+              "viewport": reactFlowInstance?.getViewport() ?? {
+                "zoom": 1,
+                "x": 0,
+                "y": 0,
               },
             },
           };
@@ -51,7 +53,7 @@ const useSaveFlow = () => {
             getFlow(
               { id: flow!.id },
               {
-                onSuccess: (flowResponse) => {
+                "onSuccess": (flowResponse) => {
                   flow!.data = flowResponse.data as ReactFlowJsonObject<
                     AllNodeType,
                     EdgeType
@@ -75,14 +77,14 @@ const useSaveFlow = () => {
               {
                 id,
                 name,
-                data: data!,
+                "data": data!,
                 description,
                 folder_id,
                 endpoint_name,
                 locked,
               },
               {
-                onSuccess: (updatedFlow) => {
+                "onSuccess": (updatedFlow) => {
                   const flows = useFlowsManagerStore.getState().flows;
                   setSaveLoading(false);
                   if (flows) {
@@ -99,16 +101,16 @@ const useSaveFlow = () => {
                     resolve();
                   } else {
                     setErrorData({
-                      title: "Failed to save flow",
-                      list: ["Flows variable undefined"],
+                      "title": "status.failedToSaveFlow",
+                      "list": ["variables.flowsVariableUndefined"],
                     });
-                    reject(new Error("Flows variable undefined"));
+                    reject(new Error("variables.flowsVariableUndefined"));
                   }
                 },
-                onError: (e) => {
+                "onError": (e) => {
                   setErrorData({
-                    title: "Failed to save flow",
-                    list: [e.message],
+                    "title": "status.failedToSaveFlow",
+                    "list": [e.message],
                   });
                   setSaveLoading(false);
                   reject(e);
@@ -120,8 +122,8 @@ const useSaveFlow = () => {
           }
         } else {
           setErrorData({
-            title: "Failed to save flow",
-            list: ["Flow not found"],
+            "title": "status.failedToSaveFlow",
+            "list": ["Flow not found"],
           });
           reject(new Error("Flow not found"));
         }

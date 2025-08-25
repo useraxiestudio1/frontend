@@ -1,11 +1,12 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { storeComponent } from "../../../../types/store";
 
 const useDataEffect = (
-  data: storeComponent,
-  setLikedByUser: (value: any) => void,
-  setLikesCount: (value: any) => void,
-  setDownloadsCount: (value: any) => void,
+  "data": storeComponent,
+  "setLikedByUser": (value: any) => void,
+  "setLikesCount": (value: any) => void,
+  "setDownloadsCount": (value: any) => void,
 ) => {
   useEffect(() => {
     if (data) {

@@ -12,7 +12,7 @@ import "./style/applies.css";
 import App from "./customization/custom-App";
 
 const root = ReactDOM.createRoot(
-  document.getElementById("root") as HTMLElement,
+  document.getElementById("root") as HTMLElement
 );
 
 root.render(<App />);

@@ -1,27 +1,26 @@
-import { type DragEventHandler, forwardRef, useRef, useState } from "react";
+import React from "react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { convertTestName } from "@/components/common/storeCardComponent/utils/convert-test-name";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import useDeleteFlow from "@/hooks/flows/use-delete-flow";
 import { useAddComponent } from "@/hooks/use-add-component";
 import IconComponent, {
-  ForwardedIconComponent,
-} from "../../../../../../components/common/genericIconComponent";
+  ForwardedIconComponent} from "../../../../../../components/common/genericIconComponent";
 import ShadTooltip from "../../../../../../components/common/shadTooltipComponent";
 import {
   Select,
   SelectContent,
   SelectItem,
-  SelectTrigger,
-} from "../../../../../../components/ui/select-custom";
+  SelectTrigger} from "../../../../../../components/ui/select-custom";
 import { useDarkStore } from "../../../../../../stores/darkStore";
 import useFlowsManagerStore from "../../../../../../stores/flowsManagerStore";
 import type { APIClassType } from "../../../../../../types/api";
 import {
   createFlowComponent,
   downloadNode,
-  getNodeId,
-} from "../../../../../../utils/reactflowUtils";
+  getNodeId} from "../../../../../../utils/reactflowUtils";
 import { cn, removeCountFromString } from "../../../../../../utils/utils";
 
 export const SidebarDraggableComponent = forwardRef(
@@ -40,7 +39,7 @@ export const SidebarDraggableComponent = forwardRef(
       legacy,
       disabled,
       disabledTooltip,
-    }: {
+    }: {;
       sectionName: string;
       apiClass: APIClassType;
       icon: string;
@@ -57,6 +56,7 @@ export const SidebarDraggableComponent = forwardRef(
     },
     ref,
   ) => {
+  const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const { deleteFlow } = useDeleteFlow();
     const flows = useFlowsManagerStore((state) => state.flows);
@@ -69,9 +69,8 @@ export const SidebarDraggableComponent = forwardRef(
     const handlePointerDown = (e) => {
       if (!open) {
         const rect = popoverRef.current?.getBoundingClientRect() ?? {
-          left: 0,
-          top: 0,
-        };
+          "left": 0,
+          "top": 0};
         setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
       }
     };
@@ -97,7 +96,7 @@ export const SidebarDraggableComponent = forwardRef(
     }
 
     const handleKeyDown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === "general.enter" || e.key === " ") {
         e.preventDefault();
         e.stopPropagation();
         addComponent(apiClass, itemName);
@@ -107,17 +106,14 @@ export const SidebarDraggableComponent = forwardRef(
     return (
       <Select
         onValueChange={handleSelectChange}
-        onOpenChange={(change) => setOpen(change)}
+        onOpenChange={(change) =>setOpen(change)}
         open={open}
-        key={itemName}
-      >
-        <ShadTooltip
+        key={itemName}><ShadTooltip
           content={disabled ? disabledTooltip : null}
           styleClasses="z-50"
-        >
-          <div
+        ><div
             onPointerDown={handlePointerDown}
-            onContextMenuCapture={(e) => {
+            onContextMenuCapture={(e) =>{
               e.preventDefault();
               setOpen(true);
             }}
@@ -127,8 +123,7 @@ export const SidebarDraggableComponent = forwardRef(
             onKeyDown={handleKeyDown}
             className="m-[1px] rounded-md outline-none ring-ring focus-visible:ring-1"
             data-testid={`${sectionName.toLowerCase()}_${display_name.toLowerCase()}_draggable`}
-          >
-            <div
+          ><div
               data-testid={sectionName + display_name}
               id={sectionName + display_name}
               className={cn(
@@ -140,10 +135,10 @@ export const SidebarDraggableComponent = forwardRef(
               )}
               draggable={!error}
               style={{
-                borderLeftColor: color,
+                "borderLeftColor": color,
               }}
               onDragStart={onDragStart}
-              onDragEnd={() => {
+              onDragEnd={() =>{
                 if (
                   document.getElementsByClassName("cursor-grabbing").length > 0
                 ) {
@@ -152,26 +147,18 @@ export const SidebarDraggableComponent = forwardRef(
                   );
                 }
               }}
-            >
-              <ForwardedIconComponent
+            ><ForwardedIconComponent
                 name={icon}
                 className="h-5 w-5 shrink-0"
-              />
-              <div className="flex flex-1 items-center overflow-hidden">
-                <ShadTooltip content={display_name} styleClasses="z-50">
-                  <span className="truncate text-sm font-normal">
-                    {display_name}
-                  </span>
-                </ShadTooltip>
-                {beta && (
+              /><div className="flex flex-1 items-center overflow-hidden"><ShadTooltip content={display_name} styleClasses="z-50"><span className="truncate text-sm font-normal">{display_name}</span>
+                </ShadTooltip>{beta && (
                   <Badge
                     variant="pinkStatic"
                     size="xq"
                     className="ml-1.5 shrink-0"
                   >
                     Beta
-                  </Badge>
-                )}
+                  </Badge>)}
                 {legacy && (
                   <Badge
                     variant="secondaryStatic"
@@ -181,9 +168,7 @@ export const SidebarDraggableComponent = forwardRef(
                     Legacy
                   </Badge>
                 )}
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
-                {!disabled && (
+              </div><div className="flex shrink-0 items-center gap-1">{!disabled && (
                   <Button
                     data-testid={`add-component-button-${convertTestName(
                       display_name,
@@ -192,49 +177,35 @@ export const SidebarDraggableComponent = forwardRef(
                     size="icon"
                     tabIndex={-1}
                     className="text-primary"
-                    onClick={() => addComponent(apiClass, itemName)}
-                  >
-                    <ForwardedIconComponent
-                      name="Plus"
+                    onClick={() =>{addComponent(apiClass, itemName)}>}<ForwardedIconComponent
+                      name="general.plus"
                       className="h-4 w-4 shrink-0 transition-all group-hover/draggable:opacity-100 group-focus/draggable:opacity-100 sm:opacity-0"
                     />
-                  </Button>
-                )}
-                <div ref={popoverRef}>
-                  <ForwardedIconComponent
-                    name="GripVertical"
+                  </Button>)}
+                <div ref={popoverRef}><ForwardedIconComponent
+                    name="general.gripvertical"
                     className="h-4 w-4 shrink-0 text-muted-foreground group-hover/draggable:text-primary"
-                  />
-                  <SelectTrigger tabIndex={-1}></SelectTrigger>
-                  <SelectContent
+                  /><SelectTrigger tabIndex={-1}></SelectTrigger><SelectContent
                     position="popper"
                     side="bottom"
                     sideOffset={-25}
                     style={{
-                      position: "absolute",
-                      left: cursorPos.x,
-                      top: cursorPos.y,
+                      "position": "absolute",
+                      "left": cursorPos.x,
+                      "top": cursorPos.y,
                     }}
-                  >
-                    <SelectItem value={"download"}>
-                      <div className="flex">
-                        <IconComponent
+                  ><SelectItem value={"download"}><div className="flex"><IconComponent
                           name="Download"
                           className="relative top-0.5 mr-2 h-4 w-4"
                         />{" "}
                         Download{" "}
-                      </div>{" "}
-                    </SelectItem>
-                    {!official && (
-                      <SelectItem value={"delete"}>
-                        <div className="flex">
-                          <IconComponent
+                      </div>{" "}</SelectItem>{!official && (
+                      <SelectItem value={"delete"}><div className="flex"><IconComponent
                             name="Trash2"
                             className="relative top-0.5 mr-2 h-4 w-4"
                           />{" "}
                           Delete{" "}
-                        </div>{" "}
-                      </SelectItem>
+                        </div>{" "}</SelectItem>
                     )}
                   </SelectContent>
                 </div>

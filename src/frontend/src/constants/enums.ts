@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * enum for the different types of nodes
  * @enum
@@ -8,11 +9,11 @@ export enum TypeModal {
 }
 
 export enum BuildStatus {
-  BUILDING = "BUILDING",
+  BUILDING = "general.building",
   TO_BUILD = "TO_BUILD",
-  BUILT = "BUILT",
-  INACTIVE = "INACTIVE",
-  ERROR = "ERROR",
+  BUILT = "general.built",
+  INACTIVE = "status.inactive",
+  ERROR = "status.error",
 }
 
 export enum InputOutput {
@@ -21,22 +22,22 @@ export enum InputOutput {
 }
 
 export enum IOInputTypes {
-  TEXT = "TextInput",
-  FILE_LOADER = "FileLoader",
-  KEYPAIR = "KeyPairInput",
+  TEXT = "forms.textinput",
+  FILE_LOADER = "general.fileloader",
+  KEYPAIR = "forms.keypairinput",
   JSON = "JsonInput",
-  STRING_LIST = "StringListInput",
+  STRING_LIST = "forms.stringlistinput",
 }
 
 export enum IOOutputTypes {
-  TEXT = "TextOutput",
-  PDF = "PDFOutput",
-  CSV = "CSVOutput",
-  IMAGE = "ImageOutput",
+  TEXT = "forms.textoutput",
+  PDF = "forms.pdfoutput",
+  CSV = "forms.csvoutput",
+  IMAGE = "forms.imageoutput",
   JSON = "JsonOutput",
-  KEY_PAIR = "KeyPairOutput",
-  STRING_LIST = "StringListOutput",
-  DATA = "DataOutput",
+  KEY_PAIR = "forms.keypairoutput",
+  STRING_LIST = "forms.stringlistoutput",
+  DATA = "forms.dataoutput",
 }
 
 export enum EventDeliveryType {
@@ -44,3 +45,4 @@ export enum EventDeliveryType {
   POLLING = "polling",
   DIRECT = "direct",
 }
+;

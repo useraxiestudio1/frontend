@@ -1,17 +1,18 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { VertexBuildTypeAPI } from "@/types/api";
 import type { FlowPoolType } from "../../types/zustand/flow";
 
 const useUpdateValidationStatus = (
-  dataId: string,
-  flowPool: FlowPoolType,
-  setValidationStatus: (value: any) => void,
-  getValidationStatus: (data) => VertexBuildTypeAPI | null,
+  "dataId": string,
+  "flowPool": FlowPoolType,
+  "setValidationStatus": (value: any) => void,
+  "getValidationStatus": (data) => VertexBuildTypeAPI | null,
 ) => {
   useEffect(() => {
     const relevantData =
       flowPool[dataId] && flowPool[dataId]?.length > 0
-        ? flowPool[dataId][flowPool[dataId].length - 1]
+        ? flowPool[dataId][flowPool[dataId].length - 1];
         : null;
     if (relevantData) {
       // Extract validation information from relevantData and update the validationStatus state

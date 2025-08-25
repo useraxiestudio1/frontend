@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { FlowType } from "@/types/flow";
 import { downloadFlow, processFlows } from "@/utils/reactflowUtils";
 import type { useMutationFunctionType } from "../../../../types/api";
@@ -12,15 +13,16 @@ interface DownloadFlowsQueryParams {
 export const useGetDownloadFlows: useMutationFunctionType<
   undefined,
   DownloadFlowsQueryParams
-> = (options) => {
+> = (options) => {;
   const { mutate } = UseRequestProcessor();
 
-  const getDownloadFlowsFn = async (params) => {
+  const getDownloadFlowsFn = async (params) => {;
+  const { t } = useTranslation();
     if (!params) return;
     // need to use fetch because axios convert blob data to string, and this convertion can corrupt the file
     let response;
     if (params.ids.length === 1) {
-      response = await api.get<FlowType>(`${getURL("FLOWS")}/${params.ids[0]}`);
+      response = await api.get<FlowType>(`${getURL("general.flows")}/${params.ids[0]}`);
 
       const flowsArrayToProcess = [response.data];
       const { flows } = processFlows(flowsArrayToProcess);
@@ -30,12 +32,12 @@ export const useGetDownloadFlows: useMutationFunctionType<
         downloadFlow(flow, flow.name, flow.description);
       }
     } else {
-      response = await fetch(`${getURL("FLOWS", { mode: "download/" })}`, {
-        method: "POST",
-        body: JSON.stringify(params.ids),
-        headers: {
+      response = await fetch(`${getURL("general.flows", { mode: "download/" })}`, {
+        "method": "POST",
+        "body": JSON.stringify(params.ids),
+        "headers": {
           "Content-Type": "application/json",
-          Accept: "application/x-zip-compressed",
+          "Accept": "application/x-zip-compressed",
         },
       });
       if (!response.ok) {
@@ -55,7 +57,7 @@ export const useGetDownloadFlows: useMutationFunctionType<
         }
       }
 
-      const link = document.createElement("a");
+      const link = document.createElemen"a";
       link.href = url;
       link.setAttribute("download", filename);
       document.body.appendChild(link);
@@ -70,8 +72,7 @@ export const useGetDownloadFlows: useMutationFunctionType<
   const queryResult = mutate(
     ["useGetDownloadFlowsV2"],
     getDownloadFlowsFn,
-    options,
-  );
+    options);
 
   return queryResult;
 };

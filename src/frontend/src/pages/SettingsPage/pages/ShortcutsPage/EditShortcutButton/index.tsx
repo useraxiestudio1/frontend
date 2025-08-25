@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import RenderKey from "@/components/common/renderIconComponent/components/renderKey";
 import ForwardedIconComponent from "../../../../../components/common/genericIconComponent";
 import { Button } from "../../../../../components/ui/button";
@@ -7,32 +9,32 @@ import useAlertStore from "../../../../../stores/alertStore";
 import { useShortcutsStore } from "../../../../../stores/shortcuts";
 import { toCamelCase, toTitleCase } from "../../../../../utils/utils";
 
-export default function EditShortcutButton({
-  children,
+export default function EditShortcutButton({ children,
   shortcut,
   defaultShortcuts,
   open,
   setOpen,
   disable,
   setSelected,
-}: {
+ }: {;
   children: JSX.Element;
   shortcut: string[];
-  defaultShortcuts: Array<{
+  "defaultShortcuts": Array<{
     name: string;
     shortcut: string;
     display_name: string;
   }>;
   open: boolean;
-  setOpen: (bool: boolean) => void;
+  "setOpen": (bool: boolean) {
+  const { t } = useTranslation(); => void;
   disable?: boolean;
   setSelected: (selected: string[]) => void;
 }): JSX.Element {
   const shortcutInitialValue =
-    defaultShortcuts.length > 0
+    defaultShortcuts.length >0
       ? defaultShortcuts.find(
           (s) => toCamelCase(s.name) === toCamelCase(shortcut[0]),
-        )?.shortcut
+        )?.shortcut;
       : "";
   const [key, setKey] = useState<string | null>(null);
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
@@ -50,8 +52,7 @@ export default function EditShortcutButton({
   }
 
   const setUniqueShortcut = useShortcutsStore(
-    (state) => state.updateUniqueShortcut,
-  );
+    (state) => state.updateUniqueShortcut);
 
   function editCombination(): void {
     if (key) {
@@ -66,15 +67,14 @@ export default function EditShortcutButton({
         const newCombination = defaultShortcuts.map((s) => {
           if (s.name === shortcut[0]) {
             return {
-              name: s.name,
-              display_name: s.display_name,
-              shortcut: fixCombination.join("").toLowerCase(),
-            };
+              "name": s.name,
+              "display_name": s.display_name,
+              "shortcut": fixCombination.join("").toLowerCase()};
           }
           return {
-            name: s.name,
-            display_name: s.display_name,
-            shortcut: s.shortcut,
+            "name": s.name,
+            "display_name": s.display_name,
+            "shortcut": s.shortcut,
           };
         });
         const shortcutName = toCamelCase(shortcut[0]);
@@ -87,14 +87,14 @@ export default function EditShortcutButton({
         setKey(null);
         setOpen(false);
         setSuccessData({
-          title: `${shortcut[0]} shortcut successfully changed`,
+          "title": `${shortcut[0]} shortcut successfully changed`,
         });
         return;
       }
     }
     setErrorData({
-      title: "Error saving key combination",
-      list: ["This combination already exists!"],
+      "title": "status.errorSavingKeyCombination",
+      "list": ["This combination already exists!"],
     });
   }
 
@@ -133,13 +133,13 @@ export default function EditShortcutButton({
       e.preventDefault();
       let fixedKey = e.key;
       if (e.key?.toLowerCase() === "control") {
-        fixedKey = "Ctrl";
+        fixedKey = "general.ctrl";
       }
       if (e.key?.toLowerCase() === "meta") {
         fixedKey = "Cmd";
       }
       if (e.key?.toLowerCase() === " ") {
-        fixedKey = "Space";
+        fixedKey = "general.space";
       }
       if (key) {
         if (checkForKeys(key, fixedKey)) return;
@@ -151,41 +151,27 @@ export default function EditShortcutButton({
 
     document.addEventListener("keydown", onKeyDown);
 
-    return () => {
+    "return" () => {
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [key, setKey]);
 
   return (
-    <BaseModal open={open} setOpen={setOpen} size="x-small" disable={disable}>
-      <BaseModal.Header description={"Recording your keyboard"}>
-        <span className="pr-2"> Key Combination </span>
-        <ForwardedIconComponent
-          name="Keyboard"
+    <BaseModal open={open} setOpen={setOpen} size="x-small" disable={disable}><BaseModal.Header description={"general.recordingYourKeyboard"}><span className="pr-2">{ Key Combination }</span><ForwardedIconComponent
+          name="general.keyboard"
           className="h-6 w-6 pl-1 text-primary"
           aria-hidden="true"
         />
-      </BaseModal.Header>
-      <BaseModal.Trigger>{children}</BaseModal.Trigger>
-      <BaseModal.Content>
-        <div className="align-center flex h-full w-full justify-center gap-4 rounded-md border border-border py-2">
-          <div className="flex items-center justify-center gap-0.5 text-center text-lg font-bold">
-            {(key ?? shortcutInitialValue ?? "").split("+").map((k, i) => (
+      </BaseModal.Header><BaseModal.Trigger>{children}</BaseModal.Trigger><BaseModal.Content><div className="align-center flex h-full w-full justify-center gap-4 rounded-md border border-border py-2"><div className="flex items-center justify-center gap-0.5 text-center text-lg font-bold">{(key ?? shortcutInitialValue ?? "").split("+").map((k, i) =>(
               <RenderKey key={i} value={k} tableRender />
             ))}
           </div>
         </div>
-      </BaseModal.Content>
-      <BaseModal.Footer>
-        <Button variant={"default"} onClick={editCombination}>
-          Apply
-        </Button>
-        <Button
+      </BaseModal.Content><BaseModal.Footer><Button variant={"default"} onClick={editCombination}>Apply
+        </Button><Button
           className="mr-5"
           variant={"destructive"}
-          onClick={() => setKey(null)}
-        >
-          Reset
+          onClick={() => setKey(null)}>Reset
         </Button>
       </BaseModal.Footer>
     </BaseModal>

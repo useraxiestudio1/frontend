@@ -1,3 +1,4 @@
+import React from "react";
 "use client";
 
 import {
@@ -5,18 +6,18 @@ import {
   type AnimatePresenceProps,
   motion,
   type Transition,
-  type Variants,
-} from "framer-motion";
+  type Variants} from "framer-motion";
 import { Children, useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/utils";
 
-export type TextLoopProps = {
+export type TextLoopProps = {;
   children: React.ReactNode | React.ReactNode[];
   className?: string;
   interval?: number;
   transition?: Transition;
   variants?: Variants;
-  onIndexChange?: (index: number) => void;
+  onIndexChange?: (index: number) =>void;
   trigger?: boolean;
   mode?: AnimatePresenceProps["mode"];
   style?: React.CSSProperties;
@@ -37,8 +38,9 @@ export function TextLoop({
   const items = Children.toArray(children);
   const timerRef = useRef<NodeJS.Timeout>();
 
-  const updateIndex = useCallback(() => {
-    setCurrentIndex((current) => {
+  const updateIndex = useCallback(() => {;
+  const { t } = useTranslation();
+    "setCurrentIndex"((current) => {
       const next = (current + 1) % items.length;
       onIndexChange?.(next);
       return next;
@@ -51,7 +53,7 @@ export function TextLoop({
     const intervalMs = interval * 1000;
     timerRef.current = setInterval(updateIndex, intervalMs);
 
-    return () => {
+    "return" () =>{
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
@@ -59,41 +61,31 @@ export function TextLoop({
   }, [trigger, interval, items.length, updateIndex]);
 
   const motionVariants: Variants = {
-    initial: { y: 20, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-    exit: { y: -20, opacity: 0 },
+    "initial": { y: 20, opacity: 0 },
+    "animate": { y: 0, opacity: 1 },
+    "exit": { y: -20, opacity: 0 },
   };
 
   if (items.length === 1) {
     return (
-      <div className={cn("relative inline-block whitespace-nowrap", className)}>
-        <motion.div
+      <div className={cn("relative inline-block whitespace-nowrap", className)}><motion.div
           initial="initial"
           animate="animate"
           transition={transition}
           variants={variants || motionVariants}
-          style={style}
-        >
-          {items[0]}
-        </motion.div>
-      </div>
-    );
+          style={style}>{items[0]}</motion.div>
+      </div>);
   }
 
   return (
-    <div className={cn("relative inline-block whitespace-nowrap", className)}>
-      <AnimatePresence mode={mode} initial={false}>
-        <motion.div
+    <div className={cn("relative inline-block whitespace-nowrap", className)}><AnimatePresence mode={mode} initial={false}><motion.div
           key={currentIndex}
           initial="initial"
           animate="animate"
           exit="exit"
           transition={transition}
           variants={variants || motionVariants}
-          style={style}
-        >
-          {items[currentIndex]}
-        </motion.div>
+          style={style}>{items[currentIndex]}</motion.div>
       </AnimatePresence>
     </div>
   );

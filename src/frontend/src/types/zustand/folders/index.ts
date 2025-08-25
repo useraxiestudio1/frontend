@@ -1,6 +1,6 @@
 import type { FolderType } from "../../../pages/MainPage/entities";
 
-export type FoldersStoreType = {
+export type FoldersStoreType = {;
   myCollectionId: string | null;
   setMyCollectionId: (value: string) => void;
   folderToEdit: FolderType | null;

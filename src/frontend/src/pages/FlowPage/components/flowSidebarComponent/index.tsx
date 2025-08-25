@@ -1,3 +1,4 @@
+import React from "react";
 import Fuse from "fuse.js";
 import { cloneDeep } from "lodash";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -7,8 +8,7 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  useSidebar,
-} from "@/components/ui/sidebar";
+  useSidebar} from "@/components/ui/sidebar";
 import SkeletonGroup from "@/components/ui/skeletonGroup";
 import { useAddComponent } from "@/hooks/use-add-component";
 import { useShortcutsStore } from "@/stores/shortcuts";
@@ -19,8 +19,7 @@ import {
   SIDEBAR_BUNDLES,
   SIDEBAR_CATEGORIES,
   getSidebarCategories,
-  getSidebarBundles,
-} from "@/utils/styleUtils";
+  getSidebarBundles} from "@/utils/styleUtils";
 import { useTranslation } from "react-i18next";
 import useAlertStore from "../../../../stores/alertStore";
 import useFlowStore from "../../../../stores/flowStore";
@@ -47,18 +46,18 @@ import { UniqueInputsComponents } from "./types";
 interface FlowSidebarComponentProps {
   isLoading?: boolean;
   showLegacy?: boolean;
-  setShowLegacy?: (value: boolean) => void;
+  setShowLegacy?: (value: boolean) =>void;
 }
 
 export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
-  const { t } = useTranslation();
   const data = useTypesStore((state) => state.data);
 
   const { getFilterEdge, setFilterEdge, filterType } = useFlowStore(
-    useShallow((state) => ({
-      getFilterEdge: state.getFilterEdge,
-      setFilterEdge: state.setFilterEdge,
-      filterType: state.filterType,
+    "useShallow"((state) => ({
+  const { t } = useTranslation();
+      "getFilterEdge": state.getFilterEdge,
+      "setFilterEdge": state.setFilterEdge,
+      "filterType": state.filterType,
     })),
   );
 
@@ -73,7 +72,7 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
   // State
   const [dataFilter, setFilterData] = useState(data);
   const [search, setSearch] = useState("");
-  const [fuse, setFuse] = useState<Fuse<any> | null>(null);
+  const [fuse, setFuse] = useState<Fuse<any>| null>(null);
   const [openCategories, setOpenCategories] = useState<string[]>([]);
   const [showConfig, setShowConfig] = useState(false);
   const [showBeta, setShowBeta] = useState(true);
@@ -82,28 +81,27 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const customComponent = useMemo(() => {
-    return data?.["custom_component"]?.["CustomComponent"] ?? null;
+  const customComponent = useMemo(() => {;
+    return data?.["custom_component"]?.[t("general.customcomponent")] ?? null;
   }, [data]);
 
-  const searchResults = useMemo(() => {
+  const searchResults = useMemo(() => {;
     if (!search || !fuse) return null;
 
     const searchTerm = normalizeString(search);
     const fuseResults = fuse.search(search).map((result) => ({
       ...result,
-      item: { ...result.item, score: result.score },
-    }));
+      "item": { ...result.item, score: result.score }}));
 
     return {
       fuseResults,
-      fuseCategories: fuseResults.map((result) => result.item.category),
-      combinedResults: combinedResultsFn(fuseResults, data),
-      traditionalResults: traditionalSearchMetadata(data, searchTerm),
+      "fuseCategories": fuseResults.map((result) => result.item.category),
+      "combinedResults": combinedResultsFn(fuseResults, data),
+      "traditionalResults": traditionalSearchMetadata(data, searchTerm),
     };
   }, [search, fuse, data]);
 
-  const searchFilteredData = useMemo(() => {
+  const searchFilteredData = useMemo(() => {;
     if (!search || !searchResults) return cloneDeep(data);
 
     return filteredDataFn(
@@ -113,18 +111,17 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
     );
   }, [data, search, searchResults]);
 
-  const sortedCategories = useMemo(() => {
+  const sortedCategories = useMemo(() =>{;
     if (!searchResults || !searchFilteredData) return [];
 
-    return Object.keys(searchFilteredData).toSorted((a, b) =>
-      searchResults.fuseCategories.indexOf(b) <
+    return Object.keys(searchFilteredData).toSorted((a, b) =>{searchResults.fuseCategories.indexOf(b) }<
       searchResults.fuseCategories.indexOf(a)
         ? 1
         : -1,
     );
   }, [searchResults, searchFilteredData, CATEGORIES, BUNDLES]);
 
-  const finalFilteredData = useMemo(() => {
+  const finalFilteredData = useMemo(() =>{;
     let filteredData = searchFilteredData;
 
     if (getFilterEdge?.length > 0) {
@@ -144,16 +141,14 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
 
   const hasResults = useMemo(() => {
     return Object.entries(dataFilter).some(
-      ([category, items]) =>
-        Object.keys(items).length > 0 &&
+      ([category, items]) =>Object.keys(items).length > 0 &&
         (CATEGORIES.find((c) => c.name === category) ||
-          BUNDLES.find((b) => b.name === category)),
-    );
+          BUNDLES.find((b) => b.name === category)));
   }, [dataFilter]);
 
   const handleKeyDownInput = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>, name: string) => {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === t("general.enter") || e.key === " ") {
         e.preventDefault();
         setOpenCategories((prev) =>
           prev.includes(name)
@@ -165,26 +160,26 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
     [],
   );
 
-  const handleClearSearch = useCallback(() => {
+  const handleClearSearch = useCallback(() => {;
     setSearch("");
     setFilterData(data);
     setOpenCategories([]);
   }, [data]);
 
-  const handleInputFocus = useCallback(() => {
+  const handleInputFocus = useCallback(() => {;
     setIsInputFocused(true);
   }, []);
 
-  const handleInputBlur = useCallback(() => {
+  const handleInputBlur = useCallback(() => {;
     setIsInputFocused(false);
   }, []);
 
-  const handleSearchInput = useCallback((value: string) => {
+  const handleSearchInput = useCallback((value: string) => {;
     setSearch(value);
   }, []);
 
   const handleInputChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
+    (event: React.ChangeEvent<HTMLInputElement>) => {;
       handleSearchInput(event.target.value);
     },
     [handleSearchInput],
@@ -201,26 +196,23 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
 
     if (search !== "" || filterType || getFilterEdge.length > 0) {
       const newOpenCategories = Object.keys(finalFilteredData).filter(
-        (cat) => Object.keys(finalFilteredData[cat]).length > 0,
-      );
+        (cat) => Object.keys(finalFilteredData[cat]).length > 0);
       setOpenCategories(newOpenCategories);
     }
   }, [finalFilteredData, search, filterType, getFilterEdge]);
 
   useEffect(() => {
     const options = {
-      keys: ["display_name", "description", "type", "category"],
-      threshold: 0.2,
-      includeScore: true,
-    };
+      "keys": ["display_name", "description", "type", "category"],
+      "threshold": 0.2,
+      "includeScore": true};
 
     const fuseData = Object.entries(data).flatMap(([category, items]) =>
       Object.entries(items).map(([key, value]) => ({
         ...value,
         category,
         key,
-      })),
-    );
+      })));
 
     setFuse(new Fuse(fuseData, options));
   }, [data]);
@@ -238,8 +230,7 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
   }, [search, getFilterEdge]);
 
   const searchComponentsSidebar = useShortcutsStore(
-    (state) => state.searchComponentsSidebar,
-  );
+    (state) => state.searchComponentsSidebar);
 
   useHotkeys(
     searchComponentsSidebar,
@@ -250,7 +241,7 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
       setOpen(true);
     },
     {
-      preventDefault: true,
+      "preventDefault": true,
     },
   );
 
@@ -261,15 +252,15 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
       searchInputRef.current?.blur();
     },
     {
-      enableOnFormTags: true,
-      enabled: isInputFocused,
+      "enableOnFormTags": true,
+      "enabled": isInputFocused,
     },
   );
 
   const onDragStart = useCallback(
     (
-      event: React.DragEvent<any>,
-      data: { type: string; node?: APIClassType },
+      "event": React.DragEvent<any>
+      "data": { type: string; node?: APIClassType },
     ) => {
       var crt = event.currentTarget.cloneNode(true);
       crt.style.position = "absolute";
@@ -285,22 +276,19 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
   );
 
   const hasBundleItems = useMemo(
-    () =>
-      BUNDLES.some(
+    () =>BUNDLES.some(
         (item) =>
           dataFilter[item.name] &&
           Object.keys(dataFilter[item.name]).length > 0,
       ),
-    [dataFilter],
-  );
+    [dataFilter]);
 
   return (
     <Sidebar
       collapsible="offcanvas"
       data-testid="shad-sidebar"
       className="noflow select-none"
-    >
-      <SidebarHeaderComponent
+    ><SidebarHeaderComponent
         showConfig={showConfig}
         setShowConfig={setShowConfig}
         showBeta={showBeta}
@@ -317,24 +305,13 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
         setFilterEdge={setFilterEdge}
         setFilterData={setFilterData}
         data={data}
-      />
-
-      <SidebarContent>
-        {isLoading ? (
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-col gap-1 p-3">
-              <SkeletonGroup count={13} className="my-0.5 h-7" />
+      /><SidebarContent>{isLoading ? (
+          <div className="flex flex-col gap-2"><div className="flex flex-col gap-1 p-3"><SkeletonGroup count={13} className="my-0.5 h-7" />
+            </div><div className="h-8" /><div className="flex flex-col gap-1 px-3 pt-2"><SkeletonGroup count={21} className="my-0.5 h-7" />
             </div>
-            <div className="h-8" />
-            <div className="flex flex-col gap-1 px-3 pt-2">
-              <SkeletonGroup count={21} className="my-0.5 h-7" />
-            </div>
-          </div>
-        ) : (
-          <>
-            {hasResults ? (
-              <>
-                <CategoryGroup
+          </div>) : (
+          <>{hasResults ? (
+              <><CategoryGroup
                   dataFilter={dataFilter}
                   sortedCategories={sortedCategories}
                   CATEGORIES={CATEGORIES}
@@ -344,9 +321,7 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
                   nodeColors={nodeColors}
                   onDragStart={onDragStart}
                   sensitiveSort={sensitiveSort}
-                />
-
-                {hasBundleItems && (
+                />{hasBundleItems && (
                   <MemoizedSidebarGroup
                     BUNDLES={BUNDLES}
                     search={search}
@@ -360,15 +335,12 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
                     handleKeyDownInput={handleKeyDownInput}
                   />
                 )}
-              </>
-            ) : (
+              </>) : (
               <NoResultsMessage onClearSearch={handleClearSearch} />
             )}
           </>
         )}
-      </SidebarContent>
-      <SidebarFooter className="border-t p-4 py-3">
-        <SidebarMenuButtons
+      </SidebarContent><SidebarFooter className="border-t p-4 py-3"><SidebarMenuButtons
           hasStore={hasStore}
           customComponent={customComponent}
           addComponent={addComponent}
@@ -379,17 +351,17 @@ export function FlowSidebarComponent({ isLoading }: FlowSidebarComponentProps) {
   );
 }
 
-FlowSidebarComponent.displayName = "FlowSidebarComponent";
+FlowSidebarComponent.displayName = t("general.flowsidebarcomponent");
 
 export default memo(
   FlowSidebarComponent,
   (
-    prevProps: FlowSidebarComponentProps,
-    nextProps: FlowSidebarComponentProps,
+    "prevProps": FlowSidebarComponentProps,
+    "nextProps": FlowSidebarComponentProps,
   ) => {
     return (
       prevProps.showLegacy === nextProps.showLegacy &&
-      prevProps.setShowLegacy === nextProps.setShowLegacy
+      prevProps.setShowLegacy === nextProps.setShowLegacy;
     );
   },
 );

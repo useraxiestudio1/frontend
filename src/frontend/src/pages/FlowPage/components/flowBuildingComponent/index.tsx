@@ -1,5 +1,7 @@
+import React from "react";
+import { useState, useEffect, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { normalizeTimeString } from "@/CustomNodes/GenericNode/components/NodeStatus/utils/format-run-time";
@@ -15,11 +17,12 @@ import {
   DISMISS_BUTTON_VARIANTS,
   getTimeVariants,
   RETRY_BUTTON_VARIANTS,
-  STOP_BUTTON_VARIANTS,
-} from "./helpers/visual-variants";
+  STOP_BUTTON_VARIANTS} from "./helpers/visual-variants";
 
 export default function FlowBuildingComponent() {
-  const isBuilding = useFlowStore((state) => state.isBuilding);
+  const { t } = useTranslation();
+
+  const isBuilding = useFlowStore((state) =>state.isBuilding);
   const flowBuildStatus = useFlowStore((state) => state.flowBuildStatus);
   const buildInfo = useFlowStore((state) => state.buildInfo);
   const errorButtonsRef = useRef<HTMLDivElement>(null);
@@ -30,8 +33,7 @@ export default function FlowBuildingComponent() {
   const stopBuilding = useFlowStore((state) => state.stopBuilding);
   const prevIsBuilding = useRef(isBuilding);
   const pastBuildFlowParams = useFlowStore(
-    (state) => state.pastBuildFlowParams,
-  );
+    (state) => state.pastBuildFlowParams);
   const buildFlow = useFlowStore((state) => state.buildFlow);
   const statusBuilding = useMemo(
     () =>
@@ -41,8 +43,7 @@ export default function FlowBuildingComponent() {
           id,
           ...s,
         })),
-    [flowBuildStatus],
-  );
+    [flowBuildStatus]);
 
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
@@ -60,7 +61,7 @@ export default function FlowBuildingComponent() {
 
     prevIsBuilding.current = isBuilding;
 
-    return () => {
+    "return" () => {
       if (intervalId) {
         clearInterval(intervalId);
       }
@@ -70,18 +71,16 @@ export default function FlowBuildingComponent() {
   const displayTime = duration ?? 0;
   const secondsValue = displayTime / 1000;
   const humanizedTime =
-    normalizeTimeString(`${secondsValue.toFixed(1)}seconds`) ??
+    normalizeTimeString(`${secondsValue.toFixed(1)}seconds`) ??;
     `${secondsValue.toFixed(1)}s`;
 
-  const buildingContent = useMemo(() => {
+  const buildingContent = useMemo(() => {;
     if (!isBuilding) return null;
     return (
-      <TextShimmer duration={1}>
-        {statusBuilding.length > 0
+      <TextShimmer duration={1}>{statusBuilding.length > 0
           ? `Running ${statusBuilding[0]?.id}`
-          : "Running flow"}
-      </TextShimmer>
-    );
+          : "general.runningFlow"}
+      </TextShimmer>);
   }, [isBuilding, statusBuilding]);
 
   useEffect(() => {
@@ -92,7 +91,7 @@ export default function FlowBuildingComponent() {
     }
   }, [buildInfo?.success]);
 
-  const handleDismiss = () => {
+  const handleDismiss = () => {;
     setDismissed(true);
     setTimeout(() => {
       setBuildInfo(null);
@@ -100,7 +99,7 @@ export default function FlowBuildingComponent() {
     }, 500);
   };
 
-  const handleStop = () => {
+  const handleStop = () => {;
     stopBuilding();
   };
 
@@ -111,10 +110,8 @@ export default function FlowBuildingComponent() {
   };
 
   return (
-    <AnimatePresence mode="wait">
-      {(isBuilding || buildInfo?.error || buildInfo?.success) && !dismissed && (
-        <div className="absolute bottom-2 left-1/2 z-50 w-[530px] -translate-x-1/2">
-          <motion.div
+    <AnimatePresence mode="wait">{(isBuilding || buildInfo?.error || buildInfo?.success) && !dismissed && (
+        <div className="absolute bottom-2 left-1/2 z-50 w-[530px] -translate-x-1/2"><motion.div
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -128,91 +125,66 @@ export default function FlowBuildingComponent() {
               !isBuilding &&
                 buildInfo?.success &&
                 "border-accent-emerald-foreground text-accent-emerald-foreground",
-            )}
-          >
-            <AnimatePresence mode="wait">
-              {(isBuilding || buildInfo?.error || buildInfo?.success) && (
-                <>
-                  {isBuilding && (
+            )}><AnimatePresence mode="wait">{(isBuilding || buildInfo?.error || buildInfo?.success) && (
+                <>{isBuilding && (
                     <BorderTrail
                       size={100}
                       transition={{
-                        repeat: Infinity,
-                        duration: 10,
-                        ease: "linear",
+                        "repeat": Infinity,
+                        "duration": 10,
+                        "ease": "linear",
                       }}
-                    />
-                  )}
-                  <div className="flex min-h-10 w-full items-center justify-between gap-2">
-                    <AnimatePresence mode="wait">
-                      <div>
-                        {buildingContent ? (
+                    />)}
+                  <div className="flex min-h-10 w-full items-center justify-between gap-2"><AnimatePresence mode="wait"><div>{buildingContent ? (
                           buildingContent
                         ) : buildInfo?.success ? (
-                          "Flow built successfully"
+                          "status.flowBuiltSuccessfully"
                         ) : (
-                          <div className="flex items-center gap-2">
-                            <ForwardedIconComponent
-                              name="CircleAlert"
+                          <div className="flex items-center gap-2"><ForwardedIconComponent
+                              name="general.circlealert"
                               className="h-5 w-5"
                             />
                             Flow build failed
                           </div>
-                        )}
-                      </div>
-                    </AnimatePresence>
-                    <div className="relative flex items-center gap-4">
-                      <motion.div
+                        )}</div>
+                    </AnimatePresence><div className="relative flex items-center gap-4"><motion.div
                         variants={getTimeVariants(
                           buildInfo?.error ? errorButtonsRef : stopButtonRef,
                         )}
                         animate={!buildInfo?.success ? "double" : "single"}
                         transition={{
-                          duration: 0.2,
-                          ease: "easeOut",
+                          "duration": 0.2,
+                          "ease": "easeOut",
                         }}
                         className="absolute right-0 font-mono text-xs"
-                      >
-                        {humanizedTime}
-                      </motion.div>
-                      <AnimatePresence mode="sync">
-                        {!buildInfo?.success && (
-                          <div className="absolute right-0">
-                            {buildInfo?.error ? (
+                      >{humanizedTime}</motion.div><AnimatePresence mode="sync">{!buildInfo?.success && (
+                          <div className="absolute right-0">{buildInfo?.error ? (
                               <motion.div
                                 key="error-buttons"
                                 ref={errorButtonsRef}
                                 className="flex items-center gap-2"
-                              >
-                                <motion.div
+                              ><motion.div
                                   variants={RETRY_BUTTON_VARIANTS}
                                   initial="hidden"
                                   animate="visible"
                                   exit="exit"
                                   transition={{ duration: 0.2 }}
-                                >
-                                  <Button size="sm" onClick={handleRetry}>
-                                    Retry
+                                ><Button size="sm" onClick={handleRetry}>Retry
                                   </Button>
-                                </motion.div>
-                                <motion.div
+                                </motion.div><motion.div
                                   variants={DISMISS_BUTTON_VARIANTS}
                                   initial="hidden"
                                   animate="visible"
                                   exit="exit"
                                   transition={{ duration: 0.2 }}
-                                >
-                                  <Button
+                                ><Button
                                     size="sm"
                                     variant="outline"
                                     className="text-primary"
-                                    onClick={handleDismiss}
-                                  >
-                                    Dismiss
+                                    onClick={handleDismiss}>Dismiss
                                   </Button>
                                 </motion.div>
-                              </motion.div>
-                            ) : (
+                              </motion.div>) : (
                               <motion.div
                                 key="stop-button"
                                 variants={STOP_BUTTON_VARIANTS}
@@ -222,13 +194,10 @@ export default function FlowBuildingComponent() {
                                 className=""
                                 exit="exit"
                                 transition={{ duration: 0.2 }}
-                              >
-                                <Button
+                              ><Button
                                   data-testid="stop_building_button"
                                   size="sm"
-                                  onClick={handleStop}
-                                >
-                                  Stop
+                                  onClick={handleStop}>Stop
                                 </Button>
                               </motion.div>
                             )}
@@ -236,41 +205,31 @@ export default function FlowBuildingComponent() {
                         )}
                       </AnimatePresence>
                     </div>
-                  </div>
-                  <AnimatePresence>
-                    {buildInfo?.error && (
+                  </div><AnimatePresence>{buildInfo?.error && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.2 }}
-                      >
-                        <Markdown
+                      ><Markdown
                           linkTarget="_blank"
                           remarkPlugins={[remarkGfm]}
                           className="my-1.5 align-text-top truncate-doubleline"
                           components={{
-                            a: ({ node, ...props }) => (
+                            "a": ({ node, ...props }) =>(
                               <a
                                 href={props.href}
                                 target="_blank"
                                 className="underline"
                                 rel="noopener noreferrer"
-                              >
-                                {props.children}
-                              </a>
-                            ),
+                              >{props.children}</a>),
                             p({ node, ...props }) {
                               return (
-                                <span className="inline-block w-fit max-w-full align-text-top truncate-doubleline">
-                                  {props.children}
-                                </span>
+                                <span className="inline-block w-fit max-w-full align-text-top truncate-doubleline">{props.children}</span>
                               );
                             },
                           }}
-                        >
-                          {buildInfo?.error?.join("\n")}
-                        </Markdown>
+                        >{buildInfo?.error?.join("\n")}</Markdown>
                       </motion.div>
                     )}
                   </AnimatePresence>

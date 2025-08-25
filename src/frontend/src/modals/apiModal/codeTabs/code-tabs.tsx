@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState } from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import {
   oneDark,
-  oneLight,
-} from "react-syntax-highlighter/dist/cjs/styles/prism";
+  oneLight} from "react-syntax-highlighter/dist/cjs/styles/prism";
 import { useShallow } from "zustand/react/shallow";
 import IconComponent from "@/components/common/genericIconComponent";
 import { Button } from "@/components/ui/button";
@@ -22,33 +24,34 @@ import { getNewPythonApiCode } from "../utils/get-python-api-code";
 
 const operatingSystemTabs = [
   {
-    name: "macoslinux",
-    title: "macOS/Linux",
-    icon: "FaApple",
+    "name": "macoslinux",
+    "title": "macOS/Linux",
+    "icon": "general.faapple",
   },
   {
-    name: "windows",
-    title: "Windows",
-    icon: "FaWindows",
-  },
+    "name": "windows",
+    "title": "general.windows",
+    "icon": "general.fawindows",
+  },;
 ];
 
 export default function APITabsComponent() {
+  const { t } = useTranslation();
+
   const [isCopied, setIsCopied] = useState<Boolean>(false);
   const [copiedStep, setCopiedStep] = useState<string | null>(null);
   const endpointName = useFlowStore(
-    useShallow((state) => state.currentFlow?.endpoint_name),
-  );
+    useShallow((state) => state.currentFlow?.endpoint_name));
   const dark = useDarkStore((state) => state.dark);
   const nodes = useFlowStore((state) => state.nodes);
   const flowId = useFlowStore((state) => state.currentFlow?.id);
   const inputs = useFlowStore((state) => state.inputs);
   const outputs = useFlowStore((state) => state.outputs);
-  const hasChatInput = inputs.some((input) => input.type === "ChatInput");
-  const hasChatOutput = outputs.some((output) => output.type === "ChatOutput");
+  const hasChatInput = inputs.some((input) => input.type === "general.chatinput");
+  const hasChatOutput = outputs.some((output) => output.type === "general.chatoutput");
   let input_value = "hello world!";
   if (hasChatInput) {
-    const chatInputId = inputs.find((input) => input.type === "ChatInput")?.id;
+    const chatInputId = inputs.find((input) => input.type === "general.chatinput")?.id;
     const inputNode = nodes.find((node) => node.id === chatInputId);
     if (inputNode && inputNode?.data.node?.template?.input_value?.value) {
       input_value = inputNode?.data.node?.template.input_value?.value;
@@ -57,13 +60,12 @@ export default function APITabsComponent() {
   const streaming = hasStreaming(nodes);
   const tweaks = useTweaksStore((state) => state.tweaks);
   const activeTweaks = Object.values(tweaks).some(
-    (tweak) => Object.keys(tweak).length > 0,
-  );
+    (tweak) => Object.keys(tweak).length > 0);
 
   const includeTopLevelInputValue = formatPayloadTweaks(tweaks);
   const processedPayload: any = {
-    output_type: hasChatOutput ? "chat" : "text",
-    input_type: hasChatInput ? "chat" : "text",
+    "output_type": hasChatOutput ? "chat" : "text",
+    "input_type": hasChatInput ? "chat" : "text",
   };
 
   if (includeTopLevelInputValue) {
@@ -75,11 +77,10 @@ export default function APITabsComponent() {
   }
 
   const codeOptions = {
-    endpointName: endpointName || "",
-    streaming: streaming,
-    flowId: flowId || "",
-    processedPayload: processedPayload,
-  };
+    "endpointName": endpointName || "",
+    "streaming": streaming,
+    "flowId": flowId || "",
+    "processedPayload": processedPayload};
 
   // Platform selection for cURL
   const [selectedPlatform, setSelectedPlatform] = useState(
@@ -94,36 +95,36 @@ export default function APITabsComponent() {
 
   const tabsList = [
     {
-      title: "Python",
-      icon: "BWPython",
-      language: "python",
-      code: getNewPythonApiCode({
+      "title": "general.python",
+      "icon": "general.bwpython",
+      "language": "python",
+      "code": getNewPythonApiCode({
         ...codeOptions,
         shouldDisplayApiKey,
       }),
     },
     {
-      title: "JavaScript",
-      icon: "javascript",
-      language: "javascript",
-      code: getNewJsApiCode({
+      "title": "general.javascript",
+      "icon": "javascript",
+      "language": "javascript",
+      "code": getNewJsApiCode({
         ...codeOptions,
         shouldDisplayApiKey,
       }),
     },
     {
-      title: "cURL",
-      icon: "TerminalSquare",
-      language: selectedPlatform === "windows" ? "powershell" : "shell",
-      code: getNewCurlCode({
+      "title": "cURL",
+      "icon": "general.terminalsquare",
+      "language": selectedPlatform === "windows" ? "powershell" : "shell",
+      "code": getNewCurlCode({
         ...codeOptions,
-        platform: selectedPlatform === "windows" ? "powershell" : "unix",
+        "platform": selectedPlatform === "windows" ? "powershell" : "unix",
         shouldDisplayApiKey,
       }),
-    },
+    },;
   ];
 
-  const [selectedTab, setSelectedTab] = useState("Python");
+  const [selectedTab, setSelectedTab] = useState("general.python");
 
   const copyToClipboard = (codeText?: string, stepId?: string) => {
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
@@ -155,14 +156,10 @@ export default function APITabsComponent() {
     setCopiedStep(null);
   }, [selectedTab, selectedPlatform]);
 
-  const currentTab = tabsList.find((tab) => tab.title === selectedTab);
+  const currentTab = tabsList.find((tab) =>tab.title === selectedTab);
 
   return (
-    <div className="api-modal-tabs inset-0 m-0 h-full overflow-hidden">
-      <div className="flex h-full flex-col gap-4 overflow-hidden">
-        {/* Main language tabs */}
-        <div className="flex flex-row justify-start border-b border-border">
-          {tabsList.map((tab) => (
+    <div className="api-modal-tabs inset-0 m-0 h-full overflow-hidden"><div className="flex h-full flex-col gap-4 overflow-hidden">{/* Main language tabs */}<div className="flex flex-row justify-start border-b border-border">{tabsList.map((tab) =>(
             <Button
               unstyled
               key={tab.title}
@@ -171,34 +168,22 @@ export default function APITabsComponent() {
                   ? "border-b-2 border-black dark:border-b-white"
                   : "text-muted-foreground hover:text-foreground"
               } px-3 py-2 text-[13px]`}
-              onClick={() => setSelectedTab(tab.title)}
+              onClick={() =>setSelectedTab(tab.title)}
               data-testid={`api_tab_${tab.title.toLowerCase()}`}
-            >
-              <IconComponent name={tab.icon} className="h-4 w-4" />
-              <span>{tab.title}</span>
+            ><IconComponent name={tab.icon} className="h-4 w-4" /><span>{tab.title}</span>
             </Button>
           ))}
-        </div>
-
-        {/* Platform selection for cURL */}
+        </div>{/* Platform selection for cURL */}
         {selectedTab === "cURL" && (
-          <div className="flex flex-col gap-4">
-            <Tabs value={selectedPlatform} onValueChange={setSelectedPlatform}>
-              <TabsList>
-                {operatingSystemTabs.map((tab, index) => (
+          <div className="flex flex-col gap-4"><Tabs value={selectedPlatform} onValueChange={setSelectedPlatform}><TabsList>{operatingSystemTabs.map((tab, index) =>(
                   <TabsTrigger
                     className="flex select-none items-center gap-2"
                     key={index}
-                    value={tab.name}
-                  >
-                    <IconComponent name={tab.icon} aria-hidden="true" />
-                    {tab.title}
-                  </TabsTrigger>
+                    value={tab.name}><IconComponent name={tab.icon} aria-hidden="true" />{tab.title}</TabsTrigger>
                 ))}
               </TabsList>
             </Tabs>
-          </div>
-        )}
+          </div>)}
 
         {/* Code content */}
         {currentTab &&
@@ -211,48 +196,40 @@ export default function APITabsComponent() {
               "steps" in codeData;
 
             if (hasSteps) {
-              const steps = (
+              const steps = (;
                 codeData as { steps: { title: string; code: string }[] }
               ).steps;
               return (
-                <div className="api-modal-tabs-content flex h-full flex-col gap-4 overflow-auto">
-                  {steps.map((step, index) => (
+                <div className="api-modal-tabs-content flex h-full flex-col gap-4 overflow-auto">{steps.map((step, index) =>(
                     <div
                       key={index}
                       className={
                         index === steps.length - 1
                           ? "flex flex-1 flex-col overflow-hidden"
                           : ""
-                      }
-                    >
-                      <h4 className="mb-2 text-sm font-medium">{step.title}</h4>
-                      <div
+                      }><h4 className="mb-2 text-sm font-medium">{step.title}</h4><div
                         className={`relative flex ${
                           index === steps.length - 1 ? "h-full" : ""
                         } w-full`}
-                      >
-                        <Button
+                      ><Button
                           variant="ghost"
                           size="icon"
-                          onClick={() =>
-                            copyToClipboard(step.code, `step${index + 1}`)
+                          onClick={() =>copyToClipboard(step.code, `step${index + 1}`)
                           }
                           data-testid={`btn-copy-step${index + 1}`}
                           className="!hover:bg-foreground group absolute right-4 top-2 z-10 select-none"
                         >
                           {copiedStep === `step${index + 1}` ? (
                             <IconComponent
-                              name="Check"
+                              name="general.check"
                               className="h-5 w-5 text-muted-foreground"
-                            />
-                          ) : (
+                            />) : (
                             <IconComponent
-                              name="Copy"
+                              name="actions.copy"
                               className="!h-5 !w-5 text-muted-foreground"
                             />
                           )}
-                        </Button>
-                        <SyntaxHighlighter
+                        </Button><SyntaxHighlighter
                           showLineNumbers={index > 0}
                           wrapLongLines={true}
                           language={currentTab.language}
@@ -260,46 +237,35 @@ export default function APITabsComponent() {
                           className={`!mt-0 ${
                             index === steps.length - 1 ? "h-full" : ""
                           } w-full overflow-scroll !rounded-b-md border border-border text-left !custom-scroll`}
-                        >
-                          {step.code}
-                        </SyntaxHighlighter>
+                        >{step.code}</SyntaxHighlighter>
                       </div>
                     </div>
                   ))}
-                </div>
-              );
+                </div>);
             } else {
               return (
-                <div className="api-modal-tabs-content overflow-hidden">
-                  <div className="relative flex h-full w-full">
-                    <Button
+                <div className="api-modal-tabs-content overflow-hidden"><div className="relative flex h-full w-full"><Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => copyToClipboard()}
+                      onClick={() =>copyToClipboard()}
                       data-testid="btn-copy-code"
                       className="!hover:bg-foreground group absolute right-4 top-2 z-10 select-none"
-                    >
-                      {isCopied ? (
+                    >{isCopied ? (
                         <IconComponent
-                          name="Check"
+                          name="general.check"
                           className="h-5 w-5 text-muted-foreground"
-                        />
-                      ) : (
+                        />) : (
                         <IconComponent
-                          name="Copy"
+                          name="actions.copy"
                           className="!h-5 !w-5 text-muted-foreground"
                         />
-                      )}
-                    </Button>
-                    <SyntaxHighlighter
+                      )}</Button><SyntaxHighlighter
                       showLineNumbers={true}
                       wrapLongLines={true}
                       language={currentTab.language}
                       style={dark ? oneDark : oneLight}
                       className="!mt-0 h-full w-full overflow-scroll !rounded-b-md border border-border text-left !custom-scroll"
-                    >
-                      {currentTab.code}
-                    </SyntaxHighlighter>
+                    >{currentTab.code}</SyntaxHighlighter>
                   </div>
                 </div>
               );

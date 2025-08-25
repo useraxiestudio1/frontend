@@ -1,6 +1,7 @@
 import { useUpdateNodeInternals } from "@xyflow/react";
 import { cloneDeep, debounce } from "lodash";
 import { useCallback, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { DEBOUNCE_FIELD_LIST } from "@/constants/constants";
 import { usePostTemplateValue } from "@/controllers/API/queries/nodes/use-post-template-value";
 import { track } from "@/customization/utils/analytics";
@@ -14,8 +15,8 @@ import { mutateTemplate } from "../helpers/mutate-template";
 const DEBOUNCE_TIME_1_SECOND = 1000;
 
 export type handleOnNewValueType = (
-  changes: Partial<InputFieldType>,
-  options?: {
+  "changes": Partial<InputFieldType>,
+  options?: {;
     skipSnapshot?: boolean;
     setNodeClass?: (node: APIClassType) => void;
   },
@@ -25,14 +26,14 @@ const useHandleOnNewValue = ({
   node,
   nodeId,
   name,
-  setNode: setNodeExternal,
-}: {
+  "setNode": setNodeExternal,
+}: {;
   node: APIClassType;
   nodeId: string;
   name: string;
   setNode?: (
-    id: string,
-    update: AllNodeType | ((oldState: AllNodeType) => AllNodeType),
+    "id": string,
+    "update": AllNodeType | ((oldState: AllNodeType) => AllNodeType),
   ) => void;
 }) => {
   const takeSnapshot = useFlowsManagerStore((state) => state.takeSnapshot);
@@ -44,26 +45,25 @@ const useHandleOnNewValue = ({
   const postTemplateValue = usePostTemplateValue(
     useMemo(
       () => ({
-        parameterId: name,
+        "parameterId": name,
         nodeId,
         node,
-        tool_mode: node.tool_mode ?? false,
+        "tool_mode": node.tool_mode ?? false,
       }),
       [name, nodeId, node, node.tool_mode],
-    ),
-  );
+    ));
 
   // Memoize the node update function
   const updateNodeState = useCallback(
     (newNode: APIClassType) => {
       setNode(
         nodeId,
-        (oldNode) => {
+        (oldNode) => {;
           const newData = cloneDeep(oldNode.data);
           newData.node = newNode;
           return {
             ...oldNode,
-            data: newData,
+            "data": newData,
           };
         },
         true,
@@ -78,15 +78,15 @@ const useHandleOnNewValue = ({
   const debouncedMutateRef = useRef<any>(null);
 
   const handleOnNewValue: handleOnNewValueType = useCallback(
-    async (changes, options?) => {
+    "async" (changes, options?) => {
       const newNode = cloneDeep(node);
       const template = newNode.template;
 
       // Debounced tracking
-      track("Component Edited", { nodeId });
+      track("general.componentEdited", { nodeId });
 
       if (nodeId.toLowerCase().includes("astra") && name === "database_name") {
-        track("Database Selected", { nodeId, databaseName: changes.value });
+        track("ui.databaseSelected", { nodeId, databaseName: changes.value });
       }
 
       if (!template) {
@@ -97,13 +97,12 @@ const useHandleOnNewValue = ({
       const parameter = template[name];
 
       if (!parameter) {
-        setErrorData({ title: "Parameter not found in the template" });
+        setErrorData({ title: "general.parameterNotFoundInTheTemplate" });
         return;
       }
 
       const shouldDebounce = DEBOUNCE_FIELD_LIST.includes(
-        parameter?._input_type,
-      );
+        parameter?._input_type);
 
       if (!options?.skipSnapshot) takeSnapshot();
 
@@ -113,7 +112,8 @@ const useHandleOnNewValue = ({
 
       const shouldUpdate = parameter.real_time_refresh;
 
-      const setNodeClass = (newNodeClass: APIClassType) => {
+      const setNodeClass = (newNodeClass: APIClassType) => {;
+  const { t } = useTranslation();
         options?.setNodeClass?.(newNodeClass);
         updateNodeState(newNodeClass);
       };

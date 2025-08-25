@@ -1,4 +1,6 @@
+import React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useHref } from "react-router-dom";
 import IconComponent from "@/components/common/genericIconComponent";
 import ShadTooltipComponent from "@/components/common/shadTooltipComponent";
@@ -7,8 +9,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { usePatchUpdateFlow } from "@/controllers/API/queries/flows/use-patch-update-flow";
 import { CustomLink } from "@/customization/components/custom-link";
@@ -24,10 +25,12 @@ import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { cn } from "@/utils/utils";
 
 export default function PublishDropdown() {
+  const { t } = useTranslation();
+
   const location = useHref("/");
   const domain = window.location.origin + location;
   const [openEmbedModal, setOpenEmbedModal] = useState(false);
-  const currentFlow = useFlowsManagerStore((state) => state.currentFlow);
+  const currentFlow = useFlowsManagerStore((state) =>state.currentFlow);
   const flowId = currentFlow?.id;
   const flowName = currentFlow?.name;
   const folderId = currentFlow?.folder_id;
@@ -36,7 +39,7 @@ export default function PublishDropdown() {
   const flows = useFlowsManagerStore((state) => state.flows);
   const setFlows = useFlowsManagerStore((state) => state.setFlows);
   const setCurrentFlow = useFlowStore((state) => state.setCurrentFlow);
-  const isPublished = currentFlow?.access_type === "PUBLIC";
+  const isPublished = currentFlow?.access_type === "general.public";
   const hasIO = useFlowStore((state) => state.hasIO);
   const isAuth = useAuthStore((state) => !!state.autoLogin);
   const [openApiModal, setOpenApiModal] = useState(false);
@@ -45,11 +48,11 @@ export default function PublishDropdown() {
   const handlePublishedSwitch = async (checked: boolean) => {
     mutateAsync(
       {
-        id: flowId ?? "",
-        access_type: checked ? "PRIVATE" : "PUBLIC",
+        "id": flowId ?? "",
+        "access_type": checked ? "general.private" : "general.public",
       },
       {
-        onSuccess: (updatedFlow) => {
+        "onSuccess": (updatedFlow) => {
           if (flows) {
             setFlows(
               flows.map((flow) => {
@@ -62,15 +65,15 @@ export default function PublishDropdown() {
             setCurrentFlow(updatedFlow);
           } else {
             setErrorData({
-              title: "Failed to save flow",
-              list: ["Flows variable undefined"],
+              "title": "actions.failedToSaveFlow",
+              "list": ["general.flowsVariableUndefined"],
             });
           }
         },
-        onError: (e) => {
+        "onError": (e) => {
           setErrorData({
-            title: "Failed to save flow",
-            list: [e.message],
+            "title": "actions.failedToSaveFlow",
+            "list": [e.message],
           });
         },
       },
@@ -78,115 +81,83 @@ export default function PublishDropdown() {
   };
 
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
+    <><DropdownMenu><DropdownMenuTrigger asChild><Button
             variant="ghost"
             size="md"
             className="!px-2.5 font-normal"
             data-testid="publish-button"
-          >
-            Share
-            <IconComponent name="ChevronDown" className="!h-5 !w-5" />
+          >{Share}<IconComponent name="general.chevrondown" className="!h-5 !w-5" />
           </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+        </DropdownMenuTrigger><DropdownMenuContent
           forceMount
           sideOffset={7}
           alignOffset={-2}
           align="end"
           className="w-full min-w-[275px]"
-        >
-          <DropdownMenuItem
+        ><DropdownMenuItem
             className="deploy-dropdown-item group"
-            onClick={() => setOpenApiModal(true)}
+            onClick={() =>setOpenApiModal(true)}
             data-testid="api-access-item"
           >
-            <IconComponent name="Code2" className={`icon-size mr-2`} />
-            <span>API access</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem
+            <IconComponent name="Code2" className={`icon-size mr-2`} /><span>{API access}</span>
+          </DropdownMenuItem><DropdownMenuItem
             className="deploy-dropdown-item group"
-            onClick={() => setOpenExportModal(true)}
-          >
-            <IconComponent name="Download" className={`icon-size mr-2`} />
-            <span>Export</span>
-          </DropdownMenuItem>
-          <CustomLink
+            onClick={() =>{setOpenExportModal(true)}>}<IconComponent name="Download" className={`icon-size mr-2`} /><span>{Export}</span>
+          </DropdownMenuItem><CustomLink
             className={cn("flex-1")}
             to={`/mcp/folder/${folderId}`}
-            target={customMcpOpen()}
-          >
-            <DropdownMenuItem
+            target={customMcpOpen()}><DropdownMenuItem
               className="deploy-dropdown-item group"
-              onClick={() => {}}
+              onClick={() =>{}}
               data-testid="mcp-server-item"
-            >
-              <IconComponent name="Mcp" className={`icon-size mr-2`} />
-              <span>MCP Server</span>
-              <IconComponent
-                name="ExternalLink"
+            ><IconComponent name="Mcp" className={`icon-size mr-2`} /><span>{MCP Server}</span><IconComponent
+                name="general.externallink"
                 className={`icon-size ml-auto hidden group-hover:block`}
               />
             </DropdownMenuItem>
-          </CustomLink>
-          {ENABLE_WIDGET && (
+          </CustomLink>{ENABLE_WIDGET && (
             <DropdownMenuItem
-              onClick={() => setOpenEmbedModal(true)}
+              onClick={() =>setOpenEmbedModal(true)}
               className="deploy-dropdown-item group"
             >
-              <IconComponent name="Columns2" className={`icon-size mr-2`} />
-              <span>Embed into site</span>
-            </DropdownMenuItem>
-          )}
+              <IconComponent name="Columns2" className={`icon-size mr-2`} /><span>{Embed into site}</span>
+            </DropdownMenuItem>)}
 
           {ENABLE_PUBLISH && (
             <DropdownMenuItem
               className="deploy-dropdown-item group"
               disabled={!hasIO}
-              onClick={() => {}}
+              onClick={() =>{}}
               data-testid="shareable-playground"
-            >
-              <div className="flex w-full items-center justify-between">
-                <div className="flex items-center">
-                  <ShadTooltipComponent
+            ><div className="flex w-full items-center justify-between"><div className="flex items-center"><ShadTooltipComponent
                     styleClasses="truncate"
                     side="left"
                     content={
                       hasIO
                         ? isPublished
                           ? encodeURI(`${domain}/playground/${flowId}`)
-                          : "Activate to share a public version of this Playground"
-                        : "Add a Chat Input or Chat Output to access your flow"
+                          : "general.activateToShareAPublicVersionOfThisPlayground"
+                        : "general.addAChatInputOrChatOutputToAccessYourFlow"
                     }
-                  >
-                    <div className="flex items-center">
-                      <IconComponent
-                        name="Globe"
+                  ><div className="flex items-center"><IconComponent
+                        name="general.globe"
                         className={cn(
                           `icon-size mr-2`,
                           !isPublished && "opacity-50",
                         )}
-                      />
-
-                      {isPublished ? (
+                      />{isPublished ? (
                         <CustomLink
                           className="flex-1"
                           to={`/playground/${flowId}`}
                           target="_blank"
-                        >
-                          <span>Shareable Playground</span>
-                        </CustomLink>
-                      ) : (
-                        <span className={cn(!isPublished && "opacity-50")}>
-                          Shareable Playground
+                        ><span>{Shareable Playground}</span>
+                        </CustomLink>) : (
+                        <span className={cn(!isPublished && "opacity-50")}>Shareable Playground
                         </span>
                       )}
                     </div>
                   </ShadTooltipComponent>
-                </div>
-                <Switch
+                </div><Switch
                   data-testid="publish-switch"
                   className="scale-[85%]"
                   checked={isPublished}
@@ -201,20 +172,15 @@ export default function PublishDropdown() {
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
-      </DropdownMenu>
-      <ApiModal open={openApiModal} setOpen={setOpenApiModal}>
-        <></>
-      </ApiModal>
-      <EmbedModal
+      </DropdownMenu><ApiModal open={openApiModal} setOpen={setOpenApiModal}><></>
+      </ApiModal><EmbedModal
         open={openEmbedModal}
         setOpen={setOpenEmbedModal}
         flowId={flowId ?? ""}
         flowName={flowName ?? ""}
         isAuth={isAuth}
         tweaksBuildedObject={{}}
-        activeTweaks={false}
-      ></EmbedModal>
-      <ExportModal open={openExportModal} setOpen={setOpenExportModal} />
+        activeTweaks={false}></EmbedModal><ExportModal open={openExportModal} setOpen={setOpenExportModal} />
     </>
   );
 }

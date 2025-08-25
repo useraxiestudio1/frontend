@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
 import { Button } from "@/components/ui/button";
 import useFlowStore from "@/stores/flowStore";
@@ -15,51 +17,38 @@ export const SidebarOpenView = ({
   selectedViewField,
   playgroundPage,
   setActiveSession,
-}: SidebarOpenViewProps) => {
+}: SidebarOpenViewProps) =>{;
+  const { t } = useTranslation();
   const setNewSessionCloseVoiceAssistant = useVoiceStore(
-    (state) => state.setNewSessionCloseVoiceAssistant,
-  );
+    (state) =>state.setNewSessionCloseVoiceAssistant);
 
   const setNewChatOnPlayground = useFlowStore(
-    (state) => state.setNewChatOnPlayground,
-  );
+    (state) => state.setNewChatOnPlayground);
 
   return (
-    <>
-      <div className="flex flex-col pl-3">
-        <div className="flex flex-col gap-2 pb-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <IconComponent
+    <><div className="flex flex-col pl-3"><div className="flex flex-col gap-2 pb-2"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><IconComponent
                 name="MessagesSquare"
                 className="h-[18px] w-[18px] text-ring"
-              />
-              <div className="text-mmd font-normal">Chat</div>
-            </div>
-            <ShadTooltip styleClasses="z-50" content="New Chat">
-              <div>
-                <Button
+              /><div className="text-mmd font-normal">{Chat}</div>
+            </div><ShadTooltip styleClasses="z-50" content="general.newChat"><div><Button
                   data-testid="new-chat"
                   variant="ghost"
                   className="flex h-8 w-8 items-center justify-center !p-0 hover:bg-secondary-hover"
-                  onClick={(_) => {
+                  onClick={(_) =>{
                     setvisibleSession(undefined);
                     setSelectedViewField(undefined);
                     setNewSessionCloseVoiceAssistant(true);
                     setNewChatOnPlayground(true);
                   }}
-                >
-                  <IconComponent
-                    name="Plus"
+                ><IconComponent
+                    name="general.plus"
                     className="h-[18px] w-[18px] text-ring"
                   />
                 </Button>
               </div>
             </ShadTooltip>
           </div>
-        </div>
-        <div className="flex flex-col">
-          {sessions.map((session, index) => (
+        </div><div className="flex flex-col">{sessions.map((session, index) =>(
             <SessionSelector
               setSelectedView={setSelectedViewField}
               selectedView={selectedViewField}
@@ -81,8 +70,8 @@ export const SidebarOpenView = ({
               isVisible={visibleSession === session}
               inspectSession={(session) => {
                 setSelectedViewField({
-                  id: session,
-                  type: "Session",
+                  "id": session,
+                  "type": "general.session",
                 });
               }}
               setActiveSession={(session) => {

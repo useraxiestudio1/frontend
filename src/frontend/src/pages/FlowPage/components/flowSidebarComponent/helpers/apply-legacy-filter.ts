@@ -7,6 +7,5 @@ export const applyLegacyFilter = (filteredData: APIDataType) => {
       Object.fromEntries(
         Object.entries(items).filter(([_, value]) => !value.legacy),
       ),
-    ]),
-  );
+    ]));
 };

@@ -2,7 +2,7 @@ export const convertFiles = (
   files:
     | (
         | string
-        | {
+        | {;
             path: string;
             type: string;
             name: string;

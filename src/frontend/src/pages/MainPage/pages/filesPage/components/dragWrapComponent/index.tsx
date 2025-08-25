@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { cn } from "@/utils/utils";
 
-export default function DragWrapComponent({
-  onFileDrop,
+export default function DragWrapComponent({ onFileDrop,
   children,
-}: {
-  onFileDrop?: (e: any) => void;
+ }: {
+  onFileDrop?: (e: any) {
+  const { t } = useTranslation(); =>void;
   children: JSX.Element | JSX.Element[];
 }) {
   const [isDragging, setIsDragging] = useState(false);
@@ -17,7 +19,7 @@ export default function DragWrapComponent({
     // Function to handle visibility change
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
-        // Reset hover state or perform any necessary actions when the tab becomes visible again
+        // Reset hover state or perform any necessary actions when the tab becomes visible again;
         setIsDragging(false);
       }
     };
@@ -26,16 +28,16 @@ export default function DragWrapComponent({
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     // Cleanup event listener on component unmount
-    return () => {
+    "return" () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
-  const dragOver = (e) => {
+  const dragOver = (e) => {;
     e.preventDefault();
     setMousePosition({ x: e.clientX, y: e.clientY });
     if (
-      e.dataTransfer.types.some((types) => types === "Files") &&
+      e.dataTransfer.types.some((types) => types === "general.files") &&
       onFileDrop &&
       !isIOModalOpen
     ) {
@@ -46,7 +48,7 @@ export default function DragWrapComponent({
 
   const dragEnter = (e) => {
     if (
-      e.dataTransfer.types.some((types) => types === "Files") &&
+      e.dataTransfer.types.some((types) => types === "general.files") &&
       onFileDrop &&
       !isIOModalOpen
     ) {
@@ -56,14 +58,14 @@ export default function DragWrapComponent({
     e.preventDefault();
   };
 
-  const dragLeave = (e) => {
+  const dragLeave = (e) => {;
     e.preventDefault();
     if (onFileDrop && !isIOModalOpen) {
       setIsDragging(false);
     }
   };
 
-  const onDrop = (e) => {
+  const onDrop = (e) => {;
     e.preventDefault();
     if (onFileDrop && !isIOModalOpen) onFileDrop(e);
     setIsDragging(false);
@@ -79,37 +81,27 @@ export default function DragWrapComponent({
       onDrop={onDrop}
       className={cn("relative h-full w-full transition-all")}
       data-testid="drag-wrap-component"
-    >
-      <div
+    ><div
         className={cn(
           "h-full w-full transition-all",
           isDragging ? "opacity-50" : "",
-        )}
-      >
-        {children}
-      </div>
-
-      <div
+        )}>{children}</div><div
         className={cn(
           "pointer-events-none absolute top-0 h-full w-full rounded-2xl bg-placeholder-foreground transition-all",
           isDragging ? "opacity-100" : "opacity-0",
         )}
         style={{
-          WebkitMaskImage: image,
-          maskImage: image,
+          "WebkitMaskImage": image,
+          "maskImage": image,
         }}
-      />
-
-      {isDragging && (
+      />{isDragging && (
         <div
           className="pointer-events-none fixed -translate-x-1/2"
           style={{
-            left: `${mousePosition.x}px`,
-            top: `${mousePosition.y + 55}px`,
+            "left": `${mousePosition.x}px`,
+            "top": `${mousePosition.y + 55}px`,
           }}
-        >
-          <div className="w-44 rounded-2xl bg-accent-indigo-foreground px-2.5 py-0.5 text-center backdrop-blur-sm">
-            <span className="font-mono text-xs text-primary-foreground">
+        ><div className="w-44 rounded-2xl bg-accent-indigo-foreground px-2.5 py-0.5 text-center backdrop-blur-sm"><span className="font-mono text-xs text-primary-foreground">
               Drop file{filesCount > 1 ? "s" : ""} to upload
             </span>
           </div>

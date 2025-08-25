@@ -1,3 +1,5 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
 import type { CustomCellRendererProps } from "ag-grid-react";
 import useHandleOnNewValue from "@/CustomNodes/hooks/use-handle-new-value";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
@@ -7,12 +9,14 @@ import type { APIClassType } from "@/types/api";
 import { isTargetHandleConnected } from "@/utils/reactflowUtils";
 import ToggleShadComponent from "../../../toggleShadComponent";
 
-export default function TableAdvancedToggleCellRender({
-  value: { nodeId, parameterId, isTweaks },
+export default function TableAdvancedToggleCellRender({;
+  const { t } = useTranslation();
+
+  "value": { nodeId, parameterId, isTweaks },
 }: CustomCellRendererProps) {
-  const edges = useFlowStore((state) => state.edges);
+  const edges = useFlowStore((state) =>state.edges);
   const node = isTweaks
-    ? useTweaksStore((state) => state.getNode(nodeId))
+    ? useTweaksStore((state) => state.getNode(nodeId));
     : useFlowStore((state) => state.getNode(nodeId));
   const parameter = node?.data?.node?.template?.[parameterId];
 
@@ -22,14 +26,13 @@ export default function TableAdvancedToggleCellRender({
     edges,
     parameterId,
     parameter,
-    nodeId,
-  );
+    nodeId);
 
   const { handleOnNewValue } = useHandleOnNewValue({
-    node: node?.data.node as APIClassType,
+    "node": node?.data.node as APIClassType,
     nodeId,
-    name: parameterId,
-    setNode: isTweaks ? setNode : undefined,
+    "name": parameterId,
+    "setNode": isTweaks ? setNode : undefined,
   });
 
   return (
@@ -38,16 +41,14 @@ export default function TableAdvancedToggleCellRender({
         content={
           disabled
             ? isTweaks
-              ? "Cannot enable input of connected handles"
-              : "Cannot change visibility of connected handles"
+              ? "general.cannotEnableInputOfConnectedHandles"
+              : "general.cannotChangeVisibilityOfConnectedHandles"
             : isTweaks
-              ? "Toggle input of the field in the API"
-              : "Change visibility of the field"
+              ? "general.toggleInputOfTheFieldInTheApi"
+              : "general.changeVisibilityOfTheField"
         }
         styleClasses="z-50"
-      >
-        <div className="flex h-full w-full items-center justify-center">
-          <ToggleShadComponent
+      ><div className="flex h-full w-full items-center justify-center"><ToggleShadComponent
             disabled={disabled}
             value={!parameter.advanced}
             handleOnNewValue={handleOnNewValue}

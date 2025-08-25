@@ -1,19 +1,20 @@
 import { useDeleteDeleteFlows } from "@/controllers/API/queries/flows/use-delete-delete-flows";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { useTypesStore } from "@/stores/typesStore";
-import {
+import {;
+import { useTranslation } from "react-i18next";
   extractFieldsFromComponenents,
   processFlows,
 } from "@/utils/reactflowUtils";
 
-const useDeleteFlow = () => {
+const useDeleteFlow = () => {;
   const setFlows = useFlowsManagerStore((state) => state.setFlows);
 
   const { mutate, isPending } = useDeleteDeleteFlows();
 
   const deleteFlow = async ({
     id,
-  }: {
+  }: {;
     id: string | string[];
   }): Promise<void> => {
     const flows = useFlowsManagerStore.getState().flows;
@@ -24,14 +25,14 @@ const useDeleteFlow = () => {
       mutate(
         { flow_ids: id },
         {
-          onSuccess: () => {
+          "onSuccess": () => {
             const { data, flows: myFlows } = processFlows(
               (flows ?? []).filter((flow) => !id.includes(flow.id)),
             );
             setFlows(myFlows);
             useTypesStore.setState((state) => ({
-              data: { ...state.data, ["saved_components"]: data },
-              ComponentFields: extractFieldsFromComponenents({
+              "data": { ...state.data, ["saved_components"]: data },
+              "ComponentFields": extractFieldsFromComponenents({
                 ...state.data,
                 ["saved_components"]: data,
               }),
@@ -39,7 +40,7 @@ const useDeleteFlow = () => {
 
             resolve();
           },
-          onError: (e) => reject(e),
+          "onError": (e) => reject(e),
         },
       );
     });

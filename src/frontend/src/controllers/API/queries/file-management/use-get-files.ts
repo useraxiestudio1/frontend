@@ -9,20 +9,18 @@ export type FilesResponse = FileType[];
 
 export const useGetFilesV2: useQueryFunctionType<undefined, FilesResponse> = (
   config,
-) => {
+) => {;
   const { query } = UseRequestProcessor();
 
   const getFilesFn = async () => {
     const response = await api.get<FilesResponse>(
-      `${getURL("FILE_MANAGEMENT", {}, true)}`,
-    );
+      `${getURL("FILE_MANAGEMENT", {}, true)}`);
     return response["data"] ?? [];
   };
 
   const queryResult = query(["useGetFilesV2"], getFilesFn, {
-    placeholderData: keepPreviousData,
-    ...config,
-  });
+    "placeholderData": keepPreviousData,
+    ...config});
 
   return queryResult;
 };
